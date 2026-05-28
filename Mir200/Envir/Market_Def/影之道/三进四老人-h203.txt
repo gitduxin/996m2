@@ -1,0 +1,31 @@
+[@MAIN]
+    #IF
+    #SAY
+<Img|x=0|y=0.0|height=220|rotate=0|loadDelay=1|show=0|move=0|img=public/bg_npc_01.png|bg=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=19.0|y=34.0|color=250|size=14|text=每次进入藏宝阁限时2小时，您是否确定要进入？>
+<Img|ax=0|x=24.0|y=115.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=47.0|y=115.0|rotate=0|color=251|size=16|text=进入藏宝阁|link=@沙影之道进入藏宝阁>
+<Layout|x=18.0|y=109.0|width=280|height=30|rotate=0|link=@沙影之道进入藏宝阁>
+<Img|ax=0|x=24.0|y=177.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=47.0|y=177.0|rotate=0|color=251|size=16|text=离开|link=@exit>
+<Layout|x=18.0|y=171.0|width=280|height=30|rotate=0|link=@exit>
+
+[@沙影之道进入藏宝阁]
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要42级才能进入</FONT>
+        BREAK
+
+    #IF
+    #ACT
+        MapMove h204 50 50
+        SENDDELAYMSG 您将在%s后离开此地图 7200 251 1 @沙影之道离开藏宝阁
+
+[@沙影之道离开藏宝阁]
+    #IF
+    #ACT
+        MapMove 3 330 330 5
+        SendMsg 5 您的藏宝阁时间已到，已自动回城！

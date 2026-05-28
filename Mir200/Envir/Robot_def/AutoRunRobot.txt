@@ -1,0 +1,26 @@
+#AutoRun NPC MIN 5 @发送客服信息
+
+#AutoRun NPC RunOnDay 13:00:00 @BOSS之家
+#AutoRun NPC RunOnDay 13:20:00 @BOSS之家第二波怪物
+#AutoRun NPC RunOnDay 13:40:00 @BOSS之家第三波怪物
+#AutoRun NPC RunOnDay 14:00:00 @出BOSS之家
+
+#AutoRun NPC RunOnDay 20:00:00 @BOSS之家
+#AutoRun NPC RunOnDay 20:20:00 @BOSS之家第二波怪物
+#AutoRun NPC RunOnDay 20:40:00 @BOSS之家第三波怪物
+#AutoRun NPC RunOnDay 21:00:00 @出BOSS之家
+
+#AutoRun NPC RunOnDay 14:00:00 @世界BOSS刷新
+#AutoRun NPC RunOnDay 15:00:00 @世界BOSS结束
+
+#AutoRun NPC RunOnDay 18:00:00 @世界BOSS刷新
+#AutoRun NPC RunOnDay 19:00:00 @世界BOSS结束
+
+#AutoRun NPC RunOnDay 19:00:00 @玛法争雄开始
+#AutoRun NPC RunOnDay 20:00:00 @玛法争雄结束
+
+#AutoRun NPC RunOnDay 00:00:00 @排行榜结算
+#AutoRun NPC RunOnDay 23:59:56 @清除世界BOSS排行榜变量
+
+#AutoRun NPC RUNONWEEK 5:20:00 @开启沙巴克
+#AutoRun NPC RUNONWEEK 5:22:00 @关闭沙巴克

@@ -1,0 +1,66 @@
+[@点我离开]
+{
+    #IF
+    #ACT
+        MOV N$玛法争雄可离开 0
+
+    #IF
+        EQUAL <$X> 20
+        EQUAL <$Y> 18
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 21
+        EQUAL <$Y> 17
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 20
+        EQUAL <$Y> 16
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 19
+        EQUAL <$Y> 15
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 18
+        EQUAL <$Y> 16
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 17
+        EQUAL <$Y> 17
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 18
+        EQUAL <$Y> 18
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        EQUAL <$X> 19
+        EQUAL <$Y> 19
+    #ACT
+        MOV N$玛法争雄可离开 1
+
+    #IF
+        NOT EQUAL <$STR(N$玛法争雄可离开)> 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物需要站在NPC一格范围内</font>
+        BREAK
+
+    #IF
+    #ACT
+        SetHumAttackMode 7 1
+        JoinNational 0
+        MAPMOVE 3 330 330
+}

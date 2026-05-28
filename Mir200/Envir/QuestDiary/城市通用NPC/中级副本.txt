@@ -1,0 +1,313 @@
+[@中级副本]
+{
+    #IF
+    #ACT
+        MOV N$祖玛寺庙选中 1
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$当前展示图片 zuma
+        MOV S$当前传送地图名 祖玛寺庙
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、祖玛装备(首饰)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到36级/FCOLOR=253>>
+        GOTO @显示页面
+
+[@显示页面]
+    #IF
+    #SAY
+        <Img|x=40|y=25|loadDelay=1|esc=1|bg=1|reset=1|img=custom/zdy/img_move.png|show=0|move=0>
+        <Layout|x=618|y=25|width=80|height=80|link=@exit>
+        <Button|x=649|y=27|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+        <Button|ay=1|x=60|y=125|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$祖玛寺庙选中)>.png|size=18|text=祖玛寺庙|link=@选择地图#传送地图名=祖玛寺庙#展示图片=zuma>
+        <Button|x=60|y=180|size=18|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$封魔殿选中)>.png|text=封魔殿|link=@选择地图#传送地图名=封魔殿#展示图片=fengmo>
+        <Button|x=60|y=235|size=18|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$骨魔洞选中)>.png|text=骨魔洞|link=@选择地图#传送地图名=骨魔洞#展示图片=gumo>
+        <Button|ay=1|x=60|y=290|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$牛魔寺庙选中)>.png|size=18|text=牛魔寺庙|link=@选择地图#传送地图名=牛魔寺庙#展示图片=niumo>
+        <Button|ay=1|x=60|y=344|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$赤月峡谷选中)>.png|size=18|text=赤月峡谷|link=@选择地图#传送地图名=赤月峡谷#展示图片=chiyue>
+        <Button|ay=1|x=60|y=400|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$逆魔古沙选中)>.png|size=18|text=逆魔古沙|link=@选择地图#传送地图名=逆魔古沙#展示图片=nimo>
+        <Button|ay=1|x=60|y=455|color=103|nimg=custom/zdy/btn_xuanzhong<$STR(N$将军坟墓选中)>.png|size=18|text=将军坟墓|link=@选择地图#传送地图名=将军坟墓#展示图片=jiangjun>
+        <Img|x=241|y=75|width=380|height=280|img=custom/zdy/<$STR(S$当前展示图片)>.png|esc=0>
+        <Button|x=478|y=518|size=18|color=103|nimg=custom/zdy/btn_move.png|link=@进入地图>
+        <Img|x=-2.0|y=5.3|img=custom/zdy/long.png|esc=0>
+        <$STR(S$进入条件)>
+        <$STR(S$地图产出)>
+
+[@进入地图]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 祖玛寺庙
+    #ACT
+        GOTO @判断去祖玛寺庙的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 骨魔洞
+    #ACT
+        GOTO @判断去骨魔洞的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 封魔殿
+    #ACT
+        GOTO @判断去封魔殿的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 牛魔寺庙
+    #ACT
+        GOTO @判断去牛魔寺庙的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 赤月峡谷
+    #ACT
+        GOTO @判断去赤月峡谷的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 逆魔古沙
+    #ACT
+        GOTO @判断去逆魔古沙的条件
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 将军坟墓
+    #ACT
+        GOTO @判断去将军坟墓的条件
+        BREAK
+[@判断去祖玛寺庙的条件]
+    #IF
+        CHECKLEVELEX < 36
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到36级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE D501 166 216
+
+
+[@判断去封魔殿的条件]
+    #IF
+        CHECKLEVELEX < 36
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到36级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE D2004 77 77
+
+[@判断去骨魔洞的条件]
+    #IF
+        CHECKLEVELEX < 38
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到38级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE D2061 19 174
+
+[@判断去牛魔寺庙的条件]
+    #IF
+        CHECKLEVELEX < 40
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到40级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE D2071 221 225
+
+[@判断去赤月峡谷的条件]
+    #IF
+        CHECKLEVELEX < 41
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到41级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE D10011 269 384
+
+[@判断去逆魔古沙的条件]
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到42级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE nmgs1 16 17
+
+[@判断去将军坟墓的条件]
+    #IF
+        CHECKLEVELEX < 43
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到43级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MAPMOVE jjfm1 9 46
+[@选择地图]
+    #IF
+        EQUAL <$STR(S$传送地图名)> 祖玛寺庙
+    #ACT
+        MOV N$祖玛寺庙选中 1
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、祖玛装备(首饰)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到36级/FCOLOR=253>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 骨魔洞
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 1
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、祖玛装备(武器、衣服)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到38级/FCOLOR=253>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 封魔殿
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 1
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、祖玛装备(腰带、鞋子、头盔)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到36级/FCOLOR=253>>
+
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 牛魔寺庙
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 1
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、赤月装备(首饰)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到40级/FCOLOR=253>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 赤月峡谷
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 1
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、赤月装备(腰带、鞋子、头盔)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到41级/FCOLOR=253>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 逆魔古沙
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 1
+        MOV N$将军坟墓选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、赤月装备(武器、衣服)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到42级/FCOLOR=253>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 将军坟墓
+    #ACT
+        MOV N$祖玛寺庙选中 0
+        MOV N$骨魔洞选中 0
+        MOV N$封魔殿选中 0
+        MOV N$牛魔寺庙选中 0
+        MOV N$赤月峡谷选中 0
+        MOV N$逆魔古沙选中 0
+        MOV N$将军坟墓选中 1
+        MOV N$掉落物品ID1 10384
+        MOV N$掉落物品ID2 10379
+        MOV N$掉落物品ID3 30107
+        MOV N$掉落物品ID4 30110
+        MOV N$掉落物品ID5 30156
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、赤月装备(武器、首饰、衣服)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><10万金币、人物等级达到43级/FCOLOR=253>>
+    #IF
+    #ACT
+        MOV S$当前展示图片 <$STR(S$展示图片)>
+        MOV S$当前传送地图名 <$STR(S$传送地图名)>
+        GOTO @显示页面
+}

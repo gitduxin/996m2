@@ -1,0 +1,607 @@
+[@服务器启动词条初始化]
+{
+;此文件为初始词条变量,词条等级为0-5 6的等级
+    #IF
+    #ACT
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章0
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠0
+
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章1
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠1
+
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章2
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠2
+
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章3
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠3
+
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章4
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠4
+
+        VAR String GLOBAL 词条初始化_总随机权重字符串_武器5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_衣服5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_头盔5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_项链5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_戒指5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_手镯5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_腰带5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_鞋子5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_勋章5
+        VAR String GLOBAL 词条初始化_总随机权重字符串_斗笠5
+
+    #IF
+    #ACT
+        MOV S$词条初始化_总随机权重字符串_武器 
+        MOV S$词条初始化_总随机权重字符串_衣服 
+        MOV S$词条初始化_总随机权重字符串_头盔 
+        MOV S$词条初始化_总随机权重字符串_项链 
+        MOV S$词条初始化_总随机权重字符串_戒指 
+        MOV S$词条初始化_总随机权重字符串_手镯 
+        MOV S$词条初始化_总随机权重字符串_腰带 
+        MOV S$词条初始化_总随机权重字符串_鞋子 
+        MOV S$词条初始化_总随机权重字符串_勋章 
+        MOV S$词条初始化_总随机权重字符串_斗笠 
+
+        MOV S$词条初始化_总随机权重字符串_武器1 
+        MOV S$词条初始化_总随机权重字符串_衣服1 
+        MOV S$词条初始化_总随机权重字符串_头盔1 
+        MOV S$词条初始化_总随机权重字符串_项链1 
+        MOV S$词条初始化_总随机权重字符串_戒指1 
+        MOV S$词条初始化_总随机权重字符串_手镯1 
+        MOV S$词条初始化_总随机权重字符串_腰带1 
+        MOV S$词条初始化_总随机权重字符串_鞋子1 
+        MOV S$词条初始化_总随机权重字符串_勋章1 
+        MOV S$词条初始化_总随机权重字符串_斗笠1 
+
+        MOV S$词条初始化_总随机权重字符串_武器2
+        MOV S$词条初始化_总随机权重字符串_衣服2 
+        MOV S$词条初始化_总随机权重字符串_头盔2 
+        MOV S$词条初始化_总随机权重字符串_项链2 
+        MOV S$词条初始化_总随机权重字符串_戒指2 
+        MOV S$词条初始化_总随机权重字符串_手镯2 
+        MOV S$词条初始化_总随机权重字符串_腰带2 
+        MOV S$词条初始化_总随机权重字符串_鞋子2 
+        MOV S$词条初始化_总随机权重字符串_勋章2 
+        MOV S$词条初始化_总随机权重字符串_斗笠2 
+
+        MOV S$词条初始化_总随机权重字符串_武器3
+        MOV S$词条初始化_总随机权重字符串_衣服3 
+        MOV S$词条初始化_总随机权重字符串_头盔3 
+        MOV S$词条初始化_总随机权重字符串_项链3 
+        MOV S$词条初始化_总随机权重字符串_戒指3 
+        MOV S$词条初始化_总随机权重字符串_手镯3 
+        MOV S$词条初始化_总随机权重字符串_腰带3 
+        MOV S$词条初始化_总随机权重字符串_鞋子3 
+        MOV S$词条初始化_总随机权重字符串_勋章3 
+        MOV S$词条初始化_总随机权重字符串_斗笠3 
+
+        MOV S$词条初始化_总随机权重字符串_武器4
+        MOV S$词条初始化_总随机权重字符串_衣服4 
+        MOV S$词条初始化_总随机权重字符串_头盔4 
+        MOV S$词条初始化_总随机权重字符串_项链4 
+        MOV S$词条初始化_总随机权重字符串_戒指4 
+        MOV S$词条初始化_总随机权重字符串_手镯4 
+        MOV S$词条初始化_总随机权重字符串_腰带4 
+        MOV S$词条初始化_总随机权重字符串_鞋子4 
+        MOV S$词条初始化_总随机权重字符串_勋章4 
+        MOV S$词条初始化_总随机权重字符串_斗笠4 
+
+        MOV S$词条初始化_总随机权重字符串_武器5
+        MOV S$词条初始化_总随机权重字符串_衣服5 
+        MOV S$词条初始化_总随机权重字符串_头盔5 
+        MOV S$词条初始化_总随机权重字符串_项链5 
+        MOV S$词条初始化_总随机权重字符串_戒指5 
+        MOV S$词条初始化_总随机权重字符串_手镯5 
+        MOV S$词条初始化_总随机权重字符串_腰带5 
+        MOV S$词条初始化_总随机权重字符串_鞋子5 
+        MOV S$词条初始化_总随机权重字符串_勋章5 
+        MOV S$词条初始化_总随机权重字符串_斗笠5 
+
+        ;cp表中,按照等级以及属性位置分类
+        MOV N$词条初始化_第一条_序号 0
+        While N$词条初始化_第一条_序号 < 86
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+1 N$词条初始化_第0条_CPID
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+2 N$词条初始化_第1条_CPID
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+3 N$词条初始化_第2条_CPID
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+4 N$词条初始化_第3条_CPID
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+5 N$词条初始化_第4条_CPID
+        FORMULATION <$STR(N$词条初始化_第一条_序号)>*6+6 N$词条初始化_第5条_CPID
+        goto @词条初始化判断装备类型
+        INC N$词条初始化_第一条_序号 1
+        EndWhile
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器0 = <$STR(S$词条初始化_总随机权重字符串_武器)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服0 = <$STR(S$词条初始化_总随机权重字符串_衣服)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔0 = <$STR(S$词条初始化_总随机权重字符串_头盔)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链0 = <$STR(S$词条初始化_总随机权重字符串_项链)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指0 = <$STR(S$词条初始化_总随机权重字符串_戒指)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯0 = <$STR(S$词条初始化_总随机权重字符串_手镯)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带0 = <$STR(S$词条初始化_总随机权重字符串_腰带)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子0 = <$STR(S$词条初始化_总随机权重字符串_鞋子)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章0 = <$STR(S$词条初始化_总随机权重字符串_勋章)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章0
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠0 = <$STR(S$词条初始化_总随机权重字符串_斗笠)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠0
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器1 = <$STR(S$词条初始化_总随机权重字符串_武器1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服1 = <$STR(S$词条初始化_总随机权重字符串_衣服1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔1 = <$STR(S$词条初始化_总随机权重字符串_头盔1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链1 = <$STR(S$词条初始化_总随机权重字符串_项链1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指1 = <$STR(S$词条初始化_总随机权重字符串_戒指1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯1 = <$STR(S$词条初始化_总随机权重字符串_手镯1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带1 = <$STR(S$词条初始化_总随机权重字符串_腰带1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子1 = <$STR(S$词条初始化_总随机权重字符串_鞋子1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章1 = <$STR(S$词条初始化_总随机权重字符串_勋章1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章1
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠1 = <$STR(S$词条初始化_总随机权重字符串_斗笠1)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠1
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器2 = <$STR(S$词条初始化_总随机权重字符串_武器2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服2 = <$STR(S$词条初始化_总随机权重字符串_衣服2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔2 = <$STR(S$词条初始化_总随机权重字符串_头盔2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链2 = <$STR(S$词条初始化_总随机权重字符串_项链2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指2 = <$STR(S$词条初始化_总随机权重字符串_戒指2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯2 = <$STR(S$词条初始化_总随机权重字符串_手镯2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带2 = <$STR(S$词条初始化_总随机权重字符串_腰带2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子2 = <$STR(S$词条初始化_总随机权重字符串_鞋子2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章2 = <$STR(S$词条初始化_总随机权重字符串_勋章2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章2
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠2 = <$STR(S$词条初始化_总随机权重字符串_斗笠2)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠2
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器3 = <$STR(S$词条初始化_总随机权重字符串_武器3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服3 = <$STR(S$词条初始化_总随机权重字符串_衣服3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔3 = <$STR(S$词条初始化_总随机权重字符串_头盔3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链3 = <$STR(S$词条初始化_总随机权重字符串_项链3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指3 = <$STR(S$词条初始化_总随机权重字符串_戒指3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯3 = <$STR(S$词条初始化_总随机权重字符串_手镯3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带3 = <$STR(S$词条初始化_总随机权重字符串_腰带3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子3 = <$STR(S$词条初始化_总随机权重字符串_鞋子3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章3 = <$STR(S$词条初始化_总随机权重字符串_勋章3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章3
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠3 = <$STR(S$词条初始化_总随机权重字符串_斗笠3)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠3
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器4 = <$STR(S$词条初始化_总随机权重字符串_武器4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服4 = <$STR(S$词条初始化_总随机权重字符串_衣服4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔4 = <$STR(S$词条初始化_总随机权重字符串_头盔4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链4 = <$STR(S$词条初始化_总随机权重字符串_项链4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指4 = <$STR(S$词条初始化_总随机权重字符串_戒指4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯4 = <$STR(S$词条初始化_总随机权重字符串_手镯4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带4 = <$STR(S$词条初始化_总随机权重字符串_腰带4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子4 = <$STR(S$词条初始化_总随机权重字符串_鞋子4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章4 = <$STR(S$词条初始化_总随机权重字符串_勋章4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章4
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠4 = <$STR(S$词条初始化_总随机权重字符串_斗笠4)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠4
+
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_武器5 = <$STR(S$词条初始化_总随机权重字符串_武器5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_武器5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_衣服5 = <$STR(S$词条初始化_总随机权重字符串_衣服5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_衣服5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_头盔5 = <$STR(S$词条初始化_总随机权重字符串_头盔5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_头盔5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_项链5 = <$STR(S$词条初始化_总随机权重字符串_项链5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_项链5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_戒指5 = <$STR(S$词条初始化_总随机权重字符串_戒指5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_戒指5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_手镯5 = <$STR(S$词条初始化_总随机权重字符串_手镯5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_手镯5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_腰带5 = <$STR(S$词条初始化_总随机权重字符串_腰带5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_腰带5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_鞋子5 = <$STR(S$词条初始化_总随机权重字符串_鞋子5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_鞋子5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_勋章5 = <$STR(S$词条初始化_总随机权重字符串_勋章5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_勋章5
+        CALCVAR GLOBAL 词条初始化_总随机权重字符串_斗笠5 = <$STR(S$词条初始化_总随机权重字符串_斗笠5)>
+        SAVEVAR GLOBAL 词条初始化_总随机权重字符串_斗笠5
+
+[@词条初始化判断装备类型]
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_7)> *
+    #ACT
+        INC S$词条初始化_总随机权重字符串_武器 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+
+        INC S$词条初始化_总随机权重字符串_武器1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+
+        INC S$词条初始化_总随机权重字符串_武器2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+
+        INC S$词条初始化_总随机权重字符串_武器3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+
+        INC S$词条初始化_总随机权重字符串_武器4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+
+        INC S$词条初始化_总随机权重字符串_武器5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+
+    #IF
+        NOT EQUAL <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_7)> 
+        NOT EQUAL <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_7)> *
+    #ACT
+        GETVALIDSTRSUPER <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_7)> # S$词条初始化附加STD变量 N$词条初始化附加STD数量
+        MOV N$词条初始化附加STD序号 1
+        INC N$词条初始化附加STD数量 1
+        MOV N$词条初始化切割_武器标识 0
+        MOV N$词条初始化切割_衣服标识 0
+        MOV N$词条初始化切割_头盔标识 0
+        MOV N$词条初始化切割_项链标识 0
+        MOV N$词条初始化切割_戒指标识 0
+        MOV N$词条初始化切割_手镯标识 0
+        MOV N$词条初始化切割_腰带标识 0
+        MOV N$词条初始化切割_鞋子标识 0
+        MOV N$词条初始化切割_勋章标识 0
+        MOV N$词条初始化切割_斗笠标识 0
+        While N$词条初始化附加STD序号 < <$STR(N$词条初始化附加STD数量)>
+        MOV N$词条初始化临时STD切割值 <$STR(S$词条初始化附加STD变量<$STR(N$词条初始化附加STD序号)>)>
+        goto @词条初始化字符串STD处理
+        INC N$词条初始化附加STD序号 1
+        EndWhile
+
+[@词条初始化字符串STD处理]
+    #IF
+        EQUAL <$STR(N$词条初始化切割_武器标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 5
+    #ACT
+        MOV N$词条初始化切割_武器标识 1
+        INC S$词条初始化_总随机权重字符串_武器 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_武器标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 6
+    #ACT
+        MOV N$词条初始化切割_武器标识 1
+        INC S$词条初始化_总随机权重字符串_武器 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_武器5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_衣服标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 10
+    #ACT
+        MOV N$词条初始化切割_衣服标识 1
+        INC S$词条初始化_总随机权重字符串_衣服 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_衣服标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 11
+    #ACT
+        MOV N$词条初始化切割_衣服标识 1
+        INC S$词条初始化_总随机权重字符串_衣服 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_衣服5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_头盔标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 15
+    #ACT
+        MOV N$词条初始化切割_头盔标识 1
+        INC S$词条初始化_总随机权重字符串_头盔 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_头盔5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_项链标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 19
+    #ACT
+        MOV N$词条初始化切割_项链标识 1
+        INC S$词条初始化_总随机权重字符串_项链 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_项链标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 20
+    #ACT
+        MOV N$词条初始化切割_项链标识 1
+        INC S$词条初始化_总随机权重字符串_项链 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_项链标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 21
+    #ACT
+        MOV N$词条初始化切割_项链标识 1
+        INC S$词条初始化_总随机权重字符串_项链 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_项链5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_戒指标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 22
+    #ACT
+        MOV N$词条初始化切割_戒指标识 1
+        INC S$词条初始化_总随机权重字符串_戒指 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_戒指标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 23
+    #ACT
+        MOV N$词条初始化切割_戒指标识 1
+        INC S$词条初始化_总随机权重字符串_戒指 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_戒指5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_手镯标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 24
+    #ACT
+        MOV N$词条初始化切割_手镯标识 1
+        INC S$词条初始化_总随机权重字符串_手镯 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_手镯标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 26
+    #ACT
+        MOV N$词条初始化切割_手镯标识 1
+        INC S$词条初始化_总随机权重字符串_手镯 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_手镯5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_腰带标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 54
+    #ACT
+        MOV N$词条初始化切割_腰带标识 1
+        INC S$词条初始化_总随机权重字符串_腰带 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_腰带标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 64
+    #ACT
+        MOV N$词条初始化切割_腰带标识 1
+        INC S$词条初始化_总随机权重字符串_腰带 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_腰带5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_鞋子标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 52
+    #ACT
+        MOV N$词条初始化切割_鞋子标识 1
+        INC S$词条初始化_总随机权重字符串_鞋子 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_鞋子标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 62
+    #ACT
+        MOV N$词条初始化切割_鞋子标识 1
+        INC S$词条初始化_总随机权重字符串_鞋子 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_鞋子5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_勋章标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 30
+    #ACT
+        MOV N$词条初始化切割_勋章标识 1
+        INC S$词条初始化_总随机权重字符串_勋章 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_勋章5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$词条初始化切割_斗笠标识)> 0
+        EQUAL <$STR(N$词条初始化临时STD切割值)> 16
+    #ACT
+        MOV N$词条初始化切割_斗笠标识 1
+        INC S$词条初始化_总随机权重字符串_斗笠 <$GLOBAL(cp_<$STR(N$词条初始化_第0条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠1 <$GLOBAL(cp_<$STR(N$词条初始化_第1条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠2 <$GLOBAL(cp_<$STR(N$词条初始化_第2条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠3 <$GLOBAL(cp_<$STR(N$词条初始化_第3条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠4 <$GLOBAL(cp_<$STR(N$词条初始化_第4条_CPID)>_9)>
+        INC S$词条初始化_总随机权重字符串_斗笠5 <$GLOBAL(cp_<$STR(N$词条初始化_第5条_CPID)>_9)>
+        BREAK
+
+}

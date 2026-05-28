@@ -1,0 +1,1 @@
+#CALL [\公共爆率\世界BOSS掉落.txt] @世界BOSS掉落1

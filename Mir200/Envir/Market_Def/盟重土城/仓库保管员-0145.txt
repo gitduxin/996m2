@@ -1,0 +1,6 @@
+(@STORAGE @GETBACK )
+%100
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\主城仓库.TXT] @主城仓库

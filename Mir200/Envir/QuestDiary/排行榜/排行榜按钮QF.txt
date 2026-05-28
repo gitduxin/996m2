@@ -1,0 +1,869 @@
+[@排行榜按钮QF]
+{
+[@排行榜_全部等级]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 1
+        DELBUTTON 45 1
+        #CALL [\活动\通用方法.txt] @通用方法
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 1
+
+[@排行榜_战士等级]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 2
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 2
+
+[@排行榜_法师等级]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 2
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 3
+
+[@排行榜_道士等级]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 4
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_道士等级>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_道士等级>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 4
+
+[@排行榜_击杀榜]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 5
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 5
+
+[@排行榜_击杀榜_战士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 6
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 6
+
+[@排行榜_击杀榜_法师]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 7
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_击杀榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 7
+
+[@排行榜_击杀榜_道士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 8
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_击杀榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_击杀榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_击杀榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_击杀榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 8
+
+[@排行榜_战力榜]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 9
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 9
+
+[@排行榜_战力榜_战士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 10
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 10
+
+[@排行榜_战力榜_法师]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 11
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_战力榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 11
+
+[@排行榜_战力榜_道士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 12
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_战力榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 原成就榜行已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战力榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_战力榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_战力榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 12
+
+[@排行榜_伤害榜]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 17
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 17
+
+[@排行榜_伤害榜_战士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 18
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 18
+
+[@排行榜_伤害榜_法师]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 19
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_伤害榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 19
+
+[@排行榜_伤害榜_道士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 20
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_伤害榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_伤害榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_伤害榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_伤害榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 20
+
+[@排行榜_世界BOSS榜]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 21
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 21
+
+[@排行榜_世界BOSS榜_战士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 22
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 22
+
+[@排行榜_世界BOSS榜_法师]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 23
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 23
+
+[@排行榜_世界BOSS榜_道士]
+    #IF
+    #ACT
+        MOV N$点击排行榜按钮 24
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+        
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        ; 成就榜已删除
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=全部|link=@排行榜_世界BOSS榜>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_世界BOSS榜_战士>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_世界BOSS榜_法师>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=道士|link=@排行榜_世界BOSS榜_道士>
+
+    #IF
+    #ACT
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+        OPENHYPERLINK 32 2
+        OPENHYPERLINK 32 1 24
+
+[@ClickSortButton]
+    #IF
+        EQUAL <$param1> 0
+        EQUAL <$STR(N$点击排行榜按钮)> 0
+    #ACT
+        GOTO @排行榜_恢复默认
+
+    #IF
+        EQUAL <$param1> 0
+        LARGE <$STR(N$点击排行榜按钮)> 0
+    #ACT
+        MOV N$点击排行榜按钮 0
+
+[@排行榜_恢复默认]
+    #IF
+    #ACT
+        DELBUTTON 45 1
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=-5.0|y=80.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=125.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=170.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=215.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=-5.0|y=260.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+
+        INC S$排行榜 <Button|a=0|x=70|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=170|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=270|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=370|y=418.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        MOV S$排行榜 <Button|a=0|x=0|y=100.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012111.png|pimg=private/rank_ui/rank_ui_mobile/1900012111.png|outlinecolor=0|outline=1|color=70|size=18|text=等级榜|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=0|y=150.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=击杀榜|link=@排行榜_击杀榜>
+        INC S$排行榜 <Button|a=0|x=0|y=200.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=战力榜|link=@排行榜_战力榜>
+        INC S$排行榜 <Button|a=0|x=0|y=250.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=伤害榜|link=@排行榜_伤害榜>
+        INC S$排行榜 <Button|a=0|x=0|y=300.0|width=100|height=40|tipsx=10|tipsy=110|nimg=private/rank_ui/rank_ui_mobile/1900012110.png|pimg=private/rank_ui/rank_ui_mobile/1900012110.png|outlinecolor=0|outline=1|color=250|size=18|text=世界BOSS\每日伤害榜|link=@排行榜_世界BOSS榜>
+        
+        INC S$排行榜 <Button|a=0|x=120|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01_1.png|pimg=private/create_hero/btn_fhyx_01_1.png|outlinecolor=0|outline=1|color=251|size=18|text=全部|link=@排行榜_全部等级>
+        INC S$排行榜 <Button|a=0|x=220|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=战士|link=@排行榜_战士等级>
+        INC S$排行榜 <Button|a=0|x=320|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=法师|link=@排行榜_法师等级>
+        INC S$排行榜 <Button|a=0|x=420|y=500.0|width=130|height=60|tipsx=10|tipsy=110|nimg=private/create_hero/btn_fhyx_01.png|pimg=private/create_hero/btn_fhyx_01.png|outlinecolor=0|outline=1|color=250|size=18|text=道士|link=@排行榜_道士等级>
+        ADDBUTTON 45 1 <$STR(S$排行榜)>
+}

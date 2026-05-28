@@ -1,0 +1,144 @@
+09:49:59:522 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+09:49:59:522 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1688, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+09:50:03:001 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+09:50:03:001 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1680, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+09:50:05:056 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+09:50:05:056 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1696, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+09:50:15:857 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+09:50:15:857 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+09:50:15:857 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+09:50:15:858 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+09:50:15:858 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+09:50:15:858 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:04:22:167 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:22:167 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1628, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:24:317 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:24:317 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1620, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:26:460 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:26:460 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1636, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:04:37:035 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:04:37:035 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:04:37:035 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:04:37:035 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:04:37:035 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:04:37:035 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:29:08:666 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:08:666 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:10:384 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:10:384 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:12:298 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:12:298 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+11:29:23:279 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:29:23:279 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:29:23:279 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+11:29:23:279 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:29:23:279 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+11:29:23:279 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+12:10:21:056 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:21:056 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:22:879 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:22:879 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:24:867 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:24:867 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+12:10:35:458 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+12:10:35:458 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+12:10:35:458 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+12:10:35:458 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+12:10:35:458 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+12:10:35:458 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+14:32:59:590 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+14:32:59:590 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+14:33:02:396 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+14:33:02:396 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+14:33:04:485 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+14:33:04:485 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+14:33:15:046 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+14:33:15:046 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+14:33:15:046 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+14:33:15:046 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+14:33:15:046 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+14:33:15:046 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+17:20:17:682 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:17:682 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:21:025 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:21:025 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:23:057 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:23:057 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+17:20:33:600 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+17:20:33:600 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+17:20:33:600 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+17:20:33:601 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+17:20:33:601 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+17:20:33:601 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:37:02:459 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:02:459 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:04:726 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:04:726 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:06:839 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:06:839 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:37:17:482 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:37:17:482 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:37:17:482 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:37:17:482 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:37:17:482 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:37:17:482 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:42:51:843 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:42:51:843 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1184, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:42:54:866 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:42:54:866 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1176, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:42:56:721 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+19:42:56:721 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1192, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+19:43:07:220 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:43:07:220 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:43:07:220 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+19:43:07:220 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:43:07:220 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+19:43:07:220 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+20:06:42:835 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:42:835 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1664, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:45:770 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:45:770 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1656, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:48:029 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:48:029 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1672, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+20:06:58:902 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+20:06:58:902 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+20:06:58:902 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+20:06:58:902 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+20:06:58:902 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+20:06:58:902 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:03:56:781 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:03:56:781 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1664, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:03:59:154 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:03:59:154 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1656, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:04:01:083 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:04:01:083 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1672, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:04:11:668 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:04:11:668 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:04:11:668 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:04:11:668 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:04:11:668 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:04:11:668 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:05:08:406 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:08:406 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1676, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:11:291 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:11:291 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1668, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:13:300 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:13:300 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1684, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:05:23:744 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:05:23:744 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:05:23:744 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:05:23:744 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:05:23:744 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:05:23:744 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:10:35:488 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:35:488 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1688, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:36:757 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:36:757 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1680, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:38:835 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:38:835 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1696, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+21:10:49:343 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:10:49:344 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:10:49:344 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 995(0x03E3), 由于线程退出或应用程序请求，已中止 I/O 操作。
+21:10:49:344 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:10:49:344 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。
+21:10:49:344 TIocpCrossSocket._NewAccept.AcceptEx : System Error: 10038(0x2736), 在一个非套接字上尝试了一个操作。

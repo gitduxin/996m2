@@ -1,0 +1,450 @@
+[@词条四级技能执行]
+{
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        GetMagicLevel 烈火剑法 0 N$词条四级技能执行_烈火剑法
+        GetMagicLevel 刺杀剑术 0 N$词条四级技能执行_刺杀剑术
+        GetMagicLevel 基本剑术 0 N$词条四级技能执行_基本剑术
+        GetMagicLevel 攻杀剑术 0 N$词条四级技能执行_攻杀剑术
+        GetMagicLevel 野蛮冲撞 0 N$词条四级技能执行_野蛮冲撞
+        GetMagicLevel 擒龙手 0 N$词条四级技能执行_擒龙手
+        GetMagicLevel 开天斩 0 N$词条四级技能执行_开天斩
+        GOTO @词条执行4级技能战士
+        GOTO @词条技能伤害_战士
+        GOTO @词条执行添加4级技能特效
+        BREAK
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        GetMagicLevel 冰咆哮 0 N$词条四级技能执行_冰咆哮
+        GetMagicLevel 魔法盾 0 N$词条四级技能执行_魔法盾
+        GetMagicLevel 雷电术 0 N$词条四级技能执行_雷电术
+        GetMagicLevel 火墙 0 N$词条四级技能执行_火墙
+        GetMagicLevel 疾光电影 0 N$词条四级技能执行_疾光电影
+        GetMagicLevel 灭天火 0 N$词条四级技能执行_灭天火
+        GetMagicLevel 流星火雨 0 N$词条四级技能执行_流星火雨
+        GOTO @词条执行4级技能法师
+        GOTO @词条技能伤害_法师
+        GOTO @词条执行添加4级技能特效
+        BREAK
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        GetMagicLevel 召唤神兽 0 N$词条四级技能执行_召唤神兽
+        GetMagicLevel 灵魂火符 0 N$词条四级技能执行_灵魂火符
+        GetMagicLevel 施毒术 0 N$词条四级技能执行_施毒术
+        GetMagicLevel 治愈术 0 N$词条四级技能执行_治愈术
+
+        GetMagicLevel 群体治疗术 0 N$词条四级技能执行_群体治疗术
+        GetMagicLevel 无极真气 0 N$词条四级技能执行_无极真气
+        GetMagicLevel 裂神符 0 N$词条四级技能执行_裂神符
+        GOTO @词条执行4级技能道士
+        GOTO @词条技能伤害_道士
+        GOTO @词条执行添加4级技能特效
+        BREAK
+
+[@词条技能伤害_战士]
+    #IF
+    #ACT
+        SetMagicPower 半月弯刀 <$STR(U120)> 1
+        SetMagicPower 攻杀剑术 <$STR(U121)> 1
+        SetMagicPower 刺杀剑术 <$STR(U122)> 1
+        SetMagicPower 烈火剑法 <$STR(U123)> 1
+
+    #IF
+        LARGE <$STR(U125)> 0
+    #ACT
+        SetSkillDecCD 擒龙手 = <$STR(U125)>
+    #ELSEACT
+        SetSkillDecCD 擒龙手 = 0
+
+    #IF
+        LARGE <$STR(U126)> 0
+    #ACT
+        SetSkillDecCD 开天斩 = <$STR(U126)>
+    #ELSEACT
+        SetSkillDecCD 开天斩 = 0
+
+
+[@词条技能伤害_法师]
+    #IF
+    #ACT
+        SetMagicPower 雷电术 <$STR(U120)> 1
+        SetMagicPower 火墙 <$STR(U121)> 1
+        SetMagicPower 疾光电影 <$STR(U122)> 1
+        SetMagicPower 冰咆哮 <$STR(U123)> 1
+
+    #IF
+        LARGE <$STR(U125)> 0
+    #ACT
+        SetSkillDecCD 灭天火 = <$STR(U125)>
+    #ELSEACT
+        SetSkillDecCD 灭天火 = 0
+
+    #IF
+        LARGE <$STR(U126)> 0
+    #ACT
+        SetSkillDecCD 流星火雨 = <$STR(U126)>
+    #ELSEACT
+        SetSkillDecCD 流星火雨 = 0
+
+[@词条技能伤害_道士]
+    #IF
+    #ACT
+        SetMagicPower 治愈术 <$STR(U120)> 1
+        SetMagicPower 灵魂火符 <$STR(U121)> 1
+        SetMagicPower 施毒术 <$STR(U122)> 1
+
+    #IF
+        LARGE <$STR(U125)> 0
+    #ACT
+        SetSkillDecCD 无极真气 = <$STR(U125)>
+    #ELSEACT
+        SetSkillDecCD 无极真气 = 0
+
+    #IF
+        LARGE <$STR(U126)> 0
+    #ACT
+        SetSkillDecCD 裂神符 = <$STR(U126)>
+    #ELSEACT
+        SetSkillDecCD 裂神符 = 0
+
+[@词条执行添加4级技能特效]
+    #IF
+        CheckSkill 灵魂火符 = 4
+    #ACT
+        SETMAGICSKILLEFFT 灵魂火符 1304 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 灵魂火符 0
+
+    #IF
+        CheckSkill 魔法盾 = 4
+    #ACT
+        SETMAGICSKILLEFFT 魔法盾 3104 12
+    #ELSEACT
+        SETMAGICSKILLEFFT 魔法盾 0
+
+    #IF
+        CheckSkill 火墙 = 4
+    #ACT
+        SETMAGICSKILLEFFT 火墙 22 1036
+    #ELSEACT
+        SETMAGICSKILLEFFT 火墙 0
+
+    #IF
+        CheckSkill 雷电术 = 4
+    #ACT
+        SETMAGICSKILLEFFT 雷电术 1104 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 雷电术 0
+
+    #IF
+        CheckSkill 烈火剑法 = 4
+    #ACT
+        SETMAGICSKILLEFFT 烈火剑法 2604 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 烈火剑法 0
+
+    #IF
+        CheckSkill 攻杀剑术 = 4
+    #ACT
+;        SETMAGICSKILLEFFT 攻杀剑术 704 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 攻杀剑术 0
+
+    #IF
+        CheckSkill 刺杀剑术 = 4
+    #ACT
+        SETMAGICSKILLEFFT 刺杀剑术 1204 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 刺杀剑术 0
+
+    #IF
+        CheckSkill 施毒术 = 4
+    #ACT
+        SETMAGICSKILLEFFT 施毒术 604 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 施毒术 0
+
+    #IF
+        CheckSkill 召唤神兽 = 4
+    #ACT
+        SETMAGICSKILLEFFT 召唤神兽 3004 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 召唤神兽 0
+
+    #IF
+        CheckSkill 群体治疗术 = 4
+    #ACT
+        SETMAGICSKILLEFFT 群体治疗术 2904 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 群体治疗术 0
+
+    #IF
+        CheckSkill 冰咆哮 = 4
+    #ACT
+        SETMAGICSKILLEFFT 冰咆哮 3304 0
+    #ELSEACT
+        SETMAGICSKILLEFFT 冰咆哮 0
+
+[@词条执行4级技能道士]
+    #IF
+        CHECK [201] 1
+        EQUAL <$STR(N$词条四级技能执行_召唤神兽)> 3
+    #ACT
+        SKILLLEVEL 召唤神兽 = 4
+
+    #IF
+        CHECK [201] 0
+        EQUAL <$STR(N$词条四级技能执行_召唤神兽)> 4
+    #ACT
+        SKILLLEVEL 召唤神兽 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [202] 1
+        EQUAL <$STR(N$词条四级技能执行_灵魂火符)> 3
+    #ACT
+        SKILLLEVEL 灵魂火符 = 4
+
+    #IF
+        CHECK [202] 0
+        EQUAL <$STR(N$词条四级技能执行_灵魂火符)> 4
+    #ACT
+        SKILLLEVEL 灵魂火符 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [203] 1
+        EQUAL <$STR(N$词条四级技能执行_施毒术)> 3
+    #ACT
+        SKILLLEVEL 施毒术 = 4
+
+    #IF
+        CHECK [203] 0
+        EQUAL <$STR(N$词条四级技能执行_施毒术)> 4
+    #ACT
+        SKILLLEVEL 施毒术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [204] 1
+        EQUAL <$STR(N$词条四级技能执行_治愈术)> 3
+    #ACT
+        SKILLLEVEL 治愈术 = 4
+
+    #IF
+        CHECK [204] 0
+        EQUAL <$STR(N$词条四级技能执行_治愈术)> 4
+    #ACT
+        SKILLLEVEL 治愈术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [205] 1
+        EQUAL <$STR(N$词条四级技能执行_群体治疗术)> 3
+    #ACT
+        SKILLLEVEL 群体治疗术 = 4
+
+    #IF
+        CHECK [205] 0
+        EQUAL <$STR(N$词条四级技能执行_群体治疗术)> 4
+    #ACT
+        SKILLLEVEL 群体治疗术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [206] 1
+        EQUAL <$STR(N$词条四级技能执行_无极真气)> 3
+    #ACT
+        SKILLLEVEL 无极真气 = 4
+
+    #IF
+        CHECK [206] 0
+        EQUAL <$STR(N$词条四级技能执行_无极真气)> 4
+    #ACT
+        SKILLLEVEL 无极真气 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [207] 1
+        EQUAL <$STR(N$词条四级技能执行_裂神符)> 3
+    #ACT
+        SKILLLEVEL 裂神符 = 4
+
+    #IF
+        CHECK [207] 0
+        EQUAL <$STR(N$词条四级技能执行_裂神符)> 4
+    #ACT
+        SKILLLEVEL 裂神符 = 3
+
+[@词条执行4级技能法师]
+    #IF
+        CHECK [201] 1
+        EQUAL <$STR(N$词条四级技能执行_冰咆哮)> 3
+    #ACT
+        SKILLLEVEL 冰咆哮 = 4
+
+    #IF
+        CHECK [201] 0
+        EQUAL <$STR(N$词条四级技能执行_冰咆哮)> 4
+    #ACT
+        SKILLLEVEL 冰咆哮 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [202] 1
+        EQUAL <$STR(N$词条四级技能执行_魔法盾)> 3
+    #ACT
+        SKILLLEVEL 魔法盾 = 4
+
+    #IF
+        CHECK [202] 0
+        EQUAL <$STR(N$词条四级技能执行_魔法盾)> 4
+    #ACT
+        SKILLLEVEL 魔法盾 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [203] 1
+        EQUAL <$STR(N$词条四级技能执行_雷电术)> 3
+    #ACT
+        SKILLLEVEL 雷电术 = 4
+
+    #IF
+        CHECK [203] 0
+        EQUAL <$STR(N$词条四级技能执行_雷电术)> 4
+    #ACT
+        SKILLLEVEL 雷电术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [204] 1
+        EQUAL <$STR(N$词条四级技能执行_火墙)> 3
+    #ACT
+        SKILLLEVEL 火墙 = 4
+
+    #IF
+        CHECK [204] 0
+        EQUAL <$STR(N$词条四级技能执行_火墙)> 4
+    #ACT
+        SKILLLEVEL 火墙 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [205] 1
+        EQUAL <$STR(N$词条四级技能执行_疾光电影)> 3
+    #ACT
+        SKILLLEVEL 疾光电影 = 4
+
+    #IF
+        CHECK [205] 0
+        EQUAL <$STR(N$词条四级技能执行_疾光电影)> 4
+    #ACT
+        SKILLLEVEL 疾光电影 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [206] 1
+        EQUAL <$STR(N$词条四级技能执行_灭天火)> 3
+    #ACT
+        SKILLLEVEL 灭天火 = 4
+
+    #IF
+        CHECK [206] 0
+        EQUAL <$STR(N$词条四级技能执行_灭天火)> 4
+    #ACT
+        SKILLLEVEL 灭天火 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [207] 1
+        EQUAL <$STR(N$词条四级技能执行_流星火雨)> 3
+    #ACT
+        SKILLLEVEL 流星火雨 = 4
+
+    #IF
+        CHECK [207] 0
+        EQUAL <$STR(N$词条四级技能执行_流星火雨)> 4
+    #ACT
+        SKILLLEVEL 流星火雨 = 3
+
+[@词条执行4级技能战士]
+    #IF
+        CHECK [201] 1
+        EQUAL <$STR(N$词条四级技能执行_烈火剑法)> 3
+    #ACT
+        SKILLLEVEL 烈火剑法 = 4
+
+    #IF
+        CHECK [201] 0
+        EQUAL <$STR(N$词条四级技能执行_烈火剑法)> 4
+    #ACT
+        SKILLLEVEL 烈火剑法 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [202] 1
+        EQUAL <$STR(N$词条四级技能执行_刺杀剑术)> 3
+    #ACT
+        SKILLLEVEL 刺杀剑术 = 4
+
+    #IF
+        CHECK [202] 0
+        EQUAL <$STR(N$词条四级技能执行_刺杀剑术)> 4
+    #ACT
+        SKILLLEVEL 刺杀剑术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [203] 1
+        EQUAL <$STR(N$词条四级技能执行_基本剑术)> 3
+    #ACT
+        SKILLLEVEL 基本剑术 = 4
+
+    #IF
+        CHECK [203] 0
+        EQUAL <$STR(N$词条四级技能执行_基本剑术)> 4
+    #ACT
+        SKILLLEVEL 基本剑术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [204] 1
+        EQUAL <$STR(N$词条四级技能执行_攻杀剑术)> 3
+    #ACT
+        SKILLLEVEL 攻杀剑术 = 4
+
+    #IF
+        CHECK [204] 0
+        EQUAL <$STR(N$词条四级技能执行_攻杀剑术)> 4
+    #ACT
+        SKILLLEVEL 攻杀剑术 = 3
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [205] 1
+        EQUAL <$STR(N$词条四级技能执行_野蛮冲撞)> 3
+    #ACT
+        SKILLLEVEL 野蛮冲撞 = 4
+
+    #IF
+        CHECK [205] 0
+        EQUAL <$STR(N$词条四级技能执行_野蛮冲撞)> 4
+    #ACT
+        SKILLLEVEL 野蛮冲撞 = 3
+
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [206] 1
+        EQUAL <$STR(N$词条四级技能执行_擒龙手)> 3
+    #ACT
+        SKILLLEVEL 擒龙手 = 4
+
+    #IF
+        CHECK [206] 0
+        EQUAL <$STR(N$词条四级技能执行_擒龙手)> 4
+    #ACT
+        SKILLLEVEL 擒龙手 = 3
+
+;-------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECK [207] 1
+        EQUAL <$STR(N$词条四级技能执行_开天斩)> 3
+    #ACT
+        SKILLLEVEL 开天斩 = 4
+
+    #IF
+        CHECK [207] 0
+        EQUAL <$STR(N$词条四级技能执行_开天斩)> 4
+    #ACT
+        SKILLLEVEL 开天斩 = 3
+
+}

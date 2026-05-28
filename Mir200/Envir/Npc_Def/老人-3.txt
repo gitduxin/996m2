@@ -1,0 +1,60 @@
+[@main]
+#IF
+Equal <$CLIENTFLAG> 1
+#SAY
+你想知道最近沙巴克的攻城战役吗?\ \
+
+<查 看/@aboutwar>
+
+#IF
+Equal <$CLIENTFLAG> 2
+#SAY
+
+{<$NPCNAME>/FCOLOR=210:0:0:20}\ \
+你想知道最近沙巴克的攻城战役吗?
+
+<TOUCHSIZE:80:50:0:30:128:0/@aboutwar>
+<Img:UI/Mobile/Npc/1900012910.png:0:0:133>
+<查 看{FCOLOR=243}:25:128:18/@aboutwar>
+
+[@aboutwar]
+#IF
+Equal <$CLIENTFLAG> 1
+#SAY
+查看关于最近的攻城战役纪录\ \
+战役开始时间： <$CASTLEWARDATE> , 晚上8:00开始。\
+
+<详细情况/@listwar>
+
+#IF
+Equal <$CLIENTFLAG> 2
+#SAY
+
+{<$NPCNAME>/FCOLOR=210:0:0:20}\ \
+查看关于最近的攻城战役纪录\
+战役开始时间： <$CASTLEWARDATE> , 晚上8:00开始。
+
+<TOUCHSIZE:80:50:0:30:128:0/@listwar>
+<Img:UI/Mobile/Npc/1900012910.png:0:0:133>
+<详细情况{FCOLOR=243}:25:128:18/@listwar>
+
+
+[@listwar]
+#IF
+Equal <$CLIENTFLAG> 1
+#SAY
+<$LISTOFWAR>
+
+<知道了./@exit>
+
+
+#IF
+Equal <$CLIENTFLAG> 2
+#SAY
+
+{<$NPCNAME>/FCOLOR=210:0:0:20}\ \
+<$LISTOFWAR>
+
+<TOUCHSIZE:80:50:0:30:128:0/@exit>
+<Img:UI/Mobile/Npc/1900012910.png:0:0:133>
+<知道了.{FCOLOR=243}:25:128:18/@exit>

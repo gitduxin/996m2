@@ -1,0 +1,53 @@
+[@每日礼包]
+{
+    #IF
+    #SAY
+<Img|x=0.0|y=28.8|bg=1|loadDelay=1|move=0|show=0|reset=1|esc=1|img=custom/zdy/btn_day.png>
+<Layout|x=783.0|y=34.8|width=80|height=80|link=@exit>
+<Button|x=813.0|y=55.3|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=88.8|y=113.0|size=18|color=103|text=花费20元宝购买每日惊喜礼盒>
+<Text|x=91.0|y=140.0|size=18|color=103|text=即可获得:>
+<Button|x=627.0|y=371.0|pimg=custom/zdy/btn_tongyong1.png|size=18|color=100|nimg=custom/zdy/btn_tongyong.png|text=购买|link=@领取每日礼盒>
+<Img|x=512.0|y=112.3|esc=0|img=custom/zdy/img_gift.png>
+<ItemShow|x=78.0|y=158.3|width=70|height=70|itemid=10074|itemcount=1|showtips=1>
+<ItemShow|x=74.0|y=206.0|width=70|height=70|itemid=26|itemcount=1|showtips=1>
+<Text|ax=0|x=134|y=182.0|size=18|color=250|text=金条*2>
+<Text|x=133.0|y=229.0|size=18|color=250|text=五彩石*10>
+<Text|x=96.0|y=278.0|size=18|color=250|text=6小时经验BUFF(30%经验加成)>
+
+
+[@领取每日礼盒]
+    #IF
+    #ACT
+        MESSAGEBOX 确定消耗20元宝领取今日礼盒？ @领取每日礼盒11 @CLOSE
+
+[@领取每日礼盒11]
+    #IF
+        EQUAL <$STR(J4)> 1
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您已经领取今日礼盒</FONT>
+        BREAK
+
+    #IF
+        NOT CHECKMONEY 元宝 > 19
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>元宝不足</FONT>
+        BREAK
+
+    #IF
+        NOT CHECKBAGSIZE 2
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>背包空格不足2格</FONT>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 元宝 - 20
+        MOV J4 1
+        GIVE 金条 2
+        MONEY 五彩石 + 10
+        DELbuff 10001
+        addbuff 10001
+        SENDMSG 9 <FONT COLOR='#FF0000'>领取成功</FONT>
+        BREAK
+}

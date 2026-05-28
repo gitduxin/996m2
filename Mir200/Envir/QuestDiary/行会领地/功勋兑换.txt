@@ -1,0 +1,413 @@
+[@功勋兑换]
+{
+    #IF
+    #ACT
+        GETGUILDINFO <$USERNAME> S9
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$文字大小 15
+        MOV S$物品单价Y坐标 68
+    #ELSEACT
+        MOV S$文字大小 14
+        MOV S$物品单价Y坐标 66
+
+
+    #IF
+    #ACT
+        MOV N$强效太阳水包价格 1
+        MOV S$强效太阳水包货币 功勋
+
+        MOV N$强化金创药包价格 1
+        MOV S$强化金创药包货币 功勋
+
+        MOV N$强化魔法药包价格 1
+        MOV S$强化魔法药包货币 功勋
+
+        MOV N$万年雪霜包价格 5
+        MOV S$万年雪霜包货币 功勋
+
+        MOV N$疗伤药包价格 7
+        MOV S$疗伤药包货币 功勋
+
+        MOV N$强效疗伤药包价格 15
+        MOV S$强效疗伤药包货币 功勋
+
+        MOV N$高级天师令礼盒价格 50
+        MOV S$高级天师令礼盒货币 功勋
+
+        MOV N$一级行会每日礼盒价格 50
+        MOV S$一级行会每日礼盒货币 功勋
+
+        MOV N$二级行会每日礼盒价格 50
+        MOV S$二级行会每日礼盒货币 功勋
+
+        MOV N$三级行会每日礼盒价格 50
+        MOV S$三级行会每日礼盒货币 功勋
+
+    #IF
+    #ACT
+        GOTO @显示
+
+[@显示]
+    #IF
+    #SAY
+        <Img|x=22.0|y=20.0|bg=1|show=0|esc=1|loadDelay=1|reset=1|move=1|img=custom/hd/bg_tssr.png>
+        <Layout|x=693.0|y=1.0|width=80|height=80|link=@exit>
+        <Button|x=722.0|y=20.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Img|x=-7.0|y=2.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+        <RText|x=233.5|y=28.3|size=18|color=255|text=<当前功勋值:/FCOLOR=103><<$STR(U5)>/FCOLOR=250>>
+
+
+        <ListView|children={容器底}|x=40.0|y=60.0|width=660|height=410|rotate=0|direction=1|margin=0>
+        <Layout|id=容器底|children={2,3,4,5,6,7,8,9,10,11,12,13,14,15}|ay=1|x=40.0|y=60.0|width=660|height=410>
+
+        <Img|id=2|children={21,22,23,24,25,26}|x=3|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger78>
+        <Text|id=21|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=强效太阳水包>
+        <Img|id=22|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=24|x=8.0|y=35.0|width=70|height=70|itemid=10146|itemcount=1|showtips=1>
+        <Text|id=25|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=26|x=77.0|y=<$STR(S$物品单价Y坐标)>|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$强效太阳水包价格)><$STR(S$强效太阳水包货币)>>
+
+        <Img|id=5|children={51,52,53,54,55,56}|x=222|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger79>
+        <Text|id=51|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=强化金创药包>
+        <Img|id=52|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=54|x=8.0|y=35.0|width=70|height=70|itemid=10358|itemcount=1|showtips=1>
+        <Text|id=55|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=56|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$强化金创药包价格)><$STR(S$强化金创药包货币)>>
+
+        <Img|id=6|children={61,62,63,64,65,66}|x=441|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger80>
+        <Text|id=61|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=强化魔法药包>
+        <Img|id=62|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=64|x=8.0|y=35.0|width=70|height=70|itemid=10359|itemcount=1|showtips=1>
+        <Text|id=65|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=66|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$强化魔法药包价格)><$STR(S$强化魔法药包货币)>>
+
+        <Img|id=7|children={71,72,73,74,75,76}|x=3|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger81>
+        <Text|id=71|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=万年雪霜包>
+        <Img|id=72|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=74|x=8.0|y=35.0|width=70|height=70|itemid=10246|itemcount=1|showtips=1>
+        <Text|id=75|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=76|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$万年雪霜包价格)><$STR(S$万年雪霜包货币)>>
+
+        <Img|id=8|children={81,82,83,84,85,86}|x=221|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger82>
+        <Text|id=81|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=疗伤药包>
+        <Img|id=82|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=84|x=8.0|y=35.0|width=70|height=70|itemid=10163|itemcount=1|showtips=1>
+        <Text|id=85|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=86|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$疗伤药包价格)><$STR(S$疗伤药包货币)>>
+
+        <Img|id=9|children={91,92,93,94,95,96}|x=441|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@@InPutInteger83>
+        <Text|id=91|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=强效疗伤药包>
+        <Img|id=92|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=94|x=8.0|y=35.0|width=70|height=70|itemid=10354|itemcount=1|showtips=1>
+        <Text|id=95|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=96|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$强效疗伤药包价格)><$STR(S$强效疗伤药包货币)>>
+
+        <Img|id=10|children={101,102,103,104,105,106}|x=3|y=273.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买一级行会每日礼盒>
+        <Text|id=101|x=60.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=一级行会每日礼盒>
+        <Img|id=102|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=103|x=8.0|y=35.0|width=70|height=70|itemid=10398|itemcount=1|showtips=1>
+        <Text|id=104|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=105|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$一级行会每日礼盒价格)><$STR(S$一级行会每日礼盒货币)>>
+        <Text|id=106|x=16.0|y=101.0|size=14|color=249|text=注意:每日限购一次>
+
+        <Img|id=11|children={111,112,113,114,115,116}|x=221|y=273.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买二级行会每日礼盒>
+        <Text|id=111|x=60.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=二级行会每日礼盒>
+        <Img|id=112|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=113|x=8.0|y=35.0|width=70|height=70|itemid=10399|itemcount=1|showtips=1>
+        <Text|id=114|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=115|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$二级行会每日礼盒价格)><$STR(S$二级行会每日礼盒货币)>>
+        <Text|id=116|x=16.0|y=101.0|size=14|color=249|text=注意:每日限购一次>
+
+        <Img|id=12|children={121,122,123,124,125,126}|x=441|y=273.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买三级行会每日礼盒>
+        <Text|id=121|x=60.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=三级行会每日礼盒>
+        <Img|id=122|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=123|x=8.0|y=35.0|width=70|height=70|itemid=10400|itemcount=1|showtips=1>
+        <Text|id=124|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=125|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$三级行会每日礼盒价格)><$STR(S$三级行会每日礼盒货币)>>
+        <Text|id=126|x=16.0|y=101.0|size=14|color=249|text=注意:每日限购一次>
+
+[@InPutInteger78]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$强效太阳水包价格)> N$行会商店_强效太阳水包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_强效太阳水包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$强效太阳水包货币)>不够，需要<$STR(N$行会商店_强效太阳水包总价)><$STR(S$强效太阳水包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_强效太阳水包总价)>
+        GIVE 强效太阳水包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_强效太阳水包总价)><$STR(S$强效太阳水包货币)>，购买了强效太阳水包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@InPutInteger79]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$强化金创药包价格)> N$行会商店_强化金创药包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_强化金创药包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$强化金创药包货币)>不够，需要<$STR(N$行会商店_强化金创药包总价)><$STR(S$强化金创药包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_强化金创药包总价)>
+        GIVE 强化金创药包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_强化金创药包总价)><$STR(S$强化金创药包货币)>，购买了强化金创药包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@InPutInteger80]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$强化魔法药包价格)> N$行会商店_强化魔法药包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_强化魔法药包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$强化魔法药包货币)>不够，需要<$STR(N$行会商店_强化魔法药包总价)><$STR(S$强化魔法药包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_强化魔法药包总价)>
+        GIVE 强化魔法药包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_强化魔法药包总价)><$STR(S$强化魔法药包货币)>，购买了强化魔法药包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@InPutInteger81]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$万年雪霜包价格)> N$行会商店_万年雪霜包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_万年雪霜包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$万年雪霜包货币)>不够，需要<$STR(N$行会商店_万年雪霜包总价)><$STR(S$万年雪霜包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_万年雪霜包总价)>
+        GIVE 万年雪霜包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_万年雪霜包总价)><$STR(S$万年雪霜包货币)>，购买了万年雪霜包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@InPutInteger82]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$疗伤药包价格)> N$行会商店_疗伤药包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_疗伤药包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$疗伤药包货币)>不够，需要<$STR(N$行会商店_疗伤药包总价)><$STR(S$疗伤药包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_疗伤药包总价)>
+        GIVE 疗伤药包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_疗伤药包总价)><$STR(S$疗伤药包货币)>，购买了疗伤药包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@InPutInteger83]
+    #IF
+    #ACT
+        MOV N$功勋商店_购买药品数量 <$npcparams(1,N$功勋商店_购买药品数量)>
+
+    #IF
+        NOT CHECKBAGSIZE <$STR(N$功勋商店_购买药品数量)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包空格不足！</font>
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$功勋商店_购买药品数量)>*<$STR(N$强效疗伤药包价格)> N$行会商店_强效疗伤药包总价
+
+    #IF
+        SMALL U5 <$STR(N$行会商店_强效疗伤药包总价)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>你的<$STR(S$强效疗伤药包货币)>不够，需要<$STR(N$行会商店_强效疗伤药包总价)><$STR(S$强效疗伤药包货币)>！</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 <$STR(N$行会商店_疗伤药包总价)>
+        GIVE 强效疗伤药包 <$STR(N$功勋商店_购买药品数量)>
+        SENDMSG 9 <font color='#ff0000'>您消耗了<$STR(N$行会商店_强效疗伤药包总价)><$STR(S$强效疗伤药包货币)>，购买了强效疗伤药包X<$STR(N$功勋商店_购买药品数量)></font>
+        GOTO @显示
+
+[@购买一级行会每日礼盒]
+    #IF
+        CHECKVAR GUILD hhdj < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该商品需要行会等级达到1级</font>
+        BREAK
+
+    #IF
+    #ACT
+        MESSAGEBOX 确定购买一级行会每日礼盒吗 @购买一级行会每日礼盒11 @close
+
+[@购买二级行会每日礼盒]
+    #IF
+        CHECKVAR GUILD hhdj < 2
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该商品需要行会等级达到2级</font>
+        BREAK
+
+    #IF
+    #ACT
+        MESSAGEBOX 确定购买二级行会每日礼盒吗 @购买二级行会每日礼盒11 @close
+
+[@购买三级行会每日礼盒]
+    #IF
+        CHECKVAR GUILD hhdj < 3
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该商品需要行会等级达到3级</font>
+        BREAK
+
+    #IF
+    #ACT
+        MESSAGEBOX 确定购买三级行会每日礼盒吗 @购买三级行会每日礼盒11 @close
+
+[@购买一级行会每日礼盒11]
+    #IF
+        NOT EQUAL <$STR(J5)> 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>当日已购买过此商品,无法再次购买</font>
+        BREAK
+
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>背包空格数不足</font>
+        BREAK
+
+    #IF
+        SMALL <$STR(U5)> 60
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>行会功勋不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 50
+        GIVE 一级行会每日礼盒 1
+        MOV J5 1
+        SENDMSG 9 <font color='#0dff00'>购买成功</font>
+        GOTO @显示
+
+[@购买二级行会每日礼盒11]
+    #IF
+        NOT EQUAL <$STR(J6)> 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>当日已购买过此商品,无法再次购买</font>
+        BREAK
+
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>背包空格数不足</font>
+        BREAK
+
+    #IF
+        SMALL <$STR(U5)> 60
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>行会功勋不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 50
+        GIVE 二级行会每日礼盒 1
+        MOV J6 1
+        SENDMSG 9 <font color='#0dff00'>购买成功</font>
+        GOTO @显示
+
+[@购买三级行会每日礼盒11]
+    #IF
+        NOT EQUAL <$STR(J7)> 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>当日已购买过此商品,无法再次购买</font>
+        BREAK
+
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>背包空格数不足</font>
+        BREAK
+
+    #IF
+        SMALL <$STR(U5)> 60
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>行会功勋不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        DEC U5 50
+        GIVE 三级行会每日礼盒 1
+        MOV J7 1
+        SENDMSG 9 <font color='#0dff00'>购买成功</font>
+        GOTO @显示
+}

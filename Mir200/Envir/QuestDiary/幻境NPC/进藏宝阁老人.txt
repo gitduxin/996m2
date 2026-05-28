@@ -1,0 +1,31 @@
+[@进藏宝阁老人]
+{
+    #IF
+    #SAY
+<Img|x=-3.0|y=0.0|height=180|rotate=0|reset=1|bg=1|move=0|img=public/bg_npc_01.png|loadDelay=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=19.0|y=15.0|color=255|size=14|text=我这里可以送你去沙影之道\但是要收取5万金币路费\您是否要去？\>
+<Img|ax=0|x=24.0|y=89.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=47.0|y=89.0|rotate=0|color=251|size=16|text=请让我通过（5万金币）|link=@tongguo>
+<Layout|x=18.0|y=83.0|width=280|height=30|rotate=0|link=@tongguo>
+<Img|ax=0|x=24.0|y=136.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=47.0|y=136.0|rotate=0|color=251|size=16|text=离开|link=@exit>
+<Layout|x=18.0|y=130.0|width=280|height=30|rotate=0|link=@exit>
+
+[@tongguo]
+    #IF
+        CHECKLEVELEX < 32
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要32级才能进入</FONT>
+        BREAK
+
+    #IF
+        CHECKMONEY 金币 > 49999
+    #ACT
+        MONEY 金币 - 50000
+        mapmove h201 13 103
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>需要5万金币</FONT>
+
+}

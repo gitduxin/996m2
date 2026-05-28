@@ -1,0 +1,11 @@
+[@自动拾取QM脚本]
+{
+;#IF
+;Equal <$CLIENTFLAG> 1
+;#ACT
+;MOV S$主界面按钮 <Button|id=10000|x=-57|y=-541|mimg=custom/zdy/btn_zidongshiqu1.png|color=255|pimg=custom/zdy/btn_zidongshiqu1.png|nimg=custom/zdy/btn_zidongshiqu1.png|link=@主界面自动拾取>
+;ADDBUTTON 104 12 <$STR(S$主界面按钮)>
+;#ELSEACT
+;MOV S$主界面按钮 <Button|id=10000|x=-190|y=-374|mimg=custom/zdy/btn_zidongshiqu1.png|color=255|pimg=custom/zdy/btn_zidongshiqu1.png|nimg=custom/zdy/btn_zidongshiqu1.png|link=@主界面自动拾取>
+;ADDBUTTON 104 12 <$STR(S$主界面按钮)>
+}

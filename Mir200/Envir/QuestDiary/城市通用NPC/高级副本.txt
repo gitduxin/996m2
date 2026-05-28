@@ -1,0 +1,261 @@
+[@高级副本]
+{
+    #IF
+    #ACT
+        MOV N$魔龙城选中 1
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 0
+        MOV S$当前展示图片 molong
+        MOV S$当前传送地图名 魔龙城
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(首饰)>
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到45级/FCOLOR=253>>
+        GOTO @显示页面
+
+[@显示页面]
+    #IF
+    #SAY
+        <Img|x=40|y=25|show=0|img=custom/zdy/img_move.png|esc=1|bg=1|reset=1|loadDelay=1|move=0>
+        <Layout|x=618|y=25|width=80|height=80|link=@exit>
+        <Button|x=649|y=27|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+        <Button|ay=1|x=60|y=125|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$魔龙城选中)>.png|text=魔龙城|link=@选择地图#传送地图名=魔龙城#展示图片=molong>
+        <Button|ay=1|x=60|y=180|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$黑暗神殿选中)>.png|text=黑暗神殿|link=@选择地图#传送地图名=黑暗神殿#展示图片=heian>
+        <Button|ay=1|x=60|y=235|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$废弃寺庙选中)>.png|text=废弃寺庙|link=@选择地图#传送地图名=废弃寺庙#展示图片=feiqi>
+        <Button|ay=1|x=60|y=290|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$远古矿洞选中)>.png|text=远古矿洞|link=@选择地图#传送地图名=远古矿洞#展示图片=yiwang>
+        <Button|ay=1|x=60|y=345|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$生死禁地选中)>.png|text=生死禁地|link=@选择地图#传送地图名=生死禁地#展示图片=shengsi>
+        <Button|ay=1|x=60|y=400|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$域外战场选中)>.png|text=域外战场|link=@选择地图#传送地图名=域外战场#展示图片=yuwai>
+        <Img|x=241|y=75|width=380|height=280|esc=0|img=custom/zdy/<$STR(S$当前展示图片)>.png>
+        <Button|x=478|y=518|color=103|nimg=custom/zdy/btn_move.png|size=18|link=@进入地图>
+        <Img|x=-2.0|y=5.3|img=custom/zdy/long.png|esc=0>
+        <$STR(S$进入条件)>
+        <$STR(S$地图产出)>
+
+[@进入地图]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 魔龙城
+    #ACT
+        GOTO @判断去魔龙城的条件
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 黑暗神殿
+    #ACT
+        GOTO @判断去黑暗神殿的条件
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 废弃寺庙
+    #ACT
+        GOTO @判断去废弃寺庙的条件
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 生死禁地
+    #ACT
+        GOTO @判断去生死禁地的条件
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 域外战场
+    #ACT
+        GOTO @判断去域外战场的条件
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 远古矿洞
+    #ACT
+        GOTO @判断去远古矿洞的条件
+
+
+[@判断去魔龙城的条件]
+    #IF
+        CHECKLEVELEX < 45
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到45级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE 62 36 44
+
+[@判断去黑暗神殿的条件]
+    #IF
+        CHECKLEVELEX < 46
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到46级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE heian11 49 252
+
+[@判断去废弃寺庙的条件]
+    #IF
+        CHECKLEVELEX < 47
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到47级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE 0New_18
+
+[@判断去远古矿洞的条件]
+    #IF
+        CHECKLEVELEX < 50
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到50级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE zzz170
+
+[@判断去生死禁地的条件]
+    #IF
+        CHECKLEVELEX < 50
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到50级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE zzz188a
+
+[@判断去域外战场的条件]
+    #IF
+        CHECKLEVELEX < 50
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级需要达到50级</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 300000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 300000
+        MAPMOVE gudi1
+;        MAPMOVE zzz187a
+
+
+[@选择地图]
+    #IF
+        EQUAL <$STR(S$传送地图名)> 魔龙城
+    #ACT
+        MOV N$魔龙城选中 1
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 0
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到45级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(首饰)>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 黑暗神殿
+    #ACT
+        MOV N$魔龙城选中 0
+        MOV N$黑暗神殿选中 1
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 0
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到46级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(腰带、鞋子、头盔)>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 废弃寺庙
+    #ACT
+        MOV N$魔龙城选中 0
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 1
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 0
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到47级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(武器、衣服)>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 远古矿洞
+    #ACT
+        MOV N$魔龙城选中 0
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 1
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到50级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(首饰)、玖日装备(首饰)>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 生死禁地
+    #ACT
+        MOV N$魔龙城选中 0
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 1
+        MOV N$域外战场选中 0
+        MOV N$远古矿洞选中 0
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到50级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(腰带、鞋子、头盔)\玖日装备(腰带、鞋子、头盔)>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 域外战场
+    #ACT
+        MOV N$魔龙城选中 0
+        MOV N$黑暗神殿选中 0
+        MOV N$废弃寺庙选中 0
+        MOV N$生死禁地选中 0
+        MOV N$域外战场选中 1
+        MOV N$远古矿洞选中 0
+        MOV S$进入条件 <RText|x=238.0|y=470|color=255|size=16|text=<进入条件：/FCOLOR=250><30万金币、人物等级达到50级/FCOLOR=253>>
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=金币、雷霆装备(武器)、玖日装备(武器)>
+
+    #IF
+    #ACT
+        MOV S$当前展示图片 <$STR(S$展示图片)>
+        MOV S$当前传送地图名 <$STR(S$传送地图名)>
+        GOTO @显示页面
+}

@@ -1,0 +1,364 @@
+        #CALL [\QF触发\杀怪触发.txt] @杀怪触发
+        #CALL [\QF触发\双击触发.txt] @双击触发
+        #CALL [\QF触发\死亡触发.txt] @死亡触发
+        #CALL [\QF触发\杀人触发.txt] @杀人触发
+;        #CALL [\QF触发\技能触发.txt] @技能触发
+        #CALL [\QF触发\升级触发.txt] @升级触发
+;        #CALL [\QF触发\掉落触发.txt] @掉落触发
+        #CALL [\QF触发\刷怪触发.txt] @刷怪触发
+;        #CALL [\QF触发\穿戴触发.txt] @穿戴触发
+        #CALL [\QF触发\跨服触发.txt] @跨服触发
+        #CALL [\QF触发\命令触发.txt] @命令触发
+        #CALL [\QF触发\镖车触发.txt] @镖车触发
+        #CALL [\QF触发\套装触发.txt] @套装触发
+        #CALL [\QF触发\称号触发.txt] @称号触发
+        #CALL [\QF触发\地图触发.txt] @地图触发
+;        #CALL [\QF触发\攻击前触发.txt] @攻击前触发
+        #CALL [\任务系统\点击任务触发.txt] @点击任务触发
+;        #CALL [\QF触发\引导触发.txt] @引导触发
+        #CALL [\功能脚本\法宝效果.txt] @初始化法宝效果
+        #CALL [\活动\通用方法.txt] @通用方法
+        #CALL [\排行榜\排行榜按钮QF.txt] @排行榜按钮QF
+        #CALL [\主界面基础按钮\主界面基础按钮QF.txt] @基础按钮QF
+        #CALL [\任务系统\任务管理.txt] @任务管理
+        #CALL [..\QuestDiary\回收脚本\一键回收.txt] @一键回收
+        #CALL [..\QuestDiary\任务系统\主线任务.txt] @主线任务
+
+[@PlayReconnection]
+    #IF
+    #ACT
+        GOTO @国家检测
+
+[@PlayReconnection] 
+    #IF
+    #ACT
+        GOTO @国家检测
+
+[@国家检测]
+    #OR
+        CheckNational 0
+        NOT EQUAL <$STR(G4)> 1
+    #ACT
+        BREAK
+
+    #IF
+        CheckNational 1
+    #ACT
+        DEC G5 1
+
+    #IF
+        CheckNational 2
+    #ACT
+        DEC G6 1
+
+    #IF
+    #ACT
+        DEC G7 1        
+[@GetExp]
+    #OR
+        EQUAL <$GetExp> 1000000
+        EQUAL <$GetExp> 2000000
+        EQUAL <$GetExp> 5000000
+    #ACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(U17)> 1
+    #ACT
+        FORMULATION <$GetExp>*0.4 N$当前造化果吸收经验值
+        INC U18 <$STR(N$当前造化果吸收经验值)>
+        SENDMSG 6 造化果成功吸收<$STR(N$当前造化果吸收经验值)>经验,当前经验值:<$STR(U18)>
+        DELAYGOTO 3000 @去检测造化果是否吸收完成
+
+[@去检测造化果是否吸收完成]
+    #IF
+        LARGE <$STR(U18)> 5000000
+    #ACT
+        DEC U18 5000000
+        GIVE 造化果实 1
+        SENDMSG 7 造化果经验吸收完成！
+
+;角色属性值变化触发
+[@SendAbility]
+    #IF
+    #ACT
+        CALCVAR HUMAN 玩家战力值 = <$PLAYERPOWER>
+        SAVEVAR HUMAN 玩家战力值
+        CALCVAR GLOBAL <$USERNAME>_战斗力 = <$PLAYERPOWER>
+        SAVEVAR GLOBAL <$USERNAME>_战斗力
+    #IF
+        HAVEGUILD
+    #ACT
+        GOTO @行会人员战力显示
+    #ELSEACT
+        GOTO @非行会人员战力显示
+
+;查看他人装备触发
+[@LookHumInfo]
+    #IF
+    #ACT
+        GETHUMVAR <$LOOKHUMNAME> N$查看玩家战力值 <$PLAYERPOWER>
+    #IF
+<$LOOKHUMNAME>.HAVEGUILD
+    #ACT
+        GOTO @查看行会人员装备显示
+    #ELSEACT
+        GOTO @查看非行会人员装备显示
+
+;第一次开启首饰盒触发
+[@OpenSndaItemBox]
+    #IF
+    #ACT
+        SetSndaItemBox 1 
+        SENDMSG 6 人物首饰盒开启成功 
+
+;拍卖行上架触发
+[@CanPaimaiItem]
+    #IF
+        EQUAL <$STR(S0)> 聚灵珠(小)
+        CHECKITEMDURACOUNT 聚灵珠(小) 1 < 1
+    #ACT
+        ALLOWPAIMAI 1
+        MessageBox 您身上没有聚满的聚灵珠(小)，无法上架！
+        break
+
+    #IF
+        EQUAL <$STR(S0)> 聚灵珠(中)
+        CHECKITEMDURACOUNT 聚灵珠(中) 1 < 1
+    #ACT
+        ALLOWPAIMAI 1
+        MessageBox 您身上没有聚满的聚灵珠(中)，无法上架！
+        break
+
+    #IF
+        EQUAL <$STR(S0)> 聚灵珠(大)
+        CHECKITEMDURACOUNT 聚灵珠(大) 1 < 1
+    #ACT
+        ALLOWPAIMAI 1
+        MessageBox 您身上没有聚满的聚灵珠(大)，无法上架！
+        break
+
+    #IF
+    #ACT
+        SENDMSG 0 【系统提示】玩家【<$USERNAME>】在拍卖行上架了物品【<$STR(S0)>】快去瞧一瞧吧！
+
+[@ChangeHumNameOK]
+    #IF
+    #ACT
+        GAMEGOLD - 500
+        SendMsg 0 【系统公告】玩家【<$USERNAME>】已改名为【<$USERNEWNAME>】
+        MessageBox 你的名字修改成功，旧名称：<$USERNAME>，新名称：<$USERNEWNAME>
+
+[@NameLengthFail]
+    #IF
+    #ACT
+        MessageBox 名字长度不允许超过30个字符！
+
+[@HumNameFilter]
+    #IF
+    #ACT
+        MessageBox 该名字存在非法字符！
+
+[@HumNameExists]
+    #IF
+    #ACT
+        MessageBox 该名字已经被其他玩家占用，请选择其他名字！
+
+[@ChangeHumNameFail]
+    #IF
+    #ACT
+        MessageBox 改名失败！
+
+
+[@小地图使用随机传送石]
+    #IF
+        CheckItem 随机传送石(小) 1
+    #ACT
+        EatItem 随机传送石(小) 1
+        break
+
+    #IF
+        CheckItem 绑·随机传送石 1
+    #ACT
+        EatItem 绑·随机传送石 1
+        break
+
+    #IF
+        CheckItem 随机传送石 1
+    #ACT
+        EatItem 随机传送石 1
+        break
+
+    #IF
+    #ACT
+        MessageBox 您身上没有随机传送石！
+
+[@小地图使用盟重传送石]
+    #IF
+        CheckItem 盟重传送石(小) 1
+    #ACT
+        EatItem 盟重传送石(小) 1
+        break
+
+    #IF
+        CheckItem 绑·盟重传送石 1
+    #ACT
+        EatItem 绑·盟重传送石 1
+        break
+
+    #IF
+        CheckItem 盟重传送石 1
+    #ACT
+        EatItem 盟重传送石 1
+        break
+
+    #IF
+    #ACT
+        MessageBox 您身上没有盟重传送石！
+
+[@ClosedBagItemClick]
+    #IF
+    #ACT
+        MESSAGEBOX 请在商城购买背包扩充卷进行解锁！
+
+[@销毁背包物品]
+    #IF
+    #SAY
+<Img|a=0|x=0|y=2.0|width=450|height=250|rotate=0|move=1|img=public/bg_npc_11.jpg|scale9t=100|bg=1|scale9l=10|scale9b=100|scale9r=220>
+<Button|a=0|x=448.0|y=3.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<Text|a=0|x=9.0|y=9.0|color=243|size=18|text=物品销毁>
+<Layout|a=0|x=446.0|y=3.0|width=80|height=80|link=@EXIT>
+<ITEMBOX|x=188.0|y=55.0|width=70|height=70|boxindex=5|stdmode=*|img=public/1900000651_3.png>
+<Text|x=143.0|y=137.0|color=253|size=18|text=请放入要销毁的物品>
+<Button|x=170.0|y=184.0|color=251|pimg=public/1900000661.png|size=18|nimg=public/1900000660.png|text=销毁物品|link=@销毁物品QF>
+
+[@销毁物品QF]
+    #IF
+    #ACT
+    #IF
+        Not CheckBoxItemCount 5 1
+    #ACT
+        MessageBox 请放入要销毁的物品
+        break
+    #IF
+    #ACT
+        MessageBox 一经销毁，不能找回，您确定要销毁该物品吗？ @确认销毁物品QF @取消销毁物品QF
+
+[@确认销毁物品QF]
+    #IF
+    #ACT
+        MOV S$销毁前物品名称 <$BOXITEM[5].NAME>
+        DELBOXITEM 5
+        UpDateBoxItem 5
+        SendMsg 7 您销毁了物品<$STR(S$销毁前物品名称)>！
+
+[@取消销毁物品QF]
+    #IF
+    #ACT
+        Close
+
+[@禁止交易]
+    #IF
+    #ACT
+;        MESSAGEBOX 累计充值18元即可开启自由交易功能！
+        SENDMSG 9 <font color='#ff0000'>累计充值18元即可开启自由交易功能！</font>
+        
+
+[@DealBefore]
+    #IF
+        EQUAL <$STR(U1)> 0
+    #ACT
+;        MESSAGEBOX 累计充值18元即可开启自由交易功能！
+        SENDMSG 9 <font color='#ff0000'>累计充值18元即可开启自由交易功能！</font>
+        STOP
+
+    #IF
+    #ACT
+        GETHUMVAR <$DEALPLAYNNAME> N1 <$STR(U1)>
+
+    #IF
+        NOT EQUAL <$STR(N1)> 1
+    #ACT
+;        MESSAGEBOX 对方未开启自由交易功能！
+        SENDMSG 9 <font color='#ff0000'>对方未开启自由交易功能！</font>
+        STOP
+
+[@ReCharge]
+    #IF
+    #ACT
+        INC U15 <$STR(M0)>
+        INC U16 <$STR(M0)>
+        MUL N$得到元宝 10 <$STR(M0)>
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了<$STR(N$得到元宝)>元宝
+
+    #IF
+    #ACT
+        goto @累计充值金额判断
+
+    #IF
+        EQUAL <$STR(J32)> 0
+    #ACT
+        MOV J32 1
+        MOV J15 2
+        NEWCOMPLETETASK 117      
+
+
+;退出行会
+[@GuildDelMember]
+    #IF
+    #ACT
+        MOV U5 0
+        MOV U6 0
+        MOV J9 0
+        MOV J11 0
+        GETGUILDINFO <$USERNAME> S9
+        ClearHumCustVar 功勋排名_<$STR(S9)> 1
+        SENDMSG 7 您退出了当前行会，功勋值清零！
+        GOTO @退出行会后传出领地
+
+
+;解散行会
+[@GuildCloseBefore]
+    #IF
+    #ACT
+        GETGUILDINFO <$USERNAME> S9
+        ClearGuildCustVar <$STR(S9)> *
+
+;扔掉触发
+[@DropItemfrontEX]
+    #IF
+        EQUAL <$STR(U1)> 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>充值18元可开启自由交易功能</font>
+        STOP
+
+;进背包触发
+[@addbag]        
+;    #IF
+;        EQUAL <$STR(U1)> 0
+;    #ACT
+;        SETITEMBINDSTATE 1024
+
+    #IF
+    #ACT
+        CLEARDELAYGOTO @自动回收判断
+        DELAYGOTO 2000 @自动回收判断
+
+
+[@自动回收判断]
+    #IF
+        EQUAL <$STR(U3)> 1
+        CHECKVAR HUMAN 回收_是否自动回收 = 1
+    #ACT
+    #ELSEACT
+        BREAK
+
+    #IF
+    #ACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        SMALL <$STR(N$剩余背包重量)> 30
+        NOT CHECKBAGSIZE 10
+    #ACT
+        GOTO @一键回收装备

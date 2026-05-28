@@ -1,0 +1,8 @@
+(@upgradenow @getbackupgnow )
+%100
++5
++6
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\主城炼武器.TXT] @主城炼武器

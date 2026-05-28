@@ -1,0 +1,566 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+<查询声望点数/@TALKWITH>\
+<解除师徒关系/@UNMASTER>\
+<随机领取荣誉勋章/@TALKWITH2>\
+<指定领取荣誉勋章/@TALKWITH3>\
+<修理勋章/@S_REPAIR>\
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\比奇城\武馆教头-0137.TXT] @SETTINGS
+
+[@TALKWITH]
+#IF
+#ACT
+#SAY
+<$USERNAME>您好！您现在的<声望点数>是：<$CREDITPOINT>\
+<返回/@MAIN>\
+
+[@TALKWITH2]
+勋章是随机配的，请考虑清楚\ \
+<领取一级荣誉勋章/@NEXT01> 需要花费10点声望，佩戴需要5点声望\
+<领取二级荣誉勋章/@NEXT02> 需要花费20点声望，佩戴需要10点声望\
+<领取三级荣誉勋章/@NEXT03> 需要花费30点声望，佩戴需要15点声望\
+<领取四级荣誉勋章/@NEXT04> 需要花费40点声望，佩戴需要20点声望\ \
+<返回/@MAIN>
+
+[@NEXT01]
+#IF
+CHECKCREDITPOINT ≥ 10
+#ACT
+GOTO  @NEXT001
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT001]
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 10
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章11号
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>\
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 10
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章12号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>\
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 10
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章13号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>\
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 10
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章14号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>\
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 10
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章15号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>\
+[@NEXT02]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+GOTO  @NEXT002
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT002]
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章21号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章22号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章23号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章24号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章25号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+[@NEXT03]
+#IF
+CHECKCREDITPOINT ≥ 30
+#ACT
+GOTO  @NEXT003
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT003]
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 30
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章31号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT  ≥　30
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章32号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 30
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章33号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 30
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章34号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 30
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章35号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+[@NEXT04]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+GOTO  @NEXT004
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT004]
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章41号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章42号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章43号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章44号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#IF
+RANDOM 5
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章45号 1
+BREAK
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+[@TALKWITH3]
+你可以指定所需要的勋章，但是会花费更多的声望值\ \
+<领取一级荣誉勋章/@NEXT10> 需要花费20点声望，佩戴需要5点声望\
+<领取二级荣誉勋章/@NEXT20> 需要花费40点声望，佩戴需要10点声望\
+<领取三级荣誉勋章/@NEXT30> 需要花费60点声望，佩戴需要15点声望\
+<领取四级荣誉勋章/@NEXT40> 需要花费80点声望，佩戴需要20点声望\ \
+<返回/@MAIN>
+[@NEXT10]
+<领取11号荣誉勋章/@NEXT11>\
+<领取12号荣誉勋章/@NEXT12>\
+<领取13号荣誉勋章/@NEXT13>\
+<领取14号荣誉勋章/@NEXT14>\
+<领取15号荣誉勋章/@NEXT15>\
+<返回/@MAIN>
+[@NEXT20]
+<领取21号荣誉勋章/@NEXT21>\
+<领取22号荣誉勋章/@NEXT22>\
+<领取23号荣誉勋章/@NEXT23>\
+<领取24号荣誉勋章/@NEXT24>\
+<领取25号荣誉勋章/@NEXT25>\
+<返回/@MAIN>
+[@NEXT30]
+<领取31号荣誉勋章/@NEXT31>\
+<领取32号荣誉勋章/@NEXT32>\
+<领取33号荣誉勋章/@NEXT33>\
+<领取34号荣誉勋章/@NEXT34>\
+<领取35号荣誉勋章/@NEXT35>\
+<返回/@MAIN>
+[@NEXT40]
+<领取41号荣誉勋章/@NEXT41>\
+<领取42号荣誉勋章/@NEXT42>\
+<领取43号荣誉勋章/@NEXT43>\
+<领取44号荣誉勋章/@NEXT44>\
+<领取45号荣誉勋章/@NEXT45>\
+<返回/@MAIN>
+[@NEXT11]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章11号
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT12]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章12号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT13]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章13号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT14]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章14号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT15]
+#IF
+CHECKCREDITPOINT ≥ 20
+#ACT
+CREDITPOINT - 20
+GIVE 荣誉勋章15号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT21]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章21号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT22]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章22号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT23]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章23号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT24]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章24号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT25]
+#IF
+CHECKCREDITPOINT ≥ 40
+#ACT
+CREDITPOINT - 40
+GIVE 荣誉勋章25号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT31]
+#IF
+CHECKCREDITPOINT ≥ 60
+#ACT
+CREDITPOINT - 60
+GIVE 荣誉勋章31号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT32]
+#IF
+CHECKCREDITPOINT ≥ 60
+#ACT
+CREDITPOINT - 60
+GIVE 荣誉勋章32号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT33]
+#IF
+CHECKCREDITPOINT ≥ 60
+#ACT
+CREDITPOINT - 60
+GIVE 荣誉勋章33号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT34]
+#IF
+CHECKCREDITPOINT ≥ 60
+#ACT
+CREDITPOINT - 60
+GIVE 荣誉勋章34号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT35]
+#IF
+CHECKCREDITPOINT ≥ 60
+#ACT
+CREDITPOINT - 60
+GIVE 荣誉勋章35号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT41]
+#IF
+CHECKCREDITPOINT ≥ 80
+#ACT
+CREDITPOINT - 80
+GIVE 荣誉勋章41号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT42]
+#IF
+CHECKCREDITPOINT ≥ 80
+#ACT
+CREDITPOINT - 80
+GIVE 荣誉勋章42号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT43]
+#IF
+CHECKCREDITPOINT ≥ 80
+#ACT
+CREDITPOINT - 80
+GIVE 荣誉勋章43号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT44]
+#IF
+CHECKCREDITPOINT ≥ 80
+#ACT
+CREDITPOINT - 80
+GIVE 荣誉勋章44号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@NEXT45]
+#IF
+CHECKCREDITPOINT ≥ 80
+#ACT
+CREDITPOINT - 80
+GIVE 荣誉勋章45号 1
+#SAY
+你已获得了荣誉的象征！快走吧！\
+<返回/@MAIN>
+#ELSESAY
+请检查领取荣誉勋章所需要的声望值！\
+<返回/@MAIN>\
+[@TALKWITH4]
+你没有荣誉勋章或你的荣誉勋章是已坚定过的！\
+<取消/@EXIT>
+[@TALKWITH5]
+此项功能尚在开发中！\
+<取消/@EXIT>
+[@S_REPAIR]
+你可以在这里修理勋章！\ \ \
+<返 回/@MAIN>
+[@UNMASTER]
+#IF
+CHECKITEM 金条 1
+CHECKISMASTER
+#ACT
+TAKE  金条 1
+UNMASTER REQUESTUNMASTER FORCE
+SENDMSG 0 【师徒公告】:大家注意,{%S}已经和他的『徒弟』强行脱离师徒关系！
+#IF
+CHECKITEM 金条 1
+CHECKMASTER
+#ACT
+TAKE  金条 1
+UNMASTER REQUESTUNMASTER FORCE
+SENDMSG 0 【师徒公告】:大家注意,{%S}已经和他的『师父』强行脱离师徒关系！
+#ELSESAY
+你没有足够的条件脱离师徒关系!<返回/@MAIN>

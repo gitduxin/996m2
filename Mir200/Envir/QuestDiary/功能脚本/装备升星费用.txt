@@ -1,0 +1,633 @@
+[@装备升星费用]
+{
+    #IF
+    #ACT
+        MOV N$装备升星费用CP的值0 0
+        MOV N$装备升星费用CP的值1 0
+        MOV N$装备升星费用CP的值2 0
+        MOV N$装备升星费用CP的值3 0
+        GETCUSTOMPROPERTYPOS -1 0 N$装备升星费用CP的值0 0
+        GETCUSTOMPROPERTYPOS -1 1 N$装备升星费用CP的值1 0
+        GETCUSTOMPROPERTYPOS -1 2 N$装备升星费用CP的值2 0
+        GETCUSTOMPROPERTYPOS -1 3 N$装备升星费用CP的值3 0
+        MOV N$升星费用词条数 0
+        MOV N$升星费用星星数 0
+        MOV N$装备是否放入 1
+        GetItemWhereStars -1 N$升星费用星星数
+        MOV S$词条升星费用STD值 <$BOXITEM[0].STDMODE>
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星费用CP的值0)> 0
+    #ACT
+        INC N$升星费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星费用CP的值1)> 0
+    #ACT
+        INC N$升星费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星费用CP的值2)> 0
+    #ACT
+        INC N$升星费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星费用CP的值3)> 0
+    #ACT
+        INC N$升星费用词条数 1
+
+    #IF
+    #ACT
+        GOTO @计算装备所需材料
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> <$STR(N$装备升星_可升星数量)>
+    #ACT
+        MOV N$装备已满星 1
+    #ELSEACT
+        MOV N$装备已满星 0
+
+[@计算装备所需材料]
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30017
+        EQUAL <$BOXITEM[0].INDEX> 30018
+        EQUAL <$BOXITEM[0].INDEX> 30021 
+        EQUAL <$BOXITEM[0].INDEX> 30030 
+        EQUAL <$BOXITEM[0].INDEX> 30091
+        EQUAL <$BOXITEM[0].INDEX> 30074
+        EQUAL <$BOXITEM[0].INDEX> 30077
+        EQUAL <$BOXITEM[0].INDEX> 30072
+        EQUAL <$BOXITEM[0].INDEX> 30070
+        EQUAL <$BOXITEM[0].INDEX> 30085
+        EQUAL <$BOXITEM[0].INDEX> 30162
+        EQUAL <$BOXITEM[0].INDEX> 30103
+        EQUAL <$BOXITEM[0].INDEX> 30105
+        EQUAL <$BOXITEM[0].INDEX> 30116
+        EQUAL <$BOXITEM[0].INDEX> 30117
+        EQUAL <$BOXITEM[0].INDEX> 30179
+        EQUAL <$BOXITEM[0].INDEX> 30166
+        EQUAL <$BOXITEM[0].INDEX> 30183
+        EQUAL <$BOXITEM[0].INDEX> 30067
+        EQUAL <$BOXITEM[0].INDEX> 30011
+        EQUAL <$BOXITEM[0].INDEX> 30012
+        EQUAL <$BOXITEM[0].INDEX> 30013
+        EQUAL <$BOXITEM[0].INDEX> 30014
+        EQUAL <$BOXITEM[0].INDEX> 30015
+        EQUAL <$BOXITEM[0].INDEX> 30010
+        EQUAL <$BOXITEM[0].INDEX> 30213
+        EQUAL <$BOXITEM[0].INDEX> 30209
+        EQUAL <$BOXITEM[0].INDEX> 30175
+        EQUAL <$BOXITEM[0].INDEX> 30170
+        EQUAL <$BOXITEM[0].INDEX> 30113
+    #ACT
+        MOV N$装备升星_可升星数量 2
+        GOTO @沃玛装备升星
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30093
+        EQUAL <$BOXITEM[0].INDEX> 30108
+        EQUAL <$BOXITEM[0].INDEX> 30109
+        EQUAL <$BOXITEM[0].INDEX> 30078
+        EQUAL <$BOXITEM[0].INDEX> 30079
+        EQUAL <$BOXITEM[0].INDEX> 30082
+        EQUAL <$BOXITEM[0].INDEX> 30083
+        EQUAL <$BOXITEM[0].INDEX> 30086
+        EQUAL <$BOXITEM[0].INDEX> 30104
+        EQUAL <$BOXITEM[0].INDEX> 30106
+        EQUAL <$BOXITEM[0].INDEX> 30111
+        EQUAL <$BOXITEM[0].INDEX> 30112
+        EQUAL <$BOXITEM[0].INDEX> 30114
+        EQUAL <$BOXITEM[0].INDEX> 30115
+        EQUAL <$BOXITEM[0].INDEX> 30126
+        EQUAL <$BOXITEM[0].INDEX> 30127
+        EQUAL <$BOXITEM[0].INDEX> 30128
+        EQUAL <$BOXITEM[0].INDEX> 30129
+        EQUAL <$BOXITEM[0].INDEX> 30130
+        EQUAL <$BOXITEM[0].INDEX> 30131
+        EQUAL <$BOXITEM[0].INDEX> 30161
+        EQUAL <$BOXITEM[0].INDEX> 30165
+        EQUAL <$BOXITEM[0].INDEX> 30169
+        EQUAL <$BOXITEM[0].INDEX> 30174
+        EQUAL <$BOXITEM[0].INDEX> 30178
+        EQUAL <$BOXITEM[0].INDEX> 30182
+        EQUAL <$BOXITEM[0].INDEX> 30208
+        EQUAL <$BOXITEM[0].INDEX> 30212
+    #ACT
+        MOV N$装备升星_可升星数量 2
+        GOTO @祖玛装备升星
+
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30107
+        EQUAL <$BOXITEM[0].INDEX> 30110
+        EQUAL <$BOXITEM[0].INDEX> 30134
+        EQUAL <$BOXITEM[0].INDEX> 30135
+        EQUAL <$BOXITEM[0].INDEX> 30136
+        EQUAL <$BOXITEM[0].INDEX> 30137
+        EQUAL <$BOXITEM[0].INDEX> 30138
+        EQUAL <$BOXITEM[0].INDEX> 30139
+        EQUAL <$BOXITEM[0].INDEX> 30140
+        EQUAL <$BOXITEM[0].INDEX> 30141
+        EQUAL <$BOXITEM[0].INDEX> 30142
+        EQUAL <$BOXITEM[0].INDEX> 30143
+        EQUAL <$BOXITEM[0].INDEX> 30144
+        EQUAL <$BOXITEM[0].INDEX> 30145
+        EQUAL <$BOXITEM[0].INDEX> 30150
+        EQUAL <$BOXITEM[0].INDEX> 30151
+        EQUAL <$BOXITEM[0].INDEX> 30152
+        EQUAL <$BOXITEM[0].INDEX> 30153
+        EQUAL <$BOXITEM[0].INDEX> 30154
+        EQUAL <$BOXITEM[0].INDEX> 30155
+        EQUAL <$BOXITEM[0].INDEX> 30156
+        EQUAL <$BOXITEM[0].INDEX> 30160
+        EQUAL <$BOXITEM[0].INDEX> 30164
+        EQUAL <$BOXITEM[0].INDEX> 30168
+        EQUAL <$BOXITEM[0].INDEX> 30173
+        EQUAL <$BOXITEM[0].INDEX> 30177
+        EQUAL <$BOXITEM[0].INDEX> 30181
+        EQUAL <$BOXITEM[0].INDEX> 30207
+        EQUAL <$BOXITEM[0].INDEX> 30211
+    #ACT
+        MOV N$装备升星_可升星数量 4
+        GOTO @赤月装备升星
+
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30265
+        EQUAL <$BOXITEM[0].INDEX> 30266
+        EQUAL <$BOXITEM[0].INDEX> 30267
+        EQUAL <$BOXITEM[0].INDEX> 30159
+        EQUAL <$BOXITEM[0].INDEX> 30163
+        EQUAL <$BOXITEM[0].INDEX> 30167
+        EQUAL <$BOXITEM[0].INDEX> 30172
+        EQUAL <$BOXITEM[0].INDEX> 30176
+        EQUAL <$BOXITEM[0].INDEX> 30180
+        EQUAL <$BOXITEM[0].INDEX> 30206
+        EQUAL <$BOXITEM[0].INDEX> 30210
+        EQUAL <$BOXITEM[0].INDEX> 30218
+        EQUAL <$BOXITEM[0].INDEX> 30219
+        EQUAL <$BOXITEM[0].INDEX> 30220
+        EQUAL <$BOXITEM[0].INDEX> 30221
+        EQUAL <$BOXITEM[0].INDEX> 30222
+        EQUAL <$BOXITEM[0].INDEX> 30223
+        EQUAL <$BOXITEM[0].INDEX> 30224
+        EQUAL <$BOXITEM[0].INDEX> 30225
+        EQUAL <$BOXITEM[0].INDEX> 30226
+        EQUAL <$BOXITEM[0].INDEX> 30227
+        EQUAL <$BOXITEM[0].INDEX> 30228
+        EQUAL <$BOXITEM[0].INDEX> 30229
+        EQUAL <$BOXITEM[0].INDEX> 30230
+        EQUAL <$BOXITEM[0].INDEX> 30231
+        EQUAL <$BOXITEM[0].INDEX> 30232
+        EQUAL <$BOXITEM[0].INDEX> 30233
+        EQUAL <$BOXITEM[0].INDEX> 30234
+        EQUAL <$BOXITEM[0].INDEX> 30235
+    #ACT
+        MOV N$装备升星_可升星数量 5
+        GOTO @雷霆装备升星
+
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30428
+        EQUAL <$BOXITEM[0].INDEX> 30429
+        EQUAL <$BOXITEM[0].INDEX> 30430
+        EQUAL <$BOXITEM[0].INDEX> 30431
+        EQUAL <$BOXITEM[0].INDEX> 30432
+        EQUAL <$BOXITEM[0].INDEX> 30433
+        EQUAL <$BOXITEM[0].INDEX> 30434
+        EQUAL <$BOXITEM[0].INDEX> 30435
+        EQUAL <$BOXITEM[0].INDEX> 30436
+        EQUAL <$BOXITEM[0].INDEX> 30437
+        EQUAL <$BOXITEM[0].INDEX> 30438
+        EQUAL <$BOXITEM[0].INDEX> 30439
+        EQUAL <$BOXITEM[0].INDEX> 30440
+        EQUAL <$BOXITEM[0].INDEX> 30441
+        EQUAL <$BOXITEM[0].INDEX> 30442
+        EQUAL <$BOXITEM[0].INDEX> 30443
+        EQUAL <$BOXITEM[0].INDEX> 30444
+        EQUAL <$BOXITEM[0].INDEX> 30445
+        EQUAL <$BOXITEM[0].INDEX> 30446
+        EQUAL <$BOXITEM[0].INDEX> 30447
+        EQUAL <$BOXITEM[0].INDEX> 30448
+        EQUAL <$BOXITEM[0].INDEX> 30449
+        EQUAL <$BOXITEM[0].INDEX> 30450
+        EQUAL <$BOXITEM[0].INDEX> 30451
+        EQUAL <$BOXITEM[0].INDEX> 30452
+        EQUAL <$BOXITEM[0].INDEX> 30453
+        EQUAL <$BOXITEM[0].INDEX> 30454
+    #ACT
+        MOV N$装备升星_可升星数量 5
+        GOTO @玖日装备升星
+
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 30455
+        EQUAL <$BOXITEM[0].INDEX> 30456
+        EQUAL <$BOXITEM[0].INDEX> 30457
+        EQUAL <$BOXITEM[0].INDEX> 30458
+        EQUAL <$BOXITEM[0].INDEX> 30459
+        EQUAL <$BOXITEM[0].INDEX> 30460
+        EQUAL <$BOXITEM[0].INDEX> 30461
+        EQUAL <$BOXITEM[0].INDEX> 30462
+        EQUAL <$BOXITEM[0].INDEX> 30463
+        EQUAL <$BOXITEM[0].INDEX> 30464
+        EQUAL <$BOXITEM[0].INDEX> 30465
+        EQUAL <$BOXITEM[0].INDEX> 30466
+        EQUAL <$BOXITEM[0].INDEX> 30467
+        EQUAL <$BOXITEM[0].INDEX> 30468
+        EQUAL <$BOXITEM[0].INDEX> 30469
+        EQUAL <$BOXITEM[0].INDEX> 30470
+        EQUAL <$BOXITEM[0].INDEX> 30471
+        EQUAL <$BOXITEM[0].INDEX> 30472
+        EQUAL <$BOXITEM[0].INDEX> 30473
+        EQUAL <$BOXITEM[0].INDEX> 30474
+        EQUAL <$BOXITEM[0].INDEX> 30475
+        EQUAL <$BOXITEM[0].INDEX> 30476
+        EQUAL <$BOXITEM[0].INDEX> 30477
+        EQUAL <$BOXITEM[0].INDEX> 30478
+        EQUAL <$BOXITEM[0].INDEX> 30479
+        EQUAL <$BOXITEM[0].INDEX> 30480
+        EQUAL <$BOXITEM[0].INDEX> 30481
+    #ACT
+        MOV N$装备升星_可升星数量 5
+        GOTO @极玖日装备升星
+
+
+[@沃玛装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 3
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 1000000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 5
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+
+[@祖玛装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 8
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 1000000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 12
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+[@赤月装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 10
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 1000000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 15
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 1500000
+        MOV N$词条升星费用_金条 、0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 20
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 3
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 2
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 25
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 4
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+[@雷霆装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 10
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 1000000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 15
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 1500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 20
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 3
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 2
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 25
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 4
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 3
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 40
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 5
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+[@玖日装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 10
+        MOV N$词条升星费用_五彩石 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 1000000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 20
+        MOV N$词条升星费用_五彩石 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 1500000
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 30
+        MOV N$词条升星费用_五彩石 15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 3
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 2
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 40
+        MOV N$词条升星费用_五彩石 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 4
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 3
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 50
+        MOV N$词条升星费用_五彩石 25
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 5
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+
+[@极玖日装备升星]
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 0
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 1
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 10
+        MOV N$词条升星费用_五彩石 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 1
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 2
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 20
+        MOV N$词条升星费用_五彩石 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 2
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 3
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 30
+        MOV N$词条升星费用_五彩石 15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 3
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 4
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 40
+        MOV N$词条升星费用_五彩石 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 4
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 5
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 50
+        MOV N$词条升星费用_五彩石 25
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$升星费用星星数)> 5
+    #ACT
+        MOV N$词条升星费用_金币 0
+        MOV N$词条升星费用_金条 0
+        MOV N$词条升星费用_沃玛碎片 0
+        MOV N$词条升星费用_祖玛碎片 0
+        MOV N$词条升星费用_赤月碎片 0
+        MOV N$词条升星费用_雷霆碎片 0
+        MOV N$词条升星费用_传说碎片 0
+        MOV N$词条升星费用_五彩石 0
+        BREAK
+}

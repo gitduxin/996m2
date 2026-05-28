@@ -1,0 +1,23 @@
+[@主城仓库]
+{
+#IF
+#SAY
+<Img|reset=1|move=0|img=public/bg_npc_01.png|show=0|loadDelay=1|bg=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<RText|x=30|y=20|size=18|color=1005|text=<$NPCNAME>>
+<RText|x=30|y=60|size=16|text=需要帮什么忙吗？>
+<RText|x=30|y=80|size=16|text=目前不收保管费，请多利用。>
+<Img|x=35|y=135|img=public/btn_npcfh_03.png>
+<RText|x=60|y=133|size=16|color=1001|text=使用仓库|link=@getback>
+<Layout|x=25.0|y=118.0|width=120|height=50|link=@getback>
+<Img|x=353.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=378.0|y=133.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|x=344.0|y=118.0|width=170|height=50|link=@exit>
+
+[@捆金币跟书]
+#IF
+#ACT
+#CALL [通用NPC\主城商人.TXT] @主城商人
+
+}

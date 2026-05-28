@@ -1,0 +1,110 @@
+[@法师威能技能联动]
+{
+[@分身威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_分身秒数)> 0
+        LARGE <$STR(N$威能技能判断_分身概率)> 0
+        LARGE <$STR(N$威能技能判断_分身属性)> 0
+    #ACT
+        GOTO @分身威能实现
+
+[@分身威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_分身概率)>
+    #ACT
+        RecallSelf <$STR(N$威能技能判断_分身秒数)> 1 <$STR(N$威能技能判断_分身属性)> 0 0 0 0
+
+
+[@剧毒蜘蛛威能判断]
+    #IF
+        NOT CHECKSLAVECOUNT < 5 
+    #ACT
+        SENDMSG 5 您的宝宝数量已达到上限!
+        BREAK
+
+    #IF
+    #ACT
+        GOTO @剧毒蜘蛛威能实现
+
+[@剧毒蜘蛛威能实现]
+    #IF
+        EQUAL <$CURRRTARGETNAME> 剧毒蜘蛛
+    #ACT
+        GOTO @威能_诱惑之光_剧毒标记
+
+[@威能_诱惑之光_剧毒标记]
+    #IF
+        LARGE <$STR(N$威能技能判断_剧毒蜘蛛)> 0
+    #ACT
+        GOTO @威能_诱惑之光_技能等级
+    #ELSEACT
+        SENDMSG 5 您不能诱惑此目标
+        STOP
+
+[@威能_诱惑之光_技能等级]
+    #IF
+        CheckSkill 诱惑之光 = 3
+    #ACT
+        FORMULATION <$STR(N$威能技能判断_剧毒蜘蛛)>-1 N$威能_诱惑之光_剧毒蜘蛛_数量
+        GOTO @威能_诱惑之光_剧毒数量
+    #ELSEACT
+        SENDMSG 5 您的诱惑之光没有3级，不能诱惑此目标
+        STOP
+
+[@威能_诱惑之光_剧毒数量]
+    #IF
+        CHECKSLAVECOUNT > <$STR(N$威能_诱惑之光_剧毒蜘蛛_数量)> 剧毒蜘蛛1
+    #ACT
+        SENDMSG 5 您的宝宝数量已上限，不能再诱惑此目标
+        STOP
+
+[@魔法盾护身威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_魔法盾护身时间)> 0
+        LARGE <$STR(N$威能技能判断_魔法盾护身概率)> 0
+    #ACT
+        GOTO @魔法盾护身威能实现
+
+[@魔法盾护身威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_魔法盾护身概率)>
+    #ACT
+        CLEARPLAYEFFECT 178
+        ChangeModeEx 19 <$STR(N$威能技能判断_魔法盾护身时间)> 50
+        FORMULATION <$STR(N$威能技能判断_魔法盾护身时间)>*2+3 N$威能特效播放次数
+        PLAYEFFECT 178 1 1 <$STR(N$威能特效播放次数)> 0 0
+        SENDMSG 7 您触发了一次护身威能
+
+[@灭天火威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_灭天火概率)> 0
+        LARGE <$STR(N$威能技能判断_灭天火等级)> 0
+    #ACT
+        GOTO @灭天火威能实现
+
+[@灭天火威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_灭天火概率)>
+    #ACT
+        GOTO @灭天火等级判断
+        SENDMSG 7 您触发了一次灭天火威能
+
+[@灭天火等级判断]
+    #IF
+        EQUAL <$STR(N$威能技能判断_灭天火等级)> 1
+    #ACT
+        ReleaseMagic 45 0 1 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_灭天火等级)> 2
+    #ACT
+        ReleaseMagic 45 0 2 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_灭天火等级)> 3
+    #ACT
+        ReleaseMagic 45 0 3 1
+        BREAK
+}

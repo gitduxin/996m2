@@ -1,0 +1,52 @@
+(@BUY @SELL )
+%100
++3
++4
+
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\主城书店.TXT] @主城书店
+
+[@物品列表]
+#IF
+#ACT
+Mov N$当前页数 1
+
+Mov S$ItemList1 基本剑术
+Mov S$ItemList2 攻杀剑术
+Mov S$ItemList3 刺杀剑术
+Mov S$ItemList4 半月弯刀
+Mov S$ItemList5 野蛮冲撞
+Mov S$ItemList6 火球术
+Mov S$ItemList7 诱惑之光
+Mov S$ItemList8 抗拒火环
+Mov S$ItemList9 大火球
+Mov S$ItemList10 爆裂火焰
+
+Mov S$ItemList11 雷电术
+Mov S$ItemList12 火墙
+Mov S$ItemList13 疾光电影
+Mov S$ItemList14 瞬息移动
+Mov S$ItemList15 地狱雷光
+Mov S$ItemList16 圣言术
+Mov S$ItemList17 治愈术
+Mov S$ItemList18 施毒术
+Mov S$ItemList19 精神力战法
+Mov S$ItemList20 灵魂火符
+
+Mov S$ItemList21 神圣战甲术
+Mov S$ItemList22 心灵启示
+Mov S$ItemList23 困魔咒
+Mov S$ItemList24 群体治愈术
+Mov S$ItemList25 召唤神兽
+Mov S$ItemList26 召唤骷髅
+Mov S$ItemList27
+Mov S$ItemList28
+Mov S$ItemList29
+Mov S$ItemList30
+
+[@SELL]
+#IF
+#ACT
+#CALL [通用NPC\主城书店.TXT] @MOBILE_SELL

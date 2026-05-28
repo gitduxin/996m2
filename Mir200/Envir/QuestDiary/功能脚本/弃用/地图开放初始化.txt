@@ -1,0 +1,170 @@
+[@地图开放初始化]
+{
+#IF
+    EQUAL A100 开
+#ACT
+    ADDMAPGATE 封魔谷1 1 47 170 1 4 445 193
+    ADDMAPGATE 封魔谷2 1 47 169 1 4 446 192
+    ADDMAPGATE 封魔谷3 1 48 168 1 4 447 191
+    ADDMAPGATE 封魔谷4 1 49 167 1 4 448 190
+    ADDMAPGATE 封魔谷5 1 50 166 1 4 449 189
+    ADDMAPGATE 封魔谷6 1 51 165 1 4 450 188
+#ELSEACT
+    MOV A100 关
+    DelMapGate 封魔谷1 1
+    DelMapGate 封魔谷2 1
+    DelMapGate 封魔谷3 1
+    DelMapGate 封魔谷4 1
+    DelMapGate 封魔谷5 1
+    DelMapGate 封魔谷6 1
+
+
+#IF
+    EQUAL A101 开
+#ACT
+    ADDMAPGATE 丛林迷宫1 11 347 241 1 12 322 475
+    ADDMAPGATE 丛林迷宫2 11 348 240 1 12 323 474
+    ADDMAPGATE 丛林迷宫3 11 349 239 1 12 324 473
+    ADDMAPGATE 丛林迷宫4 11 350 238 1 12 325 472
+    ADDMAPGATE 丛林迷宫5 11 351 237 1 12 326 471
+    ADDMAPGATE 丛林迷宫6 11 352 236 1 12 327 470
+#ELSEACT
+    MOV A101 关
+    DelMapGate 丛林迷宫1 11
+    DelMapGate 丛林迷宫2 11
+    DelMapGate 丛林迷宫3 11
+    DelMapGate 丛林迷宫4 11
+    DelMapGate 丛林迷宫5 11
+    DelMapGate 丛林迷宫6 11
+
+
+#IF
+    EQUAL A102 开
+#ACT
+#ELSEACT
+    MOV A102 关
+
+
+#IF
+    EQUAL A114 开
+#ACT
+#ELSEACT
+    MOV A114 关
+
+
+#IF
+    EQUAL A103 开
+#ACT
+#ELSEACT
+    MOV A103 关
+
+
+#IF
+    EQUAL A104 开
+#ACT
+    ADDMAPGATE 幻境一二 h001 10 9 1 h002 205 198
+#ELSEACT
+    DelMapGate 幻境一二 h001
+    MOV A104 关
+
+
+#IF
+    EQUAL A105 开
+#ACT
+    ADDMAPGATE 幻境五六 h004 193 124 1 h005 195 278
+#ELSEACT
+    DelMapGate 幻境五六 h004
+    MOV A105 关
+
+
+#IF
+    EQUAL A106 开
+#ACT
+    ADDMAPGATE 幻境七八 h006 83 25 1 h007 161 172
+#ELSEACT
+    DelMapGate 幻境七八 h006
+    MOV A106 关
+
+
+#IF
+    EQUAL A107 开
+#ACT
+    ADDMAPGATE 幻境九 h008 21 25 1 h009 289 150
+#ELSEACT
+    DelMapGate 幻境九 h008
+    MOV A107 关
+
+
+#IF
+    EQUAL A108 开
+#ACT
+    ADDMAPGATE 幻境十 h009 149 103 1 h010 155 157
+#ELSEACT
+    DelMapGate 幻境十 h009
+    MOV A108 关
+
+
+#IF
+    EQUAL A109 开
+#ACT
+    ADDMAPGATE 幻境北1 h001 72 65 1 h102 364 226
+    ADDMAPGATE 幻境北2 h001 72 66 1 h102 364 226
+    ADDMAPGATE 幻境北3 h001 73 66 1 h102 364 226
+#ELSEACT
+    DelMapGate 幻境北1 h001
+    DelMapGate 幻境北2 h001
+    DelMapGate 幻境北3 h001
+    MOV A109 关
+
+
+#IF
+    EQUAL A110 开
+#ACT
+    ADDMAPGATE 王者禁地1 h105 163 23 1 h106 100 99
+    ADDMAPGATE 王者禁地2 h105 164 22 1 h106 100 99
+#ELSEACT
+    DelMapGate 王者禁地1 h105
+    DelMapGate 王者禁地2 h105
+    MOV A110 关
+
+
+#IF
+#ACT
+    ADDMAPGATE 皇陵1 d05650 197 25 1 fenghuo4 48 135
+    ADDMAPGATE 皇陵2 d05650 198 25 1 fenghuo4 48 135
+    ADDMAPGATE 皇陵3 d05650 201 25 1 fenghuo4 48 135
+    ADDMAPGATE 皇陵4 d05650 202 25 1 fenghuo4 48 135
+
+    ADDMAPGATE 皇陵5 d05650 253 365 1 fenghuo1 26 213
+    ADDMAPGATE 皇陵6 d05650 254 365 1 fenghuo1 26 213
+    ADDMAPGATE 皇陵7 d05650 257 365 1 fenghuo1 26 213
+    ADDMAPGATE 皇陵8 d05650 258 365 1 fenghuo1 26 213
+
+    ADDMAPGATE 皇陵9 d05650 21 201 1 fenghuo2 39 39
+    ADDMAPGATE 皇陵10 d05650 22 201 1 fenghuo2 39 39
+    ADDMAPGATE 皇陵11 d05650 25 201 1 fenghuo2 39 39
+    ADDMAPGATE 皇陵12 d05650 26 201 1 fenghuo2 39 39
+
+    ADDMAPGATE 皇陵13 d05650 373 201 1 fenghuo3 180 181
+    ADDMAPGATE 皇陵14 d05650 374 201 1 fenghuo3 180 181
+    ADDMAPGATE 皇陵15 d05650 377 201 1 fenghuo3 180 181
+    ADDMAPGATE 皇陵16 d05650 378 201 1 fenghuo3 180 181
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

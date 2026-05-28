@@ -1,0 +1,21 @@
+[@MAIN]
+#IF
+#SAY
+<Img|a=0|x=0|y=0|width=530|height=200|rotate=0|bg=1|scale9t=100|scale9l=10|scale9r=220|img=public/bg_npc_11.jpg|scale9b=100>
+<Button|a=0|x=528.0|y=1.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<RText|a=0|x=9.0|y=42.0|color=243|size=18|text=<$NPCNAME>>
+<RText|a=0|x=131.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+<RText|a=0|x=245.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+<Button|a=0|x=172.0|y=141.0|width=180|rotate=0|pimg=public/1900000661.png|size=18|nimg=public/1900000660.png|color=251|text=挑战狂暴赤月恶魔|link=@挑战狂暴赤月恶魔>
+<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=-------------------------------------------------------------------------------------->
+<Layout|a=0|x=523.0|y=2.0|width=80|height=80|link=@EXIT>
+<RText|x=14.0|y=85.0|size=16|color=255|text=如果你能打败当前地图内的赤月恶魔，我就想办法送你去挑战狂暴赤月\恶魔！>
+
+
+[@挑战狂暴赤月恶魔]
+#IF
+CheckMapSameMonCount d10062 赤月恶魔 = 0
+#ACT
+Map d10071
+#ELSEACT
+MessageBox 你还没有打败赤月恶魔，暂时无法挑战狂暴赤月恶魔！

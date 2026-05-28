@@ -1,0 +1,46 @@
+[@装备回收]
+{
+[@生肖装备回收金币全部取消]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 109
+        CalcVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 0
+        SaveVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@生肖装备回收金币全部选中]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 109
+        CalcVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 1
+        SaveVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        CalcVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 0
+        SaveVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+;-------------------------------------------------------------------------------------
+[@生肖装备回收材料全部取消]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 109
+        CalcVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 0
+        SaveVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@生肖装备回收材料全部选中]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 109
+        CalcVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 1
+        SaveVar HUMAN 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        CalcVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)> = 0
+        SaveVar HUMAN 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+}

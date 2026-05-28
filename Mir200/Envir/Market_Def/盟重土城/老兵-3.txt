@@ -1,0 +1,180 @@
+[@MAIN]
+<Img|x=0.0|y=0.0|move=1|bg=1|img=public/bg_npc_02.png|reset=0>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=251|size=16|text=你要去哪个商店？这个是免费服务！>
+<Img|x=30.0|y=108.0|img=public/btn_npcfh_03.png>
+<Layout|x=25.0|y=96.0|width=80|height=35|link=@Gwe>
+<RText|x=60.0|y=108.0|color=1005|size=16|text=铁匠铺|link=@Gwe>
+<Img|x=160.0|y=108.0|img=public/btn_npcfh_03.png>
+<Layout|x=157.0|y=96.0|width=80|height=35|link=@Gpo>
+<RText|x=190.0|y=108.0|color=1005|size=16|text=布料店|link=@Gpo>
+<Img|x=30.0|y=148.0|img=public/btn_npcfh_03.png>
+<Layout|x=26.0|y=143.0|width=80|height=35|link=@Gza>
+<RText|x=60.0|y=148.0|color=1005|size=16|text=首饰店|link=@Gza>
+<Img|x=160.0|y=148.0|img=public/btn_npcfh_03.png>
+<Layout|x=149.0|y=145.0|width=80|height=35|link=@Gwh>
+<RText|x=190.0|y=148.0|color=1005|size=16|text=客栈|link=@Gwh>
+<Img|x=30.0|y=188.0|img=public/btn_npcfh_03.png>
+<Layout|x=23.0|y=186.0|width=80|height=35|link=@Gbo>
+<RText|x=60.0|y=188.0|color=1005|size=16|text=书店|link=@Gbo>
+<Img|x=30.0|y=378.0|img=public/btn_npcfh_03.png>
+<Layout|x=18.0|y=370.0|width=80|height=35|link=@exit>
+<RText|x=60.0|y=378.0|color=1005|size=16|text=关闭|link=@exit>
+
+
+
+[@xy_3]
+<Img|move=1|bg=1|reset=0|img=public/bg_npc_02.png>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=1001|size=16|text=比奇最大的城市就是你所在比奇城,\坐标就不用我说了！毒蛇山谷的小\村很好找，你只要往500:500坐标\走就能够到了。不过，如果你要到\盟重土城,就应该牢记330:330这个\数字,他会指引你走到那里。离流\放地很近的沙巴克，是一个危险\的区域,我记得以前在600:300找到\它的。不过我要提醒你，每个省份\的坐标都是不同的,可别在比奇找\沙巴克哦！所以，要记住每个通\往其他省的关口。\最后，要记得多跟朋友走走\你就会和我一样熟悉这个大陆。>
+<Img|x=30.0|y=378.0|img=public/btn_npcfh_03.png>
+<Layout|x=24.0|y=370.0|width=80|height=35|link=@main>
+<RText|x=60|y=380|color=1005|text=知道了|link=@main>
+
+
+[@talkwith_1]
+<Img|x=0.0|y=0.0|img=public/bg_npc_02.png|bg=1|reset=0|move=1>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=251|size=16|text=你要去哪个商店？这个是免费服务！>
+<Img|x=30.0|y=108.0|img=public/btn_npcfh_03.png>
+<Layout|x=25.0|y=96.0|width=80|height=35|link=@Gwe>
+<RText|x=60|y=110|color=1005|text=铁匠铺|link=@Gwe>
+<Img|x=160.0|y=108.0|img=public/btn_npcfh_03.png>
+<Layout|x=157.0|y=96.0|width=80|height=35|link=@Gpo>
+<RText|x=190|y=110|color=1005|text=布料店|link=@Gpo>
+<Img|x=30.0|y=148.0|img=public/btn_npcfh_03.png>
+<Layout|x=26.0|y=143.0|width=80|height=35|link=@Gza>
+<RText|x=60|y=150|color=1005|text=首饰店|link=@Gza>
+<Img|x=160.0|y=148.0|img=public/btn_npcfh_03.png>
+<Layout|x=149.0|y=145.0|width=80|height=35|link=@Gwh>
+<RText|x=190|y=150|color=1005|text=客栈|link=@Gwh>
+<Img|x=30.0|y=188.0|img=public/btn_npcfh_03.png>
+<Layout|x=23.0|y=186.0|width=80|height=35|link=@Gbo>
+<RText|x=60|y=190|color=1005|text=书店|link=@Gbo>
+<Img|x=30.0|y=378.0|img=public/btn_npcfh_03.png>
+<Layout|x=18.0|y=370.0|width=80|height=35|link=@main>
+<RText|x=60|y=380|color=1005|text=返回|link=@main>
+
+
+
+
+[@move_1]
+<Img|move=1|bg=1|reset=0|img=public/bg_npc_02.png>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=255|size=16|text=我不喜欢一句话说很多次,没有钱?\你自己应该知道怎么做.去苍月岛?\2000大洋,一分也不能少.>
+<Img|x=30.0|y=138.0|img=public/btn_npcfh_03.png>
+<Layout|x=23.0|y=125.0|width=80|height=35|link=@pay_1>
+<RText|x=60|y=140|color=1005|text=移  动|link=@pay_1>
+<Img|x=30.0|y=178.0|img=public/btn_npcfh_03.png>
+<Layout|x=25.0|y=172.0|width=80|height=35|link=@talkwith_1>
+<RText|x=60|y=180|color=1005|text=不  了|link=@talkwith_1>
+
+
+
+
+
+[@pay_1]
+    #IF
+        CHECKMONEY 金币 > 1999
+    #ACT
+        MONEY 金币 - 2000
+        mapmove 5 110 360
+
+    #ELSESAY
+<Img|x=0.0|y=-1.0|img=public/bg_npc_02.png|bg=1|reset=0|move=1>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|text=你开玩笑吗？你没钱还想移动？\我再也不想见到你。>
+<Img|x=30.0|y=118.0|img=public/btn_npcfh_03.png>
+<Layout|x=24.0|y=110.0|width=80|height=35|link=@main>
+<RText|x=60|y=120|color=1005|text=返  回|link=@main>
+
+
+
+
+[@hl_1]
+<Img|x=0.0|y=0.0|move=1|bg=1|img=public/bg_npc_02.png|reset=0>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=255|size=16|text=曾经不为人知的幻境终于被发现了,\现在越来越多的人知道了这个秘密,\其中也包括我，呵呵。\我现在就可以送你去。\幻境内的怪物是双倍经验或双倍爆率\但是幻境内的收费与其它地方不同,\月卡用户在幻境中,每4小时扣除1天\游戏时间，秒卡用户则为双倍收费，\即每1小时扣除2小时游戏时间。\只有您同意以上计费标准，\才能进入幻境地图中游戏。>
+<Img|x=30.0|y=328.0|img=public/btn_npcfh_03.png>
+<Layout|x=25.0|y=320.0|width=80|height=35|link=@h2>
+<RText|x=60.0|y=330.0|color=1005|text=同  意|link=@h2>
+<Img|x=164.0|y=328.0|img=public/btn_npcfh_03.png>
+<Layout|x=161.0|y=322.0|width=80|height=35|link=@exit>
+<RText|x=190.0|y=330.0|color=1005|text=不同意|link=@exit>
+
+
+
+[@zy_1]
+<Img|move=1|bg=1|reset=0|img=public/bg_npc_02.png>
+<Layout|x=335|width=80|height=80|link=@exit>
+<Button|x=335|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=30|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=30|y=60|color=1001|size=16|text=告诉你，其实苍月岛不只是那么\简单的岛屿哦，他是传说中打开\玛法大陆某道封印之门的钥匙，\苍月岛的出现是新英雄时代来临\的象征，封魔谷哪边的好象也发\生了什么,年轻人,有心的话多出\去转转，其实最珍贵的东西通常\都在自己身边。>
+<Img|x=30.0|y=378.0|img=public/btn_npcfh_03.png>
+<Layout|x=23.0|y=370.0|width=80|height=35|link=@main>
+<RText|x=60|y=380|color=1005|text=知道了|link=@main>
+
+
+[@GWE]
+    #IF
+    #ACT
+        MAP 0159
+[@GPO]
+    #IF
+    #ACT
+        MAP 0149
+[@GZA]
+    #IF
+    #ACT
+        MAP 0158
+[@GWH]
+    #IF
+    #ACT
+        MAP 0145
+[@GBO]
+    #IF
+    #ACT
+        MAP 0161
+
+[@MOVE1]
+我不喜欢有句话说很多次,没有钱的话你自己应该知道怎么做,\
+去苍月岛是吧?2000大洋,一分也不能少。\  \
+<移动/@PAY1> \
+<不/@EXIT>
+[@PAY1]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        TAKE 金币 2000
+        MAPMOVE 5 110 360
+        BREAK
+    #ELSESAY
+你没有足够的金币用来支付我们的服务费用!请努力赚钱哦:)\\
+
+[@H1]
+曾经不为人知的幻境终于被发现了，\
+现在越来越多的人知道了这个秘密，其中也包括我，呵呵。\
+我现在就可以送你去。幻境内的怪物是双倍经验或双倍爆率的，\
+但是幻境内的收费与其它地方不同，\
+月卡用户在幻境中，每4小时扣除1天游戏时间，\
+秒卡用户则为双倍收费，即每1小时扣除2小时游戏时间。\
+只有您同意以上计费标准，才能进入幻境地图中游戏。\
+<同意/@H2>\
+<不同意/@EXIT>
+
+[@H2]
+    #IF
+    #ACT
+        MAPMOVE H001 73 67

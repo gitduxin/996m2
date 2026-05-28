@@ -1,0 +1,118 @@
+[@main]
+<Img|x=0|y=0.0|height=220|rotate=0|reset=1|bg=1|move=0|img=public/bg_npc_01.png|loadDelay=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=22.0|color=1001|size=16|text=你想去沙巴克皇宫吗？\每次传送都收取金币10万>
+<Img|ax=0|x=24.0|y=128.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=47.0|y=128.0|rotate=0|color=251|size=16|text=皇宫1号点|link=@皇宫1号点>
+<Layout|x=13.0|y=124.0|width=150|height=30|rotate=0|link=@皇宫1号点>
+<Img|ax=0|x=207.0|y=128.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=230.0|y=128.0|rotate=0|color=251|size=16|text=皇宫2号点|link=@皇宫2号点>
+<Layout|x=196.0|y=124.0|width=150|height=30|rotate=0|link=@皇宫2号点>
+<Img|ax=0|x=392.0|y=128.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=415.0|y=128.0|rotate=0|color=251|size=16|text=皇宫3号点|link=@皇宫3号点>
+<Layout|x=381.0|y=124.0|width=150|height=30|rotate=0|link=@皇宫3号点>
+<Img|ax=0|x=24.0|y=168.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=47.0|y=168.0|rotate=0|color=251|size=16|text=皇宫随机点|link=@皇宫随机点>
+<Layout|x=13.0|y=164.0|width=150|height=30|rotate=0|link=@皇宫随机点>
+<Img|ax=0|x=207.0|y=168.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=230.0|y=168.0|rotate=0|color=251|size=16|text=离开|link=@exit>
+<Layout|x=196.0|y=164.0|width=150|height=30|rotate=0|link=@exit>
+
+
+[@皇宫1号点]
+    #IF
+        ISCASTLEGUILD
+    #ACT
+        MapMove 0150 16 9
+        break
+
+    #IF
+        NOT CHECKUNDERWAR 沙巴克
+    #ACT
+        MessageBox 非攻城期间，不是沙巴克成员不能传送！
+        break
+
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        MessageBox 非沙巴克成员传送需要10万金币，您的金币不够！
+        break
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MapMove 0150 16 9
+
+[@皇宫2号点]
+    #IF
+        ISCASTLEGUILD
+    #ACT
+        MapMove 0150 10 13
+        break
+
+    #IF
+        NOT CHECKUNDERWAR 沙巴克
+    #ACT
+        MessageBox 非攻城期间，不是沙巴克成员不能传送！
+        break
+
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        MessageBox 非沙巴克成员传送需要10万金币，您的金币不够！
+        break
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MapMove 0150 10 13
+
+
+[@皇宫3号点]
+    #IF
+        ISCASTLEGUILD
+    #ACT
+        MapMove 0150 9 22
+        break
+
+    #IF
+        NOT CHECKUNDERWAR 沙巴克
+    #ACT
+        MessageBox 非攻城期间，不是沙巴克成员不能传送！
+        break
+
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        MessageBox 非沙巴克成员传送需要10万金币，您的金币不够！
+        break
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        MapMove 0150 9 22
+
+[@皇宫随机点]
+    #IF
+        ISCASTLEGUILD
+    #ACT
+        Map 0150
+        break
+
+    #IF
+        NOT CHECKUNDERWAR 沙巴克
+    #ACT
+        MessageBox 非攻城期间，不是沙巴克成员不能传送！
+        break
+
+    #IF
+        CHECKMONEY 金币 < 100000
+    #ACT
+        MessageBox 非沙巴克成员传送需要10万金币，您的金币不够！
+        break
+
+    #IF
+    #ACT
+        MONEY 金币 - 100000
+        Map 0150

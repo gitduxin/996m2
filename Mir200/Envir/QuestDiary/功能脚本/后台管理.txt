@@ -1,0 +1,313 @@
+[@后台管理]
+{
+#IF
+#SAY
+<Img|x=-5.0|y=0.8|width=800|height=450|bg=1|reset=1|show=0|loadDelay=1|img=public/bg_npc_01.png|move=1>
+<Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+<Button|x=794.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Button|x=19.0|y=36.5|width=150|height=40|rotate=0|color=251|pimg=public/1900000652_1.png|nimg=public/1900000652.png|size=18|text=开区设置|link=@开区设置>
+<Button|x=182.5|y=36.3|width=150|height=40|rotate=0|color=251|pimg=public/1900000652_1.png|nimg=public/1900000652.png|size=18|text=发送邮件|link=@发送邮件AD>
+<Button|x=350.0|y=35.3|width=150|height=40|rotate=0|color=251|pimg=public/1900000652_1.png|nimg=public/1900000652.png|size=18|text=沙巴克设置|link=@沙巴克设置>
+<Button|x=521.0|y=36.8|width=150|height=40|rotate=0|color=251|pimg=public/1900000652_1.png|nimg=public/1900000652.png|size=18|text=调整技能|link=@调整技能>
+<Button|x=19.0|y=96.0|width=150|height=40|rotate=0|size=18|color=251|nimg=public/1900000652.png|pimg=public/1900000652_1.png|text=调整货币|link=@调整货币>
+<Button|x=182.8|y=96.0|width=150|height=40|rotate=0|size=18|color=251|nimg=public/1900000652.png|pimg=public/1900000652_1.png|text=调整经验|link=@调整经验>
+
+
+[@调整货币]
+    #IF
+        ISADMIN
+    #SAY
+        <Img|x=-5.0|y=0.0|width=800|height=450|bg=1|reset=1|show=0|loadDelay=1|img=public/bg_npc_01.png|move=0>
+        <Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+        <Button|x=794.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Input|x=20.0|y=33.0|width=200|height=25|inputid=1|place=输入玩家名字|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Input|x=21.0|y=72.0|width=200|height=25|inputid=2|place=输入货币名称|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Input|x=339.0|y=72.0|width=200|height=25|inputid=3|place=输入货币数量|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Button|x=56.0|y=367.0|width=150|height=40|rotate=0|pimg=public/1900000652_1.png|nimg=public/1900000652.png|color=251|size=18|text=调整货币|submitInput=1,2,3|link=@调整货币11>
+        <Button|a=0|x=621.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=关闭|link=@exit>
+        <Button|a=0|x=432.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=返回|link=@后台管理>
+
+[@调整货币11]
+    #IF
+        ISADMIN
+    #ACT
+    #ELSEACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV S$调整人物货币_人物名称
+        MOV S$调整人物货币_货币种类
+        MOV S$调整人物货币_货币数量
+
+    #IF
+        EQUAL <$NPCINPUT(1)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入玩家名字</font>
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(2)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入货币名称</font>
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(3)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入货币数量</font>
+        BREAK
+
+    #IF
+    #ACT
+        MOV S$调整人物货币_人物名称 <$NPCINPUT(1)>
+        MOV S$调整人物货币_货币种类 <$NPCINPUT(2)>
+        MOV S$调整人物货币_货币数量 <$NPCINPUT(3)>
+        
+    #IF
+        <$STR(S$调整人物货币_人物名称)>.CHECKONLINE
+    #ACT
+        <$STR(S$调整人物货币_人物名称)>.MONEY <$STR(S$调整人物货币_货币种类)> + <$STR(S$调整人物货币_货币数量)>
+        SENDMSG 5 调整货币成功
+    #ELSEACT
+        SENDMSG 5 人物【<$STR(S$调整人物货币_人物名称)>】当前不在线
+
+[@调整经验]
+    #IF
+        ISADMIN
+    #SAY
+        <Img|x=-5.0|y=0.0|width=800|height=450|bg=1|reset=1|show=0|loadDelay=1|img=public/bg_npc_01.png|move=0>
+        <Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+        <Button|x=794.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Input|x=20.0|y=33.0|width=200|height=25|inputid=1|place=输入玩家名字|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Input|x=21.0|y=72.0|width=200|height=25|inputid=2|place=输入经验数量|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Button|x=56.0|y=367.0|width=150|height=40|rotate=0|pimg=public/1900000652_1.png|nimg=public/1900000652.png|color=251|size=18|text=调整经验|submitInput=1,2|link=@调整经验11>
+        <Button|a=0|x=621.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=关闭|link=@exit>
+        <Button|a=0|x=432.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=返回|link=@后台管理>
+
+[@调整经验11]
+    #IF
+        ISADMIN
+    #ACT
+    #ELSEACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV S$调整人物经验_人物名称
+        MOV S$调整人物货币_经验数量
+
+    #IF
+        EQUAL <$NPCINPUT(1)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入玩家名字</font>
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(2)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入经验数量</font>
+        BREAK
+
+
+    #IF
+    #ACT
+        MOV S$调整人物经验_人物名称 <$NPCINPUT(1)>
+        MOV S$调整人物货币_经验数量 <$NPCINPUT(2)>
+        
+    #IF
+        <$STR(S$调整人物经验_人物名称)>.CHECKONLINE
+    #ACT
+        <$STR(S$调整人物经验_人物名称)>.CHANGEEXP + <$STR(S$调整人物货币_经验数量)> 1
+        SENDMSG 5 调整经验成功
+    #ELSEACT
+        SENDMSG 5 人物当前不在线
+
+[@调整技能]
+    #IF
+        ISADMIN
+    #SAY
+        <Img|x=-5.0|y=0.0|width=800|height=450|bg=1|reset=1|show=0|loadDelay=1|img=public/bg_npc_01.png|move=0>
+        <Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+        <Button|x=794.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Input|x=20.0|y=33.0|width=200|height=25|inputid=1|place=输入玩家名字|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Input|x=21.0|y=72.0|width=200|height=25|inputid=2|place=输入技能名称|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Input|x=339.0|y=72.0|width=200|height=25|inputid=3|place=输入技能等级|maxcount=12|type=0|size=18|color=255|errortips=1|mincount=1>
+        <Button|x=56.0|y=367.0|width=150|height=40|rotate=0|pimg=public/1900000652_1.png|nimg=public/1900000652.png|color=251|size=18|text=调整技能|submitInput=1,2,3|link=@调整技能11>
+        <Button|a=0|x=621.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=关闭|link=@exit>
+        <Button|a=0|x=432.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=返回|link=@后台管理>
+
+
+[@调整技能11]
+    #IF
+        ISADMIN
+    #ACT
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(1)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入玩家名字</font>
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(2)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入技能名称</font>
+        BREAK
+
+    #IF
+        EQUAL <$NPCINPUT(3)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请输入技能等级</font>
+        BREAK
+
+    #IF
+    #ACT
+        GMEXECUTE TrainingSkill <$NPCINPUT(1)> <$NPCINPUT(2)> <$NPCINPUT(3)>
+        SENDMSG 7 玩家【<$NPCINPUT(1)>】成功学习技能【<$NPCINPUT(2)>】，等级为<$NPCINPUT(3)>
+
+[@发送邮件AD]
+    #IF
+        ISADMIN
+    #SAY
+        <Img|x=-5.0|y=0.0|width=800|height=450|show=0|loadDelay=1|move=0|img=public/bg_npc_01.png|bg=1|reset=1>
+        <Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+        <Button|x=794.0|y=1.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+        <Button|x=56.0|y=367.0|width=150|height=40|rotate=0|pimg=public/1900000652_1.png|nimg=public/1900000652.png|color=251|size=18|submitInput=1,2,3,4,5,6,7,8|text=发送邮件|link=@发送邮件新LUA>
+        <Input|x=20.0|y=33.0|width=200|height=25|type=0|inputid=1|errortips=1|place=输入玩家名字|color=255|maxcount=12|size=18|mincount=1>
+        <Input|x=21.0|y=72.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品1|color=255|maxcount=12|inputid=2|errortips=1>
+        <Input|x=339.0|y=72.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品1数量|color=255|maxcount=12|inputid=3|errortips=1>
+        <Input|x=21.0|y=116.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品2|color=255|maxcount=12|inputid=4|errortips=1>
+        <Input|x=339.0|y=118.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品2数量|color=255|maxcount=12|inputid=5|errortips=1>
+        <Input|x=21.0|y=160.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品3|color=255|maxcount=12|inputid=6|errortips=1>
+        <Input|x=339.0|y=164.0|width=200|height=25|type=0|mincount=1|size=18|place=输入附加物品3数量|color=255|maxcount=12|inputid=7|errortips=1>
+        <Input|x=18.0|y=216.0|width=750|height=75|mincount=1|type=0|isChatInput=0|place=输入邮件内容|maxcount=100|color=255|size=16|inputid=8|errortips=1>
+        <Button|a=0|x=621.0|y=370.0|width=140|rotate=0|nimg=public/1900000660.png|pimg=public/1900000661.png|color=251|size=18|text=关闭|link=@exit>
+        <Button|a=0|x=432.0|y=370.0|width=140|rotate=0|nimg=public/1900000660.png|pimg=public/1900000661.png|color=251|size=18|text=返回|link=@后台管理>
+
+[@沙巴克设置]
+    #IF
+        ISADMIN
+    #SAY
+        <Img|x=-5.0|y=0.0|width=800|height=450|bg=1|reset=1|show=0|loadDelay=1|img=public/bg_npc_01.png|move=0>
+        <Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+        <Button|x=794.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Button|a=0|x=432.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=返回|link=@后台管理>
+        <Button|a=0|x=621.0|y=370.0|width=140|rotate=0|color=251|pimg=public/1900000661.png|nimg=public/1900000660.png|size=18|text=关闭|link=@exit>
+        <Button|x=32.0|y=37.0|width=150|height=40|rotate=0|color=251|pimg=public/1900000652_1.png|nimg=public/1900000652.png|size=18|text=开启沙巴克|link=@开启沙巴克>
+        <Button|x=210.5|y=37.8|width=150|height=40|rotate=0|size=18|color=251|nimg=public/1900000652.png|pimg=public/1900000652_1.png|text=关闭沙巴克|link=@关闭沙巴克>
+        <Button|x=350.5|y=37.8|width=150|height=40|rotate=0|size=18|color=251|nimg=public/1900000652.png|pimg=public/1900000652_1.png|text=清理沙巴克|link=@清理沙巴克>
+
+    #IF
+        EQUAL <$STR(G17)> 0
+    #SAY
+        <Text|x=38.5|y=133.8|size=18|color=251|text=当前沙巴克状态：关闭>
+    #ELSESAY
+        <Text|x=38.5|y=133.8|size=18|color=251|text=当前沙巴克状态：开启>
+
+[@清理沙巴克]
+    #IF
+    #ACT
+        MESSAGEBOX 确定清理沙巴克归属吗？ @清理沙巴克11 @CLOSE
+
+[@清理沙巴克11]
+    #IF
+    #ACT
+        RESETCASTLE
+        SENDMSG 6 清理沙巴克归属成功
+
+
+[@开启沙巴克11]
+    #IF
+        ISADMIN
+    #ACT
+        AddToCastleWarListEx 沙巴克 *
+        GMEXECUTE ForcedWallConQuestwar
+        SENDMSG 7 开启沙巴克成功
+        MOV G17 1
+        GOTO @沙巴克设置
+[@关闭沙巴克11]
+    #IF
+        ISADMIN
+    #ACT
+        GMEXECUTE ForcedWallConQuestwar
+        SENDMSG 7 关闭沙巴克成功
+        MOV G17 0
+        GOTO @沙巴克设置
+
+[@开启沙巴克]
+    #IF
+    #ACT
+        MESSAGEBOX 开启沙巴克攻城? @开启沙巴克11 @CLOSE
+
+[@关闭沙巴克]
+    #IF
+    #ACT
+        MESSAGEBOX 关闭沙巴克攻城? @关闭沙巴克11 @CLOSE
+
+[@发送邮件新LUA]
+    #IF
+        EQUAL <$NPCINPUT(1)>
+    #ACT
+        MESSAGEBOX 请输入玩家名字
+        BREAK
+
+    #IF
+    #ACT
+        MOV S$邮件发送物品
+        MOV S$邮件发送人物姓名 #
+        INC S$邮件发送人物姓名 <$NPCINPUT(1)>
+
+    #IF
+        NOT EQUAL <$NPCINPUT(2)>
+        NOT EQUAL <$NPCINPUT(3)>
+    #ACT
+        INC S$邮件发送物品 <$NPCINPUT(2)>#<$NPCINPUT(3)>&
+
+    #IF
+        NOT EQUAL <$NPCINPUT(4)>
+        NOT EQUAL <$NPCINPUT(5)>
+    #ACT
+        INC S$邮件发送物品 <$NPCINPUT(4)>#<$NPCINPUT(5)>&
+
+    #IF
+        NOT EQUAL <$NPCINPUT(6)>
+        NOT EQUAL <$NPCINPUT(7)>
+    #ACT
+        INC S$邮件发送物品 <$NPCINPUT(6)>#<$NPCINPUT(7)>
+
+    #IF
+        EQUAL <$NPCINPUT(8)>
+    #ACT
+        MessageBox 邮件内容不能为空！
+        BREAK
+
+    #IF
+    #ACT
+        SENDMSG 6 物品：<$STR(S$邮件发送物品)>
+        sendcustonmail <$STR(S$邮件发送人物姓名)> 1 系统补偿邮件 <$NPCINPUT(8)> <$STR(S$邮件发送物品)>
+        MESSAGEBOX 邮件发送成功！
+
+
+[@开区设置]
+    #IF
+    #SAY
+<Img|x=-5.0|y=0.0|width=800|height=450|reset=1|move=0|bg=1|loadDelay=1|show=0|img=public/bg_npc_01.png>
+<Layout|x=790.0|y=2.0|width=80|height=80|link=@exit>
+<Button|x=794.0|y=1.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Button|x=32.0|y=37.0|width=150|height=40|rotate=0|color=251|size=18|nimg=public/1900000652.png|pimg=public/1900000652_1.png|text=开区离开（<$STR(G1)>）|link=@开区离开11>
+<Button|a=0|x=432.0|y=370.0|width=140|rotate=0|color=251|size=18|nimg=public/1900000660.png|pimg=public/1900000661.png|text=返回|link=@后台管理>
+<Button|a=0|x=621.0|y=370.0|width=140|rotate=0|color=251|nimg=public/1900000660.png|size=18|pimg=public/1900000661.png|text=关闭|link=@exit>
+
+[@开区离开11]
+    #IF
+        EQUAL G1 0
+    #ACT
+        MOV G1 1
+        goto @开区设置
+    #ELSEACT
+        MOV G1 0
+        goto @开区设置
+}

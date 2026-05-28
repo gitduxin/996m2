@@ -1,0 +1,78 @@
+[@镖局总管]
+{
+#IF
+#SAY
+<Img|x=0|y=0.0|width=380|rotate=0|bg=1|show=0|move=0|reset=1|img=public/bg_npc_01.png|loadDelay=1>
+<Layout|x=376.0|y=2.0|width=80|height=80|link=@exit>
+<Button|x=377.0|y=2.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|color=255|size=16|text=恩，是从盟重城送过来的吧？>
+<RText|x=24.0|y=50.0|color=255|size=16|text=一路辛苦啦，我来点点看东西少了没！>
+<RText|x=24.0|y=80.0|color=255|size=16|text=稍等给你丰厚的报酬哦！嘿嘿>
+<Button|x=135.0|y=116.0|color=251|size=16|nimg=public/1900000660.png|pimg=public/1900000661.png|text=提交任务|link=@提交押镖任务>
+
+[@提交押镖任务]
+#IF
+EQUAL <$STR(N$镖局总管_任务可交)> 0
+#ACT
+SENDMSG 9 <font color='#ff0000'>人物离我太远了，叫我如何核查货物呢，请走到我跟前</font>
+BREAK
+
+#OR
+CheckSlaveInRange 超级镖车 3
+CheckSlaveInRange 高级镖车 3
+CheckSlaveInRange 普通镖车 3
+#ACT
+SetOffTimer 205
+goto @押镖完成任务判断
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>镖车距离我太远了，叫我如何核查货物呢</font>
+
+
+[@押镖完成任务判断]
+#IF
+NOT EQUAL <$STR(N$镖局总管_任务可交)> 1
+#ACT
+BREAK
+#ELSEACT
+CLEARDELAYGOTO 1
+
+#IF
+EQUAL <$STR(N$押镖等级)> 3
+#ACT
+MOV N$押镖等级 0
+MOV N$镖局总管_任务可交 0
+sendmsg 6 恭喜您，超级镖车任务成功完成，返还您300元宝，获得金币200万、经验500万！
+KILLCALLMOB 超级镖车 1 1
+MONEY 金币 + 2000000
+CHANGEEXP + 5000000
+CLOSE
+BREAK
+
+#IF
+EQUAL <$STR(N$押镖等级)> 2
+#ACT
+MOV N$押镖等级 0
+MOV N$镖局总管_任务可交 0
+sendmsg 6 恭喜您，高级镖车任务成功完成，返还您200元宝，获得金币100万、经验300万！
+KILLCALLMOB 高级镖车 1 1
+MONEY 金币 + 1000000
+CHANGEEXP + 3000000
+CLOSE
+BREAK
+
+#IF
+EQUAL <$STR(N$押镖等级)> 1
+#ACT
+MOV N$押镖等级 0
+MOV N$镖局总管_任务可交 0
+sendmsg 6 恭喜您，普通镖车任务成功完成，返还您100元宝，获得金币50万、经验100万！
+KILLCALLMOB 普通镖车 1 1
+MONEY 金币 + 500000
+CHANGEEXP + 1000000
+CLOSE
+BREAK
+
+#IF
+#ACT
+CLEARDELAYGOTO @押镖超时结束
+}

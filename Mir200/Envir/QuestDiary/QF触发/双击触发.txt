@@ -1,0 +1,1401 @@
+[@双击触发]
+{
+[@StdModeFunc13]
+    #IF
+        CHECKITEM 10元宝 1
+    #ACT
+        GAMEGOLD + 10
+        SENDMSG 7 提示:元宝增加10个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc14]
+    #IF
+        CHECKITEM 20元宝 1
+    #ACT
+        GAMEGOLD + 20
+        SENDMSG 7 提示:元宝增加20个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc15]
+    #IF
+        CHECKITEM 50元宝 1
+    #ACT
+        GAMEGOLD + 50
+        SENDMSG 7 提示:元宝增加50个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc16]
+    #IF
+        CHECKITEM 100元宝 1
+    #ACT
+        GAMEGOLD + 100
+        SENDMSG 7 提示:元宝增加100个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc17]
+    #IF
+        CHECKITEM 500元宝 1
+    #ACT
+        GAMEGOLD + 500
+        SENDMSG 7 提示:元宝增加500个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc222]
+    #IF
+        CHECKITEM 1000元宝 1
+    #ACT
+        GAMEGOLD + 1000
+        SENDMSG 7 提示:元宝增加1000个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc223]
+    #IF
+        CHECKITEM 2000元宝 1
+    #ACT
+        GAMEGOLD + 2000
+        SENDMSG 7 提示:元宝增加2000个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc224]
+    #IF
+        CHECKITEM 5000元宝 1
+    #ACT
+        GAMEGOLD + 5000
+        SENDMSG 7 提示:元宝增加5000个.您当前的元宝为：<$GAMEGOLD>个
+
+[@StdModeFunc225]
+    #IF
+        CHECKITEM 10000元宝 1
+    #ACT
+        GAMEGOLD + 10000
+        SENDMSG 7 提示:元宝增加10000个.您当前的元宝为：<$GAMEGOLD>个
+
+
+[@StdModeFunc645]
+    #IF
+        NOT CHECKUSEITEM 1
+    #ACT
+        SENDMSG 7 请将你需消除诅咒的武器佩戴在身上...
+        stop
+        break
+
+    #IF
+        CHECKITEM 去诅咒神油 1
+        CHECKITEMADDVALUE 1 5 < 0
+    #ACT
+        ChangeitemaddvaLue 1 5 + 1
+        SENDMSG 7 您的武器诅咒已经消除了1点
+    #ELSEACT
+        SENDMSG 7 您的武器没有诅咒,使用失败！
+        stop
+        break
+
+
+;---------------------------------------------------4盟重传送石
+[@STDMODEFUNC4]
+    #IF
+        CHECKITEM 盟重传送石 1
+    #ACT
+        MapMove 3 330 330 5
+
+;---------------------------------------------------5西夏传送石
+[@STDMODEFUNC5]
+    #IF
+        CHECKITEM 西夏传送石 1
+    #ACT
+        MapMove 15 647 193 5
+
+;---------------------------------------------------6绑·西夏传送石
+[@STDMODEFUNC6]
+    #IF
+        CHECKITEM 绑·西夏传送石 1
+    #ACT
+        MapMove 15 647 193 5
+
+[@队伍召集石小组成员触发]
+    #IF
+    #ACT
+;SENDMSG 9 <FONT COLOR='#FF0000'>您的队友对您进行了召唤</FONT>
+
+;---------------------------------------------------367盟重传送石
+[@STDMODEFUNC367]
+    #IF
+        CHECKITEM 绑·盟重传送石 1
+    #ACT
+        MapMove 3 330 330 5
+
+;---------------------------------------------------11双倍经验宝典
+[@STDMODEFUNC11]
+    #IF
+        CHECKITEM 双倍经验宝典 1
+    #ACT
+        ADDBUFF 10006 7200
+        SENDMSG 7 您使用双倍经验宝典,获得了2小时双倍时间。
+
+;---------------------------------------------------368双倍经验宝典
+[@STDMODEFUNC368]
+    #IF
+        CHECKITEM 绑·双倍经验宝典 1
+    #ACT
+;        KILLMONEXPRATE 200 7200
+;        INC U200 7200
+;        Gmexecute showeffect 76
+        ADDBUFF 10006 7200
+        SENDMSG 7 您使用双倍经验宝典,获得了2小时双倍时间。
+
+;---------------------------------------------------644金条
+[@STDMODEFUNC644]
+    #IF
+        CHECKMONEY 金币 < 1999000000
+        CHECKITEM 金条 1
+    #ACT
+        GIVE 金币 1000000
+        SENDMSG 6 提示：您的金币数量增加100万！
+    #ELSEACT
+        SENDMSG 5 金币已达携带数量20亿上限！
+        stop
+
+;---------------------------------------------------1红名清洗卷
+[@StdModeFunc1]
+    #IF
+        CHECKITEM 红名清洗卡 1
+    #ACT
+        CHANGEPKPOINT - 100
+        SENDMSG 6 提示：您的杀戮值降低100点。
+
+    #IF
+        HAVEGUILD
+    #ACT
+        GOTO @行会人员战力显示
+    #ELSEACT
+        GOTO @非行会人员战力显示
+
+;---------------------------------------------------370红名清洗卷
+[@StdModeFunc370]
+    #IF
+        CHECKITEM 绑·红名清洗卡 1
+    #ACT
+        CHANGEPKPOINT - 100
+        SENDMSG 6 提示：您的杀戮值降低100点。
+
+;---------------------------------------------------822-500万经验卷
+[@StdModeFunc822]
+    #IF
+        CHECKITEM 500万经验卷 1
+    #ACT
+        changeexp + 5000000
+        SENDMSG 6 获得经验：5000000。
+        SendMsg 7 您使用了500万经验卷,获得经验500万
+
+;---------------------------------------------------853-100万经验卷
+[@StdModeFunc853]
+    #IF
+        CHECKITEM 100万经验卷 1
+    #ACT
+        changeexp + 1000000
+        SENDMSG 6 获得经验：1000000。
+        SendMsg 7 您使用了100万经验卷,获得经验100万
+
+;---------------------------------------------------854-200万经验卷
+[@StdModeFunc854]
+    #IF
+        CHECKITEM 200万经验卷 1
+    #ACT
+        changeexp + 2000000
+        SENDMSG 6 获得经验：2000000。
+        SendMsg 7 您使用了200万经验卷,获得经验200万
+
+;---------------------------------------------------843-2亿经验卷
+[@StdModeFunc843]
+    #IF
+        CHECKITEM 2亿经验卷 1
+    #ACT
+        changeexp + 200000000
+        SENDMSG 6 获得经验：200000000。
+        SendMsg 7 您使用了2亿经验卷,获得经验2亿
+
+;---------------------------------------------------838-1000万经验卷
+[@StdModeFunc838]
+    #IF
+        CHECKITEM 1000万经验卷 1
+    #ACT
+        changeexp + 10000000
+        SENDMSG 6 获得经验：10000000。
+        SendMsg 7 您使用了1000万经验卷,获得经验1000万
+
+;---------------------------------------------------839-2000万经验卷
+[@StdModeFunc839]
+    #IF
+        CHECKITEM 2000万经验卷 1
+    #ACT
+        changeexp + 20000000
+        SENDMSG 6 获得经验：20000000。
+        SendMsg 7 您使用了2000万经验卷,获得经验2000万
+
+;---------------------------------------------------840-3000万经验卷
+[@StdModeFunc840]
+    #IF
+        CHECKITEM 3000万经验卷 1
+    #ACT
+        changeexp + 30000000
+        SENDMSG 6 获得经验：30000000。
+        SendMsg 7 您使用了3000万经验卷,获得经验3000万
+
+;---------------------------------------------------841-5000万经验卷
+[@StdModeFunc841]
+    #IF
+        CHECKITEM 5000万经验卷 1
+    #ACT
+        changeexp + 50000000
+        SENDMSG 6 获得经验：50000000。
+        SendMsg 7 您使用了5000万经验卷,获得经验5000万
+
+;---------------------------------------------------842-1亿经验卷
+[@StdModeFunc842]
+    #IF
+        CHECKITEM 1亿经验卷 1
+    #ACT
+        changeexp + 100000000
+        SENDMSG 6 获得经验：100000000。
+        SendMsg 7 您使用了1亿经验卷,获得经验1亿
+
+;---------------------------------------------------674元宝兑换券
+[@StdModeFunc674]
+    #IF
+        NOT CHECKITEM 元宝兑换券 1
+    #ACT
+        break
+
+    #if
+        random 500
+    #act
+        GAMEGOLD + 10000
+        messagebox 恭喜您获得（10000元宝）,请再接再厉！
+        SENDMSG 1 恭喜[%s]使用元宝兑换卷获得了（10000元宝）
+        break
+
+    #if
+        random 200
+    #act
+        GAMEGOLD + 8000
+        messagebox 恭喜您获得（8000元宝）,请再接再厉！
+        SENDMSG 1 恭喜[%s]使用元宝兑换卷获得了（8000元宝）
+        break
+
+    #if
+        random 50
+    #act
+        GAMEGOLD + 5000
+        messagebox 恭喜您获得（5000元宝）,请再接再厉！
+        SENDMSG 1 恭喜[%s]使用元宝兑换卷获得了（5000元宝）
+        break
+
+    #if
+        random 4
+    #act
+        GAMEGOLD + 2000
+        messagebox 恭喜您获得（2000元宝）,请再接再厉！
+        SENDMSG 1 恭喜[%s]使用元宝兑换卷获得了（2000元宝）
+        break
+
+    #if
+        random 1
+    #act
+        GAMEGOLD + 1000
+        messagebox 恭喜您获得（1000元宝）,请再接再厉！
+        SENDMSG 1 恭喜[%s]使用元宝兑换卷获得了（1000元宝）
+        break
+
+;---------------------------------------------------63太阳水捆药绳
+[@STDMODEFUNC63]
+    #IF
+        CHECKITEM 强效太阳水捆绳 1
+        checkitem 强效太阳水 6
+    #ACT
+        take  强效太阳水 6
+        give  强效太阳水包 1
+        SENDMSG 7 提示:己将您的6个「强效太阳水」成功打包为1捆〖强效太阳水包〗
+    #ELSEACT
+        stop
+        SENDMSG 5 您要打包的物品不够,无法打包
+
+;---------------------------------------------------64雪霜捆药绳
+[@STDMODEFUNC64]
+    #IF
+        CHECKITEM 万年雪霜捆绳 1
+        checkitem 万年雪霜 6
+    #ACT
+        take  万年雪霜 6
+        give  万年雪霜包 1
+        SENDMSG 7 提示:己将您的6个「万年雪霜」成功打包为1捆〖万年雪霜包〗
+    #ELSEACT
+        stop
+        SENDMSG 5 您要打包的物品不够,无法打包
+
+;---------------------------------------------------65疗伤药捆药绳
+[@STDMODEFUNC65]
+    #IF
+        CHECKITEM 疗伤药捆绳 1
+        checkitem 疗伤药 6
+    #ACT
+        take  疗伤药 6
+        give  疗伤药包 1
+        SENDMSG 7 提示:己将您的6个「疗伤药」成功打包为1捆〖疗伤药包〗
+    #ELSEACT
+        stop
+        SENDMSG 5 您要打包的物品不够,无法打包
+
+;---------------------------------------------------66强效疗伤药捆药绳
+[@STDMODEFUNC66]
+    #IF
+        CHECKITEM 强效疗伤药捆绳 1
+        checkitem 强效疗伤药 6
+    #ACT
+        take  强效疗伤药 6
+        give  强效疗伤药包 1
+        SENDMSG 7 提示:己将您的6个「强效疗伤药」成功打包为1捆〖强效疗伤药包〗
+    #ELSEACT
+        stop
+        SENDMSG 5 您要打包的物品不够,无法打包
+
+;---------------------------------------------------333仓库扩充卷(小)
+[@STDMODEFUNC333]
+    #IF
+        CHECKITEM 仓库扩充卷(小) 1
+    #ACT
+        CHANGESTORAGE 2
+        sendmsg 6 仓库开启了2个格子存放。
+
+;---------------------------------------------------334仓库扩充卷(中)
+[@STDMODEFUNC334]
+    #IF
+        CHECKITEM 仓库扩充卷(中) 1
+    #ACT
+        CHANGESTORAGE 4
+        sendmsg 6 仓库开启了4个格子存放。
+
+;---------------------------------------------------335仓库扩充卷(大)
+[@STDMODEFUNC335]
+    #IF
+        CHECKITEM 仓库扩充卷(大) 1
+    #ACT
+        CHANGESTORAGE 8
+        sendmsg 6 仓库开启了8个格子存放。
+
+;---------------------------------------------------336背包扩充卷(小)
+[@STDMODEFUNC336]
+    #IF
+    #ACT
+        MOV N$当前背包格子数 <$ADVBAGSIZE>
+        INC N$当前背包格子数 2
+
+    #IF
+        CHECKITEM 背包扩充卷(小) 1
+        SMALL N$当前背包格子数 87
+    #ACT
+        EXTBAGOPENITEMCOUNT N$当前背包格子数
+        sendmsg 6 背包开启了2个格子存放。
+    #ELSEACT
+        MessageBox 使用失败,超出了最大背包格子数,不能再增加了
+        stop
+
+;---------------------------------------------------337背包扩充卷(中)
+[@STDMODEFUNC337]
+    #IF
+    #ACT
+        MOV N$当前背包格子数 <$ADVBAGSIZE>
+        INC N$当前背包格子数 4
+
+    #IF
+        CHECKITEM 背包扩充卷(中) 1
+        SMALL N$当前背包格子数 87
+    #ACT
+        EXTBAGOPENITEMCOUNT N$当前背包格子数
+        sendmsg 6 背包开启了4个格子存放。
+    #ELSEACT
+        MessageBox 使用失败,超出了最大背包格子数,不能再增加了
+        stop
+
+;---------------------------------------------------338背包扩充卷(大)
+[@STDMODEFUNC338]
+    #IF
+    #ACT
+        MOV N$当前背包格子数 <$ADVBAGSIZE>
+        INC N$当前背包格子数 8
+
+    #IF
+        CHECKITEM 背包扩充卷(大) 1
+        SMALL N$当前背包格子数 87
+    #ACT
+        EXTBAGOPENITEMCOUNT N$当前背包格子数
+        sendmsg 6 背包开启了8个格子存放。
+    #ELSEACT
+        MessageBox 使用失败,超出了最大背包格子数,不能再增加了
+        stop
+
+;---------------------------------------------------339幻境时间卷轴
+[@STDMODEFUNC339]
+    #IF
+        NOT CHECKITEM 幻境时间卷 1
+    #ACT
+        break
+
+    #OR
+        IsOnMap H001
+        IsOnMap H002
+        IsOnMap H003
+        IsOnMap H004
+        IsOnMap H005
+        IsOnMap H006
+        IsOnMap H007
+        IsOnMap H008
+        IsOnMap H009
+        IsOnMap H010
+        IsOnMap T1061 
+        IsOnMap T2061
+        IsOnMap T2062
+        IsOnMap T2063
+        IsOnMap T3061
+        IsOnMap T3062
+        IsOnMap T3063
+        IsOnMap H102 
+        IsOnMap H104
+        IsOnMap H105
+        IsOnMap H106
+    #ACT
+        INC U199 7200
+        sendmsg 6 您的幻境时间增加了2小时
+    #ELSEACT
+        MessageBox 请在幻境地图使用
+        stop
+
+;---------------------------------------------------369幻境时间卷轴
+[@STDMODEFUNC369]
+    #IF
+        NOT CHECKITEM 绑·幻境时间卷 1
+    #ACT
+        break
+
+    #OR
+        IsOnMap H001
+        IsOnMap H002
+        IsOnMap H003
+        IsOnMap H004
+        IsOnMap H005
+        IsOnMap H006
+        IsOnMap H007
+        IsOnMap H008
+        IsOnMap H009
+        IsOnMap H010
+        IsOnMap T1061 
+        IsOnMap T2061
+        IsOnMap T2062
+        IsOnMap T2063
+        IsOnMap T3061
+        IsOnMap T3062
+        IsOnMap T3063
+        IsOnMap H102 
+        IsOnMap H104
+        IsOnMap H105
+        IsOnMap H106
+    #ACT
+        INC U199 7200
+        sendmsg 6 您的幻境时间增加了2小时
+    #ELSEACT
+        MessageBox 请在幻境地图使用
+        stop
+
+[@StdModeFunc348]
+    #IF
+        CHECKITEM 10元宝充值卷 1
+    #ACT
+        GAMEGOLD + 10
+        INC U15 1
+        INC U16 1
+        SENDMSG 7 提示:元宝增加10个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了10元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 1
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+        
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc349]
+    #IF
+        CHECKITEM 20元宝充值卷 1
+    #ACT
+        GAMEGOLD + 20
+        INC U15 2
+        INC U16 2
+        SENDMSG 7 提示:元宝增加20个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了20元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 2
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc350]
+    #IF
+        CHECKITEM 50元宝充值卷 1
+    #ACT
+        GAMEGOLD + 50
+        INC U15 5
+        INC U16 5
+        SENDMSG 7 提示:元宝增加50个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了50元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 5
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc351]
+    #IF
+        CHECKITEM 100元宝充值卷 1
+    #ACT
+        GAMEGOLD + 100
+        INC U15 10
+        INC U16 10
+        SENDMSG 7 提示:元宝增加100个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了100元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 10
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc352]
+    #IF
+        CHECKITEM 500元宝充值卷 1
+    #ACT
+        GAMEGOLD + 500
+        INC U15 50
+        INC U16 50
+        SENDMSG 7 提示:元宝增加500个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了500元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 50
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc353]
+    #IF
+        CHECKITEM 1000元宝充值卷 1
+    #ACT
+        GAMEGOLD + 1000
+        INC U15 100
+        INC U16 100
+        SENDMSG 7 提示:元宝增加1000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了1000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 100
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc354]
+    #IF
+        CHECKITEM 2000元宝充值卷 1
+    #ACT
+        GAMEGOLD + 2000
+        INC U15 200
+        INC U16 200
+        SENDMSG 7 提示:元宝增加2000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了2000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 200
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc355]
+    #IF
+        CHECKITEM 5000元宝充值卷 1
+    #ACT
+        GAMEGOLD + 5000
+        INC U15 500
+        INC U16 500
+        SENDMSG 7 提示:元宝增加5000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了5000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 500
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+
+[@StdModeFunc356]
+    #IF
+        CHECKITEM 10000元宝充值卷 1
+    #ACT
+        GAMEGOLD + 10000
+        INC U15 1000
+        INC U16 1000
+        SENDMSG 7 提示:元宝增加10000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了10000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        NOT EQUAL T50
+    #ACT
+        MOVR P37 5000
+        VAR INTEGER HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> = 1000
+        SAVEVAR HUMAN <$USERACCOUNT>_<$USERNAME>_<$UTCNOW8>_<$STR(P37)>_<$YEAR>_<$MONTH>_<$DAY> ..\QuestDiary\数据文件\充值数据\<$STR(T50)>.txt
+
+    #IF
+    #ACT
+        GOTO @累计充值金额判断
+;---------------------------------------------------357金粒--------------
+[@STDMODEFUNC357]
+    #IF
+        CHECKMONEY 金币 < 1999900000
+        CHECKITEM 金粒 1
+    #ACT
+        GIVE 金币 100000
+        SENDMSG 6 提示：您的金币数量增加10万！
+    #ELSEACT
+        SENDMSG 5 金币已达携带数量20亿上限！
+        stop
+
+;---------------------------------------------------377金山--------------
+[@STDMODEFUNC377]
+    #IF
+        CHECKMONEY 金币 < 1900000000
+        CHECKITEM 金山 1
+    #ACT
+        GIVE 金币 100000000
+        SENDMSG 6 提示：您的金币数量增加1亿！
+    #ELSEACT
+        SENDMSG 5 金币已达携带数量20亿上限！
+        stop
+
+;---------------------------------------------------378金砖--------------
+[@STDMODEFUNC378]
+    #IF
+        CHECKMONEY 金币 < 1995000000
+        CHECKITEM 金砖 1
+    #ACT
+        GIVE 金币 5000000
+        SENDMSG 6 提示：您的金币数量增加500万！
+    #ELSEACT
+        SENDMSG 5 金币已达携带数量20亿上限！
+        stop
+
+;---------------------------------------------------379金盒--------------
+[@STDMODEFUNC379]
+    #IF
+        CHECKMONEY 金币 < 1990000000
+        CHECKITEM 金盒 1
+    #ACT
+        GIVE 金币 10000000
+        SENDMSG 6 提示：您的金币数量增加1000万！
+    #ELSEACT
+        SENDMSG 5 金币已达携带数量20亿上限！
+        stop
+
+;--------------------------------------------------------------
+[@StdModeFunc899]
+    #IF
+        CHECKITEM 1灵符 1
+    #ACT
+        GAMEGIRD + 1
+        SENDMSG 7 提示:人民币点增加1.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc901]
+    #IF
+        CHECKITEM 2灵符 1
+    #ACT
+        GAMEGIRD + 2
+        SENDMSG 7 提示:人民币点增加2.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc902]
+    #IF
+        CHECKITEM 5灵符 1
+    #ACT
+        GAMEGIRD + 5
+        SENDMSG 7 提示:人民币点增加5.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc903]
+    #IF
+        CHECKITEM 10灵符 1
+    #ACT
+        GAMEGIRD + 10
+        SENDMSG 7 提示:人民币点增加10.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc904]
+    #IF
+        CHECKITEM 50灵符 1
+    #ACT
+        GAMEGIRD + 50
+        SENDMSG 7 提示:人民币点增加50.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc905]
+    #IF
+        CHECKITEM 100灵符 1
+    #ACT
+        GAMEGIRD + 100
+        SENDMSG 7 提示:人民币点增加100.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc906]
+    #IF
+        CHECKITEM 200灵符 1
+    #ACT
+        GAMEGIRD + 200
+        SENDMSG 7 提示:人民币点增加200.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc907]
+    #IF
+        CHECKITEM 500灵符 1
+    #ACT
+        GAMEGIRD + 500
+        SENDMSG 7 提示:人民币点增加500.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc908]
+    #IF
+        CHECKITEM 1000灵符 1
+    #ACT
+        GAMEGIRD + 1000
+        SENDMSG 7 提示:人民币点增加1000.您当前的人民币点为：<$GAMEGIRD>个
+[@StdModeFunc909]
+    #IF
+        CHECKITEM 5000灵符 1
+    #ACT
+        GAMEGIRD + 5000
+        SENDMSG 7 提示:人民币点增加5000.您当前的人民币点为：<$GAMEGIRD>个
+
+[@StdModeFunc358]
+    #IF
+        CHECKITEM 10元宝返利卷 1
+    #ACT
+        GAMEGOLD + 10
+        INC U15 1
+        INC U16 1
+        SENDMSG 7 提示:元宝增加10个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了10元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc359]
+    #IF
+        CHECKITEM 20元宝返利卷 1
+    #ACT
+        GAMEGOLD + 20
+        INC U15 2
+        INC U16 2
+        SENDMSG 7 提示:元宝增加20个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了20元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc360]
+    #IF
+        CHECKITEM 50元宝返利卷 1
+    #ACT
+        GAMEGOLD + 50
+        INC U15 5
+        INC U16 5
+        SENDMSG 7 提示:元宝增加50个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了50元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc361]
+    #IF
+        CHECKITEM 100元宝返利卷 1
+    #ACT
+        GAMEGOLD + 100
+        INC U15 10
+        INC U16 10
+        SENDMSG 7 提示:元宝增加100个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了100元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc362]
+    #IF
+        CHECKITEM 500元宝返利卷 1
+    #ACT
+        GAMEGOLD + 500
+        INC U15 50
+        INC U16 50
+        SENDMSG 7 提示:元宝增加500个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了500元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc363]
+    #IF
+        CHECKITEM 1000元宝返利卷 1
+    #ACT
+        GAMEGOLD + 1000
+        INC U15 100
+        INC U16 100
+        SENDMSG 7 提示:元宝增加1000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了1000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc364]
+    #IF
+        CHECKITEM 2000元宝返利卷 1
+    #ACT
+        GAMEGOLD + 2000
+        INC U15 200
+        INC U16 200
+        SENDMSG 7 提示:元宝增加2000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了2000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc365]
+    #IF
+        CHECKITEM 5000元宝返利卷 1
+    #ACT
+        GAMEGOLD + 5000
+        INC U15 500
+        INC U16 500
+        SENDMSG 7 提示:元宝增加5000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了5000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@StdModeFunc366]
+    #IF
+        CHECKITEM 10000元宝返利卷 1
+    #ACT
+        GAMEGOLD + 10000
+        INC U15 1000
+        INC U16 1000
+        SENDMSG 7 提示:元宝增加10000个.您当前的元宝为：<$GAMEGOLD>个
+        SENDMSG 0 【系统公告】玩家【<$USERNAME>】充值了10000元宝
+        #CALL [\功能脚本\称号前缀.txt] @称号前缀
+
+    #IF
+        LARGE U15 9999
+        NOT CHECKTITLE 尊享VIP
+    #ACT
+        CONFERTITLE 尊享VIP
+
+    #IF
+        LARGE U15 49999
+        NOT CHECKTITLE 至尊VIP
+    #ACT
+        CONFERTITLE 至尊VIP
+
+[@累计充值18元档位]
+    #IF
+        LARGE U15 17
+        EQUAL <$STR(U1)> 0
+    #ACT
+        MOV U1 1
+        MOV U7 1
+        DELBUTTON 7 1
+        SENDMSG 7 当前您累计充值金额达到18元,自由交易功能！
+
+[@累计充值38元档位]
+    #IF
+        LARGE U15 37
+        EQUAL <$STR(U2)> 0
+    #ACT
+        MOV U2 1
+        MOV U7 2
+        SENDMSG 7 当前您累计充值金额达到38元,开启随身仓库功能！
+
+[@累计充值58元档位]
+    #IF
+        LARGE U15 57
+        EQUAL <$STR(U3)> 0
+    #ACT
+        MOV U3 1
+        MOV U7 3
+        SENDMSG 7 当前您累计充值金额达到58元,开启在线回收和自动回收功能！
+
+[@累计充值98元档位]
+    #IF
+        LARGE U15 97
+        EQUAL <$STR(U4)> 0
+    #ACT
+        MOV U4 1
+        MOV U7 4
+        GIVE 暴击面巾 1
+        SENDMSG 7 当前您累计充值金额达到98元,开启自动拾取功能！
+        SENDMSG 6 当前您累计充值金额达到98元,获得暴击面巾
+
+[@累计充值金额判断]
+    #IF
+        LARGE U15 17
+    #ACT
+        GOTO @累计充值18元档位
+
+    #IF
+        LARGE U15 37
+    #ACT
+        GOTO @累计充值38元档位
+
+
+    #IF
+        LARGE U15 57
+    #ACT
+        GOTO @累计充值58元档位
+
+    #IF
+        LARGE U15 97
+    #ACT
+        GOTO @累计充值98元档位
+
+[@StdModeFunc1001]
+    #IF
+        CHECKITEM 1万经验卷 1
+    #ACT
+        changeexp + 10000
+        SENDMSG 6 获得经验：10000。
+        SendMsg 7 您使用了1万经验卷,获得经验1万
+
+[@StdModeFunc1002]
+    #IF
+        CHECKITEM 2万经验卷 1
+    #ACT
+        changeexp + 20000
+        SENDMSG 6 获得经验：20000。
+        SendMsg 7 您使用了2万经验卷,获得经验2万
+
+[@StdModeFunc1003]
+    #IF
+        CHECKITEM 5万经验卷 1
+    #ACT
+        changeexp + 50000
+        SENDMSG 6 获得经验：50000。
+        SendMsg 7 您使用了5万经验卷,获得经验5万
+[@StdModeFunc1004]
+    #IF
+        CHECKITEM 10万经验卷 1
+    #ACT
+        changeexp + 100000
+        SENDMSG 6 获得经验：100000。
+        SendMsg 7 您使用了10万经验卷,获得经验10万
+
+[@StdModeFunc1005]
+    #IF
+        CHECKITEM 20万经验卷 1
+    #ACT
+        changeexp + 200000
+        SENDMSG 6 获得经验：200000。
+        SendMsg 7 您使用了20万经验卷,获得经验20万
+
+[@StdModeFunc1006]
+    #IF
+        CHECKITEM 50万经验卷 1
+    #ACT
+        changeexp + 500000
+        SENDMSG 6 获得经验：500000。
+        SendMsg 7 您使用了50万经验卷,获得经验50万
+        
+[@StdModeFunc1007]
+    #IF
+        CHECKITEM 五彩石礼盒 1
+    #ACT
+        GIVE 五彩石 20
+        SENDMSG 6 获得五彩石：20
+        SendMsg 7 您使用了五彩石礼盒,获得获得五彩石：20
+
+[@StdModeFunc1008]
+    #IF
+        CHECKITEM 10绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 10
+        SENDMSG 6 获得绑定元宝：10
+        SendMsg 7 您使用了10绑定元宝,获得绑定元宝：10
+[@StdModeFunc1009]
+    #IF
+        CHECKITEM 20绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 20
+        SENDMSG 6 获得绑定元宝：20
+        SendMsg 7 您使用了20绑定元宝,获得绑定元宝：20
+[@StdModeFunc1010]
+    #IF
+        CHECKITEM 50绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 50
+        SENDMSG 6 获得绑定元宝：50
+        SendMsg 7 您使用了50绑定元宝,获得绑定元宝：50
+[@StdModeFunc1011]
+    #IF
+        CHECKITEM 100绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 100
+        SENDMSG 6 获得绑定元宝：100
+        SendMsg 7 您使用了100绑定元宝,获得绑定元宝：100
+[@StdModeFunc1012]
+    #IF
+        CHECKITEM 200绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 200
+        SENDMSG 6 获得绑定元宝：200
+        SendMsg 7 您使用了200绑定元宝,获得绑定元宝：200
+[@StdModeFunc1013]
+    #IF
+        CHECKITEM 500绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 500
+        SENDMSG 6 获得绑定元宝：500
+        SendMsg 7 您使用了500绑定元宝,获得绑定元宝：500
+[@StdModeFunc1014]
+    #IF
+        CHECKITEM 1000绑定元宝 1
+    #ACT
+        MONEY 绑定元宝 + 1000
+        SENDMSG 6 获得绑定元宝：1000
+        SendMsg 7 您使用了1000绑定元宝,获得绑定元宝：1000
+[@StdModeFunc1015]
+#IF
+    NOT CHECKITEM 金条捆绳 1
+#ACT
+    MESSAGEBOX 缺少金条捆绳！
+    STOP
+    BREAK
+
+#IF
+    CHECKMONEY 金币 < 1000000
+#ACT
+    MESSAGEBOX 缺少100万金币！
+    STOP
+    BREAK
+
+#IF
+#ACT
+    MONEY 金币 - 1000000
+    GIVE 金条 1
+
+;[@StdModeFunc1016]
+;#IF
+;    NOT CHECKITEM 惊喜礼盒 1
+;#ACT
+;    MESSAGEBOX 缺少惊喜礼盒！
+;    STOP
+;    BREAK
+
+;#IF
+;#ACT
+;GETVALIDSTRSUPER <$GLOBAL(每日礼盒初始化内容)> # S$惊喜礼盒行号 N$惊喜礼盒物品总数量
+;MOVR N$抽中惊喜物品行号 <$STR(N$惊喜礼盒物品总数量)>
+;INC N$抽中惊喜物品行号 1
+
+;MOVR N$抽中惊喜物品数量 <$GLOBAL(每日礼盒_<$STR(S$惊喜礼盒行号<$STR(N$抽中惊喜物品行号)>)>_2)> <$GLOBAL(每日礼盒_<$STR(S$惊喜礼盒行号<$STR(N$抽中惊喜物品行号)>)>_3)>
+;GIVE <$GLOBAL(每日礼盒_<$STR(S$惊喜礼盒行号<$STR(N$抽中惊喜物品行号)>)>_1)> <$STR(N$抽中惊喜物品数量)>
+;SENDMSG 9 <FONT COLOR='#FF0000'>恭喜您从惊喜礼盒中获得：<$GLOBAL(每日礼盒_<$STR(S$惊喜礼盒行号<$STR(N$抽中惊喜物品行号)>)>_1)>x<$STR(N$抽中惊喜物品数量)></FONT>
+
+;[@StdModeFunc1017]
+;    #IF
+;        CHECKITEM 普通五彩石礼盒 1
+;    #ACT
+;        GIVE 五彩石 50
+;        SENDMSG 6 获得五彩石：50
+;        SendMsg 7 您使用了普通五彩石礼盒,获得获得五彩石：50
+
+;[@StdModeFunc1018]
+;    #IF
+;        CHECKITEM 中级五彩石礼盒 1
+;    #ACT
+;        GIVE 五彩石 100
+;        SENDMSG 6 获得五彩石：100
+;        SendMsg 7 您使用了中级五彩石礼盒,获得获得五彩石：100
+
+;[@StdModeFunc1019]
+;    #IF
+;        CHECKITEM 高级五彩石礼盒 1
+;    #ACT
+;        GIVE 五彩石 200
+;        SENDMSG 6 获得五彩石：200
+;        SendMsg 7 您使用了中级五彩石礼盒,获得获得五彩石：200
+
+;[@StdModeFunc1020]
+;    #IF
+;        CHECKITEM 至尊五彩石礼盒 1
+;    #ACT
+;        GIVE 五彩石 500
+;        SENDMSG 6 获得五彩石：500
+;        SendMsg 7 您使用了至尊五彩石礼盒,获得获得五彩石：500
+
+[@StdModeFunc1021]
+    #IF
+        CHECKITEM 一级行会每日礼盒 1
+    #ACT
+        MONEY 五彩石 + 10
+        GIVE 金条 1
+        DELbuff 10002
+        addbuff 10002
+        SendMsg 7 您使用了一级行会每日礼盒,获得五彩石x100、金条x1、一级行会BUFF
+
+[@StdModeFunc1022]
+    #IF
+        CHECKITEM 二级行会每日礼盒 1
+    #ACT
+        MONEY 五彩石 + 10
+        GIVE 金条 1
+        DELbuff 10003
+        addbuff 10003
+        SendMsg 7 您使用了二级行会每日礼盒,获得五彩石x200、金条x1、二级行会BUFF
+
+[@StdModeFunc1023]
+    #IF
+        CHECKITEM 三级行会每日礼盒 1
+    #ACT
+        MONEY 五彩石 + 10
+        GIVE 金条 1
+        DELbuff 10004
+        addbuff 10004
+        SendMsg 7 您使用了三级行会每日礼盒,获得五彩石x300、金条x1、三级行会BUFF
+
+[@StdModeFunc1024]
+    #IF
+        CHECKITEM 造化果实 1
+    #ACT
+        CHANGEEXP + 5000000
+        SendMsg 7 您使用了造化果实,获得经验500万。
+
+[@STDMODEFUNC1025]
+    #IF
+        CHECKITEM 天道传送石 1
+    #ACT
+        #CALL [\活动\记忆传送.txt] @记忆传送
+        STOP
+
+[@STDMODEFUNC1026]
+    #IF
+        CHECKITEM 材料礼盒 1
+    #ACT
+        MONEY 沃玛碎片 + 10
+        MONEY 祖玛碎片 + 10
+        MONEY 赤月碎片 + 10
+        MONEY 雷霆碎片 + 10
+
+[@StdModeFunc50]
+    #IF
+    #ACT
+        MOV N$货币◆沃玛碎片数量 0
+        GETBAGITEMCOUNT 货币◆沃玛碎片 N$货币◆沃玛碎片数量
+
+    #IF
+        LARGE <$STR(N$货币◆沃玛碎片数量)> 0
+    #ACT
+        MONEY 沃玛碎片 + <$STR(N$货币◆沃玛碎片数量)>
+        TAKE 货币◆沃玛碎片 <$STR(N$货币◆沃玛碎片数量)>
+        SENDMSG 6 您获得了【沃玛碎片】<$STR(N$货币◆沃玛碎片数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+
+[@StdModeFunc51]
+    #IF
+    #ACT
+        MOV N$货币◆祖玛碎片数量 0
+        GETBAGITEMCOUNT 货币◆祖玛碎片 N$货币◆祖玛碎片数量
+
+    #IF
+        LARGE <$STR(N$货币◆祖玛碎片数量)> 0
+    #ACT
+        MONEY 祖玛碎片 + <$STR(N$货币◆祖玛碎片数量)>
+        TAKE 货币◆祖玛碎片 <$STR(N$货币◆祖玛碎片数量)>
+        SENDMSG 6 您获得了【祖玛碎片】<$STR(N$货币◆祖玛碎片数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+
+[@StdModeFunc52]
+    #IF
+    #ACT
+        MOV N$货币◆赤月碎片数量 0
+        GETBAGITEMCOUNT 货币◆赤月碎片 N$货币◆赤月碎片数量
+
+    #IF
+        LARGE <$STR(N$货币◆赤月碎片数量)> 0
+    #ACT
+        MONEY 赤月碎片 + <$STR(N$货币◆赤月碎片数量)>
+        TAKE 货币◆赤月碎片 <$STR(N$货币◆赤月碎片数量)>
+        SENDMSG 6 您获得了【赤月碎片】<$STR(N$货币◆赤月碎片数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+
+[@StdModeFunc53]
+    #IF
+    #ACT
+        MOV N$货币◆雷霆碎片数量 0
+        GETBAGITEMCOUNT 货币◆雷霆碎片 N$货币◆雷霆碎片数量
+
+    #IF
+        LARGE <$STR(N$货币◆雷霆碎片数量)> 0
+    #ACT
+        MONEY 雷霆碎片 + <$STR(N$货币◆雷霆碎片数量)>
+        TAKE 货币◆雷霆碎片 <$STR(N$货币◆雷霆碎片数量)>
+        SENDMSG 6 您获得了【雷霆碎片】<$STR(N$货币◆雷霆碎片数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+
+[@StdModeFunc54]
+    #IF
+    #ACT
+        MOV N$货币◆传说碎片数量 0
+        GETBAGITEMCOUNT 货币◆传说碎片 N$货币◆传说碎片数量
+
+    #IF
+        LARGE <$STR(N$货币◆传说碎片数量)> 0
+    #ACT
+        MONEY 传说碎片 + <$STR(N$货币◆传说碎片数量)>
+        TAKE 货币◆传说碎片 <$STR(N$货币◆传说碎片数量)>
+        SENDMSG 6 您获得了【传说碎片】<$STR(N$货币◆传说碎片数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+
+[@StdModeFunc55]
+    #IF
+    #ACT
+        MOV N$货币◆五彩石数量 0
+        GETBAGITEMCOUNT 货币◆五彩石 N$货币◆五彩石数量
+
+    #IF
+        LARGE <$STR(N$货币◆五彩石数量)> 0
+    #ACT
+        MONEY 五彩石 + <$STR(N$货币◆五彩石数量)>
+        TAKE 货币◆五彩石 <$STR(N$货币◆五彩石数量)>
+        SENDMSG 6 您获得了【五彩石】<$STR(N$货币◆五彩石数量)>
+    #ELSEACT
+        SENDMSG 5 您没有该材料
+}

@@ -1,0 +1,11 @@
+[@main]
+#if
+#SAY
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=25|y=20|color=255|size=15|text=这样无聊的日子什么时候才能结束呀！\好想出去冒险！\>
+<Img|ay=1|x=25.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=17.0|y=116.0|width=125|height=50|rotate=0|link=@exit>
+<RText|ay=1|x=51.0|y=130.0|size=16|color=1001|text=离开|link=@exit>
+<RText|x=26.0|y=86.0|color=249|size=16|text=提示：点击主界面右上的攻略按钮，可以查看游戏玩法介绍和版本说明>

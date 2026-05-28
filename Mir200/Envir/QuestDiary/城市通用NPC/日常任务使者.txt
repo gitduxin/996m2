@@ -1,0 +1,283 @@
+[@日常任务使者]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -20
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+#ACT
+#CALL [\任务系统\任务管理.txt] @任务管理
+GOTO @显示页面
+
+
+[@显示页面]
+#IF
+#SAY
+<Img|children={容器}|x=0|y=0|percenty=<$STR(S$背景Y坐标)>|reset=1|img=custom/zdy/bg_task.png|esc=1|move=0|bg=1|show=4|loadDelay=0>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30}|x=-44.0|y=-58.0|width=0|height=0|rotate=0>
+<Layout|id=2|x=774.0|y=30.0|width=100|height=100|link=@exit>
+<Img|id=3|x=1.0|y=38.0|esc=0|img=custom/zdy/bg_tasklong.png>
+<Button|id=4|x=815.0|y=59.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Button|id=5|x=274.0|y=377.0|color=103|pimg=custom/zdy/btn_task1.png|nimg=custom/zdy/btn_task.png|size=20|mimg=custom/zdy/btn_task.png|text=接取任务|link=@开始跑环任务>
+<Button|id=6|x=123.0|y=377.0|color=103|pimg=custom/zdy/btn_task1.png|nimg=custom/zdy/btn_task.png|size=20|mimg=custom/zdy/btn_task.png|text=重选任务|link=@重新选择任务>
+<Text|id=7|x=68.0|y=316.0|color=249|size=18|text=注意:每天早上6:00重置日常任务进度>
+<RText|id=8|x=69.0|y=342.0|color=251|size=18|text=<提醒:/FCOLOR=251><首次领取第十环奖励将额外获得法宝【八卦盘】/FCOLOR=250>>
+<Button|id=9|x=234.0|y=60.0|tips={日常任务总共有10环/FCOLOR=250}^{人物等级达到35级可领取日常任务/FCOLOR=250}^{每环的任务随机抽取、已完成的任务今日本角色不会在出现/FCOLOR=250}^{每次可花费10万金币重新抽取任务/FCOLOR=250}^{奖励分为三档、38级(包括38级)、38-42级(包括42级)、42级以上/FCOLOR=250}^{每档任务奖励可在NPC面板上查看/FCOLOR=250}^{完成全部任务奖励一个全天活跃BUFF/FCOLOR=250}^{日常任务每天早上六点刷新/FCOLOR=249}|tipsx=180|tipsy=130|color=255|size=18|nimg=custom/zdy/btn_shuoming.png>
+
+
+
+
+
+#IF
+CHECKLEVELEX < 39
+#SAY
+<RText|id=10|x=492.0|y=110.0|color=255|size=16|text=<第一环奖励:/FCOLOR=251>< 15万经验/FCOLOR=158>>
+<RText|id=11|x=492.0|y=142.0|color=255|size=16|text=<第二环奖励:/FCOLOR=251>< 沃玛碎片*5/FCOLOR=158>>
+<RText|id=12|x=492.0|y=175.0|color=255|size=16|text=<第三环奖励:/FCOLOR=251>< 15万经验/FCOLOR=158>>
+<RText|id=13|x=492.0|y=207.0|color=255|size=16|text=<第四环奖励:/FCOLOR=251>< 祖玛碎片*5/FCOLOR=158>>
+<RText|id=14|x=492.0|y=239.0|color=255|size=16|text=<第五环奖励:/FCOLOR=251>< 30万经验/FCOLOR=158>>
+<RText|id=15|x=492.0|y=272.0|color=255|size=16|text=<第六环奖励:/FCOLOR=251>< 30万金币/FCOLOR=158>>
+<RText|id=16|x=492.0|y=304.0|color=255|size=16|text=<第七环奖励:/FCOLOR=251>< 沃玛碎片*5、祖玛碎片*5/FCOLOR=158>>
+<RText|id=17|x=492.0|y=336.0|color=255|size=16|text=<第八环奖励:/FCOLOR=251>< 随机一级宝石*1/FCOLOR=158>>
+<RText|id=18|x=492.0|y=368.0|color=255|size=16|text=<第九环奖励:/FCOLOR=251>< 金条捆绳*1/FCOLOR=158>>
+<RText|id=19|x=492.0|y=402.0|color=255|size=16|text=<第十环奖励:/FCOLOR=251>< 绑定元宝*10、随机秘境凭证/FCOLOR=158>>
+
+#IF
+CHECKLEVELEX > 38
+CHECKLEVELEX < 43
+#SAY
+<RText|id=10|x=492.0|y=110.0|color=255|size=16|text=<第一环奖励:/FCOLOR=251>< 25万经验/FCOLOR=158>>
+<RText|id=11|x=492.0|y=142.0|size=16|color=255|text=<第二环奖励:/FCOLOR=251>< 祖玛碎片*5/FCOLOR=158>>
+<RText|id=12|x=492.0|y=175.0|size=16|color=255|text=<第三环奖励:/FCOLOR=251>< 25万经验/FCOLOR=158>>
+<RText|id=13|x=492.0|y=207.0|size=16|color=255|text=<第四环奖励:/FCOLOR=251>< 赤月碎片*5/FCOLOR=158>>
+<RText|id=14|x=492.0|y=239.0|size=16|color=255|text=<第五环奖励:/FCOLOR=251>< 50万经验/FCOLOR=158>>
+<RText|id=15|x=492.0|y=272.0|size=16|color=255|text=<第六环奖励:/FCOLOR=251>< 50万金币/FCOLOR=158>>
+<RText|id=16|x=492.0|y=304.0|size=16|color=255|text=<第七环奖励:/FCOLOR=251>< 祖玛碎片*5、赤月碎片*5/FCOLOR=158>>
+<RText|id=17|x=492.0|y=336.0|size=16|color=255|text=<第八环奖励:/FCOLOR=251>< 随机二级宝石*1/FCOLOR=158>>
+<RText|id=18|x=492.0|y=368.0|size=16|color=255|text=<第九环奖励:/FCOLOR=251>< 金条捆绳*2/FCOLOR=158>>
+<RText|id=19|x=492.0|y=402.0|size=16|color=255|text=<第十环奖励:/FCOLOR=251>< 五彩石*20、绑定元宝*20、随机秘境凭证/FCOLOR=158>>
+
+#IF
+CHECKLEVELEX > 42
+#SAY
+<RText|id=10|x=492.0|y=110.0|color=255|size=16|text=<第一环奖励:/FCOLOR=251>< 75万经验/FCOLOR=158>>
+<RText|id=11|x=492.0|y=142.0|size=16|color=255|text=<第二环奖励:/FCOLOR=251>< 祖玛碎片*10/FCOLOR=158>>
+<RText|id=12|x=492.0|y=175.0|size=16|color=255|text=<第三环奖励:/FCOLOR=251>< 75万经验/FCOLOR=158>>
+<RText|id=13|x=492.0|y=207.0|size=16|color=255|text=<第四环奖励:/FCOLOR=251>< 赤月碎片*10/FCOLOR=158>>
+<RText|id=14|x=492.0|y=239.0|size=16|color=255|text=<第五环奖励:/FCOLOR=251>< 150万经验/FCOLOR=158>>
+<RText|id=15|x=492.0|y=272.0|size=16|color=255|text=<第六环奖励:/FCOLOR=251>< 70万金币/FCOLOR=158>>
+<RText|id=16|x=492.0|y=304.0|size=16|color=255|text=<第七环奖励:/FCOLOR=251>< 雷霆碎片*10/FCOLOR=158>>
+<RText|id=17|x=492.0|y=336.0|size=16|color=255|text=<第八环奖励:/FCOLOR=251>< 随机二级宝石*1/FCOLOR=158>>
+<RText|id=18|x=492.0|y=368.0|size=16|color=255|text=<第九环奖励:/FCOLOR=251>< 金条捆绳*3/FCOLOR=158>>
+<RText|id=19|x=492.0|y=402.0|size=16|color=255|text=<第十环奖励:/FCOLOR=251>< 五彩石*30、绑定元宝*20、随机秘境凭证/FCOLOR=158>>
+
+
+#IF
+LARGE <$STR(J13)> 0
+SMALL <$STR(J13)> 11
+#SAY
+<Text|id=20|x=193.0|y=222.0|color=250|size=18|text=(任务进度: 第<$STR(J13)>环)>
+
+#IF
+EQUAL <$STR(J13)> 0
+#SAY
+<Text|id=20|x=184.0|y=222.0|color=251|size=18|text=今日跑环任务未接取>
+
+#IF
+EQUAL <$STR(J13)> 11
+#SAY
+<Text|id=20|ay=1|x=183.0|y=222.0|size=18|color=250|text=今日跑环任务已完成>
+
+
+#IF
+EQUAL <$STR(J14)> 101
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个沃玛碎片  (<$STR(J16)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 102
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个祖玛碎片  (<$STR(J17)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 103
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个赤月碎片  (<$STR(J18)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 104
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个雷霆碎片  (<$STR(J19)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 105
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个传说碎片  (<$STR(J20)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 106
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=提交1个五彩石  (<$STR(J21)> / 1)>
+
+;    #IF
+;        EQUAL <$STR(J14)> 107
+;    #SAY
+;        <Text|x=160.0|y=224.0|color=100|size=18|text=点击任务前往回收商人 (<$STR(J22)> / 1)>
+
+;    #IF
+;        EQUAL <$STR(J14)> 108
+;    #SAY
+;        <Text|x=160.0|y=224.0|color=100|size=18|text=点击任务前往装备洗练 (<$STR(J23)> / 1)>
+;
+;    #IF
+;        EQUAL <$STR(J14)> 109
+;    #SAY
+;        <Text|x=160.0|y=224.0|color=100|size=18|text=点击任务前往装备升星 (<$STR(J24)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 110
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=击杀1只沃玛卫士 (<$STR(J25)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 111
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=进入一次沃玛秘境 (<$STR(J26)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 112
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=进入一次祖玛秘境 (<$STR(J27)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 113
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=进入一次赤月秘境 (<$STR(J28)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 114
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=进入一次雷霆秘境 (<$STR(J29)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 115
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=击杀任意精英BOSS (<$STR(J30)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 116
+#SAY
+<Text|id=21|x=177.0|y=224.0|color=100|size=18|text=击杀任意秘境BOSS (<$STR(J31)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 117
+#SAY
+<Text|id=21|x=191.0|y=224.0|color=100|size=18|text=击杀1只月魔蜘蛛 (<$STR(J32)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 118
+#SAY
+<Text|id=21|x=191.0|y=224.0|color=100|size=18|text=提交50万金币 (<$STR(J33)> / 1)>
+
+;    #IF
+;        EQUAL <$STR(J14)> 119
+;    #SAY
+;        <Text|x=160.0|y=224.0|color=100|size=18|text=点击任务前往宝石系统 (<$STR(J34)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 120
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=提交1根金条  (<$STR(J35)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 121
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只牛魔祭司  (<$STR(J36)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 122
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只黑野猪  (<$STR(J37)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 123
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只蜈蚣  (<$STR(J38)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 124
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只粪虫  (<$STR(J39)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 125
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只邪恶钳虫  (<$STR(J40)> / 1)>
+
+#IF
+EQUAL <$STR(J14)> 126
+#SAY
+<Text|id=21|x=187.0|y=224.0|color=100|size=18|text=击杀1只白野猪  (<$STR(J41)> / 1)>
+[@开始跑环任务]
+#IF
+CHECKLEVELEX < 35
+#ACT
+SENDMSG 9 <font color='#ff0000'>35级才可接取跑环任务</font>
+CLOSE
+BREAK
+
+#IF
+NOT EQUAL <$STR(J13)> 0
+SMALL <$STR(J13)> 11
+#ACT
+SENDMSG 9 <font color='#ff0000'>已接取跑环任务</font>
+CLOSE
+BREAK
+
+#IF
+EQUAL <$STR(J13)> 11
+#ACT
+SENDMSG 9 <font color='#ff0000'>今日跑环任务已完成</font>
+CLOSE
+BREAK
+
+#IF
+#ACT
+SENDMSG 9 <font color='#0dff00'>已成功接取任务</font>
+NEWDELETETASK 100
+GOTO @随机抽取任务
+CLOSE
+
+[@重新选择任务]
+#IF
+#ACT
+MESSAGEBOX 你确定需要重新选择跑环任务吗?\重新选择需消耗10万金币 @重新选择任务1 @CLOSE
+
+[@重新选择任务1]
+#IF
+EQUAL <$STR(J13)> 0
+#ACT
+SENDMSG 9 <font color='#ff0000'>今日跑环任务尚未开始!</font>
+BREAK
+
+#IF
+EQUAL <$STR(J13)> 11
+#ACT
+SENDMSG 9 <font color='#ff0000'>今日跑环任务已完成!</font>
+BREAK
+
+#IF
+CHECKMONEY 金币 > 99999
+#ACT
+MONEY 金币 - 100000
+SENDMSG 9 <font color='#0dff00'>已重新抽取任务</font>
+DEC J13 1
+NEWDELETETASK <$STR(J14)>
+GOTO @随机抽取任务
+GOTO @显示页面
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>您的金币不足!</font>
+}

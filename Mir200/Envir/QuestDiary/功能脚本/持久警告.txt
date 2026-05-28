@@ -1,0 +1,27 @@
+[@持久警告]
+{
+#OR
+CheckItemDura 0 < 1000 0
+CheckItemDura 1 < 1000 0
+CheckItemDura 2 < 1000 0
+CheckItemDura 3 < 1000 0
+CheckItemDura 4 < 1000 0
+CheckItemDura 5 < 1000 0
+CheckItemDura 6 < 1000 0
+CheckItemDura 7 < 1000 0
+CheckItemDura 8 < 1000 0
+CheckItemDura 10 < 1000 0
+CheckItemDura 11 < 1000 0
+#ACT
+goto @持久警告判断
+
+[@持久警告判断]
+#IF
+CheckItem 修复神水 1
+#ACT
+SendCenterMsg 180 251 您的装备持久过低，您身上有修复神水，请在内挂里面打开自动修理，稍后会为您自动修理！ 0 3
+#ELSEACT
+SCENEVIBRATION 0 1 1
+SendCenterMsg 180 251 您的装备持久过低，您的背包没有修复神水，请赶快进行修理，注意：持久为0装备会碎！ 0 3
+
+}

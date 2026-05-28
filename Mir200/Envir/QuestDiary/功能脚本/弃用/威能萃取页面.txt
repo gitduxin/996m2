@@ -1,0 +1,279 @@
+[@威能萃取页面]
+{
+    #IF
+    #ACT
+        MOV N$威能萃取_威能级别 0
+        MOV N$威能萃取费用_金条 0
+        MOV N$威能萃取费用_天师令 0
+        MOV N$威能萃取材料选择金条 1
+        MOV N$威能萃取材料选择天师令 0
+        MOV N$威能萃取重复打开 0
+        GETBAGITEMCOUNT 金条 N$背包金条数目
+        GETBAGITEMCOUNT 天师令 N$背包天师令数目
+        GOTO @威能萃取
+
+[@威能萃取]
+    #IF
+        EQUAL <$STR(N$威能萃取重复打开)> 0
+    #SAY
+        <Img|ax=0|x=46.0|y=30.0|esc=1|show=0|bg=1|move=0|img=custom/hd1/bg_weinengshizhe.png|loadDelay=1|reset=1>
+        <Layout|x=851.0|y=13.0|width=80|height=80|link=@exit威能萃取>
+        <Button|x=878.0|y=31.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit威能萃取>
+        <Button|x=68.0|y=78.0|nimg=custom/hd1/bt_top_weinengcuiqu.png|color=255|size=18|pimg=custom/hd1/bt_top_weinengcuiqu1.png|link=@威能萃取>
+        <Button|x=462.0|y=78.0|nimg=custom/hd1/bt_top_weinengkeyin1.png|color=255|size=18|pimg=custom/hd1/bt_top_weinengkeyin.png|link=@跳转威能刻印>
+        <Img|x=323.0|y=158.0|img=custom/hd1/bg_weinengzhuangbeikuang.png|esc=0>
+        <ITEMBOX|x=430.0|y=258.0|width=70|height=70|boxindex=0|stdmode=10,11,5,6,30,15,19,20,21,24,26,22,23,54,64,52,62,16|img=custom/hd1/kuang233.png>
+        <Img|x=326.0|y=425.0|img=custom/hd1/xian.png|esc=0>
+        <Img|x=327.0|y=503.0|img=custom/hd1/xian.png|esc=0>
+        <Button|x=361.0|y=522.0|pimg=custom/hd1/bt_bottom_cuiquweineng1.png|color=255|nimg=custom/hd1/bt_bottom_cuiquweineng.png|size=18|link=@威能萃取提交>
+
+    #IF
+        LARGE <$STR(N$威能萃取费用_金条)> 0
+        LARGE <$STR(N$威能萃取费用_天师令)> 0
+    #ACT
+        GOTO @威能萃取材料颜色显示
+        
+    #IF
+        NOT EQUAL <$STR(N$威能萃取费用_金条)> 0
+    #ACT
+        GETBAGITEMCOUNT 金条 N$背包金条数目
+    #SAY
+        <Layout|x=373.8|y=423.5|width=160|height=40|rotate=0|link=@选择威能萃取的材料#材料=金条>
+        <ItemShow|x=409.8|y=410.8|width=70|height=70|itemid=10074|itemcount=1|bgtype=0|showtips=1>
+        <Text|x=465.0|y=433.0|color=<$STR(N$威能萃取费用_金条_颜色)>|size=18|text=<$STR(N$威能萃取费用_金条)>/<$STR(N$背包金条数目)>>
+        <CheckBox|x=388.8|y=428.3|checkboxid=1|pimg=public/1900000551.png|nimg=public/1900000550.png|default=<$STR(N$威能萃取材料选择金条)>|link=@选择威能萃取的材料#材料=金条>
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取费用_天师令)> 0
+    #ACT
+        GETBAGITEMCOUNT 天师令 N$背包天师令数目
+    #SAY
+        <Layout|x=373.0|y=467.0|width=160|height=40|rotate=0|link=@选择威能萃取的材料#材料=天师令>
+        <ItemShow|x=409.0|y=454.0|width=70|height=70|itemid=10376|itemcount=1|bgtype=0|showtips=1>
+        <Text|x=465.0|y=476.0|color=<$STR(N$威能萃取费用_天师令_颜色)>|size=18|text=<$STR(N$威能萃取费用_天师令)>/<$STR(N$背包天师令数目)>>
+        <CheckBox|x=388.0|y=471.0|checkboxid=1|default=<$STR(N$威能萃取材料选择天师令)>|nimg=public/1900000550.png|pimg=public/1900000551.png|link=@选择威能萃取的材料#材料=天师令>
+
+[@选择威能萃取的材料]
+#IF
+    EQUAL <$STR(S$材料)> 金条
+#ACT
+    MOV N$威能萃取材料选择金条 1
+    MOV N$威能萃取材料选择天师令 0
+    GOTO @威能萃取
+
+#IF
+    EQUAL <$STR(S$材料)> 天师令
+#ACT
+    MOV N$威能萃取材料选择金条 0
+    MOV N$威能萃取材料选择天师令 1
+    GOTO @威能萃取
+
+[@威能萃取材料颜色显示]
+    #IF
+        CHECKITEM 金条 <$STR(N$威能萃取费用_金条)>
+    #ACT
+        MOV N$威能萃取费用_金条_颜色 250
+    #ELSEACT
+        MOV N$威能萃取费用_金条_颜色 249
+
+    #IF
+        CHECKITEM 天师令 <$STR(N$威能萃取费用_天师令)>
+    #ACT
+        MOV N$威能萃取费用_天师令_颜色 250
+    #ELSEACT
+        MOV N$威能萃取费用_天师令_颜色 249
+
+[@跳转威能刻印]
+    #IF
+    #ACT
+        MOV N$威能萃取重复打开 1
+        ReturnBoxItem 0
+        CLOSE
+        #CALL [\功能脚本\威能刻印页面.txt] @威能刻印页面
+
+[@exit威能萃取]
+    #IF
+    #ACT
+        MOV N$威能萃取重复打开 1
+        CLOSE
+
+[@ItemOutBox0]
+    #IF
+    #ACT
+        MOV N$威能萃取_威能级别 0
+        MOV N$威能萃取费用_金条 0
+        MOV N$威能萃取费用_天师令 0
+        MOV N$威能萃取材料选择金条 1
+        MOV N$威能萃取材料选择天师令 0
+        goto @威能萃取
+
+[@ItemIntoBox0]
+    #IF
+    #ACT
+        MOV N$威能萃取_威能级别 0
+        MOV N$威能萃取_金币消耗 0
+        SetUpgradeItem 0
+        MOV N$威能萃取的CP值 0
+        GETCUSTOMPROPERTYPOS -1 0 N$威能萃取的CP值 1
+
+    #OR
+        EQUAL <$BOXITEM[0].INDEX> 50000
+        EQUAL <$BOXITEM[0].INDEX> 50001
+        EQUAL <$BOXITEM[0].INDEX> 50002
+        EQUAL <$BOXITEM[0].INDEX> 50003
+        EQUAL <$BOXITEM[0].INDEX> 50004
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>暗金装备威能不能萃取威能</FONT>
+        ReturnBoxItem 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能萃取的CP值)> 0
+    #ACT
+        ReturnBoxItem 0
+        SENDMSG 9 <FONT COLOR='#FF0000'>该物品没有威能，不能萃取和刻印</FONT>
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取的CP值)> 0
+        SMALL <$STR(N$威能萃取的CP值)> 700
+    #ACT
+        MOV N$威能萃取_行号减数字 599
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取的CP值)> 0
+        LARGE <$STR(N$威能萃取的CP值)> 699
+    #ACT
+        MOV N$威能萃取_行号减数字 678
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取的CP值)> 0
+    #ACT
+        MOV N$威能萃取_XLS行数 0
+        FORMULATION <$STR(N$威能萃取的CP值)>-<$STR(N$威能萃取_行号减数字)> N$威能萃取_XLS行数
+        MOV N$威能萃取_威能级别 <$GLOBAL(wn_<$STR(N$威能萃取_XLS行数)>_13)>
+    #IF
+        EQUAL <$STR(N$威能萃取_威能级别)> 1
+    #ACT
+        MOV N$威能萃取费用_金条 5
+        MOV N$威能萃取费用_天师令 1000
+
+    #IF
+        EQUAL <$STR(N$威能萃取_威能级别)> 2
+    #ACT
+        MOV N$威能萃取费用_金条 10
+        MOV N$威能萃取费用_天师令 2000
+
+    #IF
+        EQUAL <$STR(N$威能萃取_威能级别)> 3
+    #ACT
+        MOV N$威能萃取费用_金条 15
+        MOV N$威能萃取费用_天师令 3000
+
+    #IF
+    #ACT
+        GOTO @威能萃取
+
+[@威能萃取提交]
+    #IF
+        CheckBoxItemCount 0 1
+    #ACT
+        MOV N$威能萃取CP值 0
+        MOV N$威能萃取AT值 0
+        MOV N$威能萃取_真实值 0
+        MOV N$威能萃取_真实万分比值 0
+        SetUpgradeItem 0
+        GETCUSTOMPROPERTYVALUE -1 0 N$威能萃取AT值 1
+        GETCUSTOMPROPERTYPOS -1 0 N$威能萃取CP值 1
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$威能萃取AT值)> N$威能萃取_真实值 N$威能萃取_真实万分比值 0 1
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>请放入要萃取的装备</FONT>
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取CP值)> 0
+    #ACT
+        GetCustomItemText -1 1 S$威能插入_标题名称
+
+    #IF
+        EQUAL <$STR(S$威能插入_标题名称)> [刻印威能]:
+    #ACT
+        UpDateBoxItem 0
+        MESSAGEBOX 刻印的威能不能萃取！
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$威能萃取CP值)> 0
+    #ACT
+        MOV N$威能萃取_数值OR万分比 <$GLOBAL(wn_<$STR(N$威能萃取_XLS行数)>_6)>
+        GOTO @威能萃取逻辑
+    #ELSEACT
+        UpDateBoxItem 0
+        MESSAGEBOX 您的该装备没有威能，不能萃取！
+        BREAK
+
+[@威能萃取逻辑]
+    #IF
+        EQUAL <$STR(N$威能萃取材料选择金条)> 1
+        NOT CHECKITEM 金条 <$STR(N$威能萃取费用_金条)>
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您的金条不够！</FONT>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能萃取材料选择天师令)> 1
+        NOT CHECKITEM 天师令 <$STR(N$威能萃取费用_天师令)>
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您的天师令不够！</FONT>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能萃取材料选择金条)> 1
+    #ACT
+        TAKE 金条 <$STR(N$威能萃取费用_金条)>
+        SENDMSG 9 <FONT COLOR='#FF0000'>您消耗量了金条x<$STR(N$威能萃取费用_金条)>成功萃取威能</FONT>
+ 
+    #IF
+        EQUAL <$STR(N$威能萃取材料选择天师令)> 1
+    #ACT
+        TAKE 天师令 <$STR(N$威能萃取费用_天师令)>
+        SENDMSG 9 <FONT COLOR='#FF0000'>您消耗量了天师x<$STR(N$威能萃取费用_天师令)>成功萃取威能</FONT>
+
+    #IF
+        EQUAL <$STR(N$威能萃取_数值OR万分比)> 1
+    #ACT
+        MOV N$威能萃取_是否百分比 0
+        MOV N$威能萃取_威能值 <$STR(N$威能萃取_真实值)>
+    #ELSEACT
+        MOV N$威能萃取_是否百分比 1
+        MOV N$威能萃取_威能值 <$STR(N$威能萃取_真实万分比值)>
+
+    #IF
+    #ACT
+        GOTO @威能萃取
+
+    #IF
+    #ACT
+        DELBOXITEM 0
+        UpDateBoxItem 0
+
+        MOV N$威能石穿戴_标识 1
+        GiveOnItem 15 威能石 1
+        ChangeItemName 15 【<$GLOBAL(wn_<$STR(N$威能萃取_XLS行数)>_11)>】威能
+        CHANGECUSTOMITEMTEXT 15 [萃取威能]: 1
+        CHANGECUSTOMITEMTEXTCOLOR 15 69 1
+        CHANGECUSTOMITEMABIL 15 0 0 70 1
+        CHANGECUSTOMITEMABIL 15 0 1 <$GLOBAL(wn_<$STR(N$威能萃取_XLS行数)>_5)> 1
+        CHANGECUSTOMITEMABIL 15 0 2 <$STR(N$威能萃取CP值)> 1
+        CHANGECUSTOMITEMABIL 15 0 3 <$STR(N$威能萃取_是否百分比)> 1
+        CHANGECUSTOMITEMABIL 15 0 4 0 1
+        CHANGECUSTOMITEMVALUE 15 0 = <$STR(N$威能萃取_威能值)> 1
+        UpDateBoxItem -1
+        SENDUPGRADEITEM
+        TakeOffItem 15
+        MOV N$威能石穿戴_标识 0
+        MOV N$威能萃取_威能级别 0
+        MOV N$威能萃取_金币消耗 0
+        GOTO @威能萃取
+
+}

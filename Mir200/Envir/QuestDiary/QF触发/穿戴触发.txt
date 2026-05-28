@@ -1,0 +1,54 @@
+[@穿戴触发]
+{
+[@TakeOnEx]
+    #IF
+    #ACT
+        #CALL [\功能脚本\生肖威能效果.txt] @初始化生肖威能属性
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        GOTO @删除剧毒蜘蛛
+
+    #OR
+        EQUAL <$CURRTAKETEMPOS> 9
+        EQUAL <$CURRTAKETEMPOS> 12
+        EQUAL <$CURRTAKETEMPOS> 14
+        EQUAL <$CURRTAKETEMPOS> 15
+    #ACT
+        GOTO @计算法宝效果
+    
+
+[@删除剧毒蜘蛛]
+    #IF
+        CHECKSLAVECOUNT > <$STR(N$威能技能判断_剧毒蜘蛛)> 剧毒蜘蛛1
+    #ACT
+        KILLCALLMOB 剧毒蜘蛛1 5 0
+
+
+[@TakeOffEx]
+    #IF
+;防止重复触发
+        EQUAL <$USEITEMID[<$CURRTAKETEMPOS>]> 0
+    #ACT
+        #CALL [\功能脚本\生肖威能效果.txt] @初始化生肖威能属性
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        GOTO @删除剧毒蜘蛛
+
+    #IF
+    #ACT
+        GOTO @计算法宝效果
+
+
+[@计算法宝效果]
+    #OR
+        EQUAL <$CURRTEMNAME> 八卦盘+7
+        EQUAL <$CURRTEMNAME> 八卦盘+8
+        EQUAL <$CURRTEMNAME> 八卦盘+9
+        EQUAL <$CURRTEMNAME> 八卦盘+10
+    #ACT
+        GOTO @八卦盘效果 
+}

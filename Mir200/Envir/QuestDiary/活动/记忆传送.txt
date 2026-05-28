@@ -1,0 +1,496 @@
+[@记忆传送]
+{
+    #IF
+    #ACT
+        MOV N$传送金币 0
+        MOV N$传送等级 0
+        MOV N$传送等级条件是否满足 0
+        MOV N$传送金币条件是否满足 0
+        MOV N$当前传送点是否可以传送 0
+        GOTO @初始化角色记忆传送点
+        GOTO @记忆传送页面
+
+[@记忆传送页面]
+    #IF
+    #SAY
+<Img|x=33.8|y=25.0|move=0|reset=1|esc=1|img=custom/zdy/bg_zuobiao.png|show=0|loadDelay=1|bg=1>
+<Layout|x=704.0|y=10.5|width=80|height=80|link=@exit>
+<Button|x=728.3|y=25.5|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=-4.5|y=1.8|esc=0|img=custom/zdy/long.png>
+<Text|x=450.0|y=86.0|color=250|size=18|text=记录当前坐标|link=@记录传送点#传送点=1>
+<Text|x=450.5|y=140.0|color=250|size=18|text=记录当前坐标|link=@记录传送点#传送点=2>
+<Text|x=450.8|y=193.8|color=250|size=18|text=记录当前坐标|link=@记录传送点#传送点=3>
+<Text|x=450.8|y=248.3|color=250|size=18|text=记录当前坐标|link=@记录传送点#传送点=4>
+<Text|x=450.0|y=303.3|color=250|size=18|text=记录当前坐标|link=@记录传送点#传送点=5>
+<Button|x=580.0|y=75.0|color=255|size=18|nimg=custom/zdy/btn_zuobiaomove.png|pimg=custom/zdy/btn_zuobiaomove1.png|link=@传送#传送点=1>
+<Button|ax=0|x=580.0|y=130.5|color=255|pimg=custom/zdy/btn_zuobiaomove1.png|size=18|nimg=custom/zdy/btn_zuobiaomove.png|link=@传送#传送点=2>
+<Button|ax=0|x=580|y=184.3|color=255|pimg=custom/zdy/btn_zuobiaomove1.png|size=18|nimg=custom/zdy/btn_zuobiaomove.png|link=@传送#传送点=3>
+<Button|x=580.0|y=238.5|color=255|size=18|nimg=custom/zdy/btn_zuobiaomove.png|pimg=custom/zdy/btn_zuobiaomove1.png|link=@传送#传送点=4>
+<Button|ax=0|x=580.0|y=292.5|color=255|pimg=custom/zdy/btn_zuobiaomove1.png|size=18|nimg=custom/zdy/btn_zuobiaomove.png|link=@传送#传送点=5>
+<Layout|x=432.0|y=76.0|width=140|height=40|rotate=0|link=@记录传送点#传送点=1>
+<Layout|x=431.0|y=132.0|width=140|height=40|rotate=0|link=@记录传送点#传送点=2>
+<Layout|x=430.0|y=185.0|width=140|height=40|rotate=0|link=@记录传送点#传送点=3>
+<Layout|x=431.0|y=240.0|width=140|height=40|rotate=0|link=@记录传送点#传送点=4>
+<Layout|x=431.3|y=294.0|width=140|height=40|rotate=0|link=@记录传送点#传送点=5>
+
+    #IF
+        CHECKVAR HUMAN 记录地图名称_1 = 
+    #SAY
+<Text|x=80|y=84|color=250|size=18|text=未记录>
+    #ELSESAY
+<Text|x=80|y=84|color=250|size=18|text=(<$HUMAN(记录地图名称_1)>) <$HUMAN(记录地图X坐标_1)>,<$HUMAN(记录地图Y坐标_1)>>
+
+    #IF
+        CHECKVAR HUMAN 记录地图名称_2 = 
+    #SAY
+<Text|x=80|y=140|color=250|size=18|text=未记录>
+    #ELSESAY
+<Text|x=80|y=140|color=250|size=18|text=(<$HUMAN(记录地图名称_2)>) <$HUMAN(记录地图X坐标_2)>,<$HUMAN(记录地图Y坐标_2)>>
+
+    #IF
+        CHECKVAR HUMAN 记录地图名称_3 = 
+    #SAY
+<Text|x=80|y=196|color=250|size=18|text=未记录>
+    #ELSESAY
+<Text|x=80|y=196|color=250|size=18|text=(<$HUMAN(记录地图名称_3)>) <$HUMAN(记录地图X坐标_3)>,<$HUMAN(记录地图Y坐标_3)>>
+
+    #IF
+        CHECKVAR HUMAN 记录地图名称_4 = 
+    #SAY
+<Text|x=80|y=248|color=250|size=18|text=未记录>
+    #ELSESAY
+<Text|x=80|y=248|color=250|size=18|text=(<$HUMAN(记录地图名称_4)>) <$HUMAN(记录地图X坐标_4)>,<$HUMAN(记录地图Y坐标_4)>>
+
+    #IF
+        CHECKVAR HUMAN 记录地图名称_5 = 
+    #SAY
+<Text|x=80|y=303|color=250|size=18|text=未记录>
+    #ELSESAY
+<Text|x=80|y=303|color=250|size=18|text=(<$HUMAN(记录地图名称_5)>) <$HUMAN(记录地图X坐标_5)>,<$HUMAN(记录地图Y坐标_5)>>
+
+[@传送]
+    #IF
+        NOT CHECKVAR HUMAN 记录地图编号_<$STR(S$传送点)> = 
+    #ACT
+        MOV S$当前传送地图编号 <$HUMAN(记录地图编号_<$STR(S$传送点)>)>
+        MOV S$当前传送地图X坐标 <$HUMAN(记录地图X坐标_<$STR(S$传送点)>)>
+        MOV S$当前传送地图Y坐标 <$HUMAN(记录地图Y坐标_<$STR(S$传送点)>)>
+        GOTO @判断当前坐标点传送条件
+    #ELSEACT
+        SENDMSG 9 <font color='#FF0000'>当前记录点未记录坐标位置</font>
+        BREAK
+
+
+    #IF
+        EQUAL <$STR(N$传送金币)> 0
+        EQUAL <$STR(N$传送等级)> 0
+    #ACT
+        MESSAGEBOX 确定传送至该记录点吗？ @确定 @CLOSE
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$传送金币)> 0
+        EQUAL <$STR(N$传送等级)> 0
+    #ACT
+        MESSAGEBOX 传送至该坐标点需要<$STR(N$传送金币)>金币\确定传送至该记录点吗？ @确定 @CLOSE
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$传送金币)> 0
+        NOT EQUAL <$STR(N$传送等级)> 0
+    #ACT
+        MESSAGEBOX 传送至该坐标点需要人物等级达到<$STR(N$传送等级)>级和<$STR(N$传送金币)>金币\确定传送至该记录点吗？ @确定 @CLOSE
+        BREAK
+
+[@确定]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$当前传送点可以传送)> 0
+    #ACT
+        SENDMSG 9 <font color='#FF0000'>当前坐标点不允许传送</font>
+        BREAK
+    
+    #IF
+    #ACT
+        GOTO @判断传送需要的条件是否满足
+
+    #IF
+        NOT EQUAL <$STR(N$传送金币条件是否满足)> 1
+    #ACT
+        SENDMSG 9 <font color='#FF0000'>传送至该传送点需要<$STR(N$传送金币)>金币</font>
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$传送等级条件是否满足)> 1
+    #ACT
+        SENDMSG 9 <font color='#FF0000'>传送至该传送点需要人物达到<$STR(N$传送等级)>级</font>
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(S$当前传送地图编号)>  
+        NOT EQUAL <$STR(S$当前传送地图X坐标)> 
+        NOT EQUAL <$STR(S$当前传送地图Y坐标)>  
+    #ACT
+        MONEY 金币 - <$STR(N$传送金币)>
+        MAPMOVE <$STR(S$当前传送地图编号)> <$STR(S$当前传送地图X坐标)> <$STR(S$当前传送地图Y坐标)> 
+        SENDMSG 9 <font color='#0dff00'>已成功传送至<$HUMAN(记录地图名称_<$STR(S$传送点)>)> <$HUMAN(记录地图X坐标_<$STR(S$传送点)>)>,<$HUMAN(记录地图Y坐标_<$STR(S$传送点)>)></font>
+    #ELSEACT
+        MESSAGEBOX 当前坐标出错！！！
+
+[@判断传送需要的条件是否满足]
+    #IF
+        CHECKMONEY 金币 > <$STR(N$传送金币)>
+    #ACT
+        MOV N$传送金币条件是否满足 1
+    #ELSEACT
+        MOV N$传送金币条件是否满足 0
+        
+
+    #IF
+        CHECKLEVELEX < <$STR(N$传送等级)>
+    #ACT
+        MOV N$传送等级条件是否满足 0
+    #ELSEACT
+        MOV N$传送等级条件是否满足 1
+
+[@记录传送点]
+    #IF
+    #ACT
+        GOTO  @判断当前坐标点是否可以记录
+
+    #IF
+        EQUAL <$STR(N$当前坐标点是否可以记录)> 0
+    #ACT
+        SENDMSG 9 <font color='#FF0000'>当前坐标点不允许记录</font>
+        BREAK
+
+    #IF
+    #ACT
+        CALCVAR HUMAN 记录地图名称_<$STR(S$传送点)> = <$MAPTITLE>
+        SAVEVAR HUMAN 记录地图名称_<$STR(S$传送点)>
+        CALCVAR HUMAN 记录地图编号_<$STR(S$传送点)> = <$MAP>
+        SAVEVAR HUMAN 记录地图编号_<$STR(S$传送点)>
+        CALCVAR HUMAN 记录地图X坐标_<$STR(S$传送点)> = <$X>
+        SAVEVAR HUMAN 记录地图X坐标_<$STR(S$传送点)>
+        CALCVAR HUMAN 记录地图Y坐标_<$STR(S$传送点)> = <$Y>
+        SAVEVAR HUMAN 记录地图Y坐标_<$STR(S$传送点)>
+        SENDMSG 9 <font color='#0dff00'>当前坐标点已记录到坐标<$STR(S$传送点)></font>
+        GOTO @记忆传送页面
+
+[@判断当前坐标点是否可以记录]
+    ;不可传送点
+    #IF
+    #ACT
+        MOV N$当前坐标点是否可以记录 1
+        LEFTSTR <$MAP> 8 S$传送地图编号前四位
+
+;    秘境地图不可传送不可记录
+    #OR
+        EQUAL <$STR(S$传送地图编号前四位)> 沃玛秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 祖玛秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 赤月秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 雷霆秘境
+    #ACT
+        MOV N$当前坐标点是否可以记录 0
+        BREAK
+
+;    活动地图不可传送不可记录
+    #OR
+        EQUAL <$MAP> bosszj
+        EQUAL <$MAP> jjc06
+        EQUAL <$MAP> smmj
+        EQUAL <$MAP> wmsmmj
+        EQUAL <$MAP> wgmj
+        EQUAL <$MAP> zmsmmj
+        EQUAL <$MAP> fmmj
+        EQUAL <$MAP> gmmj
+        EQUAL <$MAP> nmmj
+        EQUAL <$MAP> cymj
+        EQUAL <$MAP> jjfmmj
+        EQUAL <$MAP> nmgsmj
+        EQUAL <$MAP> molongmj
+        EQUAL <$MAP> hasdmj
+        EQUAL <$MAP> fqsmmj
+        EQUAL <$MAP> ygkdmj
+        EQUAL <$MAP> ssjdmj
+        EQUAL <$MAP> ywzcmj
+    #ACT
+        MOV N$当前坐标点是否可以记录 0
+
+[@判断当前坐标点传送条件]
+    #IF
+    #ACT
+        MOV N$当前传送点可以传送 1
+
+;    石墓洞穴
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d711
+        EQUAL <$STR(S$当前传送地图编号)> d712
+        EQUAL <$STR(S$当前传送地图编号)> d713
+        EQUAL <$STR(S$当前传送地图编号)> d714
+        EQUAL <$STR(S$当前传送地图编号)> d715
+        EQUAL <$STR(S$当前传送地图编号)> d716
+        EQUAL <$STR(S$当前传送地图编号)> d717
+    #ACT
+        MOV N$传送金币 0
+        MOV N$传送等级 0
+
+;    沃玛寺庙
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d021
+        EQUAL <$STR(S$当前传送地图编号)> d022
+        EQUAL <$STR(S$当前传送地图编号)> d023
+        EQUAL <$STR(S$当前传送地图编号)> d024
+    #ACT
+        MOV N$传送金币 0
+        MOV N$传送等级 0
+
+    ;祖玛寺庙
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d501
+        EQUAL <$STR(S$当前传送地图编号)> d502
+        EQUAL <$STR(S$当前传送地图编号)> d503
+        EQUAL <$STR(S$当前传送地图编号)> d504
+        EQUAL <$STR(S$当前传送地图编号)> d505
+        EQUAL <$STR(S$当前传送地图编号)> d5071
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 36
+
+;    封魔殿
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d2004
+        EQUAL <$STR(S$当前传送地图编号)> d2005
+        EQUAL <$STR(S$当前传送地图编号)> d2006
+        EQUAL <$STR(S$当前传送地图编号)> d2007
+        EQUAL <$STR(S$当前传送地图编号)> d10054
+        EQUAL <$STR(S$当前传送地图编号)> d2008
+        EQUAL <$STR(S$当前传送地图编号)> d2009
+        EQUAL <$STR(S$当前传送地图编号)> d2010
+        EQUAL <$STR(S$当前传送地图编号)> d10053
+        EQUAL <$STR(S$当前传送地图编号)> d2011
+        EQUAL <$STR(S$当前传送地图编号)> d2012
+        EQUAL <$STR(S$当前传送地图编号)> d2013
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 36
+
+;    骨魔洞
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d2061
+        EQUAL <$STR(S$当前传送地图编号)> d2062
+        EQUAL <$STR(S$当前传送地图编号)> d2063
+        EQUAL <$STR(S$当前传送地图编号)> d2064
+        EQUAL <$STR(S$当前传送地图编号)> d2067
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 38
+
+;    牛魔洞
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d2071
+        EQUAL <$STR(S$当前传送地图编号)> d2072
+        EQUAL <$STR(S$当前传送地图编号)> d2073
+        EQUAL <$STR(S$当前传送地图编号)> d2075
+        EQUAL <$STR(S$当前传送地图编号)> d2076
+        EQUAL <$STR(S$当前传送地图编号)> d2078
+        EQUAL <$STR(S$当前传送地图编号)> d2079
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 40
+
+;    赤月峡谷
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> d10011
+        EQUAL <$STR(S$当前传送地图编号)> d1002
+        EQUAL <$STR(S$当前传送地图编号)> d10031
+        EQUAL <$STR(S$当前传送地图编号)> d1004
+        EQUAL <$STR(S$当前传送地图编号)> d10032
+        EQUAL <$STR(S$当前传送地图编号)> d10012
+        EQUAL <$STR(S$当前传送地图编号)> d10013
+        EQUAL <$STR(S$当前传送地图编号)> d10051
+        EQUAL <$STR(S$当前传送地图编号)> d10061
+        EQUAL <$STR(S$当前传送地图编号)> d10052
+        EQUAL <$STR(S$当前传送地图编号)> d10062
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 41
+
+;   逆魔古沙
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> nmgs1
+        EQUAL <$STR(S$当前传送地图编号)> nmgs11
+        EQUAL <$STR(S$当前传送地图编号)> nmgs2
+        EQUAL <$STR(S$当前传送地图编号)> nmgs22
+        EQUAL <$STR(S$当前传送地图编号)> nmgs3
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 42
+
+;   将军坟墓
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> jjfm1
+        EQUAL <$STR(S$当前传送地图编号)> jjfm2
+        EQUAL <$STR(S$当前传送地图编号)> jjfm3
+    #ACT
+        MOV N$传送金币 100000
+        MOV N$传送等级 43
+    
+;    域外战场
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> gudi1
+        EQUAL <$STR(S$当前传送地图编号)> gudi2
+        EQUAL <$STR(S$当前传送地图编号)> gudi3
+        EQUAL <$STR(S$当前传送地图编号)> gudi4
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 45
+    
+;    黑暗神殿
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> heian11
+        EQUAL <$STR(S$当前传送地图编号)> heian12
+        EQUAL <$STR(S$当前传送地图编号)> heian13
+        EQUAL <$STR(S$当前传送地图编号)> heian14
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 46
+
+;   废弃寺庙
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> 0New_18
+        EQUAL <$STR(S$当前传送地图编号)> 0New_19
+        EQUAL <$STR(S$当前传送地图编号)> 0New_20
+        EQUAL <$STR(S$当前传送地图编号)> 0New_21
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 47
+
+;    废弃矿洞
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> zzz170
+        EQUAL <$STR(S$当前传送地图编号)> zzz171
+        EQUAL <$STR(S$当前传送地图编号)> zzz172
+        EQUAL <$STR(S$当前传送地图编号)> zzz173
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 50
+
+;    生死禁地
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> zzz188a
+        EQUAL <$STR(S$当前传送地图编号)> zzz188b
+        EQUAL <$STR(S$当前传送地图编号)> zzz188c
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 50
+
+;    恶魔祭祀场
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> zzz187a
+        EQUAL <$STR(S$当前传送地图编号)> zzz187b
+        EQUAL <$STR(S$当前传送地图编号)> zzz187c
+    #ACT
+        MOV N$传送金币 300000
+        MOV N$传送等级 50
+
+    ;不可传送点
+    #IF
+    #ACT
+        LEFTSTR <$STR(S$当前传送地图编号)> 4 S$传送地图编号前四位
+
+
+;    秘境地图不可传送不可记录
+    #OR
+        EQUAL <$STR(S$传送地图编号前四位)> 沃玛秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 祖玛秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 赤月秘境
+        EQUAL <$STR(S$传送地图编号前四位)> 雷霆秘境
+    #ACT
+        MOV N$传送金币 0
+        MOV N$传送等级 0
+        MOV N$当前传送点可以传送 0
+
+;    活动地图不可传送不可记录
+    #OR
+        EQUAL <$STR(S$当前传送地图编号)> bosszj
+        EQUAL <$STR(S$当前传送地图编号)> jjc06
+        EQUAL <$STR(S$当前传送地图编号)> smmj
+        EQUAL <$STR(S$当前传送地图编号)> wmsmmj
+        EQUAL <$STR(S$当前传送地图编号)> wgmj
+        EQUAL <$STR(S$当前传送地图编号)> zmsmmj
+        EQUAL <$STR(S$当前传送地图编号)> fmmj
+        EQUAL <$STR(S$当前传送地图编号)> gmmj
+        EQUAL <$STR(S$当前传送地图编号)> nmmj
+        EQUAL <$STR(S$当前传送地图编号)> cymj
+        EQUAL <$STR(S$当前传送地图编号)> jjfmmj
+        EQUAL <$STR(S$当前传送地图编号)> nmgsmj
+        EQUAL <$STR(S$当前传送地图编号)> molongmj
+        EQUAL <$STR(S$当前传送地图编号)> hasdmj
+        EQUAL <$STR(S$当前传送地图编号)> fqsmmj
+        EQUAL <$STR(S$当前传送地图编号)> ygkdmj
+        EQUAL <$STR(S$当前传送地图编号)> ssjdmj
+        EQUAL <$STR(S$当前传送地图编号)> ywzcmj
+    #ACT
+        MOV N$传送金币 0
+        MOV N$传送等级 0
+        MOV N$当前传送点可以传送 0
+
+[@初始化角色记忆传送点]
+    #IF
+    #ACT
+        VAR String HUMAN 记录地图名称_1
+        VAR String HUMAN 记录地图编号_1
+        VAR String HUMAN 记录地图X坐标_1
+        VAR String HUMAN 记录地图Y坐标_1
+
+        VAR String HUMAN 记录地图名称_2
+        VAR String HUMAN 记录地图编号_2
+        VAR String HUMAN 记录地图X坐标_2
+        VAR String HUMAN 记录地图Y坐标_2
+
+        VAR String HUMAN 记录地图名称_3
+        VAR String HUMAN 记录地图编号_3
+        VAR String HUMAN 记录地图X坐标_3
+        VAR String HUMAN 记录地图Y坐标_3
+
+        VAR String HUMAN 记录地图名称_4
+        VAR String HUMAN 记录地图编号_4
+        VAR String HUMAN 记录地图X坐标_4
+        VAR String HUMAN 记录地图Y坐标_4
+
+        VAR String HUMAN 记录地图名称_5
+        VAR String HUMAN 记录地图编号_5
+        VAR String HUMAN 记录地图X坐标_5
+        VAR String HUMAN 记录地图Y坐标_5
+
+        VAR String HUMAN 记录地图名称_6
+        VAR String HUMAN 记录地图编号_6
+        VAR String HUMAN 记录地图X坐标_6
+        VAR String HUMAN 记录地图Y坐标_6
+
+        VAR String HUMAN 记录地图名称_7
+        VAR String HUMAN 记录地图编号_7
+        VAR String HUMAN 记录地图X坐标_7
+        VAR String HUMAN 记录地图Y坐标_7
+
+        VAR String HUMAN 记录地图名称_8
+        VAR String HUMAN 记录地图编号_8
+        VAR String HUMAN 记录地图X坐标_8
+        VAR String HUMAN 记录地图Y坐标_8
+
+        VAR String HUMAN 记录地图名称_9
+        VAR String HUMAN 记录地图编号_9
+        VAR String HUMAN 记录地图X坐标_9
+        VAR String HUMAN 记录地图Y坐标_9
+
+        VAR String HUMAN 记录地图名称_10
+        VAR String HUMAN 记录地图编号_10
+        VAR String HUMAN 记录地图X坐标_10
+        VAR String HUMAN 记录地图Y坐标_10
+}

@@ -1,0 +1,119 @@
+[@货币显示QM]
+{
+    #IF
+        EQUAL <$STR(U1)> 0
+    #ACT
+        GOTO @禁止交易按钮
+
+    #IF
+    #ACT
+        GOTO @背包按钮
+        GOTO @主界面左上按钮
+
+[@禁止交易按钮]
+    #IF
+        EQUAL <$STR(U1)> 1
+    #ACT
+        BREAK
+
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$禁止交易 <Button|id=1|x=13.0|y=370.0|width=50|height=40|size=16|color=250|nimg=custom/hd1/gold.png|link=@禁止交易>
+        addbutton 7 1 <$STR(S$交易1)>
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+        EQUAL <$STR(U1)> 0
+    #ACT
+        MOV S$禁止交易 <Button|id=1|x=4|y=327.0|width=50|height=40|size=16|color=250|nimg=custom/hd1/gold.png|link=@禁止交易>
+        addbutton 7 1 <$STR(S$交易1)>
+
+[@背包按钮]
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$背包仓库按钮 <Button|id=2|x=370|y=418|color=255|size=18|pimg=custom/zdy/btn_pc_cangku1.png|nimg=custom/zdy/btn_pc_cangku.png|link=@背包打开仓库>
+        MOV S$背包销毁按钮 <Button|id=3|x=315|y=418|nimg=custom/zdy/btn_pc_xiaohui.png|color=255|pimg=custom/zdy/btn_pc_xiaohui1.png|size=18|link=@销毁背包物品>
+        MOV S$背包回收按钮 <Button|id=4|x=220|y=362|nimg=custom/zdy/btn_pc_huishou.png|color=255|pimg=custom/zdy/btn_pc_huishou1.png|size=18|link=@背包打开回收>
+        MOV S$背包整理按钮 <Button|id=5|x=300|y=362|nimg=custom/zdy/btn_pc_zhengli.png|color=255|pimg=custom/zdy/btn_pc_zhengli1.png|size=18|link=@背包整理背包>
+        MOV S$背包材料按钮 <Button|id=6|x=380|y=362|nimg=custom/zdy/btn_pc_cailiao.png|color=255|pimg=custom/zdy/btn_pc_cailiao1.png|size=18|link=@背包打开材料>
+    #ELSEACT
+        MOV S$背包仓库按钮 <Button|id=2|x=400|y=380.0|color=255|size=18|pimg=custom/zdy/btn_mb_cangku1.png|nimg=custom/zdy/btn_mb_cangku.png|link=@背包打开仓库>
+        INC S$背包销毁按钮 <Button|id=3|x=315|y=380|nimg=custom/zdy/btn_mb_xiaohui.png|color=255|pimg=custom/zdy/btn_mb_xiaohui1.png|size=18|link=@销毁背包物品>
+        INC S$背包回收按钮 <Button|id=4|x=270|y=322|nimg=custom/zdy/btn_pc_huishou.png|color=255|pimg=custom/zdy/btn_pc_huishou1.png|size=18|link=@背包打开回收>
+        INC S$背包整理按钮 <Button|id=5|x=350|y=322|nimg=custom/zdy/btn_pc_zhengli.png|color=255|pimg=custom/zdy/btn_pc_zhengli1.png|size=18|link=@背包整理背包>
+        INC S$背包材料按钮 <Button|id=6|x=430|y=322|nimg=custom/zdy/btn_pc_cailiao.png|color=255|pimg=custom/zdy/btn_pc_cailiao1.png|size=18|link=@背包打开材料>
+
+    #IF
+    #ACT
+        addbutton 7 2 <$STR(S$背包仓库按钮)>
+        addbutton 7 3 <$STR(S$背包销毁按钮)>
+        addbutton 7 4 <$STR(S$背包回收按钮)>
+        addbutton 7 5 <$STR(S$背包整理按钮)>
+        addbutton 7 6 <$STR(S$背包材料按钮)>
+
+[@主界面左上按钮]
+#IF
+    EQUAL <$CLIENTFLAG> 1
+#ACT
+    FORMULATION <$SCREENWIDTH>/2 N$货币显示_临时分辨率宽除以二
+    MOV S$主界面上方数据 <Img|x=0|y=0|width=<$SCREENWIDTH>|height=25|img=private/main/1900012013.png>
+    INC S$主界面上方数据 <Img|x=5|y=0|width=34|height=25|img=item/item_0/008000.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_1)|x=45|y=5|size=12|color=250>
+    INC S$主界面上方数据 <Img|x=120|y=-1|width=34|height=25|img=item/item_0/008001.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_2)|x=160|y=5|size=12|color=250>
+    INC S$主界面上方数据 <Img|x=225|y=-1|width=34|height=25|img=item/item_0/008002.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_4)|x=265|y=5|size=12|color=250>
+    INC S$主界面上方数据 <Text|text=物防：$STM(AC)-$STM(MAXAC)|color=250|x=320|y=5|size=12>
+    INC S$主界面上方数据 <Text|text=魔防：$STM(MAC)-$STM(MAXMAC)|color=250|x=420|y=5|size=12>
+#ELSEACT
+    INC S$主界面上方数据 <Img|x=30|y=5|width=34|height=25|img=item/item_0/008000.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_1)|x=70|y=7|size=14>
+    INC S$主界面上方数据 <Img|x=160|y=2|width=34|height=25|img=item/item_0/008001.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_2)|x=200|y=7|size=14>
+    INC S$主界面上方数据 <Img|x=270|y=2|width=34|height=25|img=item/item_0/008002.png>
+    INC S$主界面上方数据 <Text|text=$STM(MONEY_4)|x=310|y=7|size=14>
+    INC S$主界面上方数据 <Text|text=物防：$STM(AC)-$STM(MAXAC)|color=251|x=360|y=7|size=14>
+    INC S$主界面上方数据 <Text|text=魔防：$STM(MAC)-$STM(MAXMAC)|color=251|x=460|y=7|size=14>
+
+#IF
+    Equal <$CLIENTFLAG> 1
+    CHECKJOB Warrior
+#ACT
+    INC S$主界面上方数据 <Text|text=攻击：$STM(DC)-$STM(MAXDC)|color=250|x=520|y=5|size=12>
+
+#IF
+    Equal <$CLIENTFLAG> 2
+    CHECKJOB Warrior
+#ACT
+    INC S$主界面上方数据 <Text|text=攻击：$STM(DC)-$STM(MAXDC)|color=251|x=550|y=7|size=14>
+
+#IF
+    Equal <$CLIENTFLAG> 1
+    CHECKJOB Wizard
+#ACT
+    INC S$主界面上方数据 <Text|text=魔法：$STM(MC)-$STM(MAXMC)|color=250|x=520|y=5|size=12>
+
+#IF
+    Equal <$CLIENTFLAG> 2
+    CHECKJOB Wizard
+#ACT
+    INC S$主界面上方数据 <Text|text=魔法：$STM(MC)-$STM(MAXMC)|color=251|x=550|y=7|size=14>
+
+#IF
+    Equal <$CLIENTFLAG> 1
+    CHECKJOB Taoist
+#ACT
+    INC S$主界面上方数据 <Text|text=道术：$STM(SC)-$STM(MAXSC)|color=250|x=520|y=5|size=12>
+
+#IF
+    Equal <$CLIENTFLAG> 2
+    CHECKJOB Taoist
+#ACT
+    INC S$主界面上方数据 <Text|text=道术：$STM(SC)-$STM(MAXSC)|color=251|x=550|y=7|size=14>
+
+#IF
+#ACT
+    addbutton 101 1 <$STR(S$主界面上方数据)>
+}

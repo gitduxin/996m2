@@ -1,0 +1,81 @@
+[@战士威能技能联动]
+{
+[@武力盾威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_武力盾概率)> 0
+        LARGE <$STR(N$威能技能判断_武力盾等级)> 0
+    #ACT
+        GOTO @武力盾威能实现
+
+[@武力盾威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_武力盾概率)>
+    #ACT
+        GOTO @武力盾等级判断
+        SENDMSG 7 您触发了一次武力盾
+
+[@武力盾等级判断]
+    #IF
+        EQUAL <$STR(N$威能技能判断_武力盾等级)> 1
+    #ACT
+        ReleaseMagic 87 0 1 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_武力盾等级)> 2
+    #ACT
+        ReleaseMagic 87 0 2 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_武力盾等级)> 3
+    #ACT
+        ReleaseMagic 87 0 3 2
+        BREAK
+
+[@重置烈火威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_重置烈火概率)> 0
+    #ACT
+        GOTO @重置烈火威能实现
+
+[@重置烈火威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_重置烈火概率)>
+    #ACT
+        skillrestcd 26 0
+        SENDMSG 7 您的【烈火剑法】CD已重置
+
+[@开天斩威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_开天斩概率)> 0
+        LARGE <$STR(N$威能技能判断_开天斩等级)> 0
+    #ACT
+        GOTO @开天斩威能实现
+
+[@开天斩威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_开天斩概率)>
+    #ACT
+        GOTO @开天斩等级判断
+        SENDMSG 7 您触发了一次开天斩
+
+[@开天斩等级判断]
+    #IF
+        EQUAL <$STR(N$威能技能判断_开天斩等级)> 1
+    #ACT
+        ReleaseMagic 66 0 1 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_开天斩等级)> 2
+    #ACT
+        ReleaseMagic 66 0 2 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_开天斩等级)> 3
+    #ACT
+        ReleaseMagic 66 0 3 1
+        BREAK
+}

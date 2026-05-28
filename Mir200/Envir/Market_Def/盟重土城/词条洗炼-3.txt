@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [城市通用NPC\装备词条洗练.TXT] @装备词条洗练

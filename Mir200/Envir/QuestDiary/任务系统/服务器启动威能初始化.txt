@@ -1,0 +1,574 @@
+[@服务器启动威能初始化]
+{
+    #IF
+    #ACT
+        VAR String GLOBAL 威能初始化_总随机权重字符串_武器0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_衣服0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_头盔0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_项链0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_戒指0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_手镯0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_腰带0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_鞋子0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_勋章0
+        VAR String GLOBAL 威能初始化_总随机权重字符串_斗笠0
+
+        VAR String GLOBAL 威能初始化_总随机权重字符串_武器1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_衣服1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_头盔1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_项链1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_戒指1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_手镯1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_腰带1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_鞋子1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_勋章1
+        VAR String GLOBAL 威能初始化_总随机权重字符串_斗笠1
+
+        VAR String GLOBAL 威能初始化_总随机权重字符串_武器2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_衣服2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_头盔2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_项链2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_戒指2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_手镯2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_腰带2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_鞋子2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_勋章2
+        VAR String GLOBAL 威能初始化_总随机权重字符串_斗笠2
+
+    #IF
+    #ACT
+        MOV S$威能初始化_总随机权重字符串_武器0
+        MOV S$威能初始化_总随机权重字符串_衣服0
+        MOV S$威能初始化_总随机权重字符串_头盔0
+        MOV S$威能初始化_总随机权重字符串_项链0
+        MOV S$威能初始化_总随机权重字符串_戒指0
+        MOV S$威能初始化_总随机权重字符串_手镯0
+        MOV S$威能初始化_总随机权重字符串_腰带0
+        MOV S$威能初始化_总随机权重字符串_鞋子0
+        MOV S$威能初始化_总随机权重字符串_勋章0
+        MOV S$威能初始化_总随机权重字符串_斗笠0
+
+        MOV S$威能初始化_总随机权重字符串_武器1
+        MOV S$威能初始化_总随机权重字符串_衣服1
+        MOV S$威能初始化_总随机权重字符串_头盔1
+        MOV S$威能初始化_总随机权重字符串_项链1
+        MOV S$威能初始化_总随机权重字符串_戒指1
+        MOV S$威能初始化_总随机权重字符串_手镯1
+        MOV S$威能初始化_总随机权重字符串_腰带1
+        MOV S$威能初始化_总随机权重字符串_鞋子1
+        MOV S$威能初始化_总随机权重字符串_勋章1
+        MOV S$威能初始化_总随机权重字符串_斗笠1
+
+        MOV S$威能初始化_总随机权重字符串_武器2
+        MOV S$威能初始化_总随机权重字符串_衣服2
+        MOV S$威能初始化_总随机权重字符串_头盔2
+        MOV S$威能初始化_总随机权重字符串_项链2
+        MOV S$威能初始化_总随机权重字符串_戒指2
+        MOV S$威能初始化_总随机权重字符串_手镯2
+        MOV S$威能初始化_总随机权重字符串_腰带2
+        MOV S$威能初始化_总随机权重字符串_鞋子2
+        MOV S$威能初始化_总随机权重字符串_勋章2
+        MOV S$威能初始化_总随机权重字符串_斗笠2
+        MOV N$获取全部威能初始化_序号 0
+        While N$获取全部威能初始化_序号 < 117
+        FORMULATION <$STR(N$获取全部威能初始化_序号)>+1 N$威能初始化临时行号
+        GOTO @威能初始化判断装备类型
+        INC N$获取全部威能初始化_序号 1
+        EndWhile
+
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_武器0 = <$STR(S$威能初始化_总随机权重字符串_武器0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_武器0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_衣服0 = <$STR(S$威能初始化_总随机权重字符串_衣服0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_衣服0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_头盔0 = <$STR(S$威能初始化_总随机权重字符串_头盔0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_头盔0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_项链0 = <$STR(S$威能初始化_总随机权重字符串_项链0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_项链0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_戒指0 = <$STR(S$威能初始化_总随机权重字符串_戒指0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_戒指0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_手镯0 = <$STR(S$威能初始化_总随机权重字符串_手镯0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_手镯0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_腰带0 = <$STR(S$威能初始化_总随机权重字符串_腰带0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_腰带0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_鞋子0 = <$STR(S$威能初始化_总随机权重字符串_鞋子0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_鞋子0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_勋章0 = <$STR(S$威能初始化_总随机权重字符串_勋章0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_勋章0
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_斗笠0 = <$STR(S$威能初始化_总随机权重字符串_斗笠0)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_斗笠0
+
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_武器1 = <$STR(S$威能初始化_总随机权重字符串_武器1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_武器1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_衣服1 = <$STR(S$威能初始化_总随机权重字符串_衣服1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_衣服1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_头盔1 = <$STR(S$威能初始化_总随机权重字符串_头盔1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_头盔1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_项链1 = <$STR(S$威能初始化_总随机权重字符串_项链1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_项链1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_戒指1 = <$STR(S$威能初始化_总随机权重字符串_戒指1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_戒指1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_手镯1 = <$STR(S$威能初始化_总随机权重字符串_手镯1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_手镯1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_腰带1 = <$STR(S$威能初始化_总随机权重字符串_腰带1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_腰带1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_鞋子1 = <$STR(S$威能初始化_总随机权重字符串_鞋子1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_鞋子1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_勋章1 = <$STR(S$威能初始化_总随机权重字符串_勋章1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_勋章1
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_斗笠1 = <$STR(S$威能初始化_总随机权重字符串_斗笠1)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_斗笠1
+
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_武器2 = <$STR(S$威能初始化_总随机权重字符串_武器2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_武器2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_衣服2 = <$STR(S$威能初始化_总随机权重字符串_衣服2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_衣服2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_头盔2 = <$STR(S$威能初始化_总随机权重字符串_头盔2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_头盔2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_项链2 = <$STR(S$威能初始化_总随机权重字符串_项链2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_项链2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_戒指2 = <$STR(S$威能初始化_总随机权重字符串_戒指2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_戒指2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_手镯2 = <$STR(S$威能初始化_总随机权重字符串_手镯2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_手镯2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_腰带2 = <$STR(S$威能初始化_总随机权重字符串_腰带2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_腰带2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_鞋子2 = <$STR(S$威能初始化_总随机权重字符串_鞋子2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_鞋子2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_勋章2 = <$STR(S$威能初始化_总随机权重字符串_勋章2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_勋章2
+        CALCVAR GLOBAL 威能初始化_总随机权重字符串_斗笠2 = <$STR(S$威能初始化_总随机权重字符串_斗笠2)>
+        SAVEVAR GLOBAL 威能初始化_总随机权重字符串_斗笠2
+
+[@威能初始化判断装备类型]
+    #IF
+        ;通用威能
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_9)> *
+    #ACT
+        GOTO @威能初始化判断威能级别是否添加
+
+
+    #IF
+        ;特殊位置威能
+        NOT EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_9)> 
+        NOT EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_9)> *
+    #ACT
+        GETVALIDSTRSUPER <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_9)> # S$威能初始化附加STD变量 N$威能初始化附加STD数量
+        MOV N$威能初始化附加STD序号 1
+        INC N$威能初始化附加STD数量 1
+        MOV N$威能初始化切割_武器标识 0
+        MOV N$威能初始化切割_衣服标识 0
+        MOV N$威能初始化切割_头盔标识 0
+        MOV N$威能初始化切割_项链标识 0
+        MOV N$威能初始化切割_戒指标识 0
+        MOV N$威能初始化切割_手镯标识 0
+        MOV N$威能初始化切割_腰带标识 0
+        MOV N$威能初始化切割_鞋子标识 0
+        MOV N$威能初始化切割_勋章标识 0
+        MOV N$威能初始化切割_斗笠标识 0
+        While N$威能初始化附加STD序号 < <$STR(N$威能初始化附加STD数量)>
+        MOV N$威能初始化临时STD切割值 <$STR(S$威能初始化附加STD变量<$STR(N$威能初始化附加STD序号)>)>
+        goto @威能初始化字符串STD处理
+        INC N$威能初始化附加STD序号 1
+        EndWhile
+
+[@威能初始化字符串STD处理]
+    #IF
+        EQUAL <$STR(N$威能初始化切割_武器标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 5
+    #ACT
+        MOV N$威能初始化切割_武器标识 1
+        MOV S$威能初始化_赋值临时位置 武器
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_武器标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 6
+    #ACT
+        MOV N$威能初始化切割_武器标识 1
+        MOV S$威能初始化_赋值临时位置 武器
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_衣服标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 10
+    #ACT
+        MOV N$威能初始化切割_衣服标识 1
+        MOV S$威能初始化_赋值临时位置 衣服
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_衣服标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 11
+    #ACT
+        MOV N$威能初始化切割_衣服标识 1
+        MOV S$威能初始化_赋值临时位置 衣服
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_头盔标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 15
+    #ACT
+        MOV N$威能初始化切割_头盔标识 1
+        MOV S$威能初始化_赋值临时位置 头盔
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_项链标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 19
+    #ACT
+        MOV N$威能初始化切割_项链标识 1
+        MOV S$威能初始化_赋值临时位置 项链
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_项链标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 20
+    #ACT
+        MOV N$威能初始化切割_项链标识 1
+        MOV S$威能初始化_赋值临时位置 项链
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_项链标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 21
+    #ACT
+        MOV N$威能初始化切割_项链标识 1
+        MOV S$威能初始化_赋值临时位置 项链
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_戒指标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 22
+    #ACT
+        MOV N$威能初始化切割_戒指标识 1
+        MOV S$威能初始化_赋值临时位置 戒指
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_戒指标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 23
+    #ACT
+        MOV N$威能初始化切割_戒指标识 1
+        MOV S$威能初始化_赋值临时位置 戒指
+        GOTO @威能初始化判断STD威能级别是否添加
+    #IF
+        EQUAL <$STR(N$威能初始化切割_手镯标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 24
+    #ACT
+        MOV N$威能初始化切割_手镯标识 1
+        MOV S$威能初始化_赋值临时位置 手镯
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_手镯标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 26
+    #ACT
+        MOV N$威能初始化切割_手镯标识 1
+        MOV S$威能初始化_赋值临时位置 手镯
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_腰带标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 54
+    #ACT
+        MOV N$威能初始化切割_腰带标识 1
+        MOV S$威能初始化_赋值临时位置 腰带
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_腰带标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 64
+    #ACT
+        MOV N$威能初始化切割_腰带标识 1
+        MOV S$威能初始化_赋值临时位置 腰带
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_鞋子标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 52
+    #ACT
+        MOV N$威能初始化切割_鞋子标识 1
+        MOV S$威能初始化_赋值临时位置 鞋子
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_鞋子标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 62
+    #ACT
+        MOV N$威能初始化切割_鞋子标识 1
+        MOV S$威能初始化_赋值临时位置 鞋子
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_勋章标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 30
+    #ACT
+        MOV N$威能初始化切割_勋章标识 1
+        MOV S$威能初始化_赋值临时位置 勋章
+        GOTO @威能初始化判断STD威能级别是否添加
+
+    #IF
+        EQUAL <$STR(N$威能初始化切割_斗笠标识)> 0
+        EQUAL <$STR(N$威能初始化临时STD切割值)> 16
+    #ACT
+        MOV N$威能初始化切割_斗笠标识 1
+        MOV S$威能初始化_赋值临时位置 斗笠
+        GOTO @威能初始化判断STD威能级别是否添加
+
+[@威能初始化判断STD威能级别是否添加]
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 1
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        MOV N$威能初始化_赋值临时位置级别 1
+        GOTO @威能初始化判断STD威能级别是否添加_位置
+
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 2
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 6
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        MOV N$威能初始化_赋值临时位置级别 2
+        GOTO @威能初始化判断STD威能级别是否添加_位置
+
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 3
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 4
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 6
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        MOV N$威能初始化_赋值临时位置级别 3
+        GOTO @威能初始化判断STD威能级别是否添加_位置
+
+[@威能初始化判断STD威能级别是否添加_位置]
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 武器
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 武器
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 武器
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 衣服
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_衣服0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 衣服
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_衣服1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 衣服
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_衣服2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 头盔
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_头盔0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 头盔
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_头盔1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 头盔
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_头盔2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 项链
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_项链0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 项链
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_项链1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 项链
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_项链2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 戒指
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_戒指0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 戒指
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_戒指1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 戒指
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_戒指2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 手镯
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_手镯0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 手镯
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_手镯1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 手镯
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_手镯2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 腰带
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_腰带0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 腰带
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_腰带1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 腰带
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_腰带2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 鞋子
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_鞋子0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 鞋子
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_鞋子1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 鞋子
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_鞋子2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 勋章
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_勋章0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 勋章
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_勋章1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 勋章
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_勋章2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 斗笠
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 1
+    #ACT
+        INC S$威能初始化_总随机权重字符串_斗笠0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 斗笠
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 2
+    #ACT
+        INC S$威能初始化_总随机权重字符串_斗笠1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #IF
+        EQUAL <$STR(S$威能初始化_赋值临时位置)> 斗笠
+        EQUAL <$STR(N$威能初始化_赋值临时位置级别)> 3
+    #ACT
+        INC S$威能初始化_总随机权重字符串_斗笠2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+
+[@威能初始化判断威能级别是否添加]
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 1
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_衣服0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_头盔0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_项链0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_戒指0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_手镯0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_腰带0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_鞋子0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_勋章0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_斗笠0 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 2
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 6
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_衣服1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_头盔1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_项链1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_戒指1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_手镯1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_腰带1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_鞋子1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_勋章1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_斗笠1 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 3
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 4
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 6
+        EQUAL <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_12)> 7
+    #ACT
+        INC S$威能初始化_总随机权重字符串_武器2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_衣服2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_头盔2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_项链2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_戒指2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_手镯2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_腰带2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_鞋子2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_勋章2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+        INC S$威能初始化_总随机权重字符串_斗笠2 <$GLOBAL(wn_<$STR(N$威能初始化临时行号)>_8)>
+
+}

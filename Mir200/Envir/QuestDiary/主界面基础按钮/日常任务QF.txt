@@ -1,0 +1,44 @@
+[@日常任务]
+{
+#IF
+#ACT
+    #CALL [\主界面基础按钮\日常任务QM.txt] @日常任务
+
+[@完成任务1]
+#IF
+#ACT
+    MESSAGEBOX 您确定提交该任务吗? @完成任务11 @close
+
+
+[@完成任务11]
+#IF
+CHECKMONEY 沃玛碎片 > 9
+#ACT
+MONEY 沃玛碎片 - 10
+MONEY 金币 + 100000
+ANSIREPLACETEXT Z13 <$STR(J15)>
+GOTO @跑环任务
+CLOSE
+#ELSEACT
+SENDMSG 9 <FONT COLOR='#a54141'>沃玛碎片不足</FONT>
+
+
+[@提交沃玛武器11]
+#IF
+    EQUAL <$STR(J15)> 7
+#SAY
+    <Img|show=0|move=0|bg=1|img=public_win32/bg_npc_01.png|reset=1|loadDelay=1>
+    <Layout|x=545|y=0|width=80|height=80|link=@exit>
+    <Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+    <EquipShow|width=70|height=70|showtips=1|bgtype=1|index=1>
+    <ITEMBOX|x=97.5|y=45.0|width=70|height=70|boxindex=0|stdmode=*|img=public/1900000651_3.png>
+    <Button|x=360.0|y=58.5|mimg=public/00000363.png|color=255|pimg=public/00000362.png|nimg=public/00000361.png|size=18|link=@去提交沃玛武器>
+
+[@去提交沃玛武器]
+#IF
+#ACT
+    MOV N$沃玛武器数量 1
+    MOV N$刷新任务状态 1
+    GOTO @角色登录重新领取任务
+    CLOSE
+}

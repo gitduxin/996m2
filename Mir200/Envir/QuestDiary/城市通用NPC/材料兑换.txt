@@ -1,0 +1,11 @@
+[@材料兑换]
+{
+    #IF
+    #SAY
+<Img|img=public_win32/bg_npc_01.png|move=0|reset=1|show=0|bg=1|loadDelay=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<MenuItem|a=3|x=274.5|y=85.3|img=public/1900000668.png|fontsize=20|itemname=刘德华#张学友#黎明#郭富城|select=选择人物|selectcolor=254|direction=0|itemhei=30|menuid=S0|fontcolor=250|arrowimg=public/btn_szjm_01.png|listimg=public/1900000668.png|selectimg=public/1900000678.png>
+
+
+}

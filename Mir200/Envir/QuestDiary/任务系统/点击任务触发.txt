@@ -1,0 +1,1386 @@
+[@点击任务触发]
+{
+[@ClickNewTask]
+    #IF
+        ISONMAP kaifudengdai
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        GOTO @主线任务
+        GOTO @日常任务
+
+[@主线任务]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 > 19
+    #ACT
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 1
+    #ACT
+        MESSAGEBOX 确定前往新手引导？ @前往新手引导处 @CLOSE
+
+    #IF
+        LARGE <$CURRTASKID> 20
+    #ACT
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 1
+        CheckLevelEx > 6
+        EQUAL <$CURRTASKID>  2
+    #ACT
+        GOTO @7级奖励
+        GOTO @主线任务进度
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 2
+        CheckLevelEx > 14
+        EQUAL <$CURRTASKID>  3
+    #ACT
+        GOTO @15级奖励
+        GOTO @主线任务进度
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 3
+        CheckLevelEx > 21
+        EQUAL <$CURRTASKID>  4
+    #ACT
+        GOTO @22级奖励
+        GOTO @主线任务进度
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  5
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 = 20
+    #ACT
+        GOTO @主线任务进度5奖励
+        BREAK
+
+
+    #IF
+        EQUAL <$CURRTASKID>  6
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_升星 = 0
+    #ACT
+        GOTO @前往升星
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  6
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_升星 = 1
+    #ACT
+        GOTO @主线任务进度6奖励
+        BREAK
+
+
+    #IF
+        EQUAL <$CURRTASKID>  7
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_洗炼 = 0
+    #ACT
+        GOTO @前往洗练
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  7
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_洗炼 = 1
+    #ACT
+        GOTO @主线任务进度7奖励
+        BREAK
+
+
+    #IF
+        EQUAL <$CURRTASKID>  8
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 = 0
+    #ACT
+        GOTO @前往宝石合成
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  8
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 = 1
+    #ACT
+        GOTO @主线任务进度8奖励
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  9
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 = 0
+    #ACT
+        GOTO @前往称号
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  9
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 = 1
+    #ACT
+        GOTO @主线任务进度9奖励
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  10
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 = 0
+    #ACT
+        GOTO @前往押镖
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID>  10
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 = 1
+    #ACT
+        GOTO @主线任务进度10奖励
+        BREAK
+[@主线任务进度5奖励]
+    #IF
+        NOT CHECKBAGSIZE 8
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>背包不足8格!</font>
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 = 20
+    #ACT
+        NEWDELETETASK 5
+        NEWPICKTASK 6
+        CALCVAR HUMAN 主线任务进度 = 6
+        SAVEVAR HUMAN 主线任务进度
+        SENDMSG 7 恭喜您完成主线任务【磨练自身】,奖励本职业沃玛装备一套
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        ADDSKILL 刺杀剑术
+        GIVE 炼狱 1
+        GIVE 龙之戒指 2
+        GIVE 幽灵项链 1
+        GIVE 幽灵手套 2
+        GIVE 重盔甲(女) 1
+        GIVE 重盔甲(男) 1 
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        ADDSKILL 大火球
+        ADDSKILL 抗拒火环
+        ADDSKILL 地狱火
+        ADDSKILL 诱惑之光
+        ADDSKILL 瞬息移动
+        ADDSKILL 火墙
+        ADDSKILL 爆裂火焰
+        GIVE 魔杖 1
+        GIVE 思贝儿手镯 2
+        GIVE 红宝石戒指 2
+        GIVE 生命项链 1
+        GIVE 骷髅头盔 1
+        GIVE 魔法长袍(男) 1
+        GIVE 魔法长袍(女) 1
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        ADDSKILL 精神力战法
+        ADDSKILL 幽灵盾
+        ADDSKILL 神圣战甲术
+        ADDSKILL 召唤骷髅
+        ADDSKILL 隐身术
+        ADDSKILL 集体隐身术
+        ADDSKILL 治愈术
+        GIVE 银蛇 1
+        GIVE 铂金戒指 2
+        GIVE 心灵手镯 2
+        GIVE 天珠项链 1
+        GIVE 道士头盔 1
+        GIVE 灵魂战衣(男) 1
+        GIVE 灵魂战衣(女) 1
+
+    #IF
+        CHECKLEVELEX < 35
+    #ACT
+        CHANGELEVEL = 35
+
+[@主线任务进度6奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_升星 = 1
+    #ACT
+        NEWDELETETASK 6
+        NEWPICKTASK 7
+        CALCVAR HUMAN 主线任务进度 = 7
+        SAVEVAR HUMAN 主线任务进度
+        CHANGEEXP + 200000
+        SENDMSG 6 恭喜您完成任务【装备升星】,获得经验20万！
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>系统错误</font>
+
+[@主线任务进度7奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_洗炼 = 1
+    #ACT
+        NEWDELETETASK 7
+        NEWPICKTASK 8
+        CALCVAR HUMAN 主线任务进度 = 8
+        SAVEVAR HUMAN 主线任务进度
+        CHANGEEXP + 200000
+        SENDMSG 6 恭喜您完成任务【词条洗炼】,获得经验20万！
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>系统错误</font>
+
+[@主线任务进度8奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 = 1
+    #ACT
+        NEWDELETETASK 8
+        NEWPICKTASK 9
+        CALCVAR HUMAN 主线任务进度 = 9
+        SAVEVAR HUMAN 主线任务进度
+        CHANGEEXP + 200000
+        SENDMSG 6 恭喜您完成任务【宝石系统】,获得经验20万！
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>系统错误</font>
+
+[@主线任务进度9奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 = 1
+    #ACT
+        NEWDELETETASK 9
+        NEWPICKTASK 10
+        CALCVAR HUMAN 主线任务进度 = 10
+        SAVEVAR HUMAN 主线任务进度
+        CHANGEEXP + 200000
+        SENDMSG 6 恭喜您完成任务【称号】,获得经验20万！
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>系统错误</font>
+
+[@主线任务进度10奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 = 1
+    #ACT
+        NEWDELETETASK 10
+        CALCVAR HUMAN 主线任务进度 = 11
+        SAVEVAR HUMAN 主线任务进度
+        CHANGEEXP + 200000
+        SENDMSG 6 恭喜您完成任务【押镖】,获得经验20万！
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>系统错误</font>
+
+
+    #IF
+        EQUAL <$STR(U12)> 0
+    #ACT
+        MOV U12 1
+        GIVE 聚元葫 1
+        SENDMSG 7 恭喜你完成了全部主线任务,获得法宝【聚元葫】
+[@日常任务]
+
+    #IF
+        EQUAL <$CURRTASKID> 100
+    #ACT
+        MESSAGEBOX 确定前往任务使者领取任务吗？ @前往任务使者 @CLOSE
+
+    #IF
+        LARGE <$CURRTASKID> 100
+    #ACT
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 0
+    #ACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 1
+    #ACT
+        GOTO @进行中日常
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 2
+    #ACT
+        GOTO @已完成日常
+        BREAK
+
+[@已完成日常]
+    #OR
+        EQUAL <$CURRTASKID> 101
+        EQUAL <$CURRTASKID> 102
+        EQUAL <$CURRTASKID> 103
+        EQUAL <$CURRTASKID> 104
+        EQUAL <$CURRTASKID> 105
+        EQUAL <$CURRTASKID> 106
+;        EQUAL <$CURRTASKID> 107
+;        EQUAL <$CURRTASKID> 108
+;        EQUAL <$CURRTASKID> 109
+        EQUAL <$CURRTASKID> 110
+        EQUAL <$CURRTASKID> 111
+        EQUAL <$CURRTASKID> 112
+        EQUAL <$CURRTASKID> 113
+        EQUAL <$CURRTASKID> 114
+        EQUAL <$CURRTASKID> 115
+        EQUAL <$CURRTASKID> 116
+        EQUAL <$CURRTASKID> 117
+        EQUAL <$CURRTASKID> 118
+;        EQUAL <$CURRTASKID> 119
+        EQUAL <$CURRTASKID> 120
+        EQUAL <$CURRTASKID> 121
+        EQUAL <$CURRTASKID> 122
+        EQUAL <$CURRTASKID> 123
+        EQUAL <$CURRTASKID> 124
+        EQUAL <$CURRTASKID> 125
+        EQUAL <$CURRTASKID> 126
+    #ACT
+        GOTO @领取日常任务奖励
+
+[@领取日常任务奖励]
+    #OR
+        EQUAL <$STR(J13)> 0
+        EQUAL <$STR(J14)> 0
+        EQUAL <$STR(J15)> 0
+    #ACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(J13)> 1
+    #ACT
+        GOTO @领取第1轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 2
+    #ACT
+        GOTO @领取第2轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 3
+    #ACT
+        GOTO @领取第3轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 4
+    #ACT
+        GOTO @领取第4轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 5
+    #ACT
+        GOTO @领取第5轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 6
+    #ACT
+        GOTO @领取第6轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 7
+    #ACT
+        GOTO @领取第7轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 8
+    #ACT
+        GOTO @领取第8轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 9
+    #ACT
+        GOTO @领取第9轮任务奖励
+
+    #IF
+        EQUAL <$STR(J13)> 10
+    #ACT
+        GOTO @领取第10轮任务奖励
+
+[@领取第1轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 1
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        CHANGEEXP + 150000
+        SENDMSG 7 恭喜您完成第一环日常任务，奖励经验15万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        CHANGEEXP + 250000
+        SENDMSG 7 恭喜您完成第一环日常任务，奖励经验25万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        CHANGEEXP + 750000
+        SENDMSG 7 恭喜您完成第一环日常任务，奖励经验25万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第2轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 2
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        MONEY 沃玛碎片 + 5
+        SENDMSG 7 恭喜您完成第二环日常任务，奖励沃玛碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        MONEY 祖玛碎片 + 5
+        SENDMSG 7 恭喜您完成第二环日常任务，奖励祖玛碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        MONEY 祖玛碎片 + 10
+        SENDMSG 7 恭喜您完成第二环日常任务，奖励祖玛*10
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第3轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 3
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        CHANGEEXP + 150000
+        SENDMSG 7 恭喜您完成第三环日常任务，奖励经验15万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        CHANGEEXP + 250000
+        SENDMSG 7 恭喜您完成第三环日常任务，奖励经验25万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        CHANGEEXP + 750000
+        SENDMSG 7 恭喜您完成第三环日常任务，奖励经验25万
+        GOTO @领取下一轮跑环任务
+        BREAK
+    
+
+[@领取第4轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 4
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        MONEY 祖玛碎片 + 5
+        SENDMSG 7 恭喜您完成第四环日常任务，奖励祖玛碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        MONEY 赤月碎片 + 5
+        SENDMSG 7 恭喜您完成第四环日常任务，奖励赤月碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        MONEY 赤月碎片 + 10
+        SENDMSG 7 恭喜您完成第四环日常任务，奖励赤月碎片*10
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第5轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 5
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        CHANGEEXP + 300000
+        SENDMSG 7 恭喜您完成第五环日常任务，奖励经验30万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        CHANGEEXP + 500000
+        SENDMSG 7 恭喜您完成第五环日常任务，奖励经验50万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        CHANGEEXP + 1500000
+        SENDMSG 7 恭喜您完成第五环日常任务，奖励经验150万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第6轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 6
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        MONEY 金币 + 300000
+        SENDMSG 7 恭喜您完成第六环日常任务，奖励金币30万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        MONEY 金币 + 500000
+        SENDMSG 7 恭喜您完成第六环日常任务，奖励金币50万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        MONEY 金币 + 700000
+        SENDMSG 7 恭喜您完成第六环日常任务，奖励金币70万
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第7轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 7
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        MONEY 沃玛碎片 + 5
+        MONEY 祖玛碎片 + 5
+        SENDMSG 7 恭喜您完成第七环日常任务，奖励沃玛碎片*5、祖玛碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        MONEY 祖玛碎片 + 5
+        MONEY 赤月碎片 + 5
+        SENDMSG 7 恭喜您完成第七环日常任务，奖励祖玛碎片*5、赤月碎片*5
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        MONEY 雷霆碎片 + 10
+        SENDMSG 7 恭喜您完成第七环日常任务，奖励雷霆碎片*10
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第8轮任务奖励]
+    #IF
+        EQUAL <$STR(J13)> 8
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        MOV N$第八环奖励领取标志 0
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$第八环奖励领取标志 1
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        GOTO @随机一级宝石
+        GOTO @领取下一轮跑环任务
+        SENDMSG 7 恭喜您完成第八环日常任务，奖励随机一级宝石*1
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        GOTO @随机二级宝石
+        GOTO @领取下一轮跑环任务
+        SENDMSG 7 恭喜您完成第八环日常任务，奖励随机二级宝石*1
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        GOTO @随机二级宝石
+        GOTO @领取下一轮跑环任务
+        SENDMSG 7 恭喜您完成第八环日常任务，奖励随机二级宝石*1
+        BREAK
+
+[@领取第9轮任务奖励]
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包不足！</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(J13)> 9
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        GIVE 金条捆绳 1
+        SENDMSG 7 恭喜您完成第九环日常任务，奖励金条捆绳*1
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        GIVE 金条捆绳 2
+        SENDMSG 7 恭喜您完成第九环日常任务，奖励金条捆绳*2
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        GIVE 金条捆绳 3
+        SENDMSG 7 恭喜您完成第九环日常任务，奖励金条捆绳*3
+        GOTO @领取下一轮跑环任务
+        BREAK
+
+[@领取第10轮任务奖励]
+    #IF
+        NOT CHECKBAGSIZE 2
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包不足！</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(J13)> 10
+        EQUAL <$STR(J15)> 2
+    #ACT
+        NEWDELETETASK <$STR(J14)>
+        MOV J15 0
+        MOV J14 100
+        MOV J13 11
+    #ELSEACT
+        MOV N$第十环奖励领取标志 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(U10)> 0
+    #ACT
+        GIVE 八卦盘 1
+        MOV U10 1
+        SENDMSG 6 恭喜您首次完成第十轮任务,奖励法宝【八卦盘】
+
+    #IF
+        CHECKLEVELEX < 39
+    #ACT
+        MONEY 绑定元宝 + 10
+        SENDMSG 7 恭喜您完成第十环日常任务，奖励绑定元宝*10、活跃玩家BUFF、随机境凭证*1
+        MOV N$第十环奖励领取标志 1
+        ADDBUFF 10015
+        GOTO @随机秘境凭证1
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 38
+        CHECKLEVELEX < 43
+    #ACT
+        MONEY 绑定元宝 + 20
+        MONEY 五彩石 + 20
+        SENDMSG 7 恭喜您完成第十环日常任务，奖励绑定元宝*20、五彩石*20、活跃玩家BUFF、随机秘境凭证*1
+        MOV N$第十环奖励领取标志 1
+        ADDBUFF 10016
+        GOTO @随机秘境凭证2
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 42
+    #ACT
+        MONEY 绑定元宝 + 30
+        MONEY 五彩石 + 30
+        SENDMSG 7 恭喜您完成第十环日常任务，奖励绑定元宝*30、五彩石*30、活跃玩家BUFF、随机秘境凭证*1
+        MOV N$第十环奖励领取标志 1
+        ADDBUFF 10017
+        GOTO @随机秘境凭证3
+        BREAK
+
+[@领取下一轮跑环任务]
+    #IF
+    #ACT
+        ANSIREPLACETEXT Z13 <$STR(J14)>
+        GOTO @随机抽取任务
+
+[@进行中日常]
+    #IF
+        EQUAL <$CURRTASKID> 101
+    #ACT
+        MESSAGEBOX 确定提交1个沃玛碎片吗？ @提交沃玛碎片 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 102
+    #ACT
+        MESSAGEBOX 确定提交1个祖玛碎片吗？ @提交祖玛碎片 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 103
+    #ACT
+        MESSAGEBOX 确定提交1个赤月碎片吗？ @提交赤月碎片 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 104
+    #ACT
+        MESSAGEBOX 确定提交1个雷霆碎片吗？ @提交雷霆碎片 @CLOSE
+        BREAK
+    #IF
+        EQUAL <$CURRTASKID> 105
+    #ACT
+        MESSAGEBOX 确定提交1个传说碎片吗？ @提交传说碎片 @CLOSE
+        BREAK
+    #IF
+        EQUAL <$CURRTASKID> 106
+    #ACT
+        MESSAGEBOX 确定提交1个五彩石吗？ @提交五彩石 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 107
+    #ACT
+        MESSAGEBOX 前往回收商人 @前往回收 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 108
+    #ACT
+        MESSAGEBOX 前往词条洗练 @前往洗练 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 109
+    #ACT
+        MESSAGEBOX 前往装备升星 @前往升星 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 110
+    #ACT
+        MESSAGEBOX 前往击杀沃玛卫士 @前往击杀沃玛卫士 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 111
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请前往沃玛秘境完成任务！</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 112
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请前往祖玛秘境完成任务！</font>
+        BREAK
+    #IF
+        EQUAL <$CURRTASKID> 113
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请前往赤月秘境完成任务！</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 114
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请前往雷霆秘境完成任务！</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 115
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>击杀任意精英BOSS可完成任务</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 116
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>击杀任意秘境关底BOSS可完成任务</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 117
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>击杀1只月魔蜘蛛即可完成任务！</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 118
+    #ACT
+        MESSAGEBOX 确定提交50万金币吗? @提交金币 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 119
+    #ACT
+        MESSAGEBOX 前往宝石合成? @前往宝石合成 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 120
+    #ACT
+        MESSAGEBOX 确定提交一根金条吗? @提交金条 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 121
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>击杀1只牛魔祭司即可完成任务！</font>
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 122
+    #ACT
+        MESSAGEBOX 前往击杀黑野猪？ @前往击杀黑野猪 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 123
+    #ACT
+        MESSAGEBOX 前往击杀蜈蚣？ @前往击杀蜈蚣 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 124
+    #ACT
+        MESSAGEBOX 前往击杀粪虫？ @前往击杀粪虫 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 125
+    #ACT
+        MESSAGEBOX 前往击杀邪恶钳虫？ @前往击杀邪恶钳虫 @CLOSE
+        BREAK
+
+    #IF
+        EQUAL <$CURRTASKID> 126
+    #ACT
+        MESSAGEBOX 前往击杀白野猪？ @前往击杀白野猪 @CLOSE
+        BREAK
+[@前往击杀沃玛卫士]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D022
+
+[@前往击杀黑野猪]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D711
+
+[@前往击杀蜈蚣]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D601
+
+[@前往击杀白野猪]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D711
+
+[@前往击杀粪虫]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D022
+
+[@前往击杀邪恶钳虫]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+    #ACT
+        MAPMOVE D601
+
+[@提交沃玛碎片]
+    #IF
+        CHECKMONEY 沃玛碎片 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的沃玛碎片不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 沃玛碎片 - 1
+        NEWCOMPLETETASK 101
+        MOV J15 2
+        MOV J16 10
+
+[@提交祖玛碎片]
+    #IF
+        CHECKMONEY 祖玛碎片 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的祖玛碎片不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 祖玛碎片 - 1
+        NEWCOMPLETETASK 102
+        MOV J15 2
+        MOV J17 10
+
+[@提交赤月碎片]
+    #IF
+        CHECKMONEY 赤月碎片 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的赤月碎片不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 赤月碎片 - 1
+        NEWCOMPLETETASK 103
+        MOV J15 2
+        MOV J18 10
+
+[@提交雷霆碎片]
+    #IF
+        CHECKMONEY 雷霆碎片 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的雷霆碎片不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 雷霆碎片 - 1
+        NEWCOMPLETETASK 104
+        MOV J15 2
+        MOV J19 5
+
+[@提交传说碎片]
+    #IF
+        CHECKMONEY 传说碎片 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的传说碎片不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 传说碎片 - 1
+        NEWCOMPLETETASK 105
+        MOV J15 2
+        MOV J20 1
+
+[@提交五彩石]
+    #IF
+        CHECKMONEY 五彩石 < 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的五彩石不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 五彩石 - 1
+        NEWCOMPLETETASK 106
+        MOV J15 2
+        MOV J21 5
+
+[@前往任务使者]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 309 2 2
+
+[@前往洗练]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 34 2 2
+[@前往升星]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 20 2 2
+[@前往押镖]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 283 2 2 
+
+[@前往回收]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 21 2 2
+
+
+[@前往新手引导处]
+    #IF
+        EQUAL <$STR(G1)> 1
+    #ACT
+        OPENNPCSHOWEX 36 1 1
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>当前未开服</font>
+
+[@前往称号]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 314 1 5
+
+[@提交金币]
+    #ACT
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 金币 - 500000
+        NEWCOMPLETETASK 118
+        MOV J15 2
+        MOV J133 1
+
+[@前往宝石合成]
+    #IF
+    #ACT
+        OPENNPCSHOWEX 280 2 2 
+[@提交金条]
+    #IF
+        NOT CHECKITEM 金条 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的金条不足！</font>
+        BREAK
+    #ELSEACT
+        TAKE 金条 1
+        NEWCOMPLETETASK 120
+        MOV J15 2
+        MOV J135 1      
+
+[@7级奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 1
+        CheckLevelEx > 6
+        EQUAL <$CURRTASKID>  2
+    #ACT
+        CHANGEEXP + 6000
+        MONEY 金币 + 5000
+        GIVE 金创药(小)包 2
+        GIVE 魔法药(小)包 2
+        CALCVAR HUMAN 主线任务进度 = 2
+        SAVEVAR HUMAN 主线任务进度
+        NEWDELETETASK 2
+        NEWPICKTASK 3
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        ADDSKILL 基本剑术
+        SendMsg 7 恭喜您,任务完成,获得经验6000,金币5000,金创药(小)包*2,魔法药(小)包*2,学习技能基本剑术
+        BREAK
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        ADDSKILL 火球术
+        SendMsg 7 恭喜您,任务完成,获得经验6000,金币5000,金创药(小)包*2,魔法药(小)包*2,学习技能火球术
+        BREAK
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        ADDSKILL 施毒术
+        ADDSKILL 精神力战法
+        SendMsg 7 恭喜您,任务完成,获得经验6000,金币5000,金创药(小)包*2,魔法药(小)包*2,学习技能施毒术、精神力战法
+        BREAK
+
+[@15级奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 2
+        CheckLevelEx > 14
+        EQUAL <$CURRTASKID>  3
+    #ACT
+        CHANGEEXP + 48000
+        MONEY 金币 + 20000
+        GIVE 金创药(中)包 2
+        GIVE 魔法药(中)包 2
+        CALCVAR HUMAN 主线任务进度 = 3
+        SAVEVAR HUMAN 主线任务进度
+        NEWDELETETASK 3
+        NEWPICKTASK 4
+    #ELSEACT
+        BREAK
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        ADDSKILL 攻杀剑术
+        SendMsg 7 恭喜您,任务完成,获得经验48000,金币20000,金创药(中)包*2,魔法药(中)包*2,学习攻杀剑术
+        BREAK
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        ADDSKILL 雷电术
+        SendMsg 7 恭喜您,任务完成,获得经验48000,金币20000,金创药(中)包*2,魔法药(中)包*2,学习雷电术
+        BREAK
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        ADDSKILL 灵魂火符
+        SendMsg 7 恭喜您,任务完成,获得经验48000,金币20000,金创药(中)包*2,魔法药(中)包*2,学习灵魂火符
+        BREAK
+
+[@22级奖励]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 3
+        CheckLevelEx > 21
+        EQUAL <$CURRTASKID>  4
+    #ACT
+        CHANGEEXP + 110000
+        MONEY 金币 + 100000
+        GIVE 超级金创药 2
+        GIVE 超级魔法药 2
+        CALCVAR HUMAN 主线任务进度 = 5
+        SAVEVAR HUMAN 主线任务进度
+        NEWDELETETASK 4
+        NEWPICKTASK 5
+    #ELSEACT
+        SendMsg 7 恭喜您,任务完成,获得经验110000,金币1000000,超级金创药*2,超级魔法药*2
+
+[@随机二级宝石]
+    #IF
+        NOT EQUAL <$STR(N$第八环奖励领取标志)> 1
+    #ACT
+        BREAK
+    #ELSEACT
+        MOVR N$随机二级宝石 5
+        INC N$随机二级宝石 1
+
+    #IF
+        EQUAL <$STR(N$随机二级宝石)> 1
+    #ACT
+        GIVE 攻击宝石◆2级 1
+
+    #IF
+        EQUAL <$STR(N$随机二级宝石)> 2
+    #ACT
+        GIVE 防御宝石◆2级 1
+
+    #IF
+        EQUAL <$STR(N$随机二级宝石)> 3
+    #ACT
+        GIVE 魔防宝石◆2级 1
+
+    #IF
+        EQUAL <$STR(N$随机二级宝石)> 4
+    #ACT
+        GIVE 暴击宝石◆2级 1
+
+    #IF
+        EQUAL <$STR(N$随机二级宝石)> 5
+    #ACT
+        GIVE 生命宝石◆2级 1
+
+[@随机一级宝石]
+    #IF
+        NOT EQUAL <$STR(N$第八环奖励领取标志)> 1
+    #ACT
+        BREAK
+    #ELSEACT
+        MOVR N$随机一级宝石 5
+        INC N$随机一级宝石 1
+
+    #IF
+        EQUAL <$STR(N$随机一级宝石)> 1
+    #ACT
+        GIVE 攻击宝石◆1级 1
+
+    #IF
+        EQUAL <$STR(N$随机一级宝石)> 2
+    #ACT
+        GIVE 防御宝石◆1级 1 
+
+    #IF
+        EQUAL <$STR(N$随机一级宝石)> 3
+    #ACT
+        GIVE 魔防宝石◆1级 1
+
+    #IF
+        EQUAL <$STR(N$随机一级宝石)> 4
+    #ACT
+        GIVE 暴击宝石◆1级 1
+
+    #IF
+        EQUAL <$STR(N$随机一级宝石)> 5
+    #ACT
+        GIVE 生命宝石◆1级 1
+
+[@随机秘境凭证1]
+    #IF
+        NOT EQUAL <$STR(N$第十环奖励领取标志)> 1
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOVR N$随机秘境凭证 2
+        INC N$随机秘境凭证 1
+
+    #IF
+        EQUAL <$STR(N$随机秘境凭证)> 1
+    #ACT
+        GIVE 沃玛秘境凭证 1
+    #ELSEACT
+        GIVE 祖玛秘境凭证 1
+
+
+[@随机秘境凭证2]
+    #IF
+        NOT EQUAL <$STR(N$第十环奖励领取标志)> 1
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOVR N$随机秘境凭证 2
+        INC N$随机秘境凭证 1
+
+    #IF
+        EQUAL <$STR(N$随机秘境凭证)> 1
+    #ACT
+        GIVE 祖玛秘境凭证 1
+    #ELSEACT
+        GIVE 赤月秘境凭证 1
+
+
+[@随机秘境凭证3]
+    #IF
+        NOT EQUAL <$STR(N$第十环奖励领取标志)> 1
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOVR N$随机秘境凭证 3
+        INC N$随机秘境凭证 1
+
+    #IF
+        EQUAL <$STR(N$随机秘境凭证)> 1
+    #ACT
+        GIVE 祖玛秘境凭证 1
+
+    #IF
+        EQUAL <$STR(N$随机秘境凭证)> 2
+    #ACT
+        GIVE 赤月秘境凭证 1
+
+    #IF
+        EQUAL <$STR(N$随机秘境凭证)> 3
+    #ACT
+        GIVE 雷霆秘境凭证 1
+}

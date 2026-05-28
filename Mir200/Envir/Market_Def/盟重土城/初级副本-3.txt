@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [城市通用NPC\初级副本.TXT] @初级副本

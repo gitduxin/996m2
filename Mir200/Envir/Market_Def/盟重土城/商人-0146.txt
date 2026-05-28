@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\主城商人.TXT] @主城商人

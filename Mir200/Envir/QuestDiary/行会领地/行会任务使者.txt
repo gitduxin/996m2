@@ -1,0 +1,131 @@
+[@行会任务使者]
+{
+#IF
+#SAY
+<Img|x=1.0|y=27.3|move=0|reset=1|bg=1|show=0|img=custom/zdy/btn_day.png|esc=1|loadDelay=1>
+<Layout|x=783.0|y=34.8|width=80|height=80|link=@exit>
+<Button|x=813.0|y=55.3|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+
+
+#IF
+CHECKVAR GUILD hhdj = 0
+#SAY
+<Text|x=79.0|y=151.3|size=16|color=250|text=1、功勋值加30，经验值30万，金币20万\2、行会功勋增加30、行会金币增加20000>
+<Text|x=79.0|y=118.0|size=16|color=103|text=0级行会完成每日行会副本任务，可以获取如下奖励：>
+<Button|a=0|x=630.3|y=369.0|width=140|rotate=0|color=100|size=18|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|text=提交任务|link=@提交行会每日任务>
+
+#IF
+CHECKVAR GUILD hhdj = 1
+#SAY
+<Text|x=79.0|y=151.0|size=16|color=250|text=1、功勋值加50，经验值50万，金币25万\2、行会功勋增加50、行会金币增加30000>
+<Text|x=79.0|y=118.0|color=103|size=16|text=1级行会完成每日行会副本任务，可以获取如下奖励：>
+<Button|a=0|x=630.3|y=369.0|width=140|rotate=0|color=100|size=18|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|text=提交任务|link=@提交行会每日任务>
+
+#IF
+CHECKVAR GUILD hhdj = 2
+#SAY
+<Text|x=79.0|y=151.0|size=16|color=250|text=1、功勋值加70，经验值70万，金币30万\2、行会功勋增加70、行会金币增加40000>
+<Text|x=79.0|y=118.0|color=103|size=16|text=2级行会完成每日行会副本任务，可以获取如下奖励：>
+<Button|a=0|x=630.3|y=369.0|width=140|rotate=0|color=100|size=18|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|text=提交任务|link=@提交行会每日任务>
+
+#IF
+CHECKVAR GUILD hhdj = 3
+#SAY
+<Text|x=79.0|y=151.0|size=16|color=250|text=1、功勋值加100，经验值100万，金币35万\2、行会功勋增加100、行会金币增加50000>
+<Text|x=79.0|y=118.0|color=103|size=16|text=3级行会完成每日行会副本任务，可以获取如下奖励：>
+<Button|a=0|x=630.3|y=369.0|width=140|rotate=0|color=100|size=18|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|text=提交任务|link=@提交行会每日任务>
+
+
+[@提交行会每日任务]
+#IF
+EQUAL <$STR(J8)> 0
+#ACT
+SENDMSG 9 <font color='#ff0000'>您还没有接取任务，请在行会领地的行会副本NPC处先接任务！</font>
+break
+
+#IF
+EQUAL <$STR(J8)> 2
+#ACT
+SENDMSG 9 <font color='#ff0000'>您今日任务已完成，不能重复提交！</font>
+break
+
+;-----------------------------------------0级行会奖励---------------------------------------
+#IF
+EQUAL <$STR(J8)> 1
+CHECKVAR GUILD hhdj = 0
+#ACT
+MOV J8 2
+NEWDELETETASK 21
+MONEY 金币 + 200000
+changeexp + 300000
+INC U5 30
+INC U6 30
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx + 30
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb + 20000
+SAVEGuildVAR <$STR(S9)> hhjb
+SENDMSG 9 <font color='#0dff00'>行会任务完成，获得功勋值30、经验值30万、金币20万</font>
+CLOSE
+BREAK
+
+;-----------------------------------------1级行会奖励---------------------------------------
+#IF
+EQUAL <$STR(J8)> 1
+CHECKVAR GUILD hhdj = 1
+#ACT
+MOV J8 2
+NEWDELETETASK 21
+MONEY 金币 + 250000
+changeexp + 500000
+INC U5 50
+INC U6 50
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx + 50
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb + 30000
+SAVEGuildVAR <$STR(S9)> hhjb
+SENDMSG 9 <font color='#0dff00'>行会任务完成，获得功勋值50、经验值50万、金币25万</font>
+CLOSE
+BREAK
+
+;-----------------------------------------2级行会奖励---------------------------------------
+#IF
+EQUAL <$STR(J8)> 1
+CHECKVAR GUILD hhdj = 2
+#ACT
+MOV J8 2
+NEWDELETETASK 21
+MONEY 金币 + 300000
+changeexp + 700000
+INC U5 70
+INC U6 70
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx + 70
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb + 40000
+SAVEGuildVAR <$STR(S9)> hhjb
+SENDMSG 9 <font color='#0dff00'>行会任务完成，获得功勋值70、经验值70万、金币30万</font>
+CLOSE
+BREAK
+
+;-----------------------------------------3级行会奖励---------------------------------------
+#IF
+EQUAL <$STR(J8)> 1
+CHECKVAR GUILD hhdj = 3
+#ACT
+MOV J8 2
+NEWDELETETASK 21
+MONEY 金币 + 350000
+changeexp + 1000000
+INC U5 100
+INC U6 100
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx + 100
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb + 50000
+SAVEGuildVAR <$STR(S9)> hhjb
+SENDMSG 9 <font color='#0dff00'>行会任务完成，获得功勋值100、经验值100万、金币35万</font>
+CLOSE
+BREAK
+}

@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [城市通用NPC\宝石打孔.TXT] @宝石打孔

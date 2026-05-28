@@ -1,0 +1,131 @@
+[@行会专员]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -16
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+NOT CHECKVAR GUILD hhld = 0
+#ACT
+MOV S$按钮显示 <Button|id=9|x=212.0|y=328.0|width=180|height=33|rotate=0|pimg=custom/hd/bt_jrhh1.png|nimg=custom/hd/bt_jrhh.png|size=18|color=255|link=@进入行会领地>
+
+#IF
+CHECKVAR GUILD hhld = 0
+NOT ISGUILDMASTER
+#ACT
+MOV S$按钮显示 <Text|id=10|x=201.0|y=334.0|color=249|size=16|text=行会领地暂未开启，无法进入>
+
+#IF
+CHECKVAR GUILD hhld = 0
+ISGUILDMASTER
+#ACT
+MOV S$按钮显示 <Button|id=11|x=210.0|y=328.0|width=180|height=33|rotate=0|pimg=custom/hd/bt_kqhh1.png|nimg=custom/hd/bt_kqhh.png|size=18|color=255|link=@开启行会领地>
+
+#IF
+HAVEGUILD
+#ACT
+#ELSEACT
+MOV S$按钮显示 <Text|id=12|x=186.0|y=334.0|size=16|color=249|text=您还未加入行会，无法使用此功能>
+
+#IF
+#SAY
+<Img|children={容器}|ax=0|ay=1|x=0.0|percenty=<$str(S$背景Y坐标)>|width=750|height=477|bg=1|img=custom/hd/bg_hanghui.png|reset=1|move=0|esc=1|show=4|loadDelay=0>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12}|x=75.0|y=79.0|width=0|height=0|rotate=0>
+<Layout|id=2|ay=1|x=586.0|y=-25.0|width=100|height=100|link=@exit>
+<Button|id=3|ax=0|x=625.0|y=6.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Layout|id=4|x=70.0|y=-75.0|width=600|height=300>
+<Img|id=5|x=11.0|y=6.0|width=140|height=26|img=custom/hd/ldsm.png|esc=0>
+<RText|id=6|x=10.0|y=40.0|size=14|color=103|text=1、只有行会掌门可以开启行会领地\2、行会领地开启需要500万金币\3、行会领地内有专属NPC，可以用功勋值购买盾牌\4、掌门人可以设置活动元宝和活动金币，具体请进入领地查看NPC介绍\5、行会领地每日都可开启行会BOSS副本，击杀最终BOSS行会可以获\   得活动元宝和活动金币，玩家可以获得功勋值>
+<Img|id=7|x=10.0|y=165.0|width=140|height=26|img=custom/hd/gxsm.png|esc=0>
+<RText|id=8|x=10.0|y=199.0|size=14|color=103|text=1、退出行会，功勋全部清零\2、在所有活动地图中，击杀敌对行会玩家，自己和行会都会增加功勋5点\3、在所有活动地图中，击杀无行会敌对玩家，自己和行会都会增加功勋2点\4、完成每日行会副本任务和每日活动任务，可以获取大量功勋值\5、功勋值可以在行会领地兑换元宝、金币和盾牌\6、只有已加入行会的玩家才能获取功勋值>
+
+<$STR(S$按钮显示)>
+
+
+[@开启行会领地]
+    #IF
+        NOT ISGUILDMASTER
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>只有行会掌门人才能开启！</font>
+        break
+
+    #IF
+    #ACT
+        MESSAGEBOX 开启行会领地需要500万金币,确定开启吗？ @开启行会领地11 @CLOSE
+
+[@开启行会领地11]
+    #IF
+        NOT ISGUILDMASTER
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>只有行会掌门人才能开启！</font>
+        break
+
+    #IF
+        CHECKMONEY 金币 < 5000000 
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>开启行会领地需要500万金币，您的金币不够！</font>
+        break
+
+    #IF
+    #ACT
+        MONEY 金币 - 5000000 
+        GETGUILDINFO <$USERNAME> S9
+        REVGuildVAR <$STR(S9)> hhld = 1
+        SAVEGuildVAR <$STR(S9)> hhld
+        SENDMSG 9 <font color='#0dff00'>行会领地开启成功！</font>
+        SendMsg 0 【系统】恭喜行会『<$STR(S9)>』开启了行会领地！
+        goto @行会专员
+
+[@进入行会领地]
+    #IF
+        CHECKVAR GUILD hhldkg = 0
+        NOT ISGUILDMASTER
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>行会领地未开启，暂时无法进入！</font>
+        break
+
+    #IF
+        NOT CHECKVAR GUILD hhld = 0
+        HAVEGUILD
+    #ACT
+        GOTO @创建行会副本镜像地图
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您还没有行会或者行会领地未开启，暂时无法进入！</font>
+        BREAK
+
+[@创建行会副本镜像地图]
+    #IF
+    #ACT
+        GETGUILDINFO <$USERNAME> S9
+        
+    #IF
+        CheckMirrorMap hhld_<$STR(S9)>_0
+        CheckMirrorMap hhld_<$STR(S9)>_1
+    #ACT
+        MapMove hhld_<$STR(S9)>_0 21 32 3
+    #ELSEACT
+        GOTO @新建行会副本
+        
+
+[@新建行会副本]
+    #IF
+        CheckMirrorMap hhld_<$STR(S9)>_0
+        CheckMirrorMap hhld_<$STR(S9)>_1
+    #ACT
+        MapMove hhld_<$STR(S9)>_0 21 32 3
+        BREAK
+
+    #IF
+    #ACT
+        AddMirrorMap ga1 hhld_<$STR(S9)>_0 <$STR(S9)>大厅 864000 3 0 330 330
+        DELNPC 行会总管 hhld_<$STR(S9)>_0
+        DELNPC 功勋兑换 hhld_<$STR(S9)>_0
+        DELNPC 行会副本 hhld_<$STR(S9)>_0
+        CreateNPC 行会总管 hhld_<$STR(S9)>_0 15 25 8 行会总管 1
+        CreateNPC 功勋兑换 hhld_<$STR(S9)>_0 20 22 9 功勋兑换 1
+        CreateNPC 行会副本 hhld_<$STR(S9)>_0 11 31 3 行会副本 1
+        MapMove hhld_<$STR(S9)>_0 21 32 3
+}

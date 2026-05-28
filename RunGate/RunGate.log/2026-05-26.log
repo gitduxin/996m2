@@ -1,0 +1,24 @@
+12:52:22:005 TIocpCrossSocket.Connect.WSASocket=1012
+12:57:48:177 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+12:57:48:177 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1200, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+13:06:14:681 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+13:06:14:681 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1084, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+13:06:39:264 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+13:06:39:264 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1200, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+13:07:27:909 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+13:07:27:909 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1116, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+13:10:58:055 TIocpCrossSocket.Connect.WSASocket=1020
+14:25:17:696 TIocpCrossSocket.Connect.WSASocket=988
+14:59:43:428 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+14:59:43:428 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=984, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+15:00:40:103 TIocpCrossSocket.Connect.WSASocket=988
+15:56:18:324 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+15:56:18:324 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1084, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+16:13:02:896 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+16:13:02:896 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1060, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+16:16:06:443 TIocpCrossSocket.Connect.WSASocket=1000
+16:22:09:801 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus : System Error: 64(0x0040), 指定的网络名不再可用。
+16:22:09:801 TIocpCrossSocket.ProcessIoEvent.GetQueuedCompletionStatus.CrossDataNotNil(socket=1152, action=2) : System Error: 64(0x0040), 指定的网络名不再可用。
+16:24:00:017 TIocpCrossSocket.Connect.WSASocket=992
+17:54:20:671 TIocpCrossSocket.Connect.WSASocket=1012
+18:03:34:944 TIocpCrossSocket.Connect.WSASocket=1016

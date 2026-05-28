@@ -1,0 +1,9 @@
+[@MAIN]
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=30|y=20|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=27.0|y=52.0|size=16|color=1001|text=成为道士中的高手不但要有一颗救世之心\更要有为苍生牺牲自己的觉悟，这就是道士的宿命\记住，有付出才有回报，为一己私利而活的人\是无法成为真正的道士，来吧接受自身的挑战！>
+<Img|x=33.0|y=143.0|img=public/btn_npcfh_03.png|esc=0>
+<Text|ay=1|x=60.0|y=139.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|ax=0|x=16.0|y=131.0|width=150|height=40|rotate=0|link=@exit>

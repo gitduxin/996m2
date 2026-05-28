@@ -1,0 +1,42 @@
+(@BUY @SELL )
+%150
++30
++0
++5
++6
++10
++11
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+欢迎, 我可以为你做什么吗?\
+不要想打折...\
+我认为你别无选择...\
+<购买/@BUY> 物品\
+<出售/@SELL> 物品\\
+<离 开/@EXIT>
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\盟重省\老人-3.TXT] @SETTINGS
+
+[GOODS]
+回城卷 10 5
+回城卷包 10 5
+随机传送卷 10 5
+随机传送卷包 10 5
+
+
+[@SELL]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+要卖什么? 收购衣服或武器.\ \ \
+<返 回/@MAIN>
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\盟重省\老人-3.TXT] @MOBILE_SELL

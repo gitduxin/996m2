@@ -1,0 +1,16 @@
+[@main]
+<Img|x=0|y=0.0|height=220|rotate=0|reset=1|bg=1|move=0|img=public/bg_npc_01.png|loadDelay=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=19.0|y=15.0|color=255|size=14|text=真没有想到,除我之外居然还有人发现这里,\我一生都在追寻那把上古神兵"霸者之刃"的踪迹,\最终的线索停留在了这里!此地边式玛法的王者禁地,\但以你一人之力根本无法抗衡这些霸王级的异兽们,\更不用说常在这里出没的那6个身怀重装的暗之猛兽,\虽然这里拥有无尽的宝藏,还有绝世的"霸者之刃",\唉,我还是送你去幻境七层吧，不必在此送了性命!\>
+<Img|ax=0|x=24.0|y=172.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=47.0|y=170.0|rotate=0|color=251|size=16|text=去幻境六层|link=@sf120_h006>
+<Layout|x=13.0|y=166.0|width=150|height=30|rotate=0|link=@sf120_h006>
+<Img|ax=0|x=225.0|y=172.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=248.0|y=170.0|rotate=0|color=251|size=16|text=留在此地|link=@exit>
+<Layout|x=217.0|y=166.0|width=150|height=30|rotate=0|link=@exit>
+
+[@sf120_h006]
+#IF
+#ACT
+mapmove h006 26 74

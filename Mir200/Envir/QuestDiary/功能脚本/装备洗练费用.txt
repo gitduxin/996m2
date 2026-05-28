@@ -1,0 +1,502 @@
+[@装备洗练费用]
+{
+    #IF
+    #ACT
+        GOTO @计算洗练费用
+
+[@计算洗练费用]
+    #IF
+    #ACT
+        MOV N$词条洗练费用_洗练次数 <$STR(N$装备词条洗练隐藏1)>
+
+#IF
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 3
+#ACT
+    MOV N$词条洗练费用_金条 1
+    MOV N$词条洗练费用_五彩石 1
+    MOV N$词条洗练费用_沃玛碎片 5
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 3
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 7
+#ACT
+    MOV N$词条洗练费用_金条 2
+    MOV N$词条洗练费用_五彩石 3
+    MOV N$词条洗练费用_沃玛碎片 10
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK 
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 6
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 11
+#ACT
+    MOV N$词条洗练费用_金条 3
+    MOV N$词条洗练费用_五彩石 3
+    MOV N$词条洗练费用_沃玛碎片 15
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 10
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 14
+#ACT
+    MOV N$词条洗练费用_金条 4
+    MOV N$词条洗练费用_五彩石 5
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 5
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 13
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 17
+#ACT
+    MOV N$词条洗练费用_金条 5
+    MOV N$词条洗练费用_五彩石 5
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 10
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 16
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 21
+#ACT
+    MOV N$词条洗练费用_金条 7
+    MOV N$词条洗练费用_五彩石 7
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 15
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 20
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 24
+#ACT
+    MOV N$词条洗练费用_金条 9
+    MOV N$词条洗练费用_五彩石 7
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 5
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 23
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 27
+#ACT
+    MOV N$词条洗练费用_金条 11
+    MOV N$词条洗练费用_五彩石 9
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 10
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 26
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 31
+#ACT
+    MOV N$词条洗练费用_金条 13
+    MOV N$词条洗练费用_五彩石 9
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 15
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 30
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 34
+#ACT
+    MOV N$词条洗练费用_金条 15
+    MOV N$词条洗练费用_五彩石 11
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 5
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 33
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 37
+#ACT
+    MOV N$词条洗练费用_金条 17
+    MOV N$词条洗练费用_五彩石 11
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 10
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 36
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 41
+#ACT
+    MOV N$词条洗练费用_金条 19
+    MOV N$词条洗练费用_五彩石 13
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 15
+    MOV N$词条洗练费用_传说碎片 0
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 40
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 44
+#ACT
+    MOV N$词条洗练费用_金条 21
+    MOV N$词条洗练费用_五彩石 13
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 5
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 43
+    SMALL <$STR(N$词条洗练费用_洗练次数)> 47
+#ACT
+    MOV N$词条洗练费用_金条 23
+    MOV N$词条洗练费用_五彩石 15
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 10
+    BREAK
+
+#IF
+    LARGE <$STR(N$词条洗练费用_洗练次数)> 46
+#ACT
+    MOV N$词条洗练费用_金条 25
+    MOV N$词条洗练费用_五彩石 15
+    MOV N$词条洗练费用_沃玛碎片 0
+    MOV N$词条洗练费用_祖玛碎片 0
+    MOV N$词条洗练费用_赤月碎片 0
+    MOV N$词条洗练费用_雷霆碎片 0
+    MOV N$词条洗练费用_传说碎片 15
+    BREAK
+
+;    #IF
+;    #ACT
+;        MOV N$装备洗练费用CP的值0 0
+;        MOV N$装备洗练费用CP的值1 0
+;        MOV N$装备洗练费用CP的值2 0
+;        MOV N$装备洗练费用CP的值3 0
+;        GETCUSTOMPROPERTYPOS -1 0 N$装备洗练费用CP的值0 0
+;        GETCUSTOMPROPERTYPOS -1 1 N$装备洗练费用CP的值1 0
+;        GETCUSTOMPROPERTYPOS -1 2 N$装备洗练费用CP的值2 0
+;        GETCUSTOMPROPERTYPOS -1 3 N$装备洗练费用CP的值3 0
+;        MOV N$洗练费用词条数 0
+;        MOV N$洗练费用星星数 0
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用CP的值0)> 0
+;    #ACT
+;        INC N$洗练费用词条数 1
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用CP的值1)> 0
+;    #ACT
+;        INC N$洗练费用词条数 1
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用CP的值2)> 0
+;    #ACT
+;        INC N$洗练费用词条数 1
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用CP的值3)> 0
+;    #ACT
+;        INC N$洗练费用词条数 1
+
+;    #IF
+;        EQUAL N$洗练费用词条数 0
+;    #ACT
+;        ReturnBoxItem 0
+;        BREAK
+
+;    #IF
+;        LARGE <$STR(N$洗练费用词条数)> 0
+;        SMALL <$STR(N$装备洗练费用CP的值0)> 1000
+;    #ACT
+;        MOV N$洗练费用_词条等级系数 1
+
+;    #IF
+;        LARGE <$STR(N$洗练费用词条数)> 0
+;        LARGE <$STR(N$装备洗练费用CP的值0)> 999
+;        SMALL <$STR(N$装备洗练费用CP的值0)> 2001
+;    #ACT
+;        MOV N$洗练费用_词条等级系数 2
+
+;    #IF
+;        LARGE <$STR(N$洗练费用词条数)> 0
+;        LARGE <$STR(N$装备洗练费用CP的值0)> 1999
+;    #ACT
+;        MOV N$洗练费用_词条等级系数 3
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 5
+;    #ACT
+;        MOV N$洗练费用星星数 6
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 4
+;    #ACT
+;        MOV N$洗练费用星星数 5
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 3
+;    #ACT
+;        MOV N$洗练费用星星数 4
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 2
+;    #ACT
+;        MOV N$洗练费用星星数 3
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 1
+;    #ACT
+;        MOV N$洗练费用星星数 2
+
+;    #IF
+;        CheckItemUpgradeCount 1 -1 = 0
+;    #ACT
+;        MOV N$洗练费用星星数 1
+
+;    #IF
+;    #ACT
+;        MOV S$词条洗练费用STD值 <$BOXITEM[0].STDMODE>
+
+;;------武器
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 5
+;        EQUAL <$STR(S$词条洗练费用STD值)> 6
+;    #ACT
+;        MOV N$洗练费用_部位系数 20
+
+;;------衣服
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 10
+;        EQUAL <$STR(S$词条洗练费用STD值)> 11
+;    #ACT
+;        MOV N$洗练费用_部位系数 16
+
+;;------勋章
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 30
+;    #ACT
+;        MOV N$洗练费用_部位系数 12
+
+;;------项链
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 19
+;        EQUAL <$STR(S$词条洗练费用STD值)> 20
+;        EQUAL <$STR(S$词条洗练费用STD值)> 21
+;    #ACT
+;        MOV N$洗练费用_部位系数 12
+
+;;------头盔
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 15
+;    #ACT
+;        MOV N$洗练费用_部位系数 14
+
+;;------手镯
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 24
+;        EQUAL <$STR(S$词条洗练费用STD值)> 26
+;    #ACT
+;        MOV N$洗练费用_部位系数 10
+
+;;------戒指
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 22
+;        EQUAL <$STR(S$词条洗练费用STD值)> 23
+;    #ACT
+;        MOV N$洗练费用_部位系数 10
+
+;;------腰带
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 54
+;        EQUAL <$STR(S$词条洗练费用STD值)> 64
+;    #ACT
+;        MOV N$洗练费用_部位系数 12
+
+;;------鞋子
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 52
+;        EQUAL <$STR(S$词条洗练费用STD值)> 62
+;    #ACT
+;        MOV N$洗练费用_部位系数 12
+
+;;------斗笠
+;    #OR
+;        EQUAL <$STR(S$词条洗练费用STD值)> 16
+;    #ACT
+;        MOV N$洗练费用_部位系数 14
+
+;    #IF
+;    #ACT
+;        MOV N$装备洗练费用威能的CP值 0
+;        GETCUSTOMPROPERTYPOS -1 0 N$装备洗练费用威能的CP值 1
+;        MOV 装备洗练费用_行号减数字 0
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用威能的CP值)> 0
+;        SMALL <$STR(N$装备洗练费用威能的CP值)> 700
+;    #ACT
+;        MOV N$装备洗练费用_行号减数字 599
+
+;    #IF
+;        NOT EQUAL <$STR(N$装备洗练费用威能的CP值)> 0
+;        LARGE <$STR(N$装备洗练费用威能的CP值)> 699
+;    #ACT
+;        MOV N$装备洗练费用_行号减数字 678
+
+;    #IF
+;        EQUAL <$STR(N$装备洗练费用威能的CP值)> 0
+;    #ACT
+;        MOV N$洗练费用_XLS行数 0
+;        MOV S$装备洗练费用威能系数 1
+;        MOV N$装备洗练_威能_基础系数 0
+;    #ELSEACT
+;        MOV S$装备洗练费用威能系数 1
+;        MOV N$洗练费用_XLS行数 0
+;        FORMULATION <$STR(N$装备洗练费用威能的CP值)>-<$STR(N$装备洗练费用_行号减数字)> N$洗练费用_XLS行数
+;        MOV N$装备洗练_威能_基础系数 <$GLOBAL(wn_<$STR(N$洗练费用_XLS行数)>_13)>
+
+;    #IF
+;        LARGE <$STR(N$装备洗练费用威能的CP值)> 0
+;        LARGE <$STR(N$洗练费用_XLS行数)> 0
+;        EQUAL <$STR(N$装备洗练_威能_基础系数)> 1
+;    #ACT
+;        MOV S$装备洗练费用威能系数 1.2
+
+;    #IF
+;        LARGE <$STR(N$装备洗练费用威能的CP值)> 0
+;        LARGE <$STR(N$洗练费用_XLS行数)> 0
+;        EQUAL <$STR(N$装备洗练_威能_基础系数)> 2
+;    #ACT
+;        MOV S$装备洗练费用威能系数 1.4
+
+;    #IF
+;        LARGE <$STR(N$装备洗练费用威能的CP值)> 0
+;        LARGE <$STR(N$洗练费用_XLS行数)> 0
+;        EQUAL <$STR(N$装备洗练_威能_基础系数)> 3
+;    #ACT
+;        MOV S$装备洗练费用威能系数 1.6
+
+;----总结算
+;    #IF
+;    #ACT
+;        MOV N$词条洗练费用_洗练次数 <$STR(N$装备词条洗练隐藏1)>
+;        INC N$词条洗练费用_洗练次数 2
+;        MOV N$洗练费用_基础数字 1083
+;        FORMULATION <$STR(N$洗练费用词条数)>*<$STR(N$洗练费用_基础数字)>*(1+<$STR(N$洗练费用_部位系数)>*0.4)*(1+<$STR(N$洗练费用星星数)>*0.15)*<$STR(N$洗练费用_词条等级系数)> N$词条洗练费用_基数
+;        GOTO @装备洗练_洗练次数_分段系数
+;        FORMULATION <$STR(N$词条洗练费用_基数)>*<$STR(N$装备洗练_洗练次数_其他系数)>*<$STR(S$装备洗练费用威能系数)>+<$STR(N$词条洗练费用_洗练次数)>*12000 N$词条洗练费用_总数
+;        FORMULATION <$STR(N$洗练费用词条数)>+(<$STR(N$洗练费用_部位系数)>*0.2)+<$STR(N$洗练费用_词条等级系数)> N$洗练费用_临时材料个数
+;        FORMULATION <$STR(N$洗练费用_临时材料个数)>/2 N$洗练费用_材料个数
+;        FORMULATION (<$STR(N$洗练费用词条数)>+(<$STR(N$洗练费用_部位系数)>*0.2)+<$STR(N$洗练费用_词条等级系数)>)/2 N$洗练费用_材料个数
+;        MOV N$词条洗练费用_<$STR(S$词条洗练材料名)> <$STR(N$洗练费用_材料个数)>
+;        GOTO @计算词条洗炼需要的金条数
+
+;[@计算词条洗炼需要的金条数]
+;#IF
+;#ACT
+;MOV N$词条洗练费用_金条 1
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 4
+;#ACT
+;INC N$词条洗练费用_金条 1
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 9
+;#ACT
+;INC N$词条洗练费用_金条 1
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 14
+;#ACT
+;INC N$词条洗练费用_金条 2
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 19
+;#ACT
+;INC N$词条洗练费用_金条 2
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 24
+;#ACT
+;INC N$词条洗练费用_金条 2
+
+;#IF
+;LARGE <$STR(N$词条洗练费用_洗练次数)> 29
+;#ACT
+;INC N$词条洗练费用_金条 2
+
+;[@装备洗练_洗练次数_分段系数]
+;    #IF
+;        SMALL <$STR(N$词条洗练费用_洗练次数)> 6
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.15 N$装备洗练_洗练次数_其他系数
+;        BREAK
+
+;    #IF
+;        SMALL <$STR(N$词条洗练费用_洗练次数)> 11
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.25 N$装备洗练_洗练次数_其他系数
+;        BREAK
+
+;    #IF
+;        SMALL <$STR(N$词条洗练费用_洗练次数)> 16
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.35 N$装备洗练_洗练次数_其他系数
+;        BREAK
+
+;    #IF
+;        SMALL <$STR(N$词条洗练费用_洗练次数)> 21
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.45 N$装备洗练_洗练次数_其他系数
+;        BREAK
+
+;    #IF
+;        SMALL <$STR(N$词条洗练费用_洗练次数)> 26
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.65 N$装备洗练_洗练次数_其他系数
+;        BREAK
+
+;    #IF
+;        LARGE <$STR(N$词条洗练费用_洗练次数)> 25
+;    #ACT
+;        FORMULATION <$STR(N$词条洗练费用_洗练次数)>*<$STR(N$词条洗练费用_洗练次数)>*0.65 N$装备洗练_洗练次数_其他系数
+;        BREAK
+}

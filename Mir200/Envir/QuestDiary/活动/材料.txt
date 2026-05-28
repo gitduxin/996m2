@@ -1,0 +1,242 @@
+[@材料]
+{
+    #IF
+    #ACT
+        MOV N$当前兑换类别  0
+        MOV S$默认五彩石兑换材料  沃玛碎片
+        MOV N$沃玛碎片兑换五彩石比例 20
+        MOV N$祖玛碎片兑换五彩石比例 15
+        MOV N$赤月碎片兑换五彩石比例 10
+        MOV N$雷霆碎片兑换五彩石比例 5
+        MOV N$传说碎片兑换五彩石比例 1
+        MOV N$沃玛碎片兑换五彩石数量 0
+        MOV N$祖玛碎片兑换五彩石数量 0
+        MOV N$赤月碎片兑换五彩石数量 0
+        MOV N$雷霆碎片兑换五彩石数量 0
+        MOV N$传说碎片兑换五彩石数量 0
+        MOV N$沃玛碎片最大兑换五彩石数量 0
+        MOV N$祖玛碎片最大兑换五彩石数量 0
+        MOV N$赤月碎片最大兑换五彩石数量 0
+        MOV N$雷霆碎片最大兑换五彩石数量 0
+        MOV N$传说碎片最大兑换五彩石数量 0
+        MOV N$当前兑换五彩石消耗沃玛碎片数量 0
+        MOV N$当前兑换五彩石消耗祖玛碎片数量 0
+        MOV N$当前兑换五彩石消耗赤月碎片数量 0
+        MOV N$当前兑换五彩石消耗雷霆碎片数量 0
+        MOV N$当前兑换五彩石消耗传说碎片数量 0
+    
+        MOV N$当前兑换五彩石消耗传说碎片数量 0
+        MOV N$是否显示兑换界面 0
+        GOTO @显示材料界面
+
+[@显示材料界面]
+    #IF
+    #SAY
+        <Img|x=0.0|y=25.2|width=350|height=600|rotate=0|reset=1|img=custom/zdy/bg_cailiao.png|bg=1|loadDelay=1|esc=1|move=0|show=0>
+        <Layout|x=320.9|y=10.7|width=80|height=80|link=@exit>
+        <Button|x=351.2|y=26.2|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Img|x=139.0|y=110.0|width=60|rotate=0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Img|ax=0|ay=1|x=138.0|y=160.0|width=60|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Img|ay=1|x=138.0|y=210.0|width=60|rotate=0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Img|ay=1|x=138.0|y=260.0|width=60|rotate=0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Img|ax=0|ay=1|x=138.0|y=310.0|width=60|rotate=0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Img|ax=0|ay=1|x=138.0|y=359.0|width=60|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+        <Button|x=200.0|y=108.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@@INPUTINTEGER10>
+        <Button|x=200.0|y=159.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@@INPUTINTEGER11>
+        <Button|x=200.0|y=208.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@@INPUTINTEGER12>
+        <Button|x=200.0|y=259.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@@INPUTINTEGER13>
+        <Button|x=200.0|y=309.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@@INPUTINTEGER14>
+        <Button|x=200.0|y=358.0|rotate=0|pimg=custom/zdy/btn_tiqu1.png|nimg=custom/zdy/btn_tiqu.png|color=255|size=18|link=@@INPUTINTEGER15>
+        <ItemShow|x=2.0|y=88.6|width=70|height=70|itemid=21|itemcount=1|showtips=1>
+        <ItemShow|x=1.0|y=141.0|width=70|height=70|itemid=22|itemcount=1|showtips=1>
+        <ItemShow|x=2.0|y=189.0|width=70|height=70|itemid=23|itemcount=1|showtips=1>
+        <ItemShow|x=-1.0|y=240.0|width=70|height=70|itemid=24|itemcount=1|showtips=1>
+        <ItemShow|x=1.0|y=289.6|width=70|height=70|itemid=25|itemcount=1|showtips=1>
+        <ItemShow|x=4.0|y=340.0|width=70|height=70|itemid=26|itemcount=1|showtips=1>
+        <Text|x=62.0|y=113.3|size=16|color=251|text=沃玛碎片>
+        <Text|x=61.3|y=163.5|size=16|color=251|text=祖玛碎片>
+        <Text|x=63.5|y=211.5|size=16|color=251|text=赤月碎片>
+        <Text|x=62.0|y=263.0|size=16|color=251|text=雷霆碎片>
+        <Text|x=61.0|y=313.0|size=16|color=251|text=传说碎片>
+        <Text|x=72.0|y=363.0|size=16|color=251|text=五彩石>
+        <Text|x=141.0|y=114.0|size=18|color=255|text=$STM(MONEY_21)>
+        <Text|x=140.0|y=164.0|size=18|color=255|text=$STM(MONEY_22)>
+        <Text|x=140.0|y=214.0|size=18|color=255|text=$STM(MONEY_23)>
+        <Text|x=140.0|y=265.0|size=18|color=255|text=$STM(MONEY_24)>
+        <Text|x=140.0|y=314.0|size=18|color=255|text=$STM(MONEY_25)>
+        <Text|x=140.0|y=363.0|size=18|color=255|text=$STM(MONEY_26)>
+        <Button|x=266.0|y=108.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=沃玛碎片>
+        <Button|x=266.0|y=159.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=祖玛碎片>
+        <Button|x=266.0|y=208.0|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=赤月碎片>
+        <Button|x=266.0|y=260.4|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=雷霆碎片>
+        <Button|x=266.3|y=309.4|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=传说碎片>
+        <Button|x=266.1|y=357.9|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|color=255|size=18|link=@去兑换五彩石#兑换材料=沃玛碎片>
+
+
+    #IF
+        EQUAL <$STR(N$是否显示兑换界面)> 1
+    #SAY
+        <Img|x=34.0|y=396.7|esc=0|img=custom/hd1/xian.png>
+        <RText|x=94.2|y=406.3|size=16|color=255|text=<<$STR(N$<$STR(S$兑换材料)>兑换五彩石比例)><$STR(S$兑换材料)>/FCOLOR=251>< 兑换  /FCOLOR=250><1五彩石/FCOLOR=251>>
+        <Img|x=96.0|y=436.0|width=150|img=custom/hd/heidi.png|esc=0>
+        <Text|x=130.0|y=442.0|size=18|color=255|text=-|link=@减少兑换数量>
+        <Text|x=160.5|y=442.0|size=18|color=255|text=<$STR(N$<$STR(S$兑换材料)>兑换五彩石数量)>>
+        <Text|x=209.0|y=442.0|size=18|color=255|text=+|link=@增加兑换数量>
+        <Text|x=252.3|y=442.7|size=18|color=255|text=最大>
+        <RText|x=37.9|y=473.5|size=16|color=255|text=<消耗/FCOLOR=255><<$STR(S$兑换材料)>/FCOLOR=251>>
+        <RText|x=37.0|y=497.6|size=16|color=255|text=<获得/FCOLOR=255><五彩石/FCOLOR=251>>
+        <RText|x=251.9|y=473.4|size=16|color=255|text=<-/FCOLOR=249><100/FCOLOR=249>>
+        <RText|x=252.0|y=495.0|size=16|color=255|text=<+/FCOLOR=250><20/FCOLOR=250>>
+        <Button|x=100.8|y=541.1|size=18|pimg=custom/zdy/btn_task1.png|nimg=custom/zdy/btn_task.png|color=255>
+        <Text|x=137.7|y=550.6|size=18|color=250|text=确认兑换>
+
+[@去兑换五彩石]
+    #IF
+    #ACT
+        MOV N$是否显示兑换界面 1
+        GOTO @显示材料界面
+
+[@增加兑换数量]
+    #IF
+        EQUAL <$STR(S$兑换材料)> 
+    #ACT
+        BREAK
+
+
+
+    #IF
+    #ACT
+        FORMULATION <$MONEY(金币)>/<$STR(N$<$STR(S$兑换材料)>兑换五彩石比例)> N$<$STR(S$兑换材料)>最大兑换五彩石数量
+    
+    #IF
+        LARGE <$STR(N$<$STR(S$兑换材料)>最大兑换五彩石数量)> <$STR(N$<$STR(S$兑换材料)>兑换五彩石数量)>
+    #ACT
+        INC N$<$STR(S$兑换材料)>兑换五彩石数量 1
+        GOTO @显示材料界面
+
+[@INPUTINTEGER10]
+#IF
+#ACT
+MOV N$提取沃玛碎片数量 <$npcparams(1,N10)>
+
+#IF
+    CHECKMONEY 沃玛碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 沃玛碎片不足！
+    BREAK
+    
+#IF
+    CHECKMONEY 沃玛碎片 > <$STR(N$提取沃玛碎片数量)>
+#ACT
+    GIVE 货币◆沃玛碎片 <$STR(N$提取沃玛碎片数量)>
+    MONEY 沃玛碎片 - <$STR(N$提取沃玛碎片数量)>
+#ELSEACT
+    GIVE 货币◆沃玛碎片 <$MONEY(沃玛碎片)>
+    MONEY 沃玛碎片  -  <$MONEY(沃玛碎片)>
+
+[@INPUTINTEGER11]
+#IF
+#ACT
+MOV N$提取祖玛碎片数量 <$npcparams(1,N11)>
+
+#IF
+    CHECKMONEY 祖玛碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 祖玛碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 祖玛碎片 > <$STR(N$提取祖玛碎片数量)>
+#ACT
+    GIVE 货币◆祖玛碎片 <$STR(N$提取祖玛碎片数量)>
+    MONEY 祖玛碎片 - <$STR(N$提取祖玛碎片数量)>
+#ELSEACT
+    GIVE 货币◆祖玛碎片 <$MONEY(祖玛碎片)>
+    MONEY 祖玛碎片  -  <$MONEY(祖玛碎片)>
+
+[@INPUTINTEGER12]
+#IF
+#ACT
+MOV N$提取赤月碎片数量 <$npcparams(1,N12)>
+
+#IF
+    CHECKMONEY 赤月碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 赤月碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 赤月碎片 > <$STR(N$提取赤月碎片数量)>
+#ACT
+    GIVE 货币◆赤月碎片 <$STR(N$提取赤月碎片数量)>
+    MONEY 赤月碎片 - <$STR(N$提取赤月碎片数量)>
+#ELSEACT
+    GIVE 货币◆赤月碎片 <$MONEY(赤月碎片)>
+    MONEY 赤月碎片  -  <$MONEY(赤月碎片)>
+
+[@INPUTINTEGER13]
+#IF
+#ACT
+MOV N$提取雷霆碎片数量 <$npcparams(1,N13)>
+
+#IF
+    CHECKMONEY 雷霆碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 雷霆碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 雷霆碎片 > <$STR(N$提取雷霆碎片数量)>
+#ACT
+    GIVE 货币◆雷霆碎片 <$STR(N$提取雷霆碎片数量)>
+    MONEY 雷霆碎片 - <$STR(N$提取雷霆碎片数量)>
+#ELSEACT
+    GIVE 货币◆雷霆碎片 <$MONEY(雷霆碎片)>
+    MONEY 雷霆碎片  -  <$MONEY(雷霆碎片)>
+
+[@INPUTINTEGER14]
+#IF
+#ACT
+MOV N$提取传说碎片数量 <$npcparams(1,N14)>
+
+#IF
+    CHECKMONEY 传说碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 传说碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 传说碎片 > <$STR(N$提取传说碎片数量)>
+#ACT
+    GIVE 货币◆传说碎片 <$STR(N$提取传说碎片数量)>
+    MONEY 传说碎片 - <$STR(N$提取传说碎片数量)>
+#ELSEACT
+    GIVE 货币◆传说碎片 <$MONEY(传说碎片)>
+    MONEY 传说碎片  -  <$MONEY(传说碎片)>
+
+[@INPUTINTEGER15]
+#IF
+#ACT
+MOV N$提取五彩石数量 <$npcparams(1,N15)>
+
+#IF
+    CHECKMONEY 五彩石 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 五彩石不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 五彩石 > <$STR(N$提取五彩石数量)>
+#ACT
+    GIVE 货币◆五彩石 <$STR(N$提取五彩石数量)>
+    MONEY 五彩石 - <$STR(N$提取五彩石数量)>
+#ELSEACT
+    GIVE 货币◆五彩石 <$MONEY(五彩石)>
+    MONEY 五彩石  -  <$MONEY(五彩石)>
+}

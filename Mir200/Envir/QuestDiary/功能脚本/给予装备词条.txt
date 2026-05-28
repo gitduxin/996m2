@@ -1,0 +1,8 @@
+[@给予装备带词条]
+{
+    #IF
+    #ACT
+        GiveOnItem boxitem99 魔杖 1
+        SetUpgradeItem 99
+        SENDMSG 5 <$BOXITEM[99].NAME>
+}

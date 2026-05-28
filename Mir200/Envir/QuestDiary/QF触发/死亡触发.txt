@@ -1,0 +1,84 @@
+[@死亡触发]
+{
+[@PlayDie]
+    #IF
+    #ACT
+        #CALL [\活动\通用方法.txt] @通用方法
+        MOV 
+
+    #IF
+        NOT CheckNational 0
+    #ACT
+        SetHumAttackMode 7 1
+        JoinNational 0
+
+    #IF
+        KILLBYHUM
+    #ACT
+        SENDMSG 1 [{传闻|251:249:1}]:玩家【{<$KILLER>|251:249:1}】在【{%M(%x,%y)|251:249:1}】把玩家【{<$USERNAME>|251:249:1}】给推倒了！
+        GOTO @押镖判断
+    #ELSEACT
+        SENDMSG 1 [{传闻|251:249:1}]:凶悍的怪物【{<$MONKILLER>|251:249:1}】在【{%M(%x,%y)|251:249:1}】把玩家【{<$USERNAME>|251:249:1}】给推倒了！
+
+    #IF
+        KillByHum
+        EQUAL <$STR(U20)> 1
+    #ACT
+        GOTO @万人敬仰判断
+
+    #IF
+    #ACT
+        MOV N$人物当前是否死亡 1
+        MOV N$安全复活时间 10
+        GOTO @安全复活
+        setontimer 207 1
+    
+[@押镖判断]
+    #IF
+        KillByHum
+        EQUAL <$STR(N$押镖级别)> 1
+    #ACT
+        <$KILLER>.MONEY 金币 + 500000
+        <$KILLER>.CHANGEEXP + 1000000
+        <$KILLER>.SendMsg 6 恭喜您劫镖成功，金币50万！
+        SENDMSG 0 【谣言】强盗【<$KILLER>】打劫了某镖师的【普通镖车】,获得元宝50、金币50万！
+
+    #IF
+        KillByHum
+        EQUAL <$STR(N$押镖级别)> 2
+    #ACT
+        <$KILLER>.MONEY 金币 + 1000000
+        <$KILLER>.CHANGEEXP + 3000000
+        <$KILLER>.SendMsg 6 恭喜您劫镖成功，金币100万！
+        SENDMSG 0 【谣言】强盗【<$KILLER>】打劫了某镖师的【高级镖车】,获得元宝100、金币100万！
+
+    #IF
+        KillByHum
+        EQUAL <$STR(N$押镖级别)> 3
+    #ACT
+        <$KILLER>.MONEY 金币 + 2000000
+        <$KILLER>.CHANGEEXP + 5000000
+        <$KILLER>.SendMsg 6 恭喜您劫镖成功，金币200万！
+        SENDMSG 0 【谣言】强盗【<$KILLER>】打劫了某镖师的【超级镖车】,获得元宝150、金币200万！
+
+[@万人敬仰判断]
+    #OR
+        NOT EQUAL <$STR(U20)> 1
+        NOT <$KILLER>.EQUAL <$STR(U20)> 1
+    #ACT
+        BREAK
+
+    #OR
+        ;玛法争雄
+        ISONMAP JJC06
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        BREAK
+    #ELSEACT
+        ;这里可以做检测,比如沙巴克期间不掉
+        <$KILLER>.GAMEGOLD + 25
+        MOV U20 0
+        SetIcon 0 -1
+        SENDMSG 1 [{传闻|251:249:1}]:玩家【{<$KILLER>|251:249:1}】在【{%M(%x,%y)|251:249:1}】击杀了万人敬仰玩家，获得25元宝！
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+}

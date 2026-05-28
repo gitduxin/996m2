@@ -1,0 +1,12 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+前面就是通向白日门的不归路.\
+你真的要过去吗?\ \
+<关 闭/@EXIT>\
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\白日门\白日门来使-D701.TXT] @SETTINGS

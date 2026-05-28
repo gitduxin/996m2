@@ -1,0 +1,18 @@
+[@MAIN]
+#IF
+#SAY
+<Img|x=-0.7|y=20.8|loadDelay=1|move=0|bg=1|esc=1|show=0|reset=1|img=custom/zdy/btn_day.png>
+<Layout|x=787.3|y=27.8|width=80|height=80|link=@exit>
+<Button|x=812.5|y=47.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=81.3|y=119.0|color=103|size=18|text=尊敬的玩家,您好,感谢玖日传奇一路有你>
+<Img|x=68.3|y=157.0|width=400|esc=0|img=custom/hd1/xian.png>
+<Button|x=632.0|y=364.0|color=100|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|size=18|text=开服离开|link=@离开开服等待>
+
+
+[@离开开服等待]
+#IF
+EQUAL G1 1
+#ACT
+MapMove 0 649 627
+#ELSEACT
+MessageBox 当前还未开服，请继续等待！

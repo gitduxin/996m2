@@ -1,0 +1,41 @@
+[@套装触发]
+{
+    [@GroupItemOnEX]
+
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Warrior
+        #ACT
+            ADDSKILL 逐日剑法 3
+
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Wizard
+        #ACT
+            ADDSKILL 冰霜群雨 3
+
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Taoist
+        #ACT
+            ADDSKILL 噬血术 3
+
+    [@GroupItemOffEX]
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Warrior
+        #ACT
+            DELSKILL 逐日剑法
+
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Wizard
+        #ACT
+            DELSKILL 冰霜群雨
+
+        #IF
+            EQUAL <$param1> 1001
+            CHECKJOB Taoist
+        #ACT
+            DELSKILL 噬血术
+}

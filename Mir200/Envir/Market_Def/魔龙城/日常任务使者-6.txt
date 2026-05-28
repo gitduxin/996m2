@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [城市通用NPC\日常任务使者.TXT] @日常任务使者

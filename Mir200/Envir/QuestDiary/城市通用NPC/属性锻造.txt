@@ -1,0 +1,573 @@
+[@属性锻造]
+{
+    #IF
+    #ACT
+        MOV N$属性锻造费用_金币 0
+        MOV N$属性锻造费用_金条 0
+        MOV N$属性锻造费用_沃玛碎片 0
+        MOV N$属性锻造费用_祖玛碎片 0
+        MOV N$属性锻造费用_赤月碎片 0
+        MOV N$属性锻造费用_雷霆碎片 0
+        MOV N$属性锻造费用_传说碎片 0
+        MOV N$属性锻造费用_五彩石 0
+        MOV N$属性锻造费用_金币_颜色 249
+        MOV N$属性锻造费用_金条_颜色 249
+        MOV N$属性锻造费用_沃玛碎片_颜色 249
+        MOV N$属性锻造费用_祖玛碎片_颜色 249
+        MOV N$属性锻造费用_赤月碎片_颜色 249
+        MOV N$属性锻造费用_雷霆碎片_颜色 249
+        MOV N$属性锻造费用_传说碎片_颜色 249
+        MOV N$属性锻造费用_五彩石_颜色 249
+        MOV N$当前锻造金币是否不足 0
+        MOV N$当前锻造金条是否不足 0
+        MOV N$当前锻造沃玛碎片是否不足 0
+        MOV N$当前锻造祖玛碎片是否不足 0
+        MOV N$当前锻造赤月碎片是否不足 0
+        MOV N$当前锻造雷霆碎片是否不足 0
+        MOV N$当前锻造传说碎片是否不足 0
+        MOV N$当前锻造五彩石是否不足 0
+        GOTO @显示属性锻造
+
+[@显示属性锻造]
+    #IF
+    #ACT
+        GOTO @属性锻造费用
+        GOTO @属性锻造材料颜色显示
+    #SAY
+<Img|x=-0.8|y=25.0|img=custom/zdy/bg_shuxingjinjie.png|bg=1|move=0|loadDelay=1|reset=1|esc=1|show=0>
+<Layout|x=899.0|y=37.5|width=80|height=80|link=@exit>
+<Button|x=923.0|y=54.3|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|ax=0|x=80|y=119.0|size=18|color=103|text=掉落概率>
+<Text|ax=0|x=80.0|y=187.0|color=103|size=18|text=对怪增伤>
+<Text|ax=0|x=79.3|y=254.0|color=103|size=18|text=攻击增加>
+<Text|ax=0|ay=1|x=80.0|y=316|size=18|color=103|text=魔法增加>
+<Text|ax=0|x=80.0|y=384.0|color=103|size=18|text=道术增加>
+<Text|ax=0|x=80|y=447.0|color=103|size=18|text=防御加成>
+<Text|ax=0|x=79.3|y=512.0|color=103|size=18|text=魔防加成>
+<Text|ax=0|x=80.0|y=580.0|color=103|size=18|text=最大生命>
+<Text|x=170.0|y=118.0|color=250|size=18|text=+<$STR(U31)>%>
+<Text|ay=1|x=170.0|y=187|color=250|size=18|text=+<$STR(U32)>%>
+<Text|x=170.0|y=254|color=250|size=18|text=+<$STR(U33)>>
+<Text|ax=0|ay=1|x=170.0|y=316|size=18|color=250|text=+<$STR(U34)>>
+<Text|ay=1|x=170.0|y=384|color=250|size=18|text=+<$STR(U35)>>
+<Text|ay=1|x=171.0|y=447|color=250|size=18|text=+<$STR(U36)>%>
+<Text|ay=1|x=170.0|y=512|color=250|size=18|text=+<$STR(U37)>%>
+<Text|ay=1|x=170.0|y=580|color=250|size=18|text=+<$STR(U38)>>
+<RText|x=309.0|y=118.0|color=255|size=18|text=<每次提升/FCOLOR=103>< +1%/FCOLOR=250>>
+<RText|ay=1|x=309.0|y=187|size=18|color=255|text=<每次提升/FCOLOR=103>< +1%/FCOLOR=250>>
+<RText|ay=1|x=309.0|y=254|color=255|size=18|text=<每次提升/FCOLOR=103>< +1/FCOLOR=250>>
+<RText|x=309.0|y=315.3|color=255|size=18|text=<每次提升/FCOLOR=103>< +1/FCOLOR=250>>
+<RText|x=309.0|y=384|color=255|size=18|text=<每次提升/FCOLOR=103>< +1/FCOLOR=250>>
+<RText|x=309.0|y=447|color=255|size=18|text=<每次提升/FCOLOR=103>< +1%/FCOLOR=250>>
+<RText|x=309.0|y=512|color=255|size=18|text=<每次提升/FCOLOR=103>< +1%/FCOLOR=250>>
+<RText|ay=1|x=309.0|y=580|color=255|size=18|text=<每次提升/FCOLOR=103>< +5/FCOLOR=250>>
+<RText|x=437.0|y=118.0|color=255|size=18|text=<封顶/FCOLOR=103>< +10%/FCOLOR=250>>
+<RText|ay=1|x=437|y=187.0|size=18|color=255|text=<封顶/FCOLOR=103>< +5%/FCOLOR=250>>
+<RText|ay=1|x=437.0|y=254|size=18|color=255|text=<封顶/FCOLOR=103>< +5/FCOLOR=250>>
+<RText|x=437|y=315.3|color=255|size=18|text=<封顶/FCOLOR=103>< +5/FCOLOR=250>>
+<RText|x=437|y=384|color=255|size=18|text=<封顶/FCOLOR=103>< +5/FCOLOR=250>>
+<RText|x=437|y=447|color=255|size=18|text=<封顶/FCOLOR=103>< +5%/FCOLOR=250>>
+<RText|x=437|y=512|color=255|size=18|text=<封顶/FCOLOR=103>< +5%/FCOLOR=250>>
+<RText|ax=0|ay=1|x=437|y=580|size=18|color=255|text=<封顶/FCOLOR=103>< +25/FCOLOR=250>>
+<Img|x=658.0|y=244.0|img=custom/zdy/img_shuxingjinjie.png|esc=0>
+<Text|x=676.0|y=185.0|color=103|size=16|text=每次提升左侧任一属性>
+<Text|x=657.0|y=392.3|color=255|size=18|text=所需材料:>
+<RText|x=689.0|y=252.0|color=255|size=18|text=<已提升/FCOLOR=103><（<$STR(U39)>）次/FCOLOR=250>>
+<Button|x=689.0|y=557.8|size=18|color=255|nimg=custom/zdy/btn_shuxingjingjie.png|pimg=custom/zdy/btn_shuxingjingjie1.png|link=@去锻造>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_金币)> 0
+    #SAY
+<ItemShow|x=660.0|y=406.0|width=70|height=70|itemid=1|itemcount=1|showtips=1>
+<Text|x=723.3|y=428.3|color=<$STR(N$属性锻造费用_金币_颜色)>|size=18|text=<$STR(N$属性锻造费用_金币)> / $STM(ITEMCOUNT_1)>
+
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_金条)> 0
+    #ACT
+        GETBAGITEMCOUNT 金条 N$背包金条数目
+    #SAY
+<ItemShow|x=660.0|y=406.0|width=70|height=70|itemid=10074|itemcount=1|showtips=1>
+<Text|x=723.3|y=428.3|color=<$STR(N$属性锻造费用_金条_颜色)>|size=18|text=<$STR(N$属性锻造费用_金条)> / <$STR(N$背包金条数目)>>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_沃玛碎片)> 0
+    #SAY
+<ItemShow|x=658.5|y=444.0|width=70|height=70|itemid=21|itemcount=1|showtips=1>
+<Text|x=723.0|y=464.3|color=<$STR(N$属性锻造费用_沃玛碎片_颜色)>|size=18|text=<$STR(N$属性锻造费用_沃玛碎片)> / $STM(ITEMCOUNT_21)>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_祖玛碎片)> 0
+    #SAY
+<ItemShow|x=658.5|y=444.0|width=70|height=70|itemid=22|itemcount=1|showtips=1>
+<Text|x=723.0|y=464.3|color=<$STR(N$属性锻造费用_祖玛碎片_颜色)>|size=18|text=<$STR(N$属性锻造费用_祖玛碎片)> / $STM(ITEMCOUNT_22)>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_赤月碎片)> 0
+    #SAY
+<ItemShow|x=658.5|y=444.0|width=70|height=70|itemid=23|itemcount=1|showtips=1>
+<Text|x=723.0|y=464.3|color=<$STR(N$属性锻造费用_赤月碎片_颜色)>|size=18|text=<$STR(N$属性锻造费用_赤月碎片)> / $STM(ITEMCOUNT_23)>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_雷霆碎片)> 0
+    #SAY
+<ItemShow|x=658.5|y=444.0|width=70|height=70|itemid=24|itemcount=1|showtips=1>
+<Text|x=723.0|y=464.3|color=<$STR(N$属性锻造费用_雷霆碎片_颜色)>|size=18|text=<$STR(N$属性锻造费用_雷霆碎片)> / $STM(ITEMCOUNT_24)>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_传说碎片)> 0
+    #SAY
+<ItemShow|x=658.5|y=444.0|width=70|height=70|itemid=25|itemcount=1|showtips=1>
+<Text|x=723.0|y=464.3|color=<$STR(N$属性锻造费用_传说碎片_颜色)>|size=18|text=<$STR(N$属性锻造费用_传说碎片)> / $STM(ITEMCOUNT_25)>
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_五彩石)> 0
+    #SAY
+<ItemShow|x=658.0|y=482.0|width=70|height=70|itemid=26|itemcount=1|showtips=1>
+<Text|x=723.0|y=505.0|color=<$STR(N$属性锻造费用_五彩石_颜色)>|size=18|text=<$STR(N$属性锻造费用_五彩石)> / $STM(ITEMCOUNT_26)>
+
+
+[@属性锻造材料颜色显示]
+
+    #IF
+        CHECKITEM 金条 <$STR(N$属性锻造费用_金条)>
+    #ACT
+        MOV N$属性锻造费用_金条_颜色 250
+    #ELSEACT
+        MOV N$属性锻造费用_金条_颜色 249
+
+    #IF
+        CHECKMONEY 金币 < <$STR(N$属性锻造费用_金币)> 
+    #ACT
+        MOV N$属性锻造费用_金币_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_金币_颜色 250
+
+    #IF
+        CHECKMONEY 沃玛碎片 < <$STR(N$属性锻造费用_沃玛碎片)> 
+    #ACT
+        MOV N$属性锻造费用_沃玛碎片_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_沃玛碎片_颜色 250
+
+    #IF
+        CHECKMONEY 祖玛碎片 < <$STR(N$属性锻造费用_祖玛碎片)> 
+    #ACT
+        MOV N$属性锻造费用_祖玛碎片_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_祖玛碎片_颜色 250
+
+    #IF
+        CHECKMONEY 赤月碎片 < <$STR(N$属性锻造费用_赤月碎片)> 
+    #ACT
+        MOV N$属性锻造费用_赤月碎片_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_赤月碎片_颜色 250
+
+    #IF
+        CHECKMONEY 雷霆碎片 < <$STR(N$属性锻造费用_雷霆碎片)> 
+    #ACT
+        MOV N$属性锻造费用_雷霆碎片_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_雷霆碎片_颜色 250
+
+    #IF
+        CHECKMONEY 传说碎片 < <$STR(N$属性锻造费用_传说碎片)> 
+    #ACT
+        MOV N$属性锻造费用_传说碎片_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_传说碎片_颜色 250
+
+    #IF
+        CHECKMONEY 五彩石 < <$STR(N$属性锻造费用_五彩石)> 
+    #ACT
+        MOV N$属性锻造费用_五彩石_颜色 249
+    #ELSEACT
+        MOV N$属性锻造费用_五彩石_颜色 250
+
+    #IF
+        CHECKITEM 金条 <$STR(N$属性锻造费用_金条)>
+    #ACT
+        MOV N$属性锻造费用_金条_颜色 250
+    #ELSEACT
+        MOV N$属性锻造费用_金条_颜色 249
+
+[@属性锻造费用]
+    #IF
+        SMALL <$STR(U39)> 10
+    #ACT
+        MOV N$属性锻造费用_金币 1000000
+        MOV N$属性锻造费用_金条 0
+        MOV N$属性锻造费用_沃玛碎片 10
+        MOV N$属性锻造费用_祖玛碎片 0
+        MOV N$属性锻造费用_赤月碎片 0
+        MOV N$属性锻造费用_雷霆碎片 0
+        MOV N$属性锻造费用_传说碎片 0
+        MOV N$属性锻造费用_五彩石 1
+        BREAK
+
+    #IF
+        LARGE <$STR(U39)> 9
+        SMALL <$STR(U39)> 20
+    #ACT
+        MOV N$属性锻造费用_金币 1500000
+        MOV N$属性锻造费用_金条 0
+        MOV N$属性锻造费用_沃玛碎片 0
+        MOV N$属性锻造费用_祖玛碎片 6
+        MOV N$属性锻造费用_赤月碎片 0
+        MOV N$属性锻造费用_雷霆碎片 0
+        MOV N$属性锻造费用_传说碎片 0
+        MOV N$属性锻造费用_五彩石 2
+        BREAK
+
+    #IF
+        LARGE <$STR(U39)> 19
+        SMALL <$STR(U39)> 30
+    #ACT
+        MOV N$属性锻造费用_金币 2000000
+        MOV N$属性锻造费用_金条 0
+        MOV N$属性锻造费用_沃玛碎片 0
+        MOV N$属性锻造费用_祖玛碎片 0
+        MOV N$属性锻造费用_赤月碎片 5
+        MOV N$属性锻造费用_雷霆碎片 0
+        MOV N$属性锻造费用_传说碎片 0
+        MOV N$属性锻造费用_五彩石 3
+        BREAK
+
+
+    #IF
+        LARGE <$STR(U39)> 29
+        SMALL <$STR(U39)> 40
+    #ACT
+        MOV N$属性锻造费用_金币 0
+        MOV N$属性锻造费用_金条 3
+        MOV N$属性锻造费用_沃玛碎片 0
+        MOV N$属性锻造费用_祖玛碎片 0
+        MOV N$属性锻造费用_赤月碎片 0
+        MOV N$属性锻造费用_雷霆碎片 10
+        MOV N$属性锻造费用_传说碎片 0
+        MOV N$属性锻造费用_五彩石 4
+        BREAK
+
+    #IF
+        LARGE <$STR(U39)> 39
+    #ACT
+        MOV N$属性锻造费用_金币 0
+        MOV N$属性锻造费用_金条 4
+        MOV N$属性锻造费用_沃玛碎片 0
+        MOV N$属性锻造费用_祖玛碎片 0
+        MOV N$属性锻造费用_赤月碎片 0
+        MOV N$属性锻造费用_雷霆碎片 0
+        MOV N$属性锻造费用_传说碎片 1
+        MOV N$属性锻造费用_五彩石 5
+        BREAK
+
+[@检测锻造费用是否足够]
+    #IF
+        LARGE <$STR(N$属性锻造费用_金币)> 0
+        CHECKMONEY 金币 < <$STR(N$属性锻造费用_金币)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+        MOV N$当前锻造金币是否不足 1
+    #ELSEACT
+        MOV N$当前锻造金币是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_沃玛碎片)> 0
+        CHECKMONEY 沃玛碎片 < <$STR(N$属性锻造费用_沃玛碎片)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的沃玛碎片不足！</font>
+        MOV N$当前锻造沃玛碎片是否不足 1
+    #ELSEACT
+        MOV N$当前锻造沃玛碎片是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_祖玛碎片)> 0
+        CHECKMONEY 祖玛碎片 < <$STR(N$属性锻造费用_祖玛碎片)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的祖玛碎片不足！</font>
+        MOV N$当前锻造祖玛碎片是否不足 1
+    #ELSEACT
+        MOV N$当前锻造祖玛碎片是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_赤月碎片)> 0
+        CHECKMONEY 赤月碎片 < <$STR(N$属性锻造费用_赤月碎片)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的赤月碎片不足！</font>
+        MOV N$当前锻造赤月碎片是否不足 1
+    #ELSEACT
+        MOV N$当前锻造赤月碎片是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_雷霆碎片)> 0
+        CHECKMONEY 雷霆碎片 < <$STR(N$属性锻造费用_雷霆碎片)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的雷霆碎片不足！</font>
+        MOV N$当前锻造雷霆碎片是否不足 1
+    #ELSEACT
+        MOV N$当前锻造雷霆碎片是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_传说碎片)> 0
+        CHECKMONEY 传说碎片 < <$STR(N$属性锻造费用_传说碎片)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的传说碎片不足！</font>
+        MOV N$当前锻造传说碎片是否不足 1
+    #ELSEACT
+        MOV N$当前锻造传说碎片是否不足 0
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_五彩石)> 0
+        CHECKMONEY 五彩石 < <$STR(N$属性锻造费用_五彩石)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的五彩石不足！</font>
+        MOV N$当前锻造五彩石是否不足 1
+    #ELSEACT
+        MOV N$当前锻造五彩石是否不足 0
+
+    #OR
+        EQUAL <$STR(N$属性锻造费用_金条)> 0
+        CHECKITEM 金条 <$STR(N$属性锻造费用_金条)>
+    #ACT
+        MOV N$当前锻造金条是否不足 0
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的金条不足！</font>
+        MOV N$当前锻造金条是否不足 1
+[@去锻造]
+    #IF
+    #ACT
+        MESSAGEBOX 确定锻造吗？ @属性锻造提交 @CLOSE
+
+[@属性锻造提交]
+    #IF
+        EQUAL <$STR(U39)> 45
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>已锻满人物属性，无法进行锻造</font>
+        BREAK
+
+
+    #IF
+    #ACT
+        GOTO @检测锻造费用是否足够
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_金条)> 0
+        EQUAL <$STR(N$当前锻造金条是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_金币)> 0
+        EQUAL <$STR(N$当前锻造金币是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_沃玛碎片)> 0
+        EQUAL <$STR(N$当前锻造沃玛碎片是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_祖玛碎片)> 0
+        EQUAL <$STR(N$当前锻造祖玛碎片是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_赤月碎片)> 0
+        EQUAL <$STR(N$当前锻造赤月碎片是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_雷霆碎片)> 0
+        EQUAL <$STR(N$当前锻造雷霆碎片是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_传说碎片)> 0
+        EQUAL <$STR(N$当前锻造传说碎片是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        LARGE <$STR(N$属性锻造费用_五彩石)> 0
+        EQUAL <$STR(N$当前锻造五彩石是否不足)> 1
+    #ACT
+        BREAK
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_金币)> 0
+    #ACT
+        MONEY 金币 - <$STR(N$属性锻造费用_金币)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_沃玛碎片)> 0
+    #ACT
+        MONEY 沃玛碎片 - <$STR(N$属性锻造费用_沃玛碎片)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_祖玛碎片)> 0
+    #ACT
+        MONEY 祖玛碎片 - <$STR(N$属性锻造费用_祖玛碎片)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_赤月碎片)> 0
+    #ACT
+        MONEY 赤月碎片 - <$STR(N$属性锻造费用_赤月碎片)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_雷霆碎片)> 0
+    #ACT
+        MONEY 雷霆碎片 - <$STR(N$属性锻造费用_雷霆碎片)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_传说碎片)> 0
+    #ACT
+        MONEY 传说碎片 - <$STR(N$属性锻造费用_传说碎片)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_五彩石)> 0
+    #ACT
+        MONEY 五彩石 - <$STR(N$属性锻造费用_五彩石)>
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造费用_金条)> 0
+    #ACT
+        TAKE 金条 <$STR(N$属性锻造费用_金条)>
+
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(T1)> , N$属性锻造分割字符串变量 N$属性锻造分割字符串总数
+        MOVR N$属性锻造随机序号 <$STR(N$属性锻造分割字符串总数)>
+        INC N$属性锻造随机序号 1
+
+    #IF
+        NOT EQUAL <$STR(N$属性锻造分割字符串变量<$STR(N$属性锻造随机序号)>)> 0
+    #ACT
+        ANSIREPLACETEXT T1 <$STR(N$属性锻造分割字符串变量<$STR(N$属性锻造随机序号)>)>  
+        GOTO @属性提升
+    #ELSEACT
+        GOTO @属性锻造提交
+
+[@属性提升]
+    #IF
+    #ACT
+        MOV N$属性ID <$STR(N$属性锻造分割字符串变量<$STR(N$属性锻造随机序号)>)> 
+
+    #IF
+        EQUAL <$STR(N$属性ID)> 0
+    #ACT
+        BREAK
+
+;掉落概率
+    #OR
+        EQUAL <$STR(N$属性ID)> 1
+        EQUAL <$STR(N$属性ID)> 2
+        EQUAL <$STR(N$属性ID)> 3
+        EQUAL <$STR(N$属性ID)> 4
+        EQUAL <$STR(N$属性ID)> 5
+        EQUAL <$STR(N$属性ID)> 6
+        EQUAL <$STR(N$属性ID)> 7
+        EQUAL <$STR(N$属性ID)> 8
+        EQUAL <$STR(N$属性ID)> 9
+        EQUAL <$STR(N$属性ID)> 10
+    #ACT
+        INC U31 1
+        INC U102 100
+        SENDMSG 9 <font color='#0dff00'>锻造成功,掉落爆率+1%</font>
+
+;对怪增伤
+    #OR
+        EQUAL <$STR(N$属性ID)> 11
+        EQUAL <$STR(N$属性ID)> 12
+        EQUAL <$STR(N$属性ID)> 13
+        EQUAL <$STR(N$属性ID)> 14
+        EQUAL <$STR(N$属性ID)> 15
+    #ACT
+        INC U32 1
+        INC U101 100
+        SENDMSG 9 <font color='#0dff00'>锻造成功,对怪增伤+1%</font>
+
+;攻击
+    #OR
+        EQUAL <$STR(N$属性ID)> 16
+        EQUAL <$STR(N$属性ID)> 17
+        EQUAL <$STR(N$属性ID)> 18
+        EQUAL <$STR(N$属性ID)> 19
+        EQUAL <$STR(N$属性ID)> 20
+    #ACT
+        INC U33 1
+        INC U105 1
+        SENDMSG 9 <font color='#0dff00'>锻造成功,攻击增加+1</font>
+
+;魔法
+    #OR
+        EQUAL <$STR(N$属性ID)> 21
+        EQUAL <$STR(N$属性ID)> 22
+        EQUAL <$STR(N$属性ID)> 23
+        EQUAL <$STR(N$属性ID)> 24
+        EQUAL <$STR(N$属性ID)> 25
+    #ACT
+        INC U34 1
+        INC U106 1
+        SENDMSG 9 <font color='#0dff00'>锻造成功,魔法增加+1</font>
+
+;道术
+    #OR
+        EQUAL <$STR(N$属性ID)> 26
+        EQUAL <$STR(N$属性ID)> 27
+        EQUAL <$STR(N$属性ID)> 28
+        EQUAL <$STR(N$属性ID)> 29
+        EQUAL <$STR(N$属性ID)> 30
+    #ACT
+        INC U35 1
+        INC U107 1
+        SENDMSG 9 <font color='#0dff00'>锻造成功,道术增加+1</font>
+
+;物防加成
+    #OR
+        EQUAL <$STR(N$属性ID)> 31
+        EQUAL <$STR(N$属性ID)> 32
+        EQUAL <$STR(N$属性ID)> 33
+        EQUAL <$STR(N$属性ID)> 34
+        EQUAL <$STR(N$属性ID)> 35
+    #ACT
+        INC U36 1
+        INC U108 100
+        SENDMSG 9 <font color='#0dff00'>锻造成功,物防+1%</font>
+
+;魔防加成
+    #OR
+        EQUAL <$STR(N$属性ID)> 36
+        EQUAL <$STR(N$属性ID)> 37
+        EQUAL <$STR(N$属性ID)> 38
+        EQUAL <$STR(N$属性ID)> 39
+        EQUAL <$STR(N$属性ID)> 40
+    #ACT
+        INC U37 1
+        INC U109 100
+        SENDMSG 9 <font color='#0dff00'>锻造成功,魔防+1%</font>
+
+;生命
+    #OR
+        EQUAL <$STR(N$属性ID)> 41
+        EQUAL <$STR(N$属性ID)> 42
+        EQUAL <$STR(N$属性ID)> 43
+        EQUAL <$STR(N$属性ID)> 44
+        EQUAL <$STR(N$属性ID)> 45
+    #ACT
+        INC U38 5
+        INC U100 5
+        SENDMSG 9 <font color='#0dff00'>锻造成功,人物生命值+5</font>
+
+    #IF
+    #ACT
+        MOV N$属性ID 0
+        INC U39 1
+        GOTO @显示属性锻造
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+}

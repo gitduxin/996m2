@@ -1,0 +1,65 @@
+[@MAIN]
+#IF
+Check [51] 0
+EQUAL U51 0
+#ACT
+break
+#SAY
+<Img|a=0|x=0|y=0.0|width=530|height=250|rotate=0|scale9l=10|img=public/bg_npc_11.jpg|bg=1|scale9t=100|scale9r=220|scale9b=100>
+<Button|a=0|x=528.0|y=1.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<RText|a=0|x=9.0|y=42.0|color=243|size=18|text=<$NPCNAME>>
+<RText|a=0|x=131.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+<RText|a=0|x=245.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+<Button|a=0|x=178.0|y=195.0|width=180|rotate=0|size=16|color=251|nimg=public/1900000660.png|pimg=public/1900000661.png|text=离开监狱|link=@离开监狱>
+<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=-------------------------------------------------------------------------------------->
+<Layout|a=0|x=523.0|y=2.0|width=80|height=80|link=@EXIT>
+<RText|x=19.0|y=88.0|size=16|color=1001|text=你当前的时间已到，可自行离开了！>
+
+#IF
+#ACT
+goto @保释金计算
+
+#IF
+#SAY
+<Img|a=0|x=0|y=0.0|width=530|height=250|rotate=0|scale9l=10|img=public/bg_npc_11.jpg|bg=1|scale9t=100|scale9r=220|scale9b=100>
+<Button|a=0|x=528.0|y=1.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<RText|a=0|x=9.0|y=42.0|color=243|size=18|text=<$NPCNAME>>
+<RText|a=0|x=131.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+<RText|a=0|x=245.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=-------------------------------------------------------------------------------------->
+<Layout|a=0|x=523.0|y=2.0|width=80|height=80|link=@EXIT>
+<RText|x=19.0|y=88.0|size=16|color=1001|text=您当前剩余时间：<$STR(U51)>秒\需要缴纳保释金：<$STR(N$保释金元宝)>元宝>
+<Button|x=168.0|y=195.0|width=180|pimg=public/1900000661.png|size=16|color=251|nimg=public/1900000660.png|text=交保释金离开|link=@交保释金离开监狱>
+
+[@保释金计算]
+#IF
+Check [51] 1
+Large U51 0
+#ACT
+MOV N$悬赏元宝次数 0
+DIV N$悬赏元宝次数 <$STR(U51)> 60
+INC N$悬赏元宝次数 1
+MOV N$保释金元宝 0
+MUL N$保释金元宝 <$STR(N$悬赏元宝次数)> 10
+
+[@离开监狱]
+#IF
+#ACT
+MapMove 3 330 330
+
+[@交保释金离开监狱]
+#IF
+#ACT
+goto @保释金计算
+
+#IF
+CHECKGAMEGOLD < <$STR(N$保释金元宝)>
+#ACT
+MessageBox 您的元宝不够<$STR(N$保释金元宝)>，不能保释！
+#ELSEACT
+Set [51] 0
+MOV U51 0
+GAMEGOLD - <$STR(N$保释金元宝)>
+SendMsg 7 您花费了<$STR(N$保释金元宝)>元宝进行保释！
+MapMove 3 330 330
+SetOffTimer 215

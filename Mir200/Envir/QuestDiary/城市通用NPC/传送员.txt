@@ -1,0 +1,639 @@
+[@传送员]
+{
+    #IF
+    #ACT
+    #SAY
+<Img|a=0|x=0.0|y=0.0|width=841|height=428|scale9r=220|scale9t=100|img=custom/hd/bg_chuansong.png|bg=1|scale9l=10|esc=1|scale9b=100>
+<Button|a=0|x=814.0|y=27.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<Layout|a=0|x=788.0|y=7.0|width=80|height=80|link=@EXIT>
+<Button|a=0|x=83.0|y=82.0|size=18|color=249|nimg=custom/hd/cschuansong.png|link=@传送员>
+<Button|a=0|x=320.0|y=82.0|size=18|color=250|nimg=custom/hd/fbchuansong1.png|link=@传送员B>
+<Button|a=0|x=558.0|y=82.0|size=18|color=250|nimg=custom/hd/gjchuansong1.png|link=@传送员C>
+<Img|x=121.0|y=146.0|width=600|esc=0|img=public/1900000667_1.png>
+
+<Button|a=0|x=125.0|y=165.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=比奇大城（2000金币）|link=@比奇大城>
+<Button|a=0|x=328.0|y=165.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=银杏山谷（2000金币）|link=@银杏山谷>
+<Button|a=0|x=531.0|y=165.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=新手小村（2000金币）|link=@新手小村>
+<Button|a=0|x=328.0|y=218.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=毒蛇山谷（2000金币）|link=@毒蛇山谷>
+<Button|a=0|x=125.0|y=218.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=白日天门（2000金币）|link=@白日天门>
+<Button|a=0|ay=1|x=531.0|y=218.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=盟重土城（2000金币）|link=@盟重土城>
+<Button|a=0|x=125.0|y=271.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=封魔神谷（2000金币）|link=@封魔神谷>
+<Button|a=0|ay=1|x=328.0|y=271.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=苍月神岛（2000金币）|link=@苍月神岛>
+;<Button|a=0|ay=1|x=531.0|y=271.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=西夏城（2000金币）|link=@西夏城>
+<Button|a=0|ay=1|x=531.0|y=271.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=魔龙城（2000金币）|link=@魔龙城>
+<Button|a=0|ay=1|x=125.0|y=325.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=虎卫堂（2000金币）|link=@白日门虎卫堂>
+
+[@传送员B]
+    #IF
+    #ACT
+    #SAY
+<Img|a=0|x=0.0|y=0.0|width=841|height=428|scale9r=220|scale9t=100|img=custom/hd/bg_chuansong.png|bg=1|scale9l=10|esc=1|scale9b=100>
+<Button|a=0|x=814.0|y=27.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<Layout|a=0|x=788.0|y=7.0|width=80|height=80|link=@EXIT>
+<Button|a=0|x=83.0|y=82.0|size=18|color=249|nimg=custom/hd/cschuansong1.png|link=@传送员>
+<Button|a=0|x=320.0|y=82.0|size=18|color=250|nimg=custom/hd/fbchuansong1.png|link=@传送员B>
+<Button|a=0|x=558.0|y=82.0|size=18|color=250|nimg=custom/hd/gjchuansong.png|link=@传送员C>
+<Img|x=121.0|y=146.0|width=600|esc=0|img=public/1900000667_1.png>
+
+<Layout|a=0|x=788.0|y=7.0|width=80|height=80|link=@EXIT>
+<Button|a=0|x=83.0|y=82.0|size=18|color=249|nimg=custom/hd/cschuansong1.png|link=@传送员>
+<Button|a=0|x=320.0|y=82.0|size=18|color=250|nimg=custom/hd/fbchuansong.png|link=@传送员B>
+<Button|a=0|x=558.0|y=82.0|size=18|color=250|nimg=custom/hd/gjchuansong1.png|link=@传送员C>
+<Img|x=121.0|y=146.0|width=600|img=public/1900000667_1.png|esc=0>
+<Button|a=0|x=125.0|y=165.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=骷髅洞口（2000金币）|link=@骷髅洞口3>
+<Button|a=0|ay=1|x=328.0|y=165.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=比奇矿区（2000金币）|link=@比奇矿区3>
+<Button|a=0|ax=0|x=531.0|y=165.0|nimg=custom/hd/bt_mr.png|size=16|color=250|text=蜈蚣洞口（2000金币）|link=@蜈蚣洞口3>
+<Button|a=0|x=125.0|y=271.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=丛林迷宫（3000金币）|link=@丛林迷宫3>
+<Button|a=0|x=125.0|y=218.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=沃玛寺庙（2000金币）|link=@沃玛寺庙3>
+<Button|a=0|ay=1|x=328.0|y=218.0|nimg=custom/hd/bt_mr.png|size=16|color=250|text=石墓洞口（2000金币）|link=@石墓洞口3>
+<Button|a=0|x=530.0|y=218.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=祖玛寺庙（2000金币）|link=@祖玛入口3>
+<Button|a=0|ay=1|x=328.0|y=271.0|nimg=custom/hd/bt_mr.png|size=16|color=250|text=封魔矿区（5000金币）|link=@封魔矿区3>
+;<Button|a=0|x=531.0|y=271.0|pimg=public/1900000679.png|nimg=custom/hd/bt_mr.png|size=16|color=250|text=妖魔洞口（10000金币）|link=@尸魔洞口3>
+<Button|a=0|ay=1|x=125.0|y=324.0|nimg=custom/hd/bt_mr.png|size=16|color=250|text=骨魔洞口（10000金币）|link=@骨魔洞口3>
+<Button|x=328.0|y=324.0|color=250|nimg=custom/hd/bt_mr.png|size=16|text=牛魔洞口（10000金币）|link=@牛魔洞口3>
+<Button|ay=1|x=531.0|y=271.0|size=16|color=250|nimg=custom/hd/bt_mr.png|text=未知暗殿（50000金币）|link=@未知暗殿3>
+
+
+[@传送员C]
+    #IF
+    #ACT
+    #SAY
+<Img|a=0|x=0.0|y=0.0|width=841|height=428|scale9r=220|scale9t=100|img=custom/hd/bg_chuansong.png|bg=1|scale9l=10|esc=1|scale9b=100>
+<Button|a=0|x=814.0|y=27.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<Layout|a=0|x=788.0|y=7.0|width=80|height=80|link=@EXIT>
+<Button|a=0|x=83.0|y=82.0|size=18|color=249|nimg=custom/hd/cschuansong1.png|link=@传送员>
+<Button|a=0|x=320.0|y=82.0|size=18|color=250|nimg=custom/hd/fbchuansong1.png|link=@传送员B>
+<Button|a=0|x=558.0|y=82.0|size=18|color=250|nimg=custom/hd/gjchuansong.png|link=@传送员C>
+<Img|x=121.0|y=146.0|width=600|img=public/1900000667_1.png|esc=0>
+<Button|a=0|x=125.0|y=165.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=尸王殿外（10元宝）|link=@尸王殿外>
+<Button|a=0|x=531.0|y=165.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=沃玛三层（10元宝）|link=@沃玛三层>
+<Button|a=0|x=328.0|y=218.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=祖玛六层（15元宝）|link=@祖玛六层>
+<Button|a=0|x=328.0|y=165.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=死亡棺材（10元宝）|link=@死亡棺材>
+<Button|a=0|x=531.0|y=218.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=霸者大厅（20元宝）|link=@霸者大厅>
+;<Button|a=0|x=328.0|y=271.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=妖魔三层（30元宝）|link=@妖魔三层>
+<Button|a=0|x=125.0|y=271.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=骨魔五层（25元宝）|link=@骨魔五层>
+<Button|a=0|x=328.0|y=271.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=牛魔五层（25元宝）|link=@牛魔五层>
+<Button|a=0|x=531.0|y=271.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=抉择之地（30元宝）|link=@抉择之地>
+<Button|a=0|x=125.0|y=218.0|width=188|rotate=0|color=250|size=16|nimg=custom/hd/bt_mr.png|text=石墓五层（15元宝）|link=@石墓五层>
+
+[@尸王殿外]
+    #IF
+        CHECKMONEY 绑定元宝 > 9
+    #ACT
+        MONEY 绑定元宝 - 10 
+        mapmove d402 140 108
+        break
+
+    #IF
+        CHECKGAMEGOLD > 9
+    #ACT
+        GAMEGOLD - 10
+        mapmove d402 140 108 
+        break 
+    #ELSEACT
+        MESSAGEBOX 您的元宝不足！
+        break
+
+[@沃玛三层]
+    #IF
+        CHECKMONEY 绑定元宝 > 9
+    #ACT
+        MONEY 绑定元宝 - 10 
+        mapmove d023 51 365
+        break
+
+    #IF
+        CHECKGAMEGOLD > 9
+    #ACT
+        GAMEGOLD - 10
+        mapmove d023 51 365
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要10元宝，你的元宝不足！
+        break
+
+[@祖玛六层]
+    #IF
+        CHECKMONEY 绑定元宝 > 14
+    #ACT
+        MONEY 绑定元宝 - 15 
+        mapmove d5071 8 10
+        break
+
+    #IF
+        CHECKGAMEGOLD > 14
+    #ACT
+        GAMEGOLD - 15
+        mapmove d5071 8 10
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要15元宝，你的元宝不足！
+        break
+
+[@死亡棺材]
+    #IF
+        CHECKMONEY 绑定元宝 > 9
+    #ACT
+        MONEY 绑定元宝 - 10 
+        mapmove d606 10 26
+        break
+
+    #IF
+        CHECKGAMEGOLD > 9
+    #ACT
+        GAMEGOLD - 10
+        mapmove d606 10 26
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要10元宝，你的元宝不足！
+        break
+
+[@霸者大厅]
+    #IF
+        CHECKLEVELEX < 35
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要35级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A100 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKMONEY 绑定元宝 > 19
+    #ACT
+        MONEY 绑定元宝 - 20 
+        mapmove d2008 83 83
+        break
+
+    #IF
+        CHECKGAMEGOLD > 19
+    #ACT
+        GAMEGOLD - 20
+        mapmove d2008 83 83
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要20元宝，你的元宝不足！
+        break
+
+[@妖魔三层]
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要42级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKMONEY 绑定元宝 > 29
+    #ACT
+        MONEY 绑定元宝 - 30
+        mapmove d2055 256 181
+        break
+
+    #IF
+        CHECKGAMEGOLD > 29
+    #ACT
+        GAMEGOLD - 30
+        mapmove d2055 256 181
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要25元宝，你的元宝不足！
+        break
+
+[@骨魔五层]
+    #IF
+        CHECKLEVELEX < 38
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要38级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKMONEY 绑定元宝 > 24
+    #ACT
+        MONEY 绑定元宝 - 25 
+        mapmove d2067 154 164
+        break
+
+    #IF
+        CHECKGAMEGOLD > 24
+    #ACT
+        GAMEGOLD - 25
+        mapmove d2067 154 164
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要25元宝，你的元宝不足！
+        break
+
+[@牛魔五层]
+    #IF
+        CHECKLEVELEX < 40
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要40级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKMONEY 绑定元宝 > 24
+    #ACT
+        MONEY 绑定元宝 - 25 
+        mapmove d2076 24 30
+        break
+
+    #IF
+        CHECKGAMEGOLD > 24
+    #ACT
+        GAMEGOLD - 25
+        mapmove d2076 24 30
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要25元宝，你的元宝不足！
+        break
+
+[@抉择之地]
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要42级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A101 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKMONEY 绑定元宝 > 29
+    #ACT
+        MONEY 绑定元宝 - 30 
+        mapmove d1004 171 88
+        break
+
+    #IF
+        CHECKGAMEGOLD > 29
+    #ACT
+        GAMEGOLD - 30
+        mapmove d1004 171 88
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要30元宝，你的元宝不足！
+        break
+
+[@石墓五层]
+    #IF
+        CHECKMONEY 绑定元宝 > 14
+    #ACT
+        MONEY 绑定元宝 - 15 
+        mapmove d715 84 80
+        break
+
+    #IF
+        CHECKGAMEGOLD > 14
+    #ACT
+        GAMEGOLD - 15
+        mapmove d715 84 80
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要15元宝，你的元宝不足！
+        break
+
+;======其他传送======
+
+[@白日门虎卫堂]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 1002 10 15
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+
+
+;======城市传送======
+
+[@毒蛇山谷]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 2 503 482 
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@比奇大城]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 333 268 
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@银杏山谷]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 649 627
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@新手小村]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 288 615
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@白日天门]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove 11 177 324
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@盟重土城]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 3 330 330
+        break 
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@封魔神谷]
+;    #IF
+;        NOT EQUAL A100 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 4 241 202
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@苍月神岛]
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 5 140 338
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@沃玛森林]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 1 315 77
+        break
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@京城]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 16 360 176
+        break
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@西夏城]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 15 647 193
+        break
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+[@魔龙城]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 6 124 157 3
+        break
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+        break
+
+
+;======副本传送======
+
+[@未知暗殿3]
+    #IF
+        CHECKGOLD 50000
+    #ACT
+        take 金币 50000
+        mapmove M001
+    #ELSEACT
+        MESSAGEBOX 传送需要50000金币，你的金币不足！
+
+[@骨魔洞口3]
+    #IF
+        CHECKLEVELEX < 38
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要38级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 10000
+    #ACT
+        take 金币 10000
+        mapmove D2061 19 174
+    #ELSEACT
+        MESSAGEBOX 传送需要10000金币，你的金币不够！
+
+[@牛魔洞口3]
+    #IF
+        CHECKLEVELEX < 40
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要40级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 10000
+    #ACT
+        take 金币 10000
+        mapmove D2070 31 21
+    #ELSEACT
+        MESSAGEBOX 传送需要10000金币，你的金币不够！
+
+[@尸魔洞口3]
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要42级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A102 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 10000
+    #ACT
+        take 金币 10000
+        mapmove D2051 109 181
+    #ELSEACT
+        MESSAGEBOX 传送需要10000金币，你的金币不够！
+
+[@封魔矿区3]
+    #IF
+        CHECKLEVELEX < 35
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要35级才能进入！</FONT>
+        BREAK
+
+;    #IF
+;        NOT EQUAL A100 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 5000
+    #ACT
+        take 金币 5000
+        mapmove D2000 179 109
+    #ELSEACT
+        MESSAGEBOX 传送需要5000金币，你的金币不够！
+
+[@祖玛入口3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove 0157 19 17
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@蜈蚣洞口3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove D601 208 238
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@石墓洞口3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove D710 26 20
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@比奇矿区3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove 0 664 214
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@骷髅洞口3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove D001 151 362
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+
+[@丛林迷宫3]
+;    #IF
+;        NOT EQUAL A101 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+    #IF
+        CHECKGOLD 3000
+    #ACT
+        take 金币 3000
+        mapmove 12 324 471
+    #ELSEACT
+        MESSAGEBOX 传送需要3000金币，你的金币不足！
+
+[@沃玛寺庙3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove D021 76 74
+    #ELSEACT
+        MESSAGEBOX 传送需要2000金币，你的金币不足！
+}

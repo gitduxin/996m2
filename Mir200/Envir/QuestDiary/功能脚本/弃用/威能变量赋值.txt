@@ -1,0 +1,778 @@
+[@威能变量赋值]
+{
+    #IF
+    #ACT
+        CHANGESPEEDEX 1 0
+        CHANGESPEEDEX 2 0
+        CHANGESPEEDEX 3 0
+        MOV N$威能技能判断_倍攻秒数 0
+        MOV N$威能技能判断_倍攻伤害 0
+        MOV N$威能技能判断_幸运秒数 0
+        MOV N$威能技能判断_幸运概率 0
+        MOV N$威能技能判断_分身秒数 0
+        MOV N$威能技能判断_分身概率 0
+        MOV N$威能技能判断_分身属性 0
+        MOV N$威能技能判断_中毒概率 0
+        MOV N$威能技能判断_中毒秒数 0
+        MOV N$威能技能判断_百分比血量伤害值 0
+        MOV N$威能技能判断_百分比血量伤害概率 0
+        MOV N$威能技能判断_复活概率 0
+        MOV N$威能技能判断_暴躁次数 0
+        MOV N$威能技能判断_暴躁暴击率 0
+        MOV N$威能技能判断_暴躁暴击伤害 0
+        MOV N$威能技能判断_暴躁时间 0
+        MOV N$威能技能判断_召唤神兽 0
+        MOV N$威能技能判断_道盾概率 0
+        MOV N$威能技能判断_道盾等级 0
+        MOV N$威能技能判断_隐身概率 0
+        MOV N$威能技能判断_隐身时间 0
+        MOV N$威能技能判断_召唤神兽宝宝等级 0
+        MOV N$威能技能判断_群毒概率 0
+        MOV N$威能技能判断_蛛网概率 0
+        MOV N$威能技能判断_蛛网时间 0
+        MOV N$威能技能判断_嗜血概率 0
+        MOV N$威能技能判断_嗜血等级 0
+        MOV N$威能技能判断_解毒概率 0
+        CALCVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率 = 0
+        SAVEVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率
+        MOV N$威能技能判断_剧毒蜘蛛 0
+        MOV N$威能技能判断_魔法盾护身时间 0
+        MOV N$威能技能判断_魔法盾护身概率 0
+        MOV N$威能技能判断_魔法盾恢复概率 0
+        MOV N$威能技能判断_魔法盾恢复数值 0
+        MOV N$威能技能判断_灭天火概率 0
+        MOV N$威能技能判断_灭天火等级 0
+        MOV N$威能技能判断_火墙概率 0
+        MOV N$威能技能判断_冰冻概率 0
+        MOV N$威能技能判断_冰冻时间 0
+        MOV N$威能技能判断_魔法盾击退概率 0
+        MOV N$威能技能判断_魔法盾击退数值 0
+        MOV N$威能技能判断_麻痹概率 0
+        MOV N$威能技能判断_麻痹时间 0
+        MOV N$威能技能判断_武力盾概率 0
+        MOV N$威能技能判断_武力盾等级 0
+        MOV N$威能技能判断_狮子吼盾概率 0
+        MOV N$威能技能判断_狮子吼等级 0
+        MOV N$威能技能判断_重置烈火概率 0
+        MOV N$威能技能判断_战恢概率 0
+        MOV N$威能技能判断_战恢数值 0
+;        MOV N$威能技能判断_开天斩概率 0
+;        MOV N$威能技能判断_开天斩等级 0
+;        MOV N$威能技能判断_重置野蛮概率 0
+;        MOV N$威能技能判断_开天斩PK值概率万分比 0
+;        MOV N$威能技能判断_开天斩PK增加值 0
+        DELSKILL 闪现
+        DELSKILL 复活
+        DELSKILL 护身
+        DELSKILL 强化烈火
+        DELSKILL 潜行
+        MOV S$威能变量赋值_所有装备位置字符串 0#1#2#3#4#5#6#7#8#10#11#13#16
+        GETVALIDSTRSUPER <$STR(S$威能变量赋值_所有装备位置字符串)> # S$威能变量赋值_总字符串变量 N$威能变量赋值_总字符串总数
+        MOV N$威能变量赋值_循环序号 1
+        INC N$威能变量赋值_总字符串总数 1
+        While N$威能变量赋值_循环序号 < <$STR(N$威能变量赋值_总字符串总数)>
+        MOV N$威能变量赋值_装备位置临时值 <$STR(S$威能变量赋值_总字符串变量<$STR(N$威能变量赋值_循环序号)>)>
+        GOTO @威能变量赋值_设置变量
+        INC N$威能变量赋值_循环序号 1
+        EndWhile
+
+[@威能变量赋值_设置变量]
+    #IF
+    #ACT
+        MOV N$威能变量赋值AT值 0
+        MOV N$威能变量赋值CP值 0
+        MOV N$威能变量赋值_真实值 0
+        MOV N$威能变量赋值_真实万分比值 0
+        GETCUSTOMPROPERTYVALUE <$STR(N$威能变量赋值_装备位置临时值)> 0 N$威能变量赋值AT值 1
+        GETCUSTOMPROPERTYPOS <$STR(N$威能变量赋值_装备位置临时值)> 0 N$威能变量赋值CP值 1
+        GETHUMCUSTOMITEMVALUE <$STR(N$威能变量赋值_装备位置临时值)> <$STR(N$威能变量赋值AT值)> N$威能变量赋值_真实值 N$威能变量赋值_真实万分比值 0 1
+
+    #IF
+    #ACT
+        GOTO @威能变量赋值_通用设置变量
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        GOTO @威能变量赋值_战士设置变量
+        BREAK
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        GOTO @威能变量赋值_法师设置变量
+        BREAK
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        GOTO @威能变量赋值_道士设置变量
+        BREAK
+
+[@威能变量赋值_通用设置变量]
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 911
+    #ACT
+        ADDSKILL 闪现 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 238
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+;攻击速度和魔法施法速度
+        CHANGESPEEDEX 2 <$STR(N$威能变量赋值_真实万分比值)>
+        CHANGESPEEDEX 3 <$STR(N$威能变量赋值_真实万分比值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 239
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+;移动速度
+        CHANGESPEEDEX 1 <$STR(N$威能变量赋值_真实万分比值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 774
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_倍攻秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_倍攻伤害 115
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 773
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_倍攻秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_倍攻伤害 110
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 772
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_倍攻秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_倍攻伤害 105
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 777
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_幸运秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_幸运概率 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 776
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_幸运秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_幸运概率 7
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 775
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_幸运秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_幸运概率 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 780
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_分身秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_分身概率 13
+        MOV N$威能技能判断_分身属性 60
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 779
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_分身秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_分身概率 20
+        MOV N$威能技能判断_分身属性 45
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 778
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_分身秒数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_分身概率 33
+        MOV N$威能技能判断_分身属性 30
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 783
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_中毒概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_中毒概率万分比)>/10000) N$威能技能判断_中毒概率
+        MOV N$威能技能判断_中毒秒数 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 782
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_中毒概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_中毒概率万分比)>/10000) N$威能技能判断_中毒概率
+        MOV N$威能技能判断_中毒秒数 4
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 781
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_中毒概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_中毒概率万分比)>/10000) N$威能技能判断_中毒概率
+        MOV N$威能技能判断_中毒秒数 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 786
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_百分比血量伤害概率 14
+        MOV N$威能技能判断_百分比血量伤害值 <$STR(N$威能变量赋值_真实万分比值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 785
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_百分比血量伤害概率 20
+        MOV N$威能技能判断_百分比血量伤害值 <$STR(N$威能变量赋值_真实万分比值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 784
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_百分比血量伤害概率 33
+        MOV N$威能技能判断_百分比血量伤害值 <$STR(N$威能变量赋值_真实万分比值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 245
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_复活概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_复活概率万分比)>/10000) N$威能技能判断_复活概率
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 795
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_暴躁次数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_暴躁暴击率 80
+        MOV N$威能技能判断_暴躁暴击伤害 30
+        MOV N$威能技能判断_暴躁时间 4
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 794
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_暴躁次数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_暴躁暴击率 50
+        MOV N$威能技能判断_暴躁暴击伤害 20
+        MOV N$威能技能判断_暴躁时间 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 793
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_暴躁次数 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_暴躁暴击率 20
+        MOV N$威能技能判断_暴躁暴击伤害 10
+        MOV N$威能技能判断_暴躁时间 2
+        BREAK
+
+[@威能变量赋值_道士设置变量]
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 912
+    #ACT
+        ADDSKILL 复活 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 915
+    #ACT
+        ADDSKILL 潜行 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 744
+        EQUAL <$STR(N$威能变量赋值_真实值)> 3
+    #ACT
+        MOV N$威能技能判断_召唤神兽 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 743
+        EQUAL <$STR(N$威能变量赋值_真实值)> 2
+    #ACT
+        MOV N$威能技能判断_召唤神兽 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 742
+        EQUAL <$STR(N$威能变量赋值_真实值)> 1
+    #ACT
+        MOV N$威能技能判断_召唤神兽 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 747
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_道盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_道盾概率万分比)>/10000) N$威能技能判断_道盾概率
+        MOV N$威能技能判断_道盾等级 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 746
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_道盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_道盾概率万分比)>/10000) N$威能技能判断_道盾概率
+        MOV N$威能技能判断_道盾等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 745
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_道盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_道盾概率万分比)>/10000) N$威能技能判断_道盾概率
+        MOV N$威能技能判断_道盾等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 750
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_隐身概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_隐身概率万分比)>/10000) N$威能技能判断_隐身概率
+        MOV N$威能技能判断_隐身时间 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 749
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_隐身概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_隐身概率万分比)>/10000) N$威能技能判断_隐身概率
+        MOV N$威能技能判断_隐身时间 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 748
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_隐身概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_隐身概率万分比)>/10000) N$威能技能判断_隐身概率
+        MOV N$威能技能判断_隐身时间 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 233
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_召唤神兽宝宝等级 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 234
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_群毒概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_群毒概率万分比)>/10000) N$威能技能判断_群毒概率
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 759
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_蛛网概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_蛛网概率万分比)>/10000) N$威能技能判断_蛛网概率
+        MOV N$威能技能判断_蛛网时间 5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 758
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_蛛网概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_蛛网概率万分比)>/10000) N$威能技能判断_蛛网概率
+        MOV N$威能技能判断_蛛网时间 4
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 757
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_蛛网概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_蛛网概率万分比)>/10000) N$威能技能判断_蛛网概率
+        MOV N$威能技能判断_蛛网时间 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 762
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_嗜血概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_嗜血概率万分比)>/10000) N$威能技能判断_嗜血概率
+        MOV N$威能技能判断_嗜血等级 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 761
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_嗜血概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_嗜血概率万分比)>/10000) N$威能技能判断_嗜血概率
+        MOV N$威能技能判断_嗜血等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 760
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_嗜血概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_嗜血概率万分比)>/10000) N$威能技能判断_嗜血概率
+        MOV N$威能技能判断_嗜血等级 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 237
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        FORMULATION 1/(<$STR(N$威能变量赋值_真实万分比值)>/10000) N$威能技能判断_解毒概率
+        CALCVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率 = <$STR(N$威能技能判断_解毒概率)>
+        SAVEVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率
+        BREAK
+
+[@威能变量赋值_法师设置变量]
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 913
+    #ACT
+        ADDSKILL 护身 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 223
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_剧毒蜘蛛 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 729
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾护身时间 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_魔法盾护身概率 13
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 728
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾护身时间 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_魔法盾护身概率 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 727
+        LARGE <$STR(N$威能变量赋值_真实值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾护身时间 <$STR(N$威能变量赋值_真实值)>
+        MOV N$威能技能判断_魔法盾护身概率 33
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 732
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾恢复概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾恢复概率万分比)>/10000) N$威能技能判断_魔法盾恢复概率
+        MOV N$威能技能判断_魔法盾恢复数值 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 731
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾恢复概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾恢复概率万分比)>/10000) N$威能技能判断_魔法盾恢复概率
+        MOV N$威能技能判断_魔法盾恢复数值 15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 730
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾恢复概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾恢复概率万分比)>/10000) N$威能技能判断_魔法盾恢复概率
+        MOV N$威能技能判断_魔法盾恢复数值 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 735
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_灭天火概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_灭天火概率万分比)>/10000) N$威能技能判断_灭天火概率
+        MOV N$威能技能判断_灭天火等级 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 734
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_灭天火概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_灭天火概率万分比)>/10000) N$威能技能判断_灭天火概率
+        MOV N$威能技能判断_灭天火等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 733
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_灭天火概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_灭天火概率万分比)>/10000) N$威能技能判断_灭天火概率
+        MOV N$威能技能判断_灭天火等级 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 228
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_火墙概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_火墙概率万分比)>/10000) N$威能技能判断_火墙概率
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 726
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_冰冻概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_冰冻概率万分比)>/10000) N$威能技能判断_冰冻概率
+        MOV N$威能技能判断_冰冻时间 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 725
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_冰冻概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_冰冻概率万分比)>/10000) N$威能技能判断_冰冻概率
+        MOV N$威能技能判断_冰冻时间 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 724
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_冰冻概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_冰冻概率万分比)>/10000) N$威能技能判断_冰冻概率
+        MOV N$威能技能判断_冰冻时间 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 741
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾击退概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾击退概率万分比)>/10000) N$威能技能判断_魔法盾击退概率
+        MOV N$威能技能判断_魔法盾击退数值 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 740
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾击退概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾击退概率万分比)>/10000) N$威能技能判断_魔法盾击退概率
+        MOV N$威能技能判断_魔法盾击退数值 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 739
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_魔法盾击退概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_魔法盾击退概率万分比)>/10000) N$威能技能判断_魔法盾击退概率
+        MOV N$威能技能判断_魔法盾击退数值 1
+        BREAK
+;------------------------------------------------------------------------------------------------------------------------
+[@威能变量赋值_战士设置变量]
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 914
+    #ACT
+        ADDSKILL 强化烈火 <$STR(N$威能变量赋值_真实值)>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 702
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_麻痹概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_麻痹概率万分比)>/10000) N$威能技能判断_麻痹概率
+        MOV N$威能技能判断_麻痹时间 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 701
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_麻痹概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_麻痹概率万分比)>/10000) N$威能技能判断_麻痹概率
+        MOV N$威能技能判断_麻痹时间 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 700
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_麻痹概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_麻痹概率万分比)>/10000) N$威能技能判断_麻痹概率
+        MOV N$威能技能判断_麻痹时间 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 705
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_武力盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_武力盾概率万分比)>/10000) N$威能技能判断_武力盾概率
+        MOV N$威能技能判断_武力盾等级 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 704
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_武力盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_武力盾概率万分比)>/10000) N$威能技能判断_武力盾概率
+        MOV N$威能技能判断_武力盾等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 703
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_武力盾概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_武力盾概率万分比)>/10000) N$威能技能判断_武力盾概率
+        MOV N$威能技能判断_武力盾等级 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 708
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩PK值概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩PK值概率万分比)>/10000) N$威能技能判断_开天斩PK值概率
+        MOV N$威能技能判断_开天斩PK增加值 30
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 707
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩PK值概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩PK值概率万分比)>/10000) N$威能技能判断_开天斩PK值概率
+        MOV N$威能技能判断_开天斩PK增加值 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 706
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩PK值概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩PK值概率万分比)>/10000) N$威能技能判断_开天斩PK值概率
+        MOV N$威能技能判断_开天斩PK增加值 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 219
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_重置烈火概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_重置烈火概率万分比)>/10000) N$威能技能判断_重置烈火概率
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 714
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_战恢概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_战恢概率万分比)>/10000) N$威能技能判断_战恢概率
+        MOV N$威能技能判断_战恢数值 30
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 713
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_战恢概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_战恢概率万分比)>/10000) N$威能技能判断_战恢概率
+        MOV N$威能技能判断_战恢数值 20
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 712
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_战恢概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_战恢概率万分比)>/10000) N$威能技能判断_战恢概率
+        MOV N$威能技能判断_战恢数值 10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 717
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩概率万分比)>/10000) N$威能技能判断_开天斩概率
+        MOV N$威能技能判断_开天斩等级 3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 716
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩概率万分比)>/10000) N$威能技能判断_开天斩概率
+        MOV N$威能技能判断_开天斩等级 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值CP值)> 715
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_开天斩概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_开天斩概率万分比)>/10000) N$威能技能判断_开天斩概率
+        MOV N$威能技能判断_开天斩等级 1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能变量赋值AT值)> 222
+        LARGE <$STR(N$威能变量赋值_真实万分比值)> 0
+    #ACT
+        MOV N$威能技能判断_重置野蛮概率万分比 <$STR(N$威能变量赋值_真实万分比值)>
+        FORMULATION 1/(<$STR(N$威能技能判断_重置野蛮概率万分比)>/10000) N$威能技能判断_重置野蛮概率
+        BREAK
+
+}

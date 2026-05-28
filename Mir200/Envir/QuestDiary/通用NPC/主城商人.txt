@@ -1,0 +1,442 @@
+[@主城商人]
+{
+#IF
+#SAY
+<Img|x=0.0|y=0|bg=1|show=0|move=0|img=public/bg_npc_01.png|loadDelay=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|color=1001|size=16|text=你知道我是谁吗？ \告诉你我是何等人物... \你要试一下吗..？ 说说看需要我帮你做什么？>
+<Img|x=24.0|y=100.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=100.0|rotate=0|color=251|size=16|text=了解金条|link=@GOLD100>
+<Layout|x=15.0|y=95.0|width=120|height=35|link=@GOLD100>
+<Img|x=150.0|y=100.0|img=public/btn_npcfh_03.png>
+<RText|x=177.0|y=100.0|rotate=0|color=251|size=16|text=了解金砖|link=@GOLD500>
+<Layout|x=140.0|y=95.0|width=120|height=35|link=@GOLD500>
+<Img|x=276.0|y=100.0|img=public/btn_npcfh_03.png>
+<RText|x=303.0|y=100.0|rotate=0|color=251|size=16|text=了解金盒|link=@GOLD1000>
+<Layout|x=267.0|y=95.0|width=120|height=35|link=@GOLD1000>
+
+<Img|x=24.0|y=145.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=140.0|rotate=0|color=251|size=16|text=了解各种卷轴和药水|link=@BIND>
+<Layout|x=15.0|y=133.0|width=220|height=35|link=@BIND>
+
+<Img|x=276.0|y=140.0|img=public/btn_npcfh_03.png>
+<RText|x=303.0|y=140.0|rotate=0|color=251|size=16|text=关闭|link=@exit>
+<Layout|x=267.0|y=133.0|width=150|height=35|rotate=0|link=@exit>
+
+[@GOLD100]
+#IF
+#SAY
+<Img|x=0.0|y=0|bg=1|show=0|move=0|img=public/bg_npc_01.png|loadDelay=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|color=1001|size=16|text=关于金条，我所能做的事情是 \将金条换成金币或将金币换成金条 \一个金条的价值是100万金币\记住了.，你需要我为你做社么？>
+
+<Img|x=24.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=132.0|rotate=0|color=251|size=16|text=将金币换成金条|link=@CHANGE>
+<Layout|x=12.0|y=127.0|width=170|height=35|rotate=0|link=@CHANGE>
+
+<Img|x=207.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=132.0|rotate=0|color=251|size=16|text=将金条换成金币|link=@REVERSE>
+<Layout|x=188.0|y=127.0|width=170|height=35|rotate=0|link=@REVERSE>
+
+<Img|x=404.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=431.0|y=132.0|rotate=0|color=251|size=16|text=返 回|link=@main>
+<Layout|x=395.0|y=127.0|width=120|height=35|link=@main>
+
+[@GOLD500]
+#IF
+#SAY
+<Img|x=0.0|y=0|bg=1|show=0|move=0|img=public/bg_npc_01.png|loadDelay=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|size=16|color=1001|text=关于金砖，我所能做的是\将金砖换成金条或将金条换成金砖\一个金砖，其价值等于\5个金条，你需要我为你做什么？>
+<Img|x=24.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=132.0|rotate=0|color=251|size=16|text=金条换成金砖|link=@CHANGE5SET>
+<Layout|x=12.0|y=127.0|width=170|height=35|rotate=0|link=@CHANGE5SET>
+<Img|x=207.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=132.0|rotate=0|color=251|size=16|text=金砖换成金条|link=@REVERSE5SET>
+<Layout|x=188.0|y=127.0|width=170|height=35|rotate=0|link=@REVERSE5SET>
+<Img|x=404.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=431.0|y=132.0|rotate=0|color=251|size=16|text=返 回|link=@main>
+<Layout|x=395.0|y=127.0|width=120|height=35|link=@main>
+
+[@GOLD1000]
+#IF
+#SAY
+<Img|x=0.0|y=0|bg=1|show=0|move=0|img=public/bg_npc_01.png|loadDelay=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|size=16|color=1001|text=关于金盒，我所能做的是\将金盒换成金砖或将金砖换成金盒\一个金盒，其价值等于2个金砖\你需要为你做什么？>
+<Img|x=24.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=132.0|rotate=0|color=251|size=16|text=金砖换成金盒|link=@CHANGE10SET>
+<Layout|x=12.0|y=127.0|width=170|height=35|rotate=0|link=@CHANGE10SET>
+<Img|x=207.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=132.0|rotate=0|color=251|size=16|text=金盒换成金砖|link=@REVERSE10SET>
+<Layout|x=188.0|y=127.0|width=170|height=35|rotate=0|link=@REVERSE10SET>
+<Img|x=404.0|y=132.0|img=public/btn_npcfh_03.png>
+<RText|x=431.0|y=132.0|rotate=0|color=251|size=16|text=返 回|link=@main>
+<Layout|x=395.0|y=127.0|width=120|height=35|link=@main>
+
+[@CHANGE5SET]
+#IF
+CHECKITEM 金条 5
+CHECKMONEY 金币 > 11999
+#ACT
+MessageBox 您确定要用金条换金砖吗？\注意：需要12000金币手续费。 @CHANGE5SET_1 @取消
+#ELSEACT
+MessageBox 你没有5个金条或者没有12000金币手续费！
+
+[@CHANGE5SET_1]
+#IF
+CHECKITEM 金条 5
+CHECKGOLD 12000
+#ACT
+TAKE 金条 5
+TAKE 金币 12000
+GIVE 金砖 1
+SendMsg 7 金条换金砖成功！
+
+[@REVERSE5SET]
+#IF
+CHECKITEM 金砖 1
+CHECKMONEY 金币 > 11999
+#ACT
+MessageBox 您确定要用金砖换金条吗？\注意：需要12000金币手续费。 @REVERSE5SET_1 @取消
+#ELSEACT
+MessageBox 你没有金砖或者没有12000金币手续费！
+
+[@REVERSE5SET_1]
+#IF
+CHECKBAGSIZE  1
+CHECKITEM 金砖 1
+CHECKGOLD 12000
+#ACT
+TAKE 金砖 1
+TAKE 金币 12000
+GIVE 金条 5
+SendMsg 7 金砖换金条成功！
+
+[@CHANGE10SET]
+#IF
+CHECKITEM 金砖 2
+CHECKMONEY 金币 > 9999
+#ACT
+MessageBox 您确定要用2个金砖换金盒吗？\注意：需要10000金币手续费。 @CHANGE10SET_1 @取消
+#ELSEACT
+MessageBox 你没有2个金砖或者没有10000金币手续费！
+
+[@CHANGE10SET_1]
+#IF
+CHECKITEM 金砖 2
+CHECKGOLD 10000
+#ACT
+TAKE 金砖 2
+TAKE 金币 10000
+GIVE 金盒 1
+SendMsg 7 2个金砖换金盒成功！
+
+[@REVERSE10SET]
+#IF
+CHECKITEM 金盒 1
+CHECKMONEY 金币 > 9999
+#ACT
+MessageBox 您确定要用金盒换2个金砖吗？\注意：需要10000金币手续费。 @REVERSE10SET_1 @取消
+#ELSEACT
+MessageBox 你没有金盒或者没有10000金币手续费！
+
+[@REVERSE10SET_1]
+#IF
+CHECKBAGSIZE  1
+CHECKITEM 金盒 1
+CHECKGOLD 10000
+#ACT
+TAKE 金盒 1
+TAKE 金币 10000
+GIVE 金砖 2
+SendMsg 7 金盒换2个金砖成功！
+
+[@CHANGE]
+#IF
+CHECKGOLD 1002000
+#ACT
+MessageBox 您确定要用100万金币换1个金条吗？\注意：需要2000金币手续费。 @CHANGE_1 @取消
+#ELSEACT
+MessageBox 你没有1002000金币！
+
+[@CHANGE_1]
+#IF
+CHECKBAGSIZE  1
+CHECKGOLD 1002000
+#ACT
+TAKE 金币 1002000
+GIVE 金条 1
+SendMsg 7 消耗1002000金币，金条兑换成功！
+
+[@REVERSE]
+#IF
+CHECKITEM 金条 1
+#ACT
+MessageBox 您确定要用1根金条换100万金币吗？\注意：需要2000金币手续费。 @REVERSE_1 @取消
+#ELSEACT
+MessageBox 你没有金条！
+
+[@REVERSE_1]
+#IF
+CHECKITEM 金条 1
+CHECKGOLD 199002001
+#ACT
+MessageBox 您的金币已上限，无法兑换！
+#ELSEACT
+GOTO @REVERSE_2
+
+[@REVERSE_2]
+#IF
+CHECKITEM 金条 1
+#ACT
+TAKE 金条 1
+GIVE 金币 998000
+SendMsg 7 获得998000金币，金条兑换金币成功！
+
+[@BIND]
+#IF
+#SAY
+<Img|x=0|y=0.0|height=235|loadDelay=1|bg=1|move=0|img=public/bg_npc_01.png|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=20.0|color=1001|size=16|text=目前我能捆的只有卷书和药水，你要捆吗？ \要捆东西需要1000金币手续费>
+<Img|x=24.0|y=72.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=72.0|rotate=0|color=251|size=16|text=捆强效金创药|link=@CH_BIND1>
+<Layout|x=12.0|y=67.0|width=170|height=35|rotate=0|link=@CH_BIND1>
+<Img|x=207.0|y=72.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=72.0|rotate=0|color=251|size=16|text=捆强效魔法药|link=@MA_BIND1>
+<Layout|x=194.0|y=67.0|width=150|height=35|rotate=0|link=@MA_BIND1>
+<Img|x=393.0|y=72.0|img=public/btn_npcfh_03.png>
+<RText|x=420.0|y=72.0|rotate=0|color=251|size=16|text=捆金创药(中量)|link=@CH_BIND2>
+<Layout|x=383.0|y=67.0|width=150|height=35|link=@CH_BIND2>
+<Img|x=24.0|y=112.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=112.0|rotate=0|color=251|size=16|text=捆魔法药(中量)|link=@MA_BIND2>
+<Layout|x=12.0|y=107.0|width=170|height=35|rotate=0|link=@MA_BIND2>
+<Img|x=207.0|y=112.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=112.0|rotate=0|color=251|size=16|text=捆金创药(小量)|link=@CH_BIND3>
+<Layout|x=194.0|y=107.0|width=170|height=35|rotate=0|link=@CH_BIND3>
+<Img|x=393.0|y=112.0|img=public/btn_npcfh_03.png>
+<RText|x=420.0|y=112.0|rotate=0|color=251|size=16|text=捆魔法药(小量)|link=@MA_BIND3>
+<Layout|x=383.0|y=107.0|width=150|height=35|link=@MA_BIND3>
+<Img|x=24.0|y=152.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=152.0|rotate=0|color=251|size=16|text=捆地牢逃脱卷|link=@ZUM_BIND1>
+<Layout|x=12.0|y=147.0|width=170|height=35|rotate=0|link=@ZUM_BIND1>
+<Img|x=207.0|y=152.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=152.0|rotate=0|color=251|size=16|text=捆随机传送卷|link=@ZUM_BIND2>
+<Layout|x=194.0|y=147.0|width=170|height=35|rotate=0|link=@ZUM_BIND2>
+<Img|x=393.0|y=152.0|img=public/btn_npcfh_03.png>
+<RText|x=420.0|y=152.0|rotate=0|color=251|size=16|text=捆回城卷|link=@ZUM_BIND3>
+<Layout|x=383.0|y=147.0|width=150|height=35|link=@ZUM_BIND3>
+<Img|x=24.0|y=192.0|img=public/btn_npcfh_03.png>
+<RText|x=51.0|y=192.0|rotate=0|color=251|size=16|text=捆行会回城卷|link=@ZUM_BIND1>
+<Layout|x=12.0|y=187.0|width=170|height=35|rotate=0|link=@ZUM_BIND1>
+<Img|x=207.0|y=192.0|img=public/btn_npcfh_03.png>
+<RText|x=234.0|y=192.0|rotate=0|color=251|size=16|text=返回|link=@main>
+<Layout|x=194.0|y=187.0|width=170|height=35|rotate=0|link=@main>
+
+
+[@CH_BIND1]
+#IF
+CHECKITEM 强效金创药 6
+#ACT
+GOTO @CH_BIND1_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@CH_BIND1_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 强效金创药 6
+#ACT
+TAKE 金币 100
+TAKE 强效金创药 6
+GIVE 超级金创药 1
+SendMsg 7 强效金创药已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@MA_BIND1]
+#IF
+CHECKITEM 强效魔法药 6
+#ACT
+GOTO @MA_BIND1_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@MA_BIND1_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 强效魔法药 6
+#ACT
+TAKE 金币 100
+TAKE 强效魔法药 6
+GIVE 超级魔法药 1
+SendMsg 7 强效魔法药已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@CH_BIND2]
+#IF
+CHECKITEM 金创药(中量) 6
+#ACT
+GOTO @CH_BIND2_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@CH_BIND2_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 金创药(中量) 6
+#ACT
+TAKE 金币 100
+TAKE 金创药(中量) 6
+GIVE 金创药(中)包 1
+SendMsg 7 金创药(中量)已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@MA_BIND2]
+#IF
+CHECKITEM 魔法药(中量) 6
+#ACT
+GOTO @MA_BIND2_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@MA_BIND2_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 魔法药(中量) 6
+#ACT
+TAKE 金币 100
+TAKE 魔法药(中量) 6
+GIVE 魔法药(中)包 1
+SendMsg 7 魔法药(中量)已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@CH_BIND3]
+#IF
+CHECKITEM 金创药 6
+#ACT
+GOTO @CH_BIND3_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@CH_BIND3_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 金创药 6
+#ACT
+TAKE 金币 100
+TAKE 金创药 6
+GIVE 金创药(小)包 1
+SendMsg 7 金创药(小量)已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@MA_BIND3]
+#IF
+CHECKITEM 魔法药 6
+#ACT
+GOTO @MA_BIND3_1
+#ELSEACT
+MessageBox 你都没有要捆的药水，还捆什么？\等准备好药水之后再来找我吧..
+
+[@MA_BIND3_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 魔法药 6
+#ACT
+TAKE 金币 100
+TAKE 魔法药 6
+GIVE 魔法药(小)包 1
+SendMsg 7 魔法药(小量)已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@ZUM_BIND1]
+#IF
+CHECKITEM 地牢逃脱卷 6
+#ACT
+GOTO @ZUM_BIND1_1
+#ELSEACT
+MessageBox 你都没有可以捆的卷书，还捆什么？\以后还有要捆的，就来找我吧..
+
+[@ZUM_BIND1_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 地牢逃脱卷 6
+#ACT
+TAKE 金币 100
+TAKE 地牢逃脱卷 6
+GIVE 地牢逃脱卷包 1
+SendMsg 7 地牢逃脱卷已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@ZUM_BIND2]
+#IF
+CHECKITEM 随机传送卷 6
+#ACT
+GOTO @ZUM_BIND2_1
+#ELSEACT
+MessageBox 你都没有可以捆的卷书，还捆什么？\以后还有要捆的，就来找我吧..
+
+[@ZUM_BIND2_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 随机传送卷 6
+#ACT
+TAKE 金币100
+TAKE 随机传送卷 6
+GIVE 随机传送卷包 1
+SendMsg 7 随机传送卷已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@ZUM_BIND3]
+#IF
+CHECKITEM 回城卷 6
+#ACT
+GOTO @ZUM_BIND3_1
+#ELSEACT
+MessageBox 你都没有可以捆的卷书，还捆什么？\以后还有要捆的，就来找我吧..
+
+[@ZUM_BIND3_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 回城卷 6
+#ACT
+TAKE 金币 100
+TAKE 回城卷 6
+GIVE 回城卷包 1
+SendMsg 7 回城卷已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+
+[@ZUM_BIND4]
+#IF
+CHECKITEM 行会回城卷 6
+#ACT
+GOTO @ZUM_BIND4_1
+#ELSEACT
+MessageBox 你都没有可以捆的卷书，还捆什么？\以后还有要捆的，就来找我吧..
+
+[@ZUM_BIND4_1]
+#IF
+CHECKGOLD 100
+CHECKITEM 行会回城卷 6
+#ACT
+TAKE 金币 100
+TAKE 行会回城卷 6
+GIVE 行会回城卷包 1
+SendMsg 7 行会回城卷已经捆好...
+#ELSEACT
+MessageBox 您没有100金币手续费
+}

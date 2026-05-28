@@ -1,0 +1,34 @@
+[@逆魔古沙秘境使者]
+{
+#IF
+#ACT
+    MOV S$副本名称 逆魔古沙秘境深处
+    MOV N$金币数量 3000000
+    MOV N$天师令数量 300
+#SAY
+<Img|x=0.0|y=3.0|img=custom/zdy/img_mj.png|bg=1|esc=1|show=0|loadDelay=1|reset=1|move=0>
+<Layout|x=782.8|y=9.0|width=80|height=80|link=@exit>
+<Button|x=813.8|y=30.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=75.0|y=131.0|img=custom/zdy/img_line.png|esc=0>
+<ItemShow|x=64.0|y=161.0|width=70|height=70|itemid=1|itemcount=1|showtips=1>
+<ItemShow|ax=0|x=65.0|y=205.0|width=70|height=70|itemid=10376|itemcount=1|showtips=1>
+<Button|x=637.0|y=345.0|color=255|nimg=custom/zdy/btn_go.png|pimg=custom/zdy/btn_go1.png|size=18|link=@传送秘境>
+<Text|x=121.0|y=184.0|size=18|color=245|text=x<$STR(N$金币数量)>>
+<Text|x=121.0|y=227.0|size=18|color=245|text=x<$STR(N$天师令数量)>>
+<Text|x=81.0|y=93.0|size=18|color=103|text=是否前往<$STR(S$副本名称)>?>
+<Text|x=80.0|y=148.0|size=18|color=250|text=消耗材料>
+
+
+
+[@传送秘境]
+
+#IF
+    CHECKMONEY 金币 > <$STR(N$金币数量)>
+    CHECKITEM 天师令 <$STR(N$天师令数量)>
+#ACT
+    MAPMOVE nmgsmj 10 12 1
+    MONEY 金币 - <$STR(N$金币数量)>
+    TAKE 天师令 <$STR(N$天师令数量)>
+#ELSEACT
+    MESSAGEBOX 您的金币或者材料不足！
+}

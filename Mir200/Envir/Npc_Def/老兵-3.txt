@@ -1,0 +1,48 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\移动端功能NPC\移动端土城老兵.TXT] @移动端土城老兵
+BREAK
+
+
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+#CALL [\MOBILE\PC端功能NPC\PC端土城老兵.TXT] @PC端土城老兵
+BREAK
+
+
+
+
+
+[@铁匠铺]
+#IF
+#ACT
+MAP 0159
+
+[@布料店]
+#IF
+#ACT
+MAP 0149
+
+[@首饰店]
+#IF
+#ACT
+MAP 0158
+
+[@客栈]
+#IF
+#ACT
+MAP 0145
+
+[@书店]
+#IF
+#ACT
+MAP 0161
+
+
+[@皇宫]
+#IF
+#ACT
+MAP 0122

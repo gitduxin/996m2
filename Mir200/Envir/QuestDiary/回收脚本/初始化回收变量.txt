@@ -1,0 +1,93 @@
+[@初始化回收变量]
+{
+    #IF
+    #ACT
+        VAR INTEGER HUMAN 回收_是否自动回收
+        GOTO @基础装备初始化
+        GOTO @沃玛装备初始化
+        GOTO @祖玛装备初始化
+        GOTO @赤月装备初始化
+        GOTO @雷霆装备初始化
+        GOTO @玖日装备初始化
+        GOTO @生肖装备初始化
+        GOTO @技能书初始化
+
+[@基础装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 71
+        Var INTEGER Human 金币_<$GLOBAL(jc_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@沃玛装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 32
+        Var INTEGER Human 金币_<$GLOBAL(wm_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(wm_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@祖玛装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 30
+        Var INTEGER Human 金币_<$GLOBAL(zm_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(zm_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@赤月装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 31
+        Var INTEGER Human 金币_<$GLOBAL(cy_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(cy_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@雷霆装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 31
+        Var INTEGER Human 金币_<$GLOBAL(lt_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(lt_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@玖日装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 55
+        Var INTEGER Human 金币_<$GLOBAL(jr_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(jr_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@生肖装备初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 109
+        Var INTEGER Human 金币_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(sx_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+
+[@技能书初始化]
+    #IF
+    #ACT
+        MOV N$装备ID 1
+        while <$STR(N$装备ID)> < 58
+        Var INTEGER Human 金币_<$GLOBAL(jn_<$STR(N$装备ID)>_5)>
+        Var INTEGER Human 材料_<$GLOBAL(jn_<$STR(N$装备ID)>_5)>
+        INC N$装备ID 1
+        EndWhile
+}

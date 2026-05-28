@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [幻境NPC\进藏宝阁老人.TXT] @进藏宝阁老人

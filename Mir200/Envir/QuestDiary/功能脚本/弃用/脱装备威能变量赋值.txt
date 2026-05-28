@@ -1,0 +1,476 @@
+[@脱装备威能变量赋值]
+{
+    #IF
+    #ACT
+        MOV N$脱装备威能AT值 0
+        MOV N$脱装备威能CP值 0
+        LINKITEMBYMAKEINDEX <$CURRTEMMAKEINDEX>
+        GETCUSTOMPROPERTYVALUE -1 0 N$脱装备威能AT值 1
+        GETCUSTOMPROPERTYPOS -1 0 N$脱装备威能CP值 1
+        ;GOTO @脱装备重新计算4级技能
+        ;GOTO @脱装备重新设置技能伤害
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 248
+    #ACT
+        DELSKILL 闪现
+        UNIXTOSTR <$UTCNOW> S$闪现脱当前时间1 S$闪现脱当前时间2
+        MOV T120 <$UTCNOW>
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 249
+    #ACT
+        DELSKILL 复活
+        UNIXTOSTR <$UTCNOW> S$复活脱当前时间1 S$复活脱当前时间2
+        MOV T121 <$UTCNOW>
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 250
+    #ACT
+        DELSKILL 护身
+        UNIXTOSTR <$UTCNOW> S$护身脱当前时间1 S$护身脱当前时间2
+        MOV T122 <$UTCNOW>
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 251
+    #ACT
+        DELSKILL 强化烈火
+        UNIXTOSTR <$UTCNOW> S$强化烈火脱当前时间1 S$强化烈火脱当前时间2
+        MOV T123 <$UTCNOW>
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 252
+    #ACT
+        DELSKILL 潜行
+        UNIXTOSTR <$UTCNOW> S$潜行脱当前时间1 S$潜行脱当前时间2
+        MOV T124 <$UTCNOW>
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 238
+    #ACT
+        CHANGESPEEDEX 2 0
+        CHANGESPEEDEX 3 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 239
+    #ACT
+        CHANGESPEEDEX 1 0
+
+    #OR
+        EQUAL <$STR(N$脱装备威能AT值)> 240
+    #ACT
+        MOV N$威能技能判断_倍攻秒数 0
+        MOV N$威能技能判断_倍攻伤害 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 241
+    #ACT
+        MOV N$威能技能判断_幸运秒数 0
+        MOV N$威能技能判断_幸运概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 242
+    #ACT
+        MOV N$威能技能判断_分身秒数 0
+        MOV N$威能技能判断_分身概率 0
+        MOV N$威能技能判断_分身属性 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 243
+    #ACT
+        MOV N$威能技能判断_中毒概率 0
+        MOV N$威能技能判断_中毒秒数 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 244
+    #ACT
+        MOV N$威能技能判断_百分比血量伤害值 0
+        MOV N$威能技能判断_百分比血量伤害概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 245
+    #ACT
+        MOV N$威能技能判断_复活概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 246
+    #ACT
+        MOV N$威能技能判断_暴躁次数 0
+        MOV N$威能技能判断_暴躁暴击率 0
+        MOV N$威能技能判断_暴躁暴击伤害 0
+        MOV N$威能技能判断_暴躁时间 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 230
+    #ACT
+        MOV N$威能技能判断_召唤神兽 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能CP值)> 742
+    #ACT
+        KillCallMob 圣兽1 5 1
+        KillCallMob 圣兽 5 1
+
+    #IF
+        EQUAL <$STR(N$脱装备威能CP值)> 743
+    #ACT
+        KillCallMob 白虎 5 1
+
+    #IF
+        EQUAL <$STR(N$脱装备威能CP值)> 744
+    #ACT
+        KillCallMob 强化白虎 5 1
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 231
+    #ACT
+        MOV N$威能技能判断_道盾概率 0
+        MOV N$威能技能判断_道盾等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 232
+    #ACT
+        MOV N$威能技能判断_隐身概率 0
+        MOV N$威能技能判断_隐身时间 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 233
+    #ACT
+        MOV N$威能技能判断_召唤神兽宝宝等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 234
+    #ACT
+        MOV N$威能技能判断_群毒概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 235
+    #ACT
+        MOV N$威能技能判断_蛛网概率 0
+        MOV N$威能技能判断_蛛网时间 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 236
+    #ACT
+        MOV N$威能技能判断_嗜血概率 0
+        MOV N$威能技能判断_嗜血等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 237
+    #ACT
+        MOV N$威能技能判断_解毒概率 0
+        CALCVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率 = 0
+        SAVEVAR GLOBAL <$USERNAME>_威能技能判断_解毒概率
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 223
+    #ACT
+        MOV N$威能技能判断_剧毒蜘蛛 0
+        KillCallMob 剧毒蜘蛛 5 1
+        KillCallMob 剧毒蜘蛛1 5 1
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 224
+    #ACT
+        MOV N$威能技能判断_冰冻概率 0
+        MOV N$威能技能判断_冰冻时间 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 225
+    #ACT
+        MOV N$威能技能判断_魔法盾护身时间 0
+        MOV N$威能技能判断_魔法盾护身概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 226
+    #ACT
+        MOV N$威能技能判断_魔法盾恢复概率 0
+        MOV N$威能技能判断_魔法盾恢复数值 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 227
+    #ACT
+        MOV N$威能技能判断_灭天火概率 0
+        MOV N$威能技能判断_灭天火等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 228
+    #ACT
+        MOV N$威能技能判断_火墙概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 229
+    #ACT
+        MOV N$威能技能判断_魔法盾击退概率 0
+        MOV N$威能技能判断_魔法盾击退数值 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 216
+    #ACT
+        MOV N$威能技能判断_麻痹概率 0
+        MOV N$威能技能判断_麻痹时间 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 217
+    #ACT
+        MOV N$威能技能判断_武力盾概率 0
+        MOV N$威能技能判断_武力盾等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 218
+    #ACT
+        MOV N$威能技能判断_狮子吼盾概率 0
+        MOV N$威能技能判断_狮子吼等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 219
+    #ACT
+        MOV N$威能技能判断_重置烈火概率 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 220
+    #ACT
+        MOV N$威能技能判断_战恢概率 0
+        MOV N$威能技能判断_战恢数值 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 221
+    #ACT
+        MOV N$威能技能判断_开天斩概率 0
+        MOV N$威能技能判断_开天斩等级 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 222
+    #ACT
+        MOV N$威能技能判断_重置野蛮概率 0
+
+[@脱装备重新计算4级技能]
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        GetMagicLevel 烈火剑法 0 N$脱威能四级技能执行_烈火剑法
+        GetMagicLevel 刺杀剑术 0 N$脱威能四级技能执行_刺杀剑术
+        GetMagicLevel 基本剑术 0 N$脱威能四级技能执行_基本剑术
+        GetMagicLevel 攻杀剑术 0 N$脱威能四级技能执行_攻杀剑术
+        GetMagicLevel 野蛮冲撞 0 N$脱威能四级技能执行_野蛮冲撞
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        GetMagicLevel 冰咆哮 0 N$脱威能四级技能执行_冰咆哮
+        GetMagicLevel 魔法盾 0 N$脱威能四级技能执行_魔法盾
+        GetMagicLevel 雷电术 0 N$脱威能四级技能执行_雷电术
+        GetMagicLevel 火墙 0 N$脱威能四级技能执行_火墙
+        GetMagicLevel 疾光电影 0 N$脱威能四级技能执行_疾光电影
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        GetMagicLevel 召唤神兽 0 N$脱威能四级技能执行_召唤神兽
+        GetMagicLevel 灵魂火符 0 N$脱威能四级技能执行_灵魂火符
+        GetMagicLevel 施毒术 0 N$脱威能四级技能执行_施毒术
+        GetMagicLevel 治愈术 0 N$脱威能四级技能执行_治愈术
+        GetMagicLevel 群体治疗术 0 N$脱威能四级技能执行_群体治疗术
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 201
+        EQUAL <$STR(N$脱威能四级技能执行_基本剑术)> 4
+    #ACT
+        SKILLLEVEL 基本剑术 = 3
+        SET [203] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 202
+        EQUAL <$STR(N$脱威能四级技能执行_攻杀剑术)> 4
+    #ACT
+        SKILLLEVEL 攻杀剑术 = 3
+        SET [204] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 203
+        EQUAL <$STR(N$脱威能四级技能执行_刺杀剑术)> 4
+    #ACT
+        SKILLLEVEL 刺杀剑术 = 3
+        SET [202] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 204
+        EQUAL <$STR(N$脱威能四级技能执行_野蛮冲撞)> 4
+    #ACT
+        SKILLLEVEL 野蛮冲撞 = 3
+        SET [205] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 205
+        EQUAL <$STR(N$脱威能四级技能执行_烈火剑法)> 4
+    #ACT
+        SKILLLEVEL 烈火剑法 = 3
+        SET [201] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 206
+        EQUAL <$STR(N$脱威能四级技能执行_雷电术)> 4
+    #ACT
+        SKILLLEVEL 雷电术 = 3
+        SET [203] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 207
+        EQUAL <$STR(N$脱威能四级技能执行_火墙)> 4
+    #ACT
+        SKILLLEVEL 火墙 = 3
+        SET [205] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 208
+        EQUAL <$STR(N$脱威能四级技能执行_疾光电影)> 4
+    #ACT
+        SKILLLEVEL 疾光电影 = 3
+        SET [204] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 209
+        EQUAL <$STR(N$脱威能四级技能执行_魔法盾)> 4
+    #ACT
+        SKILLLEVEL 魔法盾 = 3
+        SET [202] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 210
+        EQUAL <$STR(N$脱威能四级技能执行_冰咆哮)> 4
+    #ACT
+        SKILLLEVEL 冰咆哮 = 3
+        SET [201] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 211
+        EQUAL <$STR(N$脱威能四级技能执行_群体治疗术)> 4
+    #ACT
+        SKILLLEVEL 群体治疗术 = 3
+        SET [205] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 212
+        EQUAL <$STR(N$脱威能四级技能执行_施毒术)> 4
+    #ACT
+        SKILLLEVEL 施毒术 = 3
+        SET [203] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 213
+        EQUAL <$STR(N$脱威能四级技能执行_灵魂火符)> 4
+    #ACT
+        SKILLLEVEL 灵魂火符 = 3
+        SET [202] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 214
+        EQUAL <$STR(N$脱威能四级技能执行_治愈术)> 4
+    #ACT
+        SKILLLEVEL 治愈术 = 3
+        SET [204] 0
+
+    #IF
+        EQUAL <$STR(N$脱装备威能AT值)> 215
+        EQUAL <$STR(N$脱威能四级技能执行_召唤神兽)> 4
+    #ACT
+        SKILLLEVEL 召唤神兽 = 3
+        SET [201] 0
+        GOTO @脱装备4级召唤神兽杀死宝宝
+
+[@脱装备4级召唤神兽杀死宝宝]
+    #IF
+        CHECKSLAVECOUNT > 1
+    #ACT
+        MOV S$脱装备杀死宝宝名字1
+        MOV S$脱装备杀死宝宝等级1 
+        GetSlaveInfo 1 S$脱装备杀死宝宝名字1 S$脱装备杀死宝宝等级1 1
+        KillCallMob <$STR(S$脱装备杀死宝宝名字1)> 1 1
+
+[@脱装备重新设置技能伤害]
+    #IF
+    #ACT
+        MOV N$词条变量赋值_幸运一击_值 0
+        GETHUMCUSTOMITEMVALUE -1 265 N$技能伤害变量赋值_真实值 N$词条变量赋值_幸运一击_值 0 0
+
+    #IF
+        LARGE <$STR(N$词条变量赋值_幸运一击_值)> 0
+    #ACT
+        FORMULATION <$STR(N$人物词条_幸运一击概率)>-<$STR(N$词条变量赋值_幸运一击_值)> N$人物词条_幸运一击概率
+        MOV N$词条技能执行_幸运一击概率 <$STR(N$人物词条_幸运一击概率)>
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        MOV N$技能伤害变量赋值_雷电术_值 0
+        GETHUMCUSTOMITEMVALUE -1 253 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_雷电术_值 0 0
+        FORMULATION <$STR(U120)>-<$STR(N$技能伤害变量赋值_雷电术_值)> U120
+        SetMagicPower 雷电术 <$STR(U120)> 1
+
+        MOV N$技能伤害变量赋值_火墙_值 0
+        GETHUMCUSTOMITEMVALUE -1 254 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_火墙_值 0 0
+        FORMULATION <$STR(U121)>-<$STR(N$技能伤害变量赋值_火墙_值)> U121
+        SetMagicPower 火墙 <$STR(U121)> 1
+
+        MOV N$技能伤害变量赋值_疾光电影_值 0
+        GETHUMCUSTOMITEMVALUE -1 255 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_疾光电影_值 0 0
+        FORMULATION <$STR(U122)>-<$STR(N$技能伤害变量赋值_疾光电影_值)> U122
+        SetMagicPower 疾光电影 <$STR(U122)> 1
+
+        MOV N$技能伤害变量赋值_冰咆哮_值 0
+        GETHUMCUSTOMITEMVALUE -1 256 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_冰咆哮_值 0 0
+        FORMULATION <$STR(U123)>-<$STR(N$技能伤害变量赋值_冰咆哮_值)> U123
+        SetMagicPower 冰咆哮 <$STR(U123)> 1
+
+        MOV N$技能伤害变量赋值_宝宝攻击_值 0
+        GETHUMCUSTOMITEMVALUE -1 260 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_宝宝攻击_值 0 0
+        FORMULATION <$STR(U124)>-<$STR(N$技能伤害变量赋值_宝宝攻击_值)> U124
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        MOV N$技能伤害变量赋值_治愈术_值 0
+        GETHUMCUSTOMITEMVALUE -1 257 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_治愈术_值 0 0
+        FORMULATION <$STR(U120)>-<$STR(N$技能伤害变量赋值_治愈术_值)> U120
+        SetMagicPower 治愈术 <$STR(U120)> 1
+
+        MOV N$技能伤害变量赋值_灵魂火符_值 0
+        GETHUMCUSTOMITEMVALUE -1 258 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_灵魂火符_值 0 0
+        FORMULATION <$STR(U121)>-<$STR(N$技能伤害变量赋值_灵魂火符_值)> U121
+        SetMagicPower 灵魂火符 <$STR(U121)> 1
+
+        MOV N$技能伤害变量赋值_施毒术_值 0
+        GETHUMCUSTOMITEMVALUE -1 259 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_施毒术_值 0 0
+        FORMULATION <$STR(U122)>-<$STR(N$技能伤害变量赋值_施毒术_值)> U122
+        SetMagicPower 施毒术 <$STR(U122)> 1
+
+        MOV N$技能伤害变量赋值_宝宝攻击_值 0
+        GETHUMCUSTOMITEMVALUE -1 260 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_宝宝攻击_值 0 0
+        FORMULATION <$STR(U124)>-<$STR(N$技能伤害变量赋值_宝宝攻击_值)> U124
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        MOV N$技能伤害变量赋值_半月弯刀_值 0
+        GETHUMCUSTOMITEMVALUE -1 261 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_半月弯刀_值 0 0
+        FORMULATION <$STR(U120)>-<$STR(N$技能伤害变量赋值_半月弯刀_值)> U120
+        SetMagicPower 半月弯刀 <$STR(U120)> 1
+
+        MOV N$技能伤害变量赋值_攻杀剑术_值 0
+        GETHUMCUSTOMITEMVALUE -1 262 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_攻杀剑术_值 0 0
+        FORMULATION <$STR(U121)>-<$STR(N$技能伤害变量赋值_攻杀剑术_值)> U121
+        SetMagicPower 攻杀剑术 <$STR(U121)> 1
+
+        MOV N$技能伤害变量赋值_刺杀剑术_值 0
+        GETHUMCUSTOMITEMVALUE -1 263 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_刺杀剑术_值 0 0
+        FORMULATION <$STR(U122)>-<$STR(N$技能伤害变量赋值_刺杀剑术_值)> U122
+        SetMagicPower 刺杀剑术 <$STR(U122)> 1
+
+        MOV N$技能伤害变量赋值_烈火剑法_值 0
+        GETHUMCUSTOMITEMVALUE -1 264 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_烈火剑法_值 0 0
+        FORMULATION <$STR(U123)>-<$STR(N$技能伤害变量赋值_烈火剑法_值)> U123
+        SetMagicPower 烈火剑法 <$STR(U123)> 1
+
+
+
+}

@@ -1,0 +1,178 @@
+[@打开会员]
+{
+#IF
+#SAY
+<Img|x=65.0|y=58.0|img=custom/hd/bg_ljcz.png|move=1|reset=1|bg=1|loadDelay=1|esc=1>
+<Layout|x=902.0|y=39.0|width=80|height=80|link=@exit>
+<Button|x=931.0|y=58.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=36.0|y=37.0|width=106|height=500|esc=0|img=custom/hd/long2.png>
+<Img|x=94.0|y=130.0|esc=0|img=custom/hd/bt_xz7.png>
+<Img|x=314.0|y=130.0|esc=0|img=custom/hd/bt_xz7.png>
+<Img|x=534.0|y=130.8|esc=0|img=custom/hd/bt_xz7.png>
+<Img|x=754.0|y=130.0|esc=0|img=custom/hd/bt_xz7.png>
+<RText|x=105.0|y=137.0|color=255|size=18|text=<累计充值/FCOLOR=103><18/FCOLOR=250><元/FCOLOR=103>>
+<RText|x=326.0|y=138.0|color=255|size=18|text=<累计充值/FCOLOR=103><38/FCOLOR=250><元/FCOLOR=103>>
+<RText|ax=0|ay=1|x=553.0|y=138.0|size=18|color=255|text=<累计充值/FCOLOR=103><58/FCOLOR=250><元/FCOLOR=103>>
+<RText|ax=0|ay=1|x=772.0|y=137.0|size=18|color=255|text=<累计充值/FCOLOR=103><98/FCOLOR=250><元/FCOLOR=103>>
+<Img|x=103.0|y=314.0|esc=0|img=custom/hd/58tq.png>
+<Img|x=321.0|y=314.0|esc=0|img=custom/hd/38tq.png>
+<Img|x=543.0|y=295.0|esc=0|img=custom/hd/98tq.png>
+<Img|x=542.0|y=324.8|esc=0|img=custom/hd/128tq.png>
+<Img|x=765.0|y=311.0|esc=0|img=custom/zdy/zidongshiqu.png>
+<RText|x=134.0|y=391.0|color=103|size=14|text=额外获得>
+<RText|x=352.0|y=391.0|color=103|size=14|text=额外获得>
+<RText|x=576.0|y=391.0|color=103|size=14|text=额外获得>
+<RText|x=798.0|y=391.0|color=103|size=14|text=额外获得>
+<RText|x=121.0|y=410.0|color=255|size=15|text=<绑定元宝/FCOLOR=103><x100/FCOLOR=250>>
+<RText|x=335.0|y=410.0|color=255|size=15|text=<绑定元宝/FCOLOR=103><x200/FCOLOR=250>>
+<RText|x=559.0|y=410.0|color=255|size=15|text=<绑定元宝/FCOLOR=103><x300/FCOLOR=250>>
+<RText|x=778.0|y=410.0|color=255|size=15|text=<绑定元宝/FCOLOR=103><x400/FCOLOR=250>>
+<RText|ay=1|x=90.3|y=490|size=16|color=255|text=<当前已累计充值：/FCOLOR=103><<$STR(U15)>/FCOLOR=250>< 元/FCOLOR=103>>
+<Text|ay=1|x=655.0|y=489.3|size=16|color=251|text=提醒：充值满98赠送暴击面巾>
+<ItemShow|x=854.5|y=455.8|width=70|height=70|itemid=30525|itemcount=1|bgtype=1|showtips=1>
+
+#IF
+LARGE U15 17
+#SAY
+<Img|x=115.0|y=202.0|esc=0|img=custom/hd/38.png>
+<Img|x=132.0|y=359.0|esc=0|img=custom/hd/tqkq.png>
+
+#ELSESAY
+<Img|x=115.0|y=202.0|img=custom/hd/38_1.png|esc=0>
+<Img|x=132.0|y=359.0|img=custom/hd/tqkq_1.png|esc=0>
+
+#IF
+LARGE U15 37
+#SAY
+<Img|x=337.5|y=191.0|esc=0|img=custom/hd/58.png>
+<Img|x=349.0|y=359.0|esc=0|img=custom/hd/tqkq.png>
+#ELSESAY
+<Img|x=337.0|y=191.0|esc=0|img=custom/hd/58_1.png>
+<Img|x=349.0|y=359.0|esc=0|img=custom/hd/tqkq_1.png>
+
+
+#IF
+LARGE U15 57
+#SAY
+<Img|x=557.0|y=191.0|esc=0|img=custom/hd/98.png>
+<Img|x=571.0|y=359.0|esc=0|img=custom/hd/tqkq.png>
+#ELSESAY
+<Img|x=557.0|y=191.0|img=custom/hd/98_1.png|esc=0>
+<Img|x=571.0|y=359.0|img=custom/hd/tqkq_1.png|esc=0>
+
+#IF
+LARGE U15 97
+#SAY
+<Img|x=757.0|y=190.0|esc=0|img=custom/zdy/img_shiqu.png>
+<Img|x=794.0|y=359.0|esc=0|img=custom/hd/tqkq.png>
+#ELSESAY
+<Img|x=757.0|y=190.0|img=custom/zdy/img_shiqu1.png|esc=0>
+<Img|x=794.0|y=359.0|img=custom/hd/tqkq_1.png|esc=0>
+
+
+
+#IF
+CHECKVAR HUMAN 累计充值奖励_98 = 1
+#SAY
+<Button|x=794.0|y=439.0|size=18|nimg=custom/hd/bt_lqyb2_1.png|color=255>
+#ELSESAY
+<Button|x=787|y=439.0|size=18|nimg=custom/hd/bt_lqyb2.png|color=255|link=@领取累计充值奖励98>
+
+#IF
+CHECKVAR HUMAN 累计充值奖励_58 = 1
+#SAY
+<Button|x=574.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2_1.png>
+#ELSESAY
+<Button|x=568.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2.png|link=@领取累计充值奖励58>
+
+#IF
+CHECKVAR HUMAN 累计充值奖励_38 = 1
+#SAY
+<Button|x=349.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2_1.png>
+#ELSESAY
+<Button|x=343.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2.png|link=@领取累计充值奖励38>
+
+#IF
+CHECKVAR HUMAN 累计充值奖励_18 = 1
+#SAY
+<Button|x=133.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2_1.png>
+#ELSESAY
+<Button|x=126.0|y=439.0|size=18|color=255|nimg=custom/hd/bt_lqyb2.png|link=@领取累计充值奖励18>
+
+[@领取累计充值奖励18]
+#IF
+CHECKVAR HUMAN 累计充值奖励_18 = 1
+#ACT
+MessageBox 您已经领取过奖励了，不能重复领取！
+break
+
+#IF
+LARGE U15 17
+CHECKVAR HUMAN 累计充值奖励_18 = 0
+#ACT
+CalcVar Human 累计充值奖励_18 = 1
+SaveVar Human 累计充值奖励_18
+MONEY 绑定元宝 + 100
+goto @打开会员
+sendmsg 7 领取绑定元宝成功，当前绑定元宝为 ：<$MONEY(绑定元宝)>
+#ELSEACT
+MessageBox 您的条件不够，暂时无法领取！
+
+
+[@领取累计充值奖励38]
+#IF
+CHECKVAR HUMAN 累计充值奖励_38 = 1
+#ACT
+MessageBox 您已经领取过奖励了，不能重复领取！
+break
+
+#IF
+LARGE U15 37
+CHECKVAR HUMAN 累计充值奖励_38 = 0
+#ACT
+CalcVar Human 累计充值奖励_38 = 1
+SaveVar Human 累计充值奖励_38
+MONEY 绑定元宝 + 200
+goto @打开会员
+sendmsg 7 领取绑定元宝成功，当前绑定元宝为 ：<$MONEY(绑定元宝)>
+#ELSEACT
+MessageBox 您的条件不够，暂时无法领取！
+
+[@领取累计充值奖励58]
+#IF
+CHECKVAR HUMAN 累计充值奖励_58 = 1
+#ACT
+MessageBox 您已经领取过奖励了，不能重复领取！
+break
+
+#IF
+LARGE U15 57
+CHECKVAR HUMAN 累计充值奖励_58 = 0
+#ACT
+CalcVar Human 累计充值奖励_58 = 1
+SaveVar Human 累计充值奖励_58
+MONEY 绑定元宝 + 300
+goto @打开会员
+sendmsg 7 领取绑定元宝成功，当前绑定元宝为 ：<$MONEY(绑定元宝)>
+#ELSEACT
+MessageBox 您的条件不够，暂时无法领取！
+
+[@领取累计充值奖励98]
+#IF
+CHECKVAR HUMAN 累计充值奖励_98 = 1
+#ACT
+MessageBox 您已经领取过奖励了，不能重复领取！
+break
+
+#IF
+LARGE U15 97
+CHECKVAR HUMAN 累计充值奖励_98 = 0
+#ACT
+CalcVar Human 累计充值奖励_98 = 1
+SaveVar Human 累计充值奖励_98
+MONEY 绑定元宝 + 400
+goto @打开会员
+sendmsg 7 领取绑定元宝成功，当前绑定元宝为 ：<$MONEY(绑定元宝)>
+#ELSEACT
+MessageBox 您的条件不够，暂时无法领取！
+}

@@ -1,0 +1,20 @@
+[@MAIN]
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=25|y=20|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=25|y=20|text=\ \>
+<RText|x=30|y=60|size=16|text=能来到这里，说明你有足够的实力进入下一层。>
+<RText|x=30|y=80|size=16|text=你现在就去吗？>
+<Img|x=35.0|y=133.0|img=public/btn_npcfh_03.png>
+<Layout|x=35|y=120|width=80|height=50|link=@a1>
+<RText|x=60|y=133|color=1001|size=16|text=去|link=@a1>
+<Img|x=175.0|y=133.0|img=public/btn_npcfh_03.png>
+<Layout|x=175|y=120|width=80|height=50|link=@exit>
+<RText|x=200|y=133|color=1001|size=16|text=不去|link=@exit>
+
+
+[@a1]
+#IF
+#ACT
+MAPMOVE H004 12 27

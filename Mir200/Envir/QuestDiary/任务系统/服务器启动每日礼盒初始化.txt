@@ -1,0 +1,17 @@
+[@每日礼盒初始化]
+{
+    #IF
+    #ACT
+        VAR String GLOBAL 每日礼盒初始化内容
+        MOV S$每日礼盒权重字符串
+
+    #IF
+    #ACT
+        MOV N$每日礼盒序号 0
+        While N$每日礼盒序号 < 23
+        INC N$每日礼盒序号 1
+        INC S$每日礼盒权重字符串 <$GLOBAL(每日礼盒_<$STR(N$每日礼盒序号)>_4)>
+        EndWhile
+        CALCVAR GLOBAL 每日礼盒初始化内容 = <$STR(S$每日礼盒权重字符串)>
+        SAVEVAR GLOBAL 每日礼盒初始化内容
+}

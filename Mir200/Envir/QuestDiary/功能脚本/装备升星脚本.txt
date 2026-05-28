@@ -1,0 +1,307 @@
+[@装备升星脚本]
+{
+[@装备升星逻辑]
+;-------------------------------------------升星增加普通属性------------------------------------------------
+    #IF
+        NOT SMALL <$STR(N$装备升星_概率数字)> 100
+    #ACT
+        SENDMSG 5 升星失败！
+        BREAK
+
+    #IF
+    #ACT
+        ChangeItemUpgradeCount -1 = <$STR(N$装备升星_成功后星星数量)>
+        GetItemWhereStars -1 N$装备升星_升级后的星星数量
+        SENDMSG 7 升星成功！
+
+    #OR
+        EQUAL <$STR(S$词条升星费用STD值)> 5
+        EQUAL <$STR(S$词条升星费用STD值)> 6
+        EQUAL <$STR(S$词条升星费用STD值)> 19
+        EQUAL <$STR(S$词条升星费用STD值)> 20
+        EQUAL <$STR(S$词条升星费用STD值)> 21
+        EQUAL <$STR(S$词条升星费用STD值)> 24
+        EQUAL <$STR(S$词条升星费用STD值)> 26
+        EQUAL <$STR(S$词条升星费用STD值)> 22
+        EQUAL <$STR(S$词条升星费用STD值)> 23
+    #ACT
+        GOTO @装备升星附加基础属性_附加攻击判断   
+
+    #OR
+        EQUAL <$STR(S$词条升星费用STD值)> 10
+        EQUAL <$STR(S$词条升星费用STD值)> 11
+        EQUAL <$STR(S$词条升星费用STD值)> 15
+        EQUAL <$STR(S$词条升星费用STD值)> 30
+    #ACT
+        GOTO @装备升星附加基础属性_附加魔防
+
+    #OR
+        EQUAL <$STR(S$词条升星费用STD值)> 54
+        EQUAL <$STR(S$词条升星费用STD值)> 64
+        EQUAL <$STR(S$词条升星费用STD值)> 52
+        EQUAL <$STR(S$词条升星费用STD值)> 62
+        EQUAL <$STR(S$词条升星费用STD值)> 16
+    #ACT
+        GOTO @装备升星附加基础属性_附加防御
+
+;-------------------------------------------升星增加词条属性------------------------------------------------
+    #IF
+    #ACT
+        MOV N$升星词条的临时CP值 0
+        MOV N$装备升星CP的值0 0
+        MOV N$装备升星CP的值1 0
+        MOV N$装备升星CP的值2 0
+        MOV N$装备升星CP的值3 0
+
+        MOV N$装备升星AT的值0 0
+        MOV N$装备升星AT的值1 0
+        MOV N$装备升星AT的值2 0
+        MOV N$装备升星AT的值3 0
+
+        MOV N$装备升星的值0 0
+        MOV N$装备升星百分比值0 0
+        MOV N$装备升星的值1 0
+        MOV N$装备升星百分比值1 0
+        MOV N$装备升星的值2 0
+        MOV N$装备升星百分比值2 0
+        MOV N$装备升星的值3 0
+        MOV N$装备升星百分比值3 0
+
+        GETCUSTOMPROPERTYPOS -1 0 N$装备升星CP的值0 0
+        GETCUSTOMPROPERTYPOS -1 1 N$装备升星CP的值1 0
+        GETCUSTOMPROPERTYPOS -1 2 N$装备升星CP的值2 0
+        GETCUSTOMPROPERTYPOS -1 3 N$装备升星CP的值3 0
+        GETCUSTOMPROPERTYVALUE -1 0 N$装备升星AT的值0 0
+        GETCUSTOMPROPERTYVALUE -1 1 N$装备升星AT的值1 0
+        GETCUSTOMPROPERTYVALUE -1 2 N$装备升星AT的值2 0
+        GETCUSTOMPROPERTYVALUE -1 3 N$装备升星AT的值3 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备升星AT的值0)> N$装备升星的值0 N$装备升星百分比值0 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备升星AT的值1)> N$装备升星的值1 N$装备升星百分比值1 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备升星AT的值2)> N$装备升星的值2 N$装备升星百分比值2 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备升星AT的值3)> N$装备升星的值3 N$装备升星百分比值3 0
+;----------------------------------------------------------------------------
+    #IF
+        NOT EQUAL <$STR(N$装备升星CP的值0)> 0
+    #ACT
+        INC N$装备升星CP的值0 1
+        MOV N$升星词条的临时CP值 <$STR(N$装备升星CP的值0)>
+        CHANGECUSTOMITEMABIL -1 0 2 <$STR(N$装备升星CP的值0)> 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星的值0)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值0)>
+        MOV N$升星词条的值 <$STR(N$装备升星的值0)>
+        MOV N$升星词条序号 0
+        goto @词条升星附加值
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星百分比值0)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值0)>
+        MOV N$升星词条的值 <$STR(N$装备升星百分比值0)>
+        MOV N$升星词条序号 0
+        goto @词条升星附加值
+;----------------------------------------------------------------------------
+    #IF
+        NOT EQUAL <$STR(N$装备升星CP的值1)> 0
+    #ACT
+        INC N$装备升星CP的值1 1
+        MOV N$升星词条的临时CP值 <$STR(N$装备升星CP的值1)>
+        CHANGECUSTOMITEMABIL -1 1 2 <$STR(N$装备升星CP的值1)> 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星的值1)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值1)>
+        MOV N$升星词条的值 <$STR(N$装备升星的值1)>
+        MOV N$升星词条序号 1
+        goto @词条升星附加值
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星百分比值1)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值1)>
+        MOV N$升星词条的值 <$STR(N$装备升星百分比值1)>
+        MOV N$升星词条序号 1
+        goto @词条升星附加值
+;----------------------------------------------------------------------------
+    #IF
+        NOT EQUAL <$STR(N$装备升星CP的值2)> 0
+    #ACT
+        INC N$装备升星CP的值2 1
+        MOV N$升星词条的临时CP值 <$STR(N$装备升星CP的值2)>
+        CHANGECUSTOMITEMABIL -1 2 2 <$STR(N$装备升星CP的值2)> 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星的值2)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值2)>
+        MOV N$升星词条的值 <$STR(N$装备升星的值2)>
+        MOV N$升星词条序号 2
+        goto @词条升星附加值
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星百分比值2)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值2)>
+        MOV N$升星词条的值 <$STR(N$装备升星百分比值2)>
+        MOV N$升星词条序号 2
+        goto @词条升星附加值
+;----------------------------------------------------------------------------
+    #IF
+        NOT EQUAL <$STR(N$装备升星CP的值3)> 0
+    #ACT
+        INC N$装备升星CP的值3 1
+        MOV N$升星词条的临时CP值 <$STR(N$装备升星CP的值3)>
+        CHANGECUSTOMITEMABIL -1 3 2 <$STR(N$装备升星CP的值3)> 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星的值3)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值3)>
+        MOV N$升星词条的值 <$STR(N$装备升星的值3)>
+        MOV N$升星词条序号 3
+        goto @词条升星附加值
+
+    #IF
+        NOT EQUAL <$STR(N$装备升星百分比值3)> 0
+    #ACT
+        MOV N$升星词条的AT值 <$STR(N$装备升星AT的值3)>
+        MOV N$升星词条的值 <$STR(N$装备升星百分比值3)>
+        MOV N$升星词条序号 3
+        goto @词条升星附加值
+
+[@词条升星附加值]
+    #IF
+        EQUAL <$STR(N$升星词条的值)> 0
+    #ACT
+        break
+
+    #IF
+        NOT EQUAL <$STR(N$升星词条的值)> 0
+    #ACT
+        MOV N$词条升星加一临时CP值 <$STR(N$升星词条的临时CP值)>
+        FORMULATION <$STR(N$词条升星加一临时CP值)>-1 N$词条升星减一临时CP值
+        MOV N$词条升星最小值1 <$GLOBAL(cp_<$STR(N$词条升星减一临时CP值)>_4)>
+        MOV N$词条升星最小值2 <$GLOBAL(cp_<$STR(N$词条升星加一临时CP值)>_4)>
+        FORMULATION <$STR(N$词条升星最小值2)>-<$STR(N$词条升星最小值1)> N$词条升星每级递增值
+        INC N$升星词条的值 <$STR(N$词条升星每级递增值)>
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$升星词条序号)> = <$STR(N$升星词条的值)> 0
+        break
+
+[@装备升星附加基础属性_附加攻击判断]
+    #OR
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 1
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 3
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 5
+    #ACT
+        GOTO @装备升星附加基础属性_附加攻击
+
+[@装备升星附加基础属性_附加防御]
+    #OR
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 1
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 3
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 5
+    #ACT
+        ChangeitemaddvaLue -1 0 + 1
+
+[@装备升星附加基础属性_附加魔防]
+    #OR
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 1
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 3
+        EQUAL <$STR(N$装备升星_升级后的星星数量)> 5
+    #ACT
+        ChangeitemaddvaLue -1 1 + 1
+
+[@装备升星附加基础属性_附加攻击]
+    #OR
+        EQUAL <$BOXITEM[0].NAME> 炼狱
+        EQUAL <$BOXITEM[0].NAME> 井中月
+        EQUAL <$BOXITEM[0].NAME> 裁决之杖
+        EQUAL <$BOXITEM[0].NAME> 屠龙
+        EQUAL <$BOXITEM[0].NAME> 开天
+        EQUAL <$BOXITEM[0].NAME> 玖日战刃
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日战刃
+        EQUAL <$BOXITEM[0].NAME> 幽灵项链
+        EQUAL <$BOXITEM[0].NAME> 幽灵手套
+        EQUAL <$BOXITEM[0].NAME> 龙之戒指
+        EQUAL <$BOXITEM[0].NAME> 绿色项链
+        EQUAL <$BOXITEM[0].NAME> 骑士手镯
+        EQUAL <$BOXITEM[0].NAME> 阎罗手套
+        EQUAL <$BOXITEM[0].NAME> 力量戒指
+        EQUAL <$BOXITEM[0].NAME> 圣战项链
+        EQUAL <$BOXITEM[0].NAME> 圣战手镯
+        EQUAL <$BOXITEM[0].NAME> 圣战戒指
+        EQUAL <$BOXITEM[0].NAME> 雷霆项链
+        EQUAL <$BOXITEM[0].NAME> 雷霆护腕
+        EQUAL <$BOXITEM[0].NAME> 雷霆战戒
+        EQUAL <$BOXITEM[0].NAME> 玖日项链(战)
+        EQUAL <$BOXITEM[0].NAME> 玖日护腕(战)
+        EQUAL <$BOXITEM[0].NAME> 玖日战戒
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日项链(战)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日护腕(战)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日战戒
+    #ACT
+        ChangeitemaddvaLue -1 2 + 1
+        BREAK
+
+    #OR
+        EQUAL <$BOXITEM[0].NAME> 魔杖
+        EQUAL <$BOXITEM[0].NAME> 骨玉权杖
+        EQUAL <$BOXITEM[0].NAME> 嗜魂法杖
+        EQUAL <$BOXITEM[0].NAME> 镇天
+        EQUAL <$BOXITEM[0].NAME> 玖日法杖
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日法杖
+        EQUAL <$BOXITEM[0].NAME> 生命项链
+        EQUAL <$BOXITEM[0].NAME> 思贝儿手镯
+        EQUAL <$BOXITEM[0].NAME> 红宝石戒指
+        EQUAL <$BOXITEM[0].NAME> 恶魔铃铛
+        EQUAL <$BOXITEM[0].NAME> 龙之手镯
+        EQUAL <$BOXITEM[0].NAME> 紫碧螺
+        EQUAL <$BOXITEM[0].NAME> 法神项链
+        EQUAL <$BOXITEM[0].NAME> 法神手镯
+        EQUAL <$BOXITEM[0].NAME> 法神戒指
+        EQUAL <$BOXITEM[0].NAME> 烈焰项链
+        EQUAL <$BOXITEM[0].NAME> 烈焰护腕
+        EQUAL <$BOXITEM[0].NAME> 烈焰魔戒
+        EQUAL <$BOXITEM[0].NAME> 玖日项链(法)
+        EQUAL <$BOXITEM[0].NAME> 玖日护腕(法)
+        EQUAL <$BOXITEM[0].NAME> 玖日魔戒
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日项链(法)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日护腕(法)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日魔戒
+    #ACT
+        ChangeitemaddvaLue -1 3 + 1
+        BREAK
+
+    #OR
+        EQUAL <$BOXITEM[0].NAME> 银蛇
+        EQUAL <$BOXITEM[0].NAME> 无极棍
+        EQUAL <$BOXITEM[0].NAME> 龙纹剑
+        EQUAL <$BOXITEM[0].NAME> 霸者之刃
+        EQUAL <$BOXITEM[0].NAME> 玄天
+        EQUAL <$BOXITEM[0].NAME> 玖日道剑
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日道剑
+        EQUAL <$BOXITEM[0].NAME> 天珠项链
+        EQUAL <$BOXITEM[0].NAME> 心灵手镯
+        EQUAL <$BOXITEM[0].NAME> 铂金戒指
+        EQUAL <$BOXITEM[0].NAME> 灵魂项链
+        EQUAL <$BOXITEM[0].NAME> 三眼手镯
+        EQUAL <$BOXITEM[0].NAME> 泰坦戒指
+        EQUAL <$BOXITEM[0].NAME> 天尊项链
+        EQUAL <$BOXITEM[0].NAME> 天尊手镯
+        EQUAL <$BOXITEM[0].NAME> 天尊戒指
+        EQUAL <$BOXITEM[0].NAME> 光芒项链
+        EQUAL <$BOXITEM[0].NAME> 光芒护腕
+        EQUAL <$BOXITEM[0].NAME> 光芒道戒
+        EQUAL <$BOXITEM[0].NAME> 玖日项链(道)
+        EQUAL <$BOXITEM[0].NAME> 玖日护腕(道)
+        EQUAL <$BOXITEM[0].NAME> 玖日道戒
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日项链(道)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日护腕(道)
+        EQUAL <$BOXITEM[0].NAME> 极◆玖日道戒
+    #ACT
+        ChangeitemaddvaLue -1 4 + 1
+        BREAK
+}

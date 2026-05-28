@@ -1,0 +1,81 @@
+;┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+BREAK
+#SAY
+<Button|a=0|x=33.0|y=66.0|nimg=public/1900000612.png|pimg=public/1900000611.png|size=18|color=249|text=攻城时间|link=@ABOUTWAR>
+<Button|a=0|x=212.0|y=66.0|nimg=public/1900000612.png|pimg=public/1900000611.png|size=18|color=249|text=占领状态|link=@WARSTATUS>
+<Button|a=0|x=397.0|y=66.0|nimg=public/1900000612.png|pimg=public/1900000611.png|size=18|color=249|text=沙城待遇|link=@WARFULI>
+
+
+#IF
+CHECKLEVELEX > 0
+#ACT
+#SAY
+
+
+<----------------------------------------------------------/AUTOCOLOR=91>\
+┏━━━━━━┓    ┏━━━━━━┓    ┏━━━━━━┓\
+┃<查询攻城时间/@ABOUTWAR>┃    ┃<查看占领状态/@WARSTATUS>┃    ┃<查看沙城待遇/@WARFULI>┃\
+┗━━━━━━┛    ┗━━━━━━┛    ┗━━━━━━┛\
+
+[@ABOUTWAR]
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+BREAK
+#SAY
+<Text|x=91.0|size=16|color=249|y=125.0|a=0|text=下一次战役记录在:>
+<Text|x=91.0|size=16|color=249|y=145.0|a=0|text=<$CASTLEWARDATE> , 20:00开始>
+<Text|x=91.0|size=16|color=249|y=165.0|a=0|text=<$LISTOFWAR>>
+
+#IF
+CHECKLEVELEX > 0
+#ACT
+#SAY
+
+下一次战役记录在:\
+<$CASTLEWARDATE> , 20:00开始。\ \
+
+<详细情况./@LISTWAR>\
+
+<关闭./@exit>\
+
+
+
+[@LISTWAR]
+<$LISTOFWAR>\ \
+<返回/@ABOUTWAR>\
+
+[@WARSTATUS]
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+BREAK
+#SAY
+<Text|a=0|x=66.0|y=16.0|color=249|size=16|text=占领行会:<$OWNERGUILD>>
+<Text|a=0|x=66.0|y=40.0|color=249|size=16|text=占领日期:<$CASTLECHANGEDATE>>
+<Text|a=0|x=66.0|y=63.0|color=249|size=16|text=占领天数:<$CASTLEGETDAYS>>
+<Text|a=0|x=68.0|y=88.0|color=249|size=16|text=行会掌门:<$LORD>>
+<Text|a=0|x=66.0|y=116.0|color=249|size=16|text=当前时间:<$DATETIME>>
+
+
+#IF
+CHECKLEVELEX > 0
+#ACT
+#SAY
+
+占领行会:<$OWNERGUILD>\ \
+占领日期:<$CASTLECHANGEDATE>\ \
+占领天数:<$CASTLEGETDAYS>\ \
+行会掌门:<$LORD>\ \
+当前时间:<$DATETIME>        <返回上页/@MAIN>\
+
+[@WARFULI]
+#IF
+#ACT
+MESSAGEBOX 奖励：第一次拿沙，可以获得3000人民币卷奖励.
+
+

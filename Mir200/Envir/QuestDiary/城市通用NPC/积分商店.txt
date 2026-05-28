@@ -1,0 +1,158 @@
+[@积分商店]
+{
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$文字大小 15
+        MOV S$物品单价Y坐标 68
+    #ELSEACT
+        MOV S$文字大小 14
+        MOV S$物品单价Y坐标 66
+
+    #IF
+    #ACT
+        MOV N$材料礼盒 100
+        MOV N$金条 500
+        MOV N$1000万经验卷 2000
+        MOV N$时装沧海流沙男 1000
+        MOV N$时装沧海流沙女 1000
+        MOV N$时装墨隐江湖男 2000
+        MOV N$时装墨隐江湖女 2000
+        GOTO @显示
+
+[@显示]
+    #IF
+    #SAY
+<Img|x=22.0|y=20.0|bg=1|img=custom/hd/bg_tssr.png|move=1|reset=1|loadDelay=1|esc=1|show=0>
+<Layout|x=693.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=722.0|y=20.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=-7.0|y=2.0|width=105|height=500|img=custom/hd/long.png|esc=0>
+<RText|x=212.0|y=28.0|color=255|size=18|text=<当前积分值：/FCOLOR=251><<$STR(U9)>/FCOLOR=250>>
+<Button|x=351.5|y=19.7|color=255|size=18|nimg=custom/zdy/btn_shuoming.png|tips={提示：点击右上角活动按钮,参与【玛法争雄】活动可以获得获得积分/FCOLOR=250}|tipsx=150|tipsy=70>
+
+        <ListView|children={容器底}|x=40.0|y=60.0|width=660|height=410|rotate=0|direction=1|margin=0>
+        <Layout|id=容器底|children={1,2,3,4,5,6,7,8,9}|ay=1|x=40.0|y=60.0|width=660|height=410>
+
+        <Img|id=2|children={21,22,23,24,25,26}|x=3|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=材料礼盒>
+        <Text|id=21|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=材料礼盒>
+        <Img|id=22|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=24|x=8.0|y=35.0|width=70|height=70|itemid=10408|itemcount=1|showtips=1>
+        <Text|id=25|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=26|x=77.0|y=<$STR(S$物品单价Y坐标)>|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$材料礼盒)>积分>
+
+        <Img|id=3|children={31,32,33,34,35,36}|x=222|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=金条>
+        <Text|id=31|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=金条>
+        <Img|id=32|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=34|x=8.0|y=35.0|width=70|height=70|itemid=10074|itemcount=1|showtips=1>
+        <Text|id=35|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=36|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$金条)>积分>
+
+        <Img|id=1|children={11,12,13,14,15,16}|x=441|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=1000万经验卷>
+        <Text|id=11|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=1000万经验卷>
+        <Img|id=12|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=13|x=8.0|y=35.0|width=70|height=70|itemid=10233|itemcount=1|showtips=1>
+        <Text|id=14|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=15|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$1000万经验卷)>积分>
+
+        <Img|id=5|children={51,52,53,54,55,56}|x=3|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=时装沧海流沙男>
+        <Text|id=51|x=50.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=时装◆沧海流沙(男)>
+        <Img|id=52|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=54|x=8.0|y=35.0|width=70|height=70|itemid=30511|itemcount=1|showtips=1>
+        <Text|id=55|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=56|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$时装沧海流沙男)>积分>
+
+        <Img|id=6|children={61,62,63,64,65,66}|x=222|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=时装沧海流沙女>
+        <Text|id=61|x=50.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=时装◆沧海流沙(女)>
+        <Img|id=62|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=64|x=8.0|y=35.0|width=70|height=70|itemid=30512|itemcount=1|showtips=1>
+        <Text|id=65|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=66|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$时装沧海流沙女)>积分>
+
+        <Img|id=7|children={71,72,73,74,75,76}|x=441|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=时装墨隐江湖男>
+        <Text|id=71|x=50.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=时装◆墨隐江湖(男)>
+        <Img|id=72|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=74|x=8.0|y=35.0|width=70|height=70|itemid=30513|itemcount=1|showtips=1>
+        <Text|id=75|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=76|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$时装墨隐江湖男)>积分>
+
+        <Img|id=8|children={81,82,83,84,85,86}|x=3|y=273.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买商品#商品名=时装墨隐江湖女>
+        <Text|id=81|x=50.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=时装◆墨隐江湖(女)>
+        <Img|id=82|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+        <ItemShow|id=84|x=8.0|y=35.0|width=70|height=70|itemid=30514|itemcount=1|showtips=1>
+        <Text|id=85|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+        <Text|id=86|x=77.0|y=<$STR(S$物品单价Y坐标)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$时装墨隐江湖女)>积分>
+
+[@购买商品]
+    #IF
+    #ACT
+        MESSAGEBOX 确定购买吗？ @确定购买  @CLOSE
+
+[@确定购买]
+    #IF
+        LARGE <$STR(N$<$STR(S$商品名)>)> <$STR(U9)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的积分不足！</font>
+        BREAK
+
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包已满</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$商品名)> 材料礼盒
+    #ACT
+        GIVE 材料礼盒 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>购买材料礼盒成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 金条
+    #ACT
+        GIVE 金条 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>购买金条成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 1000万经验卷
+    #ACT
+        GIVE 1000万经验卷 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>购买1000万经验卷成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 时装沧海流沙男
+    #ACT
+        GIVE 时装◆沧海流沙(男) 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>购买时装◆沧海流沙(男)成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 时装沧海流沙女
+    #ACT
+        GIVE 时装◆沧海流沙(女) 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>购买时装◆沧海流沙(女)成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 时装墨隐江湖男
+    #ACT
+        GIVE 时装◆墨隐江湖(男) 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>时装◆墨隐江湖(男)成功</font>
+        GOTO @显示
+
+    #IF
+        EQUAL <$STR(S$商品名)> 时装墨隐江湖女
+    #ACT
+        GIVE 时装◆墨隐江湖(女) 1
+        DEC U9 <$STR(N$<$STR(S$商品名)>)>
+        SENDMSG 9 <font color='#0dff00'>时装◆墨隐江湖(女)成功</font>
+        GOTO @显示
+}

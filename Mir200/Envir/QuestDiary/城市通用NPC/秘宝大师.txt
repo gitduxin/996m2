@@ -1,0 +1,638 @@
+[@秘宝大师]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 7.3
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+#ACT
+MOV N$法宝升级重复打开 0
+MOV N$当前秘宝IDX 0
+MOV N$下一级秘宝IDX 0
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_金条_颜色 249
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_元宝_颜色 249
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_金币_颜色 249
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_沃玛碎片_颜色 249
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片_颜色 249
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_赤月碎片_颜色 249
+MOV N$秘宝升级费用_五彩石 0
+MOV N$秘宝升级费用_五彩石_颜色 249
+MOV N$当前秘宝强化数目 0
+MOV N$当前升级概率 0
+MOV N$当前元宝是否不足 0
+MOV N$当前金条是否不足 0
+MOV N$当前金币是否不足 0
+MOV N$当前沃玛碎片是否不足 0
+MOV N$当前祖玛碎片是否不足 0
+MOV N$当前赤月碎片是否不足 0
+MOV N$当前五彩石是否不足 0
+MOV N$初始化OK框 0
+OPENHYPERLINK 7 1
+goto @显示页面
+
+
+[@显示页面]
+#IF
+EQUAL <$STR(N$法宝升级重复打开)> 0
+#SAY
+<Img|children={容器}|x=0.0|y=0|percenty=<$STR(S$背景Y坐标)>|loadDelay=0|move=0|bg=1|show=0|img=custom/zdy/pic_fabao.png|reset=1|esc=1>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12,13,14}|x=75.0|y=79.0|width=0|height=0|rotate=0|loadDelay=1>
+<Layout|id=2|x=546.3|y=-86.5|width=100|height=100|link=@关闭页面>
+<Button|id=3|x=574.8|y=-68.1|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@关闭页面>
+<Img|id=4|x=0.0|y=-21.0|img=custom/zdy/pic_kuang.png|esc=0>
+<Button|id=5|x=173.0|y=195.0|size=18|color=255|nimg=custom/zdy/btn_fb.png|link=@秘宝升级>
+<RText|id=6|x=6.0|y=152.0|color=255|size=16|text=<请放入需要升级的法宝/FCOLOR=250>>
+<RText|id=7|x=396.0|y=152.0|rotate=0|color=255|size=16|text=<下阶预览/FCOLOR=250>>
+<Img|id=8|x=218.0|y=58.0|img=custom/zdy/pic_jiantou.png|esc=0>
+<ITEMBOX|id=9|x=45.0|y=33.0|width=70|height=70|boxindex=0|stdmode=25,28,63,65|img=public/d4cq.png>
+<ItemShow|id=10|x=392.8|y=27.2|width=70|height=70|itemid=<$STR(N$下一级秘宝IDX)>|itemcount=1|showtips=1>
+<Text|id=11|x=25|y=20|color=255|size=18>
+<Text|id=12|x=25|y=20|color=255|size=18>
+<Text|id=13|x=25|y=20|color=255|size=18>
+<Text|id=14|x=25|y=20|color=255|size=18>
+
+
+#OR
+    LARGE <$STR(N$秘宝升级费用_金币)> 0
+    LARGE <$STR(N$秘宝升级费用_金条)> 0
+#ACT
+    GOTO @升级需要材料是否足够
+
+#IF
+    LARGE <$STR(N$秘宝升级费用_金币)> 0
+#SAY
+<RText|id=11|x=168.0|y=91.0|size=16|color=255|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+<Text|id=12|x=168.0|y=115.0|color=255|size=16|text=需消耗：>
+<ItemShow|id=13|x=214.0|y=91.0|width=70|height=70|itemid=1|itemcount=1|showtips=1|bgtype=0>
+<Text|id=14|x=273.0|y=115.0|color=<$STR(N$秘宝升级费用_金币_颜色)>|size=16|text=<$STR(N$秘宝升级费用_金币)> / $STM(ITEMCOUNT_1)>
+
+
+#IF
+    LARGE <$STR(N$秘宝升级费用_金条)> 0
+#ACT
+    GETBAGITEMCOUNT 金条 N$背包金条数目
+#SAY
+<RText|id=11|x=168.0|y=91.0|size=16|color=255|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+<Text|id=15|x=168.0|y=115.0|color=255|size=16|text=需消耗：>
+<ItemShow|id=16|x=214.0|y=92.0|width=70|height=70|itemid=10074|itemcount=1|showtips=1|bgtype=0>
+<Text|id=17|x=273.0|y=115.0|color=<$STR(N$秘宝升级费用_金条_颜色)>|size=16|text=<$STR(N$秘宝升级费用_金条)> / <$STR(N$背包金条数目)>>
+
+
+;#IF
+;LARGE <$STR(N$秘宝升级费用_金币)> 0
+;#SAY
+;<RText|id=11|x=168.0|y=91.0|size=16|color=255|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<Text|id=12|x=168.0|y=115.0|color=255|size=16|text=需消耗：>
+;<ItemShow|id=13|x=214.0|y=91.0|width=70|height=70|itemid=1|itemcount=1|showtips=1|bgtype=0>
+;<Text|id=14|x=273.0|y=115.0|color=<$STR(N$秘宝升级费用_金币_颜色)>|size=16|text=<$STR(N$秘宝升级费用_金币)> / $STM(ITEMCOUNT_1)>
+
+;#IF
+;LARGE <$STR(N$秘宝升级费用_金条)> 0
+;#SAY
+;<RText|id=11|x=168.0|y=91.0|size=16|color=255|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<Text|id=15|x=168.0|y=115.0|color=255|size=16|text=需消耗：>
+;<ItemShow|id=16|x=214.0|y=92.0|width=70|height=70|itemid=10074|itemcount=1|showtips=1|bgtype=0>
+;<Text|id=17|x=273.0|y=115.0|color=<$STR(N$秘宝升级费用_金条_颜色)>|size=16|text=<$STR(N$秘宝升级费用_金条)> / <$STR(N$背包金条数目)>>
+
+;    #IF
+;        LARGE <$STR(N$秘宝升级费用_元宝)> 0
+;    #SAY
+;<RText|x=336.3|y=206.8|color=255|size=16|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<RText|x=344.0|y=288.0|size=16|color=255|text=<需消耗：/FCOLOR=255><<$STR(N$秘宝升级费用_元宝)>/FCOLOR=<$STR(N$秘宝升级费用_元宝_颜色)>><  元宝/FCOLOR=255>>
+
+;    #IF
+;        LARGE <$STR(N$秘宝升级费用_沃玛碎片)> 0
+;    #SAY
+;<RText|x=336.3|y=206.8|color=255|size=16|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<RText|x=344.0|y=311.0|size=16|color=255|text=<需消耗：/FCOLOR=255><<$STR(N$秘宝升级费用_沃玛碎片)>/FCOLOR=<$STR(N$秘宝升级费用_沃玛碎片_颜色)>><  沃玛碎片/FCOLOR=255>>
+
+;    #IF
+;        LARGE <$STR(N$秘宝升级费用_祖玛碎片)> 0
+;    #SAY
+;<RText|x=336.3|y=206.8|color=255|size=16|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<RText|x=344.0|y=311.0|size=16|color=255|text=<需消耗：/FCOLOR=255><<$STR(N$秘宝升级费用_祖玛碎片)>/FCOLOR=<$STR(N$秘宝升级费用_祖玛碎片_颜色)>><  祖玛碎片/FCOLOR=255>>
+
+;    #IF
+;        LARGE <$STR(N$秘宝升级费用_赤月碎片)> 0
+;    #SAY
+;<RText|x=336.3|y=206.8|color=255|size=16|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<RText|x=344.0|y=311.0|size=16|color=255|text=<需消耗：/FCOLOR=255><<$STR(N$秘宝升级费用_赤月碎片)>/FCOLOR=<$STR(N$秘宝升级费用_赤月碎片_颜色)>><  赤月碎片/FCOLOR=255>>
+
+;    #IF
+;        LARGE <$STR(N$秘宝升级费用_五彩石)> 0
+;    #SAY
+;<RText|x=336.3|y=206.8|color=255|size=16|text=<当前升级概率：/FCOLOR=255><<$STR(N$当前升级概率)>%/FCOLOR=250>>
+;<RText|x=344.0|y=311.0|size=16|color=255|text=<需消耗：/FCOLOR=255><<$STR(N$秘宝升级费用_五彩石)>/FCOLOR=<$STR(N$秘宝升级费用_五彩石_颜色)>><  五彩石/FCOLOR=255>>
+
+[@关闭页面]
+#IF
+#ACT
+MOV N$法宝升级重复打开 1
+CLOSE
+
+[@秘宝升级]
+#IF
+Not CheckBoxItemCount 0 1
+#ACT
+SENDMSG 9 <font color='#ff0000'>请放入需要升级的秘宝！</font>
+BREAK
+
+#OR
+EQUAL <$STR(N$当前秘宝IDX)> 0
+EQUAL <$STR(N$下一级秘宝IDX)> 0
+#ACT
+ReturnBoxItem 0
+SENDMSG 9 <font color='#ff0000'>MESSAGEBOX 系统错误！</font>
+BREAK
+
+#IF
+EQUAL <$STR(N$秘宝升级费用_金条> 0
+EQUAL <$STR(N$秘宝升级费用_金币> 0
+EQUAL <$STR(N$秘宝升级费用_元宝> 0
+EQUAL <$STR(N$秘宝升级费用_沃玛碎片> 0
+EQUAL <$STR(N$秘宝升级费用_祖玛碎片> 0
+EQUAL <$STR(N$秘宝升级费用_赤月碎片> 0
+EQUAL <$STR(N$秘宝升级费用_五彩石> 0
+#ACT
+ReturnBoxItem 0
+SENDMSG 9 <font color='#ff0000'>系统错误！</font>
+BREAK
+#ELSEACT
+GOTO @去检测费用是否足够
+
+#IF
+LARGE <$STR(N$秘宝升级费用_金币)> 0
+EQUAL <$STR(N$当前金币是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_元宝)> 0
+EQUAL <$STR(N$当前元宝是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_沃玛碎片)> 0
+EQUAL <$STR(N$当前沃玛碎片是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_祖玛碎片)> 0
+EQUAL <$STR(N$当前祖玛碎片是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_赤月碎片)> 0
+EQUAL <$STR(N$当前赤月碎片是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_五彩石)> 0
+EQUAL <$STR(N$当前五彩石是否不足)> 1
+#ACT
+BREAK
+
+#IF
+LARGE <$STR(N$秘宝升级费用_金条)> 0
+EQUAL <$STR(N$当前金条是否不足)> 1
+#ACT
+BREAK
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_金币)> 0
+#ACT
+MONEY 金币 - <$STR(N$秘宝升级费用_金币)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_沃玛碎片)> 0
+#ACT
+MONEY 沃玛碎片 - <$STR(N$秘宝升级费用_沃玛碎片)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_祖玛碎片)> 0
+#ACT
+MONEY 祖玛碎片 - <$STR(N$秘宝升级费用_祖玛碎片)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_赤月碎片)> 0
+#ACT
+MONEY 赤月碎片 - <$STR(N$秘宝升级费用_赤月碎片)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_五彩石)> 0
+#ACT
+MONEY 五彩石 - <$STR(N$秘宝升级费用_五彩石)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_元宝)> 0
+#ACT
+MONEY 元宝 - <$STR(N$秘宝升级费用_元宝)>
+
+#IF
+NOT EQUAL <$STR(N$秘宝升级费用_金条)> 0
+#ACT
+TAKE 金条 <$STR(N$秘宝升级费用_金条)>
+
+#IF
+#ACT
+MOVR N$升级随机数 1 100
+
+#IF
+LARGE <$STR(N$当前升级概率)> <$STR(N$升级随机数)>
+#ACT
+MOV S$下一级秘宝名称
+GetDBIdxItemFieldValue <$STR(N$下一级秘宝IDX)> name S$下一级秘宝名称
+SENDMSG 9 <font color='#0dff00'>恭喜你成功将【<$BOXITEM[0].NAME>】升级为【<$STR(S$下一级秘宝名称)>】</font>
+GOTO @下一级秘宝是否等于7
+DELBOXITEM 0
+GiveOnItem boxitem0 <$STR(S$下一级秘宝名称)> 1
+GOTO @检测秘宝升级费用
+GOTO @显示页面
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>升级失败！</font>
+GOTO @显示页面
+
+[@下一级秘宝是否等于7]
+#IF
+EQUAL <$STR(N$下一级秘宝IDX)> 30316
+#ACT
+GIVE 天道传送石
+SENDMSG 7 您成功将法宝【天书】升级到+7,获得天道传送石
+
+
+[@去检测费用是否足够]
+#IF
+LARGE <$STR(N$秘宝升级费用_金币)> 0
+CHECKMONEY 金币 < <$STR(N$秘宝升级费用_金币)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+MOV N$当前金币是否不足 1
+#ELSEACT
+MOV N$当前金币是否不足 0
+
+#IF
+LARGE <$STR(N$秘宝升级费用_沃玛碎片)> 0
+CHECKMONEY 沃玛碎片 < <$STR(N$秘宝升级费用_沃玛碎片)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的沃玛碎片不足！</font>
+MOV N$当前沃玛碎片是否不足 1
+#ELSEACT
+MOV N$当前沃玛碎片是否不足 0
+
+#IF
+LARGE <$STR(N$秘宝升级费用_祖玛碎片)> 0
+CHECKMONEY 祖玛碎片 < <$STR(N$秘宝升级费用_祖玛碎片)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的祖玛碎片不足！</font>
+MOV N$当前祖玛碎片是否不足 1
+#ELSEACT
+MOV N$当前祖玛碎片是否不足 0
+
+#IF
+LARGE <$STR(N$秘宝升级费用_赤月碎片)> 0
+CHECKMONEY 赤月碎片 < <$STR(N$秘宝升级费用_赤月碎片)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的赤月碎片不足！</font>
+MOV N$当前赤月碎片是否不足 1
+#ELSEACT
+MOV N$当前赤月碎片是否不足 0
+
+#IF
+LARGE <$STR(N$秘宝升级费用_五彩石)> 0
+CHECKMONEY 五彩石 < <$STR(N$秘宝升级费用_五彩石)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的五彩石不足！</font>
+MOV N$当前五彩石是否不足 1
+#ELSEACT
+MOV N$当前五彩石是否不足 0
+
+#IF
+LARGE <$STR(N$秘宝升级费用_元宝)> 0
+CHECKMONEY 元宝 < <$STR(N$秘宝升级费用_元宝)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的元宝不足！</font>
+MOV N$当前元宝是否不足 1
+#ELSEACT
+MOV N$当前元宝是否不足 0
+
+#OR
+EQUAL <$STR(N$秘宝升级费用_金条)> 0
+CHECKITEM 金条 <$STR(N$秘宝升级费用_金条)>
+#ACT
+MOV N$当前金条是否不足 0
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>您的金条不足！</font>
+MOV N$当前金条是否不足 1
+
+[@ItemIntoBox0]
+#IF
+#ACT
+goto @检测秘宝升级费用
+goto @显示页面
+
+[@ItemOutBox0]
+#IF
+#ACT
+MOV N$当前秘宝IDX 0
+MOV N$下一级秘宝IDX 0
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前秘宝强化数目 0
+MOV N$当前升级概率 0
+
+MOV N$当前元宝是否不足 0
+MOV N$当前金条是否不足 0
+MOV N$当前金币是否不足 0
+MOV N$当前沃玛碎片是否不足 0
+MOV N$当前祖玛碎片是否不足 0
+MOV N$当前赤月是否不足 0
+MOV N$当前五彩石是否不足 0
+goto @显示页面
+
+
+[@检测秘宝升级费用]
+#IF
+#ACT
+MOV N$当前秘宝IDX 0
+MOV N$下一级秘宝IDX 0
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前秘宝强化数目 0
+MOV N$当前升级概率 0
+
+MOV N$当前元宝是否不足 0
+MOV N$当前金条是否不足 0
+MOV N$当前金币是否不足 0
+MOV N$当前沃玛碎片是否不足 0
+MOV N$当前祖玛碎片是否不足 0
+MOV N$当前赤月是否不足 0
+MOV N$当前五彩石是否不足 0
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25001
+EQUAL <$BOXITEM[0].INDEX> 25012
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 0
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 500000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 100
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25002
+EQUAL <$BOXITEM[0].INDEX> 25013
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 1
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 500000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 100
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25003
+EQUAL <$BOXITEM[0].INDEX> 25014
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 2
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 800000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 80
+BREAK
+
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25004
+EQUAL <$BOXITEM[0].INDEX> 25015
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 3
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 800000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 60
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25005
+EQUAL <$BOXITEM[0].INDEX> 25016
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 4
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 1200000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 50
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25006
+EQUAL <$BOXITEM[0].INDEX> 25017
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 5
+MOV N$秘宝升级费用_金条 0
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 120000
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 50
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25007
+EQUAL <$BOXITEM[0].INDEX> 25018
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 6
+MOV N$秘宝升级费用_金条 2
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 40
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25008
+EQUAL <$BOXITEM[0].INDEX> 25019
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 7
+MOV N$秘宝升级费用_金条 2
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 30
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25009
+EQUAL <$BOXITEM[0].INDEX> 25020
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 8
+MOV N$秘宝升级费用_金条 3
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 20
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25010
+EQUAL <$BOXITEM[0].INDEX> 25021
+#ACT
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝IDX <$BOXITEM[0].INDEX>
+MOV N$下一级秘宝IDX <$STR(N$当前秘宝IDX)>
+INC N$下一级秘宝IDX 1
+MOV N$当前秘宝强化数目 9
+MOV N$秘宝升级费用_金条 3
+MOV N$秘宝升级费用_元宝 0
+MOV N$秘宝升级费用_金币 0
+MOV N$秘宝升级费用_沃玛碎片 0
+MOV N$秘宝升级费用_祖玛碎片 0
+MOV N$秘宝升级费用_赤月碎片 0
+MOV N$秘宝升级费用_五彩石 0
+MOV N$当前升级概率 20
+BREAK
+
+#OR
+EQUAL <$BOXITEM[0].INDEX> 25011
+EQUAL <$BOXITEM[0].INDEX> 25022
+#ACT
+MOV N$当前秘宝IDX 0
+MOV N$下一级秘宝IDX 0
+MOV N$秘宝升级费用 0
+ReturnBoxItem 0
+SENDMSG 9 <font color='#ff0000'>当前法宝已升至最高等级！</font>
+BREAK
+
+[@升级需要材料是否足够]
+#IF
+CHECKMONEY 金币 < <$STR(N$秘宝升级费用_金币)>
+#ACT
+MOV N$秘宝升级费用_金币_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_金币_颜色 250
+
+#IF
+CHECKMONEY 元宝 < <$STR(N$秘宝升级费用_元宝)>
+#ACT
+MOV N$秘宝升级费用_元宝_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_元宝_颜色 250
+
+#IF
+CHECKMONEY 沃玛碎片 < <$STR(N$秘宝升级费用_沃玛碎片)>
+#ACT
+MOV N$秘宝升级费用_沃玛碎片_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_沃玛碎片_颜色 250
+
+#IF
+CHECKMONEY 祖玛碎片 < <$STR(N$秘宝升级费用_祖玛碎片)>
+#ACT
+MOV N$秘宝升级费用_祖玛碎片_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_祖玛碎片_颜色 250
+
+#IF
+CHECKMONEY 赤月碎片 < <$STR(N$秘宝升级费用_赤月碎片)>
+#ACT
+MOV N$秘宝升级费用_赤月碎片_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_赤月碎片_颜色 250
+
+#IF
+CHECKMONEY 五彩石 < <$STR(N$秘宝升级费用_五彩石)>
+#ACT
+MOV N$秘宝升级费用_五彩石_颜色 249
+#ELSEACT
+MOV N$秘宝升级费用_五彩石_颜色 250
+
+#IF
+CHECKITEM 金条 <$STR(N$秘宝升级费用_金条)>
+#ACT
+MOV N$秘宝升级费用_金条_颜色 250
+#ELSEACT
+MOV N$秘宝升级费用_金条_颜色 249
+}

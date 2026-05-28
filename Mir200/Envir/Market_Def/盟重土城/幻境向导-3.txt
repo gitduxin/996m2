@@ -1,0 +1,4 @@
+[@MAIN]
+#IF
+#ACT
+#CALL [城市通用NPC\幻境使者.TXT] @幻境使者

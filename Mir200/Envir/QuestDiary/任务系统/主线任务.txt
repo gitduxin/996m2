@@ -1,0 +1,102 @@
+[@主线任务]
+{
+[@初始化任务]
+#IF
+NOT CHECKVAR HUMAN 主线任务是否完成 = 0
+#ACT
+BREAK
+
+#IF
+CHECKVAR HUMAN 主线任务进度 = 1
+#ACT
+GOTO @接取主线任务1
+
+[@接取主线任务1]
+#IF
+    NOT CHECKVAR HUMAN 主线任务进度 = 1
+#ACT
+    BREAK
+
+#IF
+#ACT
+MOV S$任务类型 <Text|x=25.0|y=10.0|color=250|size=18|text=<$GLOBAL(主线任务_1_2)><$GLOBAL(主线任务_1_3)>>
+MOV S$任务内容 <Text|x=30.0|y=40.0|color=103|size=18|text=<$GLOBAL(主线任务_1_4)>>
+MOV S$奖励图片 <Img|x=65.0|y=100.0|img=public/word_jyxszy_01.png|esc=0>
+MOV S$任务奖励1 <ItemShow|x=40.0|y=120.0|width=70|height=70|itemid=<$GLOBAL(主线任务_1_5)>|itemcount=<$GLOBAL(主线任务_1_6)>|showtips=1|bgtype=1>
+MOV S$任务奖励2 <ItemShow|x=100.0|y=120.0|width=70|height=70|itemid=<$GLOBAL(主线任务_1_7)>|itemcount=<$GLOBAL(主线任务_1_8)>|showtips=1|bgtype=1>
+
+#IF
+    CHECKVAR HUMAN 当前任务是否完成 = 0
+#ACT
+    MOV S$当前任务状态  <Text|x=50.0|y=70.0|color=251|size=18|text=点击查看详情|link=@查看任务状态#任务ID=<$GLOBAL(主线任务_1_1)>>
+#ELSEACT
+    MOV S$当前任务状态  <Text|x=50.0|y=70.0|color=251|size=18|text=点击领取奖励|link=@查看任务状态#任务ID=<$GLOBAL(主线任务_1_1)>>
+
+#IF
+#ACT
+ADDBUTTON 110 1 <$STR(S$任务类型)>
+ADDBUTTON 110 2 <$STR(S$任务内容)>
+ADDBUTTON 110 3 <$STR(S$奖励图片)>
+ADDBUTTON 110 4 <$STR(S$任务奖励1)>
+ADDBUTTON 110 5 <$STR(S$任务奖励2)>
+ADDBUTTON 110 6 <$STR(S$当前任务状态)>
+;Navigation 110 1 widget:<RText|text=引导助手|size=16|color=251|x=-40|y=-8>
+
+
+[@接取主线任务2]
+#IF
+    NOT CHECKVAR HUMAN 主线任务进度 = 2
+#ACT
+    BREAK
+
+#IF
+#ACT
+MOV S$任务类型 <Text|x=25.0|y=10.0|color=250|size=18|text=<$GLOBAL(主线任务_2_2)><$GLOBAL(主线任务_2_3)>>
+MOV S$任务内容 <Text|x=30.0|y=40.0|color=103|size=18|text=<$GLOBAL(主线任务_2_4)>>
+MOV S$奖励图片 <Img|x=65.0|y=100.0|img=public/word_jyxszy_01.png|esc=0>
+MOV S$任务奖励1 <ItemShow|x=40.0|y=120.0|width=70|height=70|itemid=<$GLOBAL(主线任务_2_5)>|itemcount=<$GLOBAL(主线任务_2_6)>|showtips=1|bgtype=1>
+MOV S$任务奖励2 <ItemShow|x=100.0|y=120.0|width=70|height=70|itemid=<$GLOBAL(主线任务_2_7)>|itemcount=<$GLOBAL(主线任务_2_8)>|showtips=1|bgtype=1>
+
+#IF
+    CHECKVAR HUMAN 当前任务是否完成 = 0
+#ACT
+    MOV S$当前任务状态  <Text|x=50.0|y=70.0|color=251|size=18|text=点击查看详情|link=@查看任务状态#任务ID=<$GLOBAL(主线任务_2_1)>>
+#ELSEACT
+    MOV S$当前任务状态  <Text|x=50.0|y=70.0|color=251|size=18|text=点击领取奖励|link=@查看任务状态#任务ID=<$GLOBAL(主线任务_2_1)>>
+
+#IF
+#ACT
+ADDBUTTON 110 1 <$STR(S$任务类型)>
+ADDBUTTON 110 2 <$STR(S$任务内容)>
+ADDBUTTON 110 3 <$STR(S$奖励图片)>
+ADDBUTTON 110 4 <$STR(S$任务奖励1)>
+ADDBUTTON 110 5 <$STR(S$任务奖励2)>
+ADDBUTTON 110 6 <$STR(S$当前任务状态)>
+
+
+
+[@查看任务状态]
+#IF
+#SAY
+<Img|children={容器}|ax=0|x=0.0|percenty=0.0|show=4|move=0|bg=1|img=public_win32/1900000610.png|loadDelay=1|esc=1|reset=1>
+<Layout|id=容器|children={2,3}|x=-150.0|y=-70.0|width=0|height=0|rotate=0>
+<Layout|id=2|ay=1|y=43.0|percentx=inf|width=100|height=100|rotate=0|link=@exit>
+<Button|id=3|x=791.0|y=71.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Text|id=4|x=65.0|y=67.0|color=250|size=18|text=任务要求:>
+<Text|id=5|x=152.0|y=67.0|color=255|size=18|text=前往新手引导处领取新手装备>
+<Text|id=6|x=402.0|y=66.0|color=250|size=18|text=进行中>
+<ItemShow|id=7|x=67.0|y=101.0|width=70|height=70|itemid=1|itemcount=160000|showtips=1|bgtype=1>
+<ItemShow|id=8|x=132.0|y=103.0|width=70|height=70|itemid=1|itemcount=1|showtips=1|bgtype=1>
+<Button|id=9|x=320.0|y=113.0|size=18|pimg=custom/zdy/btn_task1.png|nimg=custom/zdy/btn_task.png|color=251|text=点击前往|link=@点击前往#任务=<$STR(<$GLOBAL(主线任务_1_1)>)>>
+
+
+;[@点击前往]
+;#IF
+;    EQUAL <$STR(S$任务)> 1
+;#ACT
+;    OPENNPCSHOWEX 36 1 1
+;    Navigation 0 1 widget:<RText|text=提交任务|size=16|color=251|x=-40|y=-8>
+}
+
+
+

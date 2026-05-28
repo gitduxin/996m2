@@ -1,0 +1,90 @@
+(@BUY @SELL )
+%100
++0
++3
++42
+[@MAIN]
+    #IF
+    #ACT
+        #CALL [通用NPC\主城通用商人.TXT] @主城通用商人
+
+[@NPC_1]
+    #IF
+    #ACT
+        Mov S$名字  <Text|id=5|text=<$NPCNAME>|x=30|y=20|size=18|color=1005>
+        Mov S$内容1 <Text|id=6|text=欢迎，我能为你做点什么？|x=30|y=60|size=16>
+
+        Mov S$标识1 <Img|id=9|img=public/btn_npcfh_03.png|x=35|y=138>
+        Mov S$范围1 <Layout|id=10|x=35|y=120|width=80|height=50|link=@buy_c>
+        Mov S$按钮1 <Text|id=11|text=购买|x=60|y=133|size=16|color=1001|link=@buy_c>
+
+        Mov S$标识2 <Img|id=12|img=public/btn_npcfh_03.png|x=125|y=138>
+        Mov S$范围2 <Layout|id=13|x=125|y=120|width=80|height=50|link=@sell>
+        Mov S$按钮2 <Text|id=14|text=出售|x=150|y=133|size=16|color=1001|link=@sell>
+
+;buy sell repair
+
+        Mov S$购买1 <Text|id=21|text=要买点什么吗？|x=30|y=60|size=16>
+
+        Mov S$出售1 <Text|id=24|text=要卖点什么吗？|x=30|y=60|size=16>
+
+        Mov S$修理1 <Text|id=27|text=要修理什么吗？|x=30|y=60|size=16>
+
+        Mov S$修理4 <Text|id=30|text=你确定要修理？不过我要收取你三倍的价格！|x=30|y=60|size=16>
+
+        Mov S$返回1 <Img|id=33|img=public/btn_npcfh_03.png|x=35|y=138>
+        Mov S$返回2 <Layout|id=34|x=35|y=120|width=80|height=50|link=@main>
+        Mov S$返回3 <Text|id=25|text=返回|x=60|y=133|size=16|color=1001|link=@main>
+
+[@物品列表]
+    #IF
+    #ACT
+        Mov N$当前页数 1
+
+Mov S$ItemList1  金创药(小量)
+Mov S$ItemList2  魔法药(小量)
+Mov S$ItemList3  金创药(中量)
+Mov S$ItemList4  魔法药(中量)
+Mov S$ItemList5  强效金创药
+Mov S$ItemList6  强效魔法药
+
+Mov S$ItemList7  金创药(小)包
+Mov S$ItemList8  魔法药(小)包
+Mov S$ItemList9  金创药(中)包
+Mov S$ItemList10 魔法药(中)包
+Mov S$ItemList11 超级金创药
+Mov S$ItemList12 超级魔法药
+
+Mov S$ItemList13 太阳水
+Mov S$ItemList14 强效太阳水
+Mov S$ItemList15 强化金创药
+Mov S$ItemList16 强化魔法药
+Mov S$ItemList17 强化金创药包
+Mov S$ItemList18 强化魔法药包
+        Mov S$ItemList19 
+        Mov S$ItemList20 
+        Mov S$ItemList21 
+        Mov S$ItemList22 
+        Mov S$ItemList23 
+        Mov S$ItemList24 
+        Mov S$ItemList25 
+        Mov S$ItemList26
+        Mov S$ItemList27
+        Mov S$ItemList28
+        Mov S$ItemList29
+        Mov S$ItemList30
+
+[@SELL]
+    #IF
+    #ACT
+        #CALL [通用NPC\主城衣服店.TXT] @MOBILE_SELL
+
+[@REPAIR]
+    #IF
+    #ACT
+        #CALL [通用NPC\主城通用商人.TXT] @MOBILE_REPAIR
+
+[@S_REPAIR]
+    #IF
+    #ACT
+        #CALL [通用NPC\主城通用商人.TXT] @MOBILE_S_REPAIR

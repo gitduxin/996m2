@@ -1,0 +1,138 @@
+[@刻印威能费用]
+{
+    #IF
+    #ACT
+        MOV N$威能刻印费用CP的值0 0
+        MOV N$威能刻印费用CP的值1 0
+        MOV N$威能刻印费用CP的值2 0
+        MOV N$威能刻印费用CP的值3 0
+        GETCUSTOMPROPERTYPOS -1 0 N$威能刻印费用CP的值0 0
+        GETCUSTOMPROPERTYPOS -1 1 N$威能刻印费用CP的值1 0
+        GETCUSTOMPROPERTYPOS -1 2 N$威能刻印费用CP的值2 0
+        GETCUSTOMPROPERTYPOS -1 3 N$威能刻印费用CP的值3 0
+        MOV N$威能刻印费用词条数 0
+        MOV N$威能刻印费用星星数 0
+        MOV N$威能刻印费用_词条等级系数 0
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用CP的值0)> 0
+    #ACT
+        INC N$威能刻印费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用CP的值1)> 0
+    #ACT
+        INC N$威能刻印费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用CP的值2)> 0
+    #ACT
+        INC N$威能刻印费用词条数 1
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用CP的值3)> 0
+    #ACT
+        INC N$威能刻印费用词条数 1
+
+    #IF
+        LARGE <$STR(N$威能刻印费用词条数)> 0
+        SMALL <$STR(N$威能刻印费用CP的值0)> 1000
+    #ACT
+        MOV N$威能刻印费用_词条等级系数 1
+
+    #IF
+        LARGE <$STR(N$威能刻印费用词条数)> 0
+        LARGE <$STR(N$威能刻印费用CP的值0)> 999
+        SMALL <$STR(N$威能刻印费用CP的值0)> 2001
+    #ACT
+        MOV N$威能刻印费用_词条等级系数 2
+
+    #IF
+        LARGE <$STR(N$威能刻印费用词条数)> 0
+        LARGE <$STR(N$威能刻印费用CP的值0)> 1999
+    #ACT
+        MOV N$威能刻印费用_词条等级系数 3
+
+    #IF
+    #ACT
+        FORMULATION <$STR(N$威能刻印费用_词条等级系数)>+<$STR(N$威能刻印费用词条数)>+1 N$威能刻印_词条系数
+
+    #IF
+    #ACT
+        MOV S$威能刻印费用STD值 <$BOXITEM[1].STDMODE>
+
+;------武器
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 5
+        EQUAL <$STR(S$威能刻印费用STD值)> 6
+    #ACT
+        MOV N$威能刻印费用_部位系数 20
+
+;------衣服
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 10
+        EQUAL <$STR(S$威能刻印费用STD值)> 11
+    #ACT
+        MOV N$威能刻印费用_部位系数 16
+
+;------勋章
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 30
+    #ACT
+        MOV N$威能刻印费用_部位系数 12
+
+;------项链
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 19
+        EQUAL <$STR(S$威能刻印费用STD值)> 20
+        EQUAL <$STR(S$威能刻印费用STD值)> 21
+    #ACT
+        MOV N$威能刻印费用_部位系数 12
+
+;------头盔
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 15
+    #ACT
+        MOV N$威能刻印费用_部位系数 14
+
+;------手镯
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 24
+        EQUAL <$STR(S$威能刻印费用STD值)> 26
+    #ACT
+        MOV N$威能刻印费用_部位系数 10
+
+;------戒指
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 22
+        EQUAL <$STR(S$威能刻印费用STD值)> 23
+    #ACT
+        MOV N$威能刻印费用_部位系数 10
+
+;------腰带
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 54
+        EQUAL <$STR(S$威能刻印费用STD值)> 64
+    #ACT
+        MOV N$威能刻印费用_部位系数 12
+
+;------鞋子
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 52
+        EQUAL <$STR(S$威能刻印费用STD值)> 62
+    #ACT
+        MOV N$威能刻印费用_部位系数 12
+
+;------斗笠
+    #OR
+        EQUAL <$STR(S$威能刻印费用STD值)> 16
+    #ACT
+        MOV N$威能刻印费用_部位系数 14
+
+;----------------------------------其他逻辑--------------------------------------
+    #IF
+    #ACT
+        MOV N$威能刻印费用_金币消耗 0
+        MOV N$威能刻印费用_书页消耗 0
+        FORMULATION <$STR(N$威能刻印费用_部位系数)>*<$STR(N$威能刻印_词条系数)>*8000 N$威能刻印费用_金币消耗
+}

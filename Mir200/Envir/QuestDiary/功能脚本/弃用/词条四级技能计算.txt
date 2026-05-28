@@ -1,0 +1,529 @@
+[@词条四级技能计算]
+{
+[@计算各装备词条附加4技能穿戴]
+    #IF
+    #ACT
+        SET [207] 0
+        SET [206] 0
+        SET [205] 0
+        SET [204] 0
+        SET [203] 0
+        SET [202] 0
+        SET [201] 0
+
+        MOV U120 0
+        MOV U121 0
+        MOV U122 0
+        MOV U123 0
+        MOV U124 0
+        MOV U125 0
+        MOV U126 0
+
+        MOV N$词条计算4级技能_烈火剑法 0
+        MOV N$词条计算4级技能_冰咆哮 0
+        MOV N$词条计算4级技能_召唤神兽 0
+
+        MOV N$词条计算4级技能_无极真气 0
+        MOV N$词条计算4级技能_裂神符 0
+        MOV N$词条计算4级技能_擒龙手 0
+        MOV N$词条计算4级技能_灭天火 0
+        MOV N$词条计算4级技能_流星火雨 0
+        MOV N$词条计算4级技能_开天斩 0
+
+        MOV N$词条计算4级技能_刺杀剑术 0
+        MOV N$词条计算4级技能_魔法盾 0
+        MOV N$词条计算4级技能_灵魂火符 0
+
+        MOV N$词条计算4级技能_基本剑术 0
+        MOV N$词条计算4级技能_雷电术 0
+        MOV N$词条计算4级技能_施毒术 0
+
+        MOV N$词条计算4级技能_攻杀剑术 0
+        MOV N$词条计算4级技能_火墙 0
+        MOV N$词条计算4级技能_治愈术 0
+
+        MOV N$词条计算4级技能_野蛮冲撞 0
+        MOV N$词条计算4级技能_疾光电影 0
+        MOV N$词条计算4级技能_群体治愈术 0
+
+        GOTO @技能伤害变量赋值_设置变量
+
+        MOV S$四级技能变量赋值_所有装备位置字符串 0#1#2#3#4#5#6#7#8#10#11#13#16
+        GETVALIDSTRSUPER <$STR(S$四级技能变量赋值_所有装备位置字符串)> # S$四级技能赋值_总字符串变量 N$四级技能赋值_总字符串总数
+        MOV N$四级技能变量赋值_循环序号 1
+        INC N$四级技能赋值_总字符串总数 1
+        While N$四级技能变量赋值_循环序号 < <$STR(N$四级技能赋值_总字符串总数)>
+        MOV N$四级技能变量赋值_装备位置临时值 <$STR(S$四级技能赋值_总字符串变量<$STR(N$四级技能变量赋值_循环序号)>)>
+        GOTO @四级技能变量赋值_设置变量
+        INC N$四级技能变量赋值_循环序号 1
+        EndWhile
+
+[@技能伤害变量赋值_设置变量]
+    #IF
+    #ACT
+        MOV N$技能伤害变量赋值_雷电术_值 0
+        MOV N$技能伤害变量赋值_火墙_值 0
+        MOV N$技能伤害变量赋值_疾光电影_值 0
+        MOV N$技能伤害变量赋值_冰咆哮_值 0
+        MOV N$技能伤害变量赋值_治愈术_值 0
+        MOV N$技能伤害变量赋值_灵魂火符_值 0
+        MOV N$技能伤害变量赋值_施毒术_值 0
+        MOV N$技能伤害变量赋值_宝宝攻击_值 0
+        MOV N$技能伤害变量赋值_半月弯刀_值 0
+        MOV N$技能伤害变量赋值_攻杀剑术_值 0
+        MOV N$技能伤害变量赋值_刺杀剑术_值 0
+        MOV N$技能伤害变量赋值_烈火剑法_值 0
+        MOV N$人物词条_幸运一击概率 0
+        
+        MOV N$穿戴临时位置变量 0
+        GOTO @计算哪个位置穿戴了装备
+
+
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 253 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_雷电术_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 254 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_火墙_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 255 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_疾光电影_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 256 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_冰咆哮_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 257 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_治愈术_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 258 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_灵魂火符_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 259 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_施毒术_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 260 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_宝宝攻击_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 261 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_半月弯刀_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 262 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_攻杀剑术_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 263 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_刺杀剑术_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 264 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_烈火剑法_值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)> 265 N$技能伤害变量赋值_真实值 N$人物词条_幸运一击概率 1 0
+
+        MOV N$技能减少CD_擒龙手_值 0
+        MOV N$技能减少CD_灭天火_值 0
+        MOV N$技能减少CD_无极真气_值 0
+        MOV N$技能减少CD_开天斩_值 0
+        MOV N$技能减少CD_流星火雨_值 0
+        MOV N$技能减少CD_裂神符_值 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 272 N$技能减少CD_擒龙手_值 N$技能伤害变量赋值_真实值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 273 N$技能减少CD_灭天火_值 N$技能伤害变量赋值_真实值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 274 N$技能减少CD_无极真气_值 N$技能伤害变量赋值_真实值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 275 N$技能减少CD_开天斩_值 N$技能伤害变量赋值_真实值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 276 N$技能减少CD_流星火雨_值 N$技能伤害变量赋值_真实值 1 0
+        GETHUMCUSTOMITEMVALUE <$STR(N$穿戴临时位置变量)>> 277 N$技能减少CD_裂神符_值 N$技能伤害变量赋值_真实值 1 0
+
+    #IF
+        LARGE <$STR(N$人物词条_幸运一击概率)> 0
+    #ACT
+        MOV N$词条技能执行_幸运一击概率 <$STR(N$人物词条_幸运一击概率)>
+
+    #IF
+        CHECKJOB Warrior
+    #ACT
+        MOV U120 <$STR(N$技能伤害变量赋值_半月弯刀_值)>
+        MOV U121 <$STR(N$技能伤害变量赋值_攻杀剑术_值)>
+        MOV U122 <$STR(N$技能伤害变量赋值_刺杀剑术_值)>
+        MOV U123 <$STR(N$技能伤害变量赋值_烈火剑法_值)>
+        MOV U125 <$STR(N$技能减少CD_擒龙手_值)>
+        MOV U126 <$STR(N$技能减少CD_开天斩_值)>
+
+    #IF
+        CHECKJOB Wizard
+    #ACT
+        MOV U120 <$STR(N$技能伤害变量赋值_雷电术_值)>
+        MOV U121 <$STR(N$技能伤害变量赋值_火墙_值)>
+        MOV U122 <$STR(N$技能伤害变量赋值_疾光电影_值)>
+        MOV U123 <$STR(N$技能伤害变量赋值_冰咆哮_值)>
+        MOV U124 <$STR(N$技能伤害变量赋值_宝宝攻击_值)>
+        MOV U125 <$STR(N$技能减少CD_灭天火_值)>
+        MOV U126 <$STR(N$技能减少CD_流星火雨_值)>
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        MOV U120 <$STR(N$技能伤害变量赋值_治愈术_值)>
+        MOV U121 <$STR(N$技能伤害变量赋值_灵魂火符_值)>
+        MOV U122 <$STR(N$技能伤害变量赋值_施毒术_值)>
+        MOV U124 <$STR(N$技能伤害变量赋值_宝宝攻击_值)>
+        MOV U125 <$STR(N$技能减少CD_无极真气_值)>
+        MOV U126 <$STR(N$技能减少CD_裂神符_值)>
+
+[@计算哪个位置穿戴了装备]
+    #IF
+        NOT EQUAL <$USEITEM[0]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 0
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[1]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 1
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[2]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 2
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[3]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 3
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[4]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 4
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[5]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 5
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[6]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 6
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[7]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 7
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[8]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 8
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[10]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 10
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[11]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 11
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[13]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 13
+        BREAK
+
+    #IF
+        NOT EQUAL <$USEITEM[16]> 0
+    #ACT
+        MOV N$穿戴临时位置变量 16
+        BREAK
+;--------------------------------------------------------------------------------计算各装备词条附加4技能穿戴_腰带-----------------------------------------------------
+[@四级技能变量赋值_设置变量]
+    #IF
+    #ACT
+        MOV N$词条计算4级技能AT值0 0
+        GETCUSTOMPROPERTYVALUE <$STR(N$四级技能变量赋值_装备位置临时值)> 0 N$词条计算4级技能AT值0 1
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 204
+    #ACT
+        MOV N$词条计算4级技能_野蛮冲撞 1
+        GOTO @计算各装备词条附加4技能穿戴_野蛮冲撞
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 208
+    #ACT
+        MOV N$词条计算4级技能_疾光电影 1
+        GOTO @计算各装备词条附加4技能穿戴_疾光电影
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 211
+    #ACT
+        MOV N$词条计算4级技能_群体治愈术 1
+        GOTO @计算各装备词条附加4技能穿戴_群体治愈术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 202
+    #ACT
+        MOV N$词条计算4级技能_攻杀剑术 1
+        GOTO @计算各装备词条附加4技能穿戴_攻杀剑术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 207
+    #ACT
+        MOV N$词条计算4级技能_火墙 1
+        GOTO @计算各装备词条附加4技能穿戴_火墙
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 214
+    #ACT
+        MOV N$词条计算4级技能_治愈术 1
+        GOTO @计算各装备词条附加4技能穿戴_治愈术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 201
+    #ACT
+        MOV N$词条计算4级技能_基本剑术 1
+        GOTO @计算各装备词条附加4技能穿戴_基本剑术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 206
+    #ACT
+        MOV N$词条计算4级技能_雷电术 1
+        GOTO @计算各装备词条附加4技能穿戴_雷电术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 212
+    #ACT
+        MOV N$词条计算4级技能_施毒术 1
+        GOTO @计算各装备词条附加4技能穿戴_施毒术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 203
+    #ACT
+        MOV N$词条计算4级技能_刺杀剑术 1
+        GOTO @计算各装备词条附加4技能穿戴_刺杀剑术
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 209
+    #ACT
+        MOV N$词条计算4级技能_魔法盾 1
+        GOTO @计算各装备词条附加4技能穿戴_魔法盾
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 213
+    #ACT
+        MOV N$词条计算4级技能_灵魂火符 1
+        GOTO @计算各装备词条附加4技能穿戴_灵魂火符
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 205
+    #ACT
+        MOV N$词条计算4级技能_烈火剑法 1
+        GOTO @计算各装备词条附加4技能穿戴_烈火剑法
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 210
+    #ACT
+        MOV N$词条计算4级技能_冰咆哮 1
+        GOTO @计算各装备词条附加4技能穿戴_冰咆哮
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 215
+    #ACT
+        MOV N$词条计算4级技能_召唤神兽 1
+        GOTO @计算各装备词条附加4技能穿戴_召唤神兽
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 266
+    #ACT
+        MOV N$词条计算4级技能_擒龙手 1
+        GOTO @计算各装备词条附加4技能穿戴_擒龙手
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 267
+    #ACT
+        MOV N$词条计算4级技能_灭天火 1
+        GOTO @计算各装备词条附加4技能穿戴_灭天火
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 268
+    #ACT
+        MOV N$词条计算4级技能_无极真气 1
+        GOTO @计算各装备词条附加4技能穿戴_无极真气
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 269
+    #ACT
+        MOV N$词条计算4级技能_开天斩 1
+        GOTO @计算各装备词条附加4技能穿戴_开天斩
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 270
+    #ACT
+        MOV N$词条计算4级技能_流星火雨 1
+        GOTO @计算各装备词条附加4技能穿戴_流星火雨
+
+    #IF
+        EQUAL N$词条计算4级技能AT值0 271
+    #ACT
+        MOV N$词条计算4级技能_裂神符 1
+        GOTO @计算各装备词条附加4技能穿戴_裂神符
+
+[@计算各装备词条附加4技能穿戴_开天斩]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_开天斩)> 1
+    #ACT
+        SET [207] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_流星火雨]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_流星火雨)> 1
+    #ACT
+        SET [207] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_裂神符]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_裂神符)> 1
+    #ACT
+        SET [207] 1
+        BREAK
+
+
+[@计算各装备词条附加4技能穿戴_擒龙手]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_擒龙手)> 1
+    #ACT
+        SET [206] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_灭天火]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_灭天火)> 1
+    #ACT
+        SET [206] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_无极真气]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_无极真气)> 1
+    #ACT
+        SET [206] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_野蛮冲撞]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_野蛮冲撞)> 1
+    #ACT
+        SET [205] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_疾光电影]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_疾光电影)> 1
+    #ACT
+        SET [205] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_群体治愈术]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_群体治愈术)> 1
+    #ACT
+        SET [205] 1
+        BREAK
+
+;--------------------------------------------------------------------------------计算各装备词条附加4技能穿戴_勋章-----------------------------------------------------
+[@计算各装备词条附加4技能穿戴_攻杀剑术]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_攻杀剑术)> 1
+    #ACT
+        SET [204] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_火墙]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_火墙)> 1
+    #ACT
+        SET [204] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_治愈术]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_治愈术)> 1
+    #ACT
+        SET [204] 1
+        BREAK
+
+;--------------------------------------------------------------------------------计算各装备词条附加4技能穿戴_项链-----------------------------------------------------
+[@计算各装备词条附加4技能穿戴_基本剑术]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_基本剑术)> 1
+    #ACT
+        SET [203] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_雷电术]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_雷电术)> 1
+    #ACT
+        SET [203] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_施毒术]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_施毒术)> 1
+    #ACT
+        SET [203] 1
+        BREAK
+
+;--------------------------------------------------------------------------------计算各装备词条附加4技能穿戴_衣服-----------------------------------------------------
+[@计算各装备词条附加4技能穿戴_刺杀剑术]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_刺杀剑术)> 1
+    #ACT
+        SET [202] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_魔法盾]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_魔法盾)> 1
+    #ACT
+        SET [202] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_灵魂火符]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_灵魂火符)> 1
+    #ACT
+        SET [202] 1
+        BREAK
+
+;--------------------------------------------------------------------------------计算各装备词条附加4技能穿戴_武器-----------------------------------------------------
+[@计算各装备词条附加4技能穿戴_烈火剑法]
+    #IF
+        CHECKJOB Warrior
+        EQUAL <$STR(N$词条计算4级技能_烈火剑法)> 1
+    #ACT
+        SET [201] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_冰咆哮]
+    #IF
+        CHECKJOB Wizard
+        EQUAL <$STR(N$词条计算4级技能_冰咆哮)> 1
+    #ACT
+        SET [201] 1
+        BREAK
+
+[@计算各装备词条附加4技能穿戴_召唤神兽]
+    #IF
+        CHECKJOB Taoist
+        EQUAL <$STR(N$词条计算4级技能_召唤神兽)> 1
+    #ACT
+        SET [201] 1
+        BREAK
+
+}

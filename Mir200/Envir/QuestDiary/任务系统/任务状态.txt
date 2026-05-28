@@ -1,0 +1,98 @@
+[@任务状态]
+{
+;#IF
+;#ACT
+;NEWDELETETASK 1
+;NEWDELETETASK 2
+;NEWDELETETASK 3
+;NEWDELETETASK 4
+;NEWDELETETASK 5
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 0
+;#ACT
+;NEWPICKTASK 1
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 1
+;CheckLevelEx < 7
+;#ACT
+;NEWPICKTASK 2
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 1
+;CheckLevelEx > 6
+;#ACT
+;NEWCOMPLETETASK 2
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 2
+;CheckLevelEx < 15
+;#ACT
+;NEWPICKTASK 3
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 2
+;CheckLevelEx > 14
+;#ACT
+;NEWCOMPLETETASK 3
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 3
+;CheckLevelEx < 22
+;#ACT
+;NEWPICKTASK 4
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 3
+;CheckLevelEx > 21
+;#ACT
+;NEWCOMPLETETASK 4
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 4
+;CheckLevelEx < 30
+;#ACT
+;NEWPICKTASK 5
+
+;#IF
+;CHECKVAR HUMAN 主线_总进度 = 4
+;CheckLevelEx > 29
+;#ACT
+;NEWCOMPLETETASK 5
+
+
+;#IF
+;EQUAL <$J14> 0
+;#ACT
+;NEWPICKTASK 22
+
+;#IF
+;NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+;NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 1
+;NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 2
+;CheckLevelEx > 34
+;#ACT
+;NEWDELETETASK 21
+;Var INTEGER Human 行会副本任务_<$YEAR>_<$MONTH>_<$DAY>
+;CALCVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+;SAVEVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY>
+
+;#IF
+;CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+;CheckLevelEx > 34
+;#ACT
+;NEWPICKTASK 21
+
+;#IF
+;CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 1
+;CheckLevelEx > 34
+;#ACT
+;NEWCHANGETASK 21
+
+;#IF
+;CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 2
+;CheckLevelEx > 34
+;#ACT
+;NEWDELETETASK 21
+}

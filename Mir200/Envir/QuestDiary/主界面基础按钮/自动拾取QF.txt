@@ -1,0 +1,44 @@
+[@开启自动拾取]
+{
+    #IF
+        NOT EQUAL <$STR(U4)> 1
+    #ACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(U14)> 0
+    #ACT
+        MOV U14 1
+        PICKUPITEMS 0 3 500
+        SETPICKITEMTOBAG 107 9999
+        SENDMSG 7 已开启自动拾取功能
+    #ELSEACT
+        MOV U14 0
+        PICKUPITEMS
+        SENDMSG 7 已关闭自动拾取功能
+
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        DELBUTTON 7 99
+        MOV S$图标1 <Button|x=400|y=380.0|color=255|size=18|pimg=custom/zdy/btn_mb_cangku1.png|nimg=custom/zdy/btn_mb_cangku.png|link=@背包打开仓库>
+        INC S$图标1 <Button|x=315|y=380|nimg=custom/zdy/btn_mb_xiaohui.png|color=255|pimg=custom/zdy/btn_mb_xiaohui1.png|size=18|link=@销毁背包物品>
+        INC S$图标1 <Button|x=270|y=322|nimg=custom/zdy/btn_pc_huishou.png|color=255|pimg=custom/zdy/btn_pc_huishou1.png|size=18|link=@背包打开回收>
+        INC S$图标1 <Button|x=350|y=322|nimg=custom/zdy/btn_pc_zhengli.png|color=255|pimg=custom/zdy/btn_pc_zhengli1.png|size=18|link=@背包整理背包>
+        INC S$图标1 <Button|x=430|y=322|nimg=custom/zdy/btn_pc_cailiao.png|color=255|pimg=custom/zdy/btn_pc_cailiao1.png|size=18|link=@背包打开材料>
+        INC S$图标1 <Layout|x=70.0|y=430.0|width=200|height=40|rotate=0|color=|link=@主界面自动拾取>
+        INC S$图标1 <Img|x=110.0|y=437.0|esc=0|img=private/bag_ui/img_autobag.png|link=@主界面自动拾取>
+        INC S$图标1 <Img|x=80.0|y=435.0|esc=0|img=private/bag_ui/auto<$STR(U14)>.png|link=@主界面自动拾取>
+        addbutton 7 99 <$STR(S$图标1)>
+    #ELSEACT
+        DELBUTTON 7 99
+        MOV S$图标1 <Button|x=370|y=418|color=255|size=18|pimg=custom/zdy/btn_pc_cangku1.png|nimg=custom/zdy/btn_pc_cangku.png|link=@背包打开仓库>
+        INC S$图标1 <Button|x=315|y=418|nimg=custom/zdy/btn_pc_xiaohui.png|color=255|pimg=custom/zdy/btn_pc_xiaohui1.png|size=18|link=@销毁背包物品>
+        INC S$图标1 <Button|x=220|y=362|nimg=custom/zdy/btn_pc_huishou.png|color=255|pimg=custom/zdy/btn_pc_huishou1.png|size=18|link=@背包打开回收>
+        INC S$图标1 <Button|x=300|y=362|nimg=custom/zdy/btn_pc_zhengli.png|color=255|pimg=custom/zdy/btn_pc_zhengli1.png|size=18|link=@背包整理背包>
+        INC S$图标1 <Button|x=380|y=362|nimg=custom/zdy/btn_pc_cailiao.png|color=255|pimg=custom/zdy/btn_pc_cailiao1.png|size=18|link=@背包打开材料>
+        INC S$图标1 <Layout|x=80.0|y=470.0|width=200|height=40|rotate=0|color=|link=@主界面自动拾取>
+        INC S$图标1 <Img|x=110.0|y=474.0|esc=0|img=private/bag_ui/img_autobag.png|link=@主界面自动拾取>
+        INC S$图标1 <Img|x=80.0|y=472.0|esc=0|img=private/bag_ui/auto<$STR(U14)>.png|link=@主界面自动拾取>
+        addbutton 7 99 <$STR(S$图标1)>
+}

@@ -1,0 +1,659 @@
+[@命令触发]
+{
+[@ResetDay]
+#IF
+#ACT
+Var INTEGER Human 世界BOSS排行榜
+
+;@admin
+[@UserCmd2]
+#IF
+ISADMIN
+#ACT
+MAPMOVE g001 51 51
+;        GetListString ..\QuestDiary\数据文件\商行名单\密码.TXT 0 S$后台密码字符
+;    #SAY
+;<Img|a=0|x=-2.0|y=-4.0|width=530|height=300|rotate=0|scale9t=100|img=public/bg_npc_11.jpg|bg=1|scale9r=220|scale9l=10|scale9b=100>
+;<Button|a=0|x=528.0|y=0.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+;<Text|a=0|x=9.0|y=42.0|size=18|color=243|text=GM后台登录>
+;<Text|a=0|x=165.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+;<Text|a=0|x=280.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+;<Button|a=0|x=194.0|y=149.0|width=140|rotate=0|pimg=public/1900000661.png|nimg=public/1900000660.png|color=251|size=18|text=点击输入密码|link=@@InPutString50>
+;<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=----------------------------------------------------------------------------------------->
+;<Layout|a=0|x=506.0|y=0.0|width=80|height=80|link=@EXIT>
+
+[@InPutString50]
+#IF
+#ACT
+MOV S$管理密码 <$npcparams(1,S50)>
+
+#IF
+EQUAL <$STR(S$管理密码)> <$STR(S$后台密码字符)>
+#ACT
+#CALL [\功能脚本\后台管理.txt] @后台管理
+#ELSEACT
+MessageBox 密码错误！
+
+;@喊话
+[@UserCmd9]
+#IF
+NOT CHECKITEM 千里传音 1
+#ACT
+SENDMSG 9 <FONT COLOR='#FF0000'>缺少千里传音</FONT>
+BREAK
+
+#IF
+EQUAL <$PARAM(1)>
+#ACT
+SENDMSG 9 <FONT COLOR='#FF0000'>请输入你喊话的内容</FONT>
+BREAK
+
+#IF
+CheckStringlength <$PARAM(1)> > 40
+#ACT
+SENDMSG 9 <FONT COLOR='#FF0000'>输入字符应在20字以内</FONT>
+BREAK
+
+#IF
+#ACT
+TAKE 千里传音 1
+SENDMOVEMSG 0 249 0 100 3 【<$USERNAME>】：<$PARAM(1)>
+
+
+;测试
+[@UserCmd8]
+#IF
+#ACT
+        MONEY 元宝 = 500
+;        MONEY 祖玛碎片 = 500
+;        MONEY 赤月碎片 = 500
+;        MONEY 雷霆碎片 = 500
+;        MONEY 传说碎片 = 500
+;        MONEY 五彩石 = 500
+;        GIVE 沃玛秘境凭证 1
+;        GIVE 祖玛秘境凭证 1
+;        GIVE 赤月秘境凭证 1
+;        GIVE 雷霆秘境凭证 1
+;        ADDSKILL 雷电术 3
+;    #IF
+;        CHECK [001] 0
+;    #ACT
+;        GIVE 10000元宝充值卷 10
+;        SET [001] 1
+;    #IF
+;    #ACT
+;        GiveOnItem boxitem99 开天 1
+;        SetUpgradeItem 99
+;        SetItemState -1 0 1
+;        SetItemState -1 8 1
+;        SetItemState -1 1 1
+;
+;#OR
+;    ;井中月
+;    EQUAL <$BOXITEM[99].INDEX> 30017
+;    ;银蛇
+;    EQUAL <$BOXITEM[99].INDEX> 30018
+;    ;炼狱
+;    EQUAL <$BOXITEM[99].INDEX> 30021
+;    ;魔杖
+;    EQUAL <$BOXITEM[99].INDEX> 30030
+;    ;无极棍
+;    EQUAL <$BOXITEM[99].INDEX> 30091
+;    EQUAL <$BOXITEM[99].INDEX> 30074
+;    EQUAL <$BOXITEM[99].INDEX> 30077
+;    EQUAL <$BOXITEM[99].INDEX> 30072
+;    EQUAL <$BOXITEM[99].INDEX> 30070
+;    EQUAL <$BOXITEM[99].INDEX> 30085
+;    EQUAL <$BOXITEM[99].INDEX> 30162
+;    EQUAL <$BOXITEM[99].INDEX> 30103
+;    EQUAL <$BOXITEM[99].INDEX> 30105
+;    EQUAL <$BOXITEM[99].INDEX> 30116
+;    EQUAL <$BOXITEM[99].INDEX> 30117
+;    EQUAL <$BOXITEM[99].INDEX> 30179
+;    EQUAL <$BOXITEM[99].INDEX> 30166
+;    EQUAL <$BOXITEM[99].INDEX> 30183
+;    EQUAL <$BOXITEM[99].INDEX> 30067
+;    EQUAL <$BOXITEM[99].INDEX> 30011
+;    EQUAL <$BOXITEM[99].INDEX> 30012
+;    EQUAL <$BOXITEM[99].INDEX> 30013
+;    EQUAL <$BOXITEM[99].INDEX> 30014
+;    EQUAL <$BOXITEM[99].INDEX> 30015
+;    EQUAL <$BOXITEM[99].INDEX> 30010
+;    EQUAL <$BOXITEM[99].INDEX> 30213
+;    EQUAL <$BOXITEM[99].INDEX> 30209
+;    EQUAL <$BOXITEM[99].INDEX> 30175
+;    EQUAL <$BOXITEM[99].INDEX> 30170
+;    EQUAL <$BOXITEM[99].INDEX> 30113
+;#ACT
+;    MOV N$词条CP文件序列号增值 0
+;    MOV N$最大词条数量 1
+;    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[99].STDMODE>
+;    #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+;    BREAK
+
+;#OR
+;    ;裁决之杖30093
+;    EQUAL <$BOXITEM[99].INDEX> 30093
+;    ;骨玉权杖30108
+;    EQUAL <$BOXITEM[99].INDEX> 30108
+;    ;龙纹剑30109
+;    EQUAL <$BOXITEM[99].INDEX> 30109
+;    ;骑士手镯30078
+;    EQUAL <$BOXITEM[99].INDEX> 30078
+;    ;绿色项链30079
+;    EQUAL <$BOXITEM[99].INDEX> 30079
+;    ;三眼手镯30082
+;    EQUAL <$BOXITEM[99].INDEX> 30082
+;    ;灵魂项链30083
+;    EQUAL <$BOXITEM[99].INDEX> 30083
+;    ;恶魔铃铛30086
+;    EQUAL <$BOXITEM[99].INDEX> 30086
+;    ;力量戒指30104
+;    EQUAL <$BOXITEM[99].INDEX> 30104
+;    ;黑铁头盔30106
+;    EQUAL <$BOXITEM[99].INDEX> 30106
+;    ;紫碧螺30111
+;    EQUAL <$BOXITEM[99].INDEX> 30111
+;    ;泰坦戒指30112
+;    EQUAL <$BOXITEM[99].INDEX> 30112
+;    ;阎罗手套30114
+;    EQUAL <$BOXITEM[99].INDEX> 30114
+;    ;龙之手镯30115
+;    EQUAL <$BOXITEM[99].INDEX> 30115
+;    ;战神盔甲(男)30126
+;    EQUAL <$BOXITEM[99].INDEX> 30126
+;    ;战神盔甲(女)30127
+;    EQUAL <$BOXITEM[99].INDEX> 30127
+;    ;幽灵战衣(男)30128
+;    EQUAL <$BOXITEM[99].INDEX> 30128
+;    ;幽灵战衣(女)30129
+;    EQUAL <$BOXITEM[99].INDEX> 30129
+;    ;恶魔长袍(男)30130
+;    EQUAL <$BOXITEM[99].INDEX> 30130
+;    ;恶魔长袍(女)30131
+;    EQUAL <$BOXITEM[99].INDEX> 30131
+;    ;战神靴30161
+;    EQUAL <$BOXITEM[99].INDEX> 30161
+;    ;恶魔靴30165
+;    EQUAL <$BOXITEM[99].INDEX> 30165
+;    ;幽灵靴30169
+;    EQUAL <$BOXITEM[99].INDEX> 30169
+;    ;战神腰带30174
+;    EQUAL <$BOXITEM[99].INDEX> 30174
+;    ;恶魔腰带30178
+;    EQUAL <$BOXITEM[99].INDEX> 30178
+;    ;幽灵腰带30182
+;    EQUAL <$BOXITEM[99].INDEX> 30182
+;    ;青铜勋章30208
+;    EQUAL <$BOXITEM[99].INDEX> 30208
+;    ;青铜斗笠30212
+;    EQUAL <$BOXITEM[99].INDEX> 30212
+;#ACT
+;    MOV N$词条CP文件序列号增值 0
+;    MOV N$最大词条数量 1
+;    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[99].STDMODE>
+;    #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+;    BREAK
+
+;#OR
+;    ;30017 屠龙
+;    EQUAL <$BOXITEM[99].INDEX> 30107
+;    ;30110 嗜魂法杖
+;    EQUAL <$BOXITEM[99].INDEX> 30110
+;    ;30156 霸者之刃
+;    EQUAL <$BOXITEM[99].INDEX> 30134
+;    EQUAL <$BOXITEM[99].INDEX> 30135
+;    EQUAL <$BOXITEM[99].INDEX> 30136
+;    EQUAL <$BOXITEM[99].INDEX> 30137
+;    EQUAL <$BOXITEM[99].INDEX> 30138
+;    EQUAL <$BOXITEM[99].INDEX> 30139
+;    EQUAL <$BOXITEM[99].INDEX> 30140
+;    EQUAL <$BOXITEM[99].INDEX> 30141
+;    EQUAL <$BOXITEM[99].INDEX> 30142
+;    EQUAL <$BOXITEM[99].INDEX> 30143
+;    EQUAL <$BOXITEM[99].INDEX> 30144
+;    EQUAL <$BOXITEM[99].INDEX> 30145
+;    EQUAL <$BOXITEM[99].INDEX> 30150
+;    EQUAL <$BOXITEM[99].INDEX> 30151
+;    EQUAL <$BOXITEM[99].INDEX> 30152
+;    EQUAL <$BOXITEM[99].INDEX> 30153
+;    EQUAL <$BOXITEM[99].INDEX> 30154
+;    EQUAL <$BOXITEM[99].INDEX> 30155
+;    EQUAL <$BOXITEM[99].INDEX> 30156
+;    EQUAL <$BOXITEM[99].INDEX> 30160
+;    EQUAL <$BOXITEM[99].INDEX> 30164
+;    EQUAL <$BOXITEM[99].INDEX> 30168
+;    EQUAL <$BOXITEM[99].INDEX> 30173
+;    EQUAL <$BOXITEM[99].INDEX> 30177
+;    EQUAL <$BOXITEM[99].INDEX> 30181
+;    EQUAL <$BOXITEM[99].INDEX> 30207
+;    EQUAL <$BOXITEM[99].INDEX> 30211
+;#ACT
+;    MOV N$词条CP文件序列号增值 1000
+;    MOV N$最大词条数量 2
+;    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[99].STDMODE>
+;    #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+;    BREAK
+
+;#OR
+;;    30271 玄天
+;    EQUAL <$BOXITEM[99].INDEX> 30265
+;;    30271 开天
+;    EQUAL <$BOXITEM[99].INDEX> 30266
+;;    30271 镇天
+;    EQUAL <$BOXITEM[99].INDEX> 30267
+;;   鞋子
+;    EQUAL <$BOXITEM[99].INDEX> 30159
+;    EQUAL <$BOXITEM[99].INDEX> 30163
+;    EQUAL <$BOXITEM[99].INDEX> 30167
+;;   腰带
+;    EQUAL <$BOXITEM[99].INDEX> 30172
+;    EQUAL <$BOXITEM[99].INDEX> 30176
+;    EQUAL <$BOXITEM[99].INDEX> 30180
+;;   斗笠勋章
+;    EQUAL <$BOXITEM[99].INDEX> 30206
+;    EQUAL <$BOXITEM[99].INDEX> 30210
+;    EQUAL <$BOXITEM[99].INDEX> 30218
+;    EQUAL <$BOXITEM[99].INDEX> 30219
+;    EQUAL <$BOXITEM[99].INDEX> 30220
+;    EQUAL <$BOXITEM[99].INDEX> 30221
+;    EQUAL <$BOXITEM[99].INDEX> 30222
+;    EQUAL <$BOXITEM[99].INDEX> 30223
+;    EQUAL <$BOXITEM[99].INDEX> 30224
+;    EQUAL <$BOXITEM[99].INDEX> 30225
+;    EQUAL <$BOXITEM[99].INDEX> 30226
+;    EQUAL <$BOXITEM[99].INDEX> 30227
+;    EQUAL <$BOXITEM[99].INDEX> 30228
+;    EQUAL <$BOXITEM[99].INDEX> 30229
+;    EQUAL <$BOXITEM[99].INDEX> 30230
+;    EQUAL <$BOXITEM[99].INDEX> 30231
+;    EQUAL <$BOXITEM[99].INDEX> 30232
+;    EQUAL <$BOXITEM[99].INDEX> 30233
+;    EQUAL <$BOXITEM[99].INDEX> 30234
+;    EQUAL <$BOXITEM[99].INDEX> 30235
+;#ACT
+;    MOV N$词条CP文件序列号增值 2000
+;    MOV N$最大词条数量 3
+;    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[99].STDMODE>
+;    #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+;    BREAK
+
+;#OR
+;    EQUAL <$BOXITEM[99].INDEX> 30428
+;    EQUAL <$BOXITEM[99].INDEX> 30429
+;    EQUAL <$BOXITEM[99].INDEX> 30430
+;    EQUAL <$BOXITEM[99].INDEX> 30431
+;    EQUAL <$BOXITEM[99].INDEX> 30432
+;    EQUAL <$BOXITEM[99].INDEX> 30433
+;    EQUAL <$BOXITEM[99].INDEX> 30434
+;    EQUAL <$BOXITEM[99].INDEX> 30435
+;    EQUAL <$BOXITEM[99].INDEX> 30436
+;    EQUAL <$BOXITEM[99].INDEX> 30437
+;    EQUAL <$BOXITEM[99].INDEX> 30438
+;    EQUAL <$BOXITEM[99].INDEX> 30439
+;    EQUAL <$BOXITEM[99].INDEX> 30440
+;    EQUAL <$BOXITEM[99].INDEX> 30441
+;    EQUAL <$BOXITEM[99].INDEX> 30442
+;    EQUAL <$BOXITEM[99].INDEX> 30443
+;    EQUAL <$BOXITEM[99].INDEX> 30444
+;    EQUAL <$BOXITEM[99].INDEX> 30445
+;    EQUAL <$BOXITEM[99].INDEX> 30446
+;    EQUAL <$BOXITEM[99].INDEX> 30447
+;    EQUAL <$BOXITEM[99].INDEX> 30448
+;    EQUAL <$BOXITEM[99].INDEX> 30449
+;    EQUAL <$BOXITEM[99].INDEX> 30450
+;    EQUAL <$BOXITEM[99].INDEX> 30451
+;    EQUAL <$BOXITEM[99].INDEX> 30453
+;    EQUAL <$BOXITEM[99].INDEX> 30452
+;    EQUAL <$BOXITEM[99].INDEX> 30454
+;    EQUAL <$BOXITEM[99].INDEX> 30455
+;    EQUAL <$BOXITEM[99].INDEX> 30456
+;    EQUAL <$BOXITEM[99].INDEX> 30457
+;    EQUAL <$BOXITEM[99].INDEX> 30458
+;    EQUAL <$BOXITEM[99].INDEX> 30459
+;    EQUAL <$BOXITEM[99].INDEX> 30460
+;    EQUAL <$BOXITEM[99].INDEX> 30461
+;    EQUAL <$BOXITEM[99].INDEX> 30462
+;    EQUAL <$BOXITEM[99].INDEX> 30463
+;    EQUAL <$BOXITEM[99].INDEX> 30464
+;    EQUAL <$BOXITEM[99].INDEX> 30465
+;    EQUAL <$BOXITEM[99].INDEX> 30466
+;    EQUAL <$BOXITEM[99].INDEX> 30467
+;    EQUAL <$BOXITEM[99].INDEX> 30468
+;    EQUAL <$BOXITEM[99].INDEX> 30469
+;    EQUAL <$BOXITEM[99].INDEX> 30470
+;    EQUAL <$BOXITEM[99].INDEX> 30471
+;    EQUAL <$BOXITEM[99].INDEX> 30472
+;    EQUAL <$BOXITEM[99].INDEX> 30473
+;    EQUAL <$BOXITEM[99].INDEX> 30474
+;    EQUAL <$BOXITEM[99].INDEX> 30475
+;    EQUAL <$BOXITEM[99].INDEX> 30476
+;    EQUAL <$BOXITEM[99].INDEX> 30477
+;    EQUAL <$BOXITEM[99].INDEX> 30478
+;    EQUAL <$BOXITEM[99].INDEX> 30480
+;    EQUAL <$BOXITEM[99].INDEX> 30479
+;    EQUAL <$BOXITEM[99].INDEX> 30481
+;#ACT
+;    MOV N$词条CP文件序列号增值 2000
+;    MOV N$最大词条数量 4
+;    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[99].STDMODE>
+;    #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+;    BREAK
+
+;#OR
+;    EQUAL <$BOXITEM[99].INDEX> 30320
+;    EQUAL <$BOXITEM[99].INDEX> 30321
+;    EQUAL <$BOXITEM[99].INDEX> 30322
+;    EQUAL <$BOXITEM[99].INDEX> 30323
+;    EQUAL <$BOXITEM[99].INDEX> 30324
+;    EQUAL <$BOXITEM[99].INDEX> 30325
+;    EQUAL <$BOXITEM[99].INDEX> 30326
+;    EQUAL <$BOXITEM[99].INDEX> 30327
+;    EQUAL <$BOXITEM[99].INDEX> 30328
+;    EQUAL <$BOXITEM[99].INDEX> 30329
+;    EQUAL <$BOXITEM[99].INDEX> 30330
+;    EQUAL <$BOXITEM[99].INDEX> 30331
+;    EQUAL <$BOXITEM[99].INDEX> 30332
+;    EQUAL <$BOXITEM[99].INDEX> 30333
+;    EQUAL <$BOXITEM[99].INDEX> 30334
+;    EQUAL <$BOXITEM[99].INDEX> 30335
+;    EQUAL <$BOXITEM[99].INDEX> 30336
+;    EQUAL <$BOXITEM[99].INDEX> 30337
+;    EQUAL <$BOXITEM[99].INDEX> 30338
+;    EQUAL <$BOXITEM[99].INDEX> 30339
+;    EQUAL <$BOXITEM[99].INDEX> 30340
+;    EQUAL <$BOXITEM[99].INDEX> 30341
+;    EQUAL <$BOXITEM[99].INDEX> 30342
+;    EQUAL <$BOXITEM[99].INDEX> 30343
+;    EQUAL <$BOXITEM[99].INDEX> 30344
+;    EQUAL <$BOXITEM[99].INDEX> 30345
+;    EQUAL <$BOXITEM[99].INDEX> 30346
+;    EQUAL <$BOXITEM[99].INDEX> 30347
+;    EQUAL <$BOXITEM[99].INDEX> 30348
+;    EQUAL <$BOXITEM[99].INDEX> 30349
+;    EQUAL <$BOXITEM[99].INDEX> 30350
+;    EQUAL <$BOXITEM[99].INDEX> 30351
+;    EQUAL <$BOXITEM[99].INDEX> 30352
+;    EQUAL <$BOXITEM[99].INDEX> 30353
+;    EQUAL <$BOXITEM[99].INDEX> 30354
+;    EQUAL <$BOXITEM[99].INDEX> 30355
+;    EQUAL <$BOXITEM[99].INDEX> 30356
+;    EQUAL <$BOXITEM[99].INDEX> 30357
+;    EQUAL <$BOXITEM[99].INDEX> 30358
+;    EQUAL <$BOXITEM[99].INDEX> 30359
+;    EQUAL <$BOXITEM[99].INDEX> 30360
+;    EQUAL <$BOXITEM[99].INDEX> 30361
+;    EQUAL <$BOXITEM[99].INDEX> 30362
+;    EQUAL <$BOXITEM[99].INDEX> 30363
+;    EQUAL <$BOXITEM[99].INDEX> 30364
+;    EQUAL <$BOXITEM[99].INDEX> 30365
+;    EQUAL <$BOXITEM[99].INDEX> 30366
+;    EQUAL <$BOXITEM[99].INDEX> 30367
+;    EQUAL <$BOXITEM[99].INDEX> 30368
+;    EQUAL <$BOXITEM[99].INDEX> 30369
+;    EQUAL <$BOXITEM[99].INDEX> 30370
+;    EQUAL <$BOXITEM[99].INDEX> 30371
+;    EQUAL <$BOXITEM[99].INDEX> 30372
+;    EQUAL <$BOXITEM[99].INDEX> 30373
+;    EQUAL <$BOXITEM[99].INDEX> 30374
+;    EQUAL <$BOXITEM[99].INDEX> 30375
+;    EQUAL <$BOXITEM[99].INDEX> 30376
+;    EQUAL <$BOXITEM[99].INDEX> 30377
+;    EQUAL <$BOXITEM[99].INDEX> 30378
+;    EQUAL <$BOXITEM[99].INDEX> 30379
+;    EQUAL <$BOXITEM[99].INDEX> 30380
+;    EQUAL <$BOXITEM[99].INDEX> 30381
+;    EQUAL <$BOXITEM[99].INDEX> 30382
+;    EQUAL <$BOXITEM[99].INDEX> 30383
+;    EQUAL <$BOXITEM[99].INDEX> 30384
+;    EQUAL <$BOXITEM[99].INDEX> 30385
+;    EQUAL <$BOXITEM[99].INDEX> 30386
+;    EQUAL <$BOXITEM[99].INDEX> 30387
+;    EQUAL <$BOXITEM[99].INDEX> 30388
+;    EQUAL <$BOXITEM[99].INDEX> 30389
+;    EQUAL <$BOXITEM[99].INDEX> 30390
+;    EQUAL <$BOXITEM[99].INDEX> 30391
+;    EQUAL <$BOXITEM[99].INDEX> 30392
+;    EQUAL <$BOXITEM[99].INDEX> 30393
+;    EQUAL <$BOXITEM[99].INDEX> 30394
+;    EQUAL <$BOXITEM[99].INDEX> 30395
+;    EQUAL <$BOXITEM[99].INDEX> 30396
+;    EQUAL <$BOXITEM[99].INDEX> 30397
+;    EQUAL <$BOXITEM[99].INDEX> 30398
+;    EQUAL <$BOXITEM[99].INDEX> 30399
+;    EQUAL <$BOXITEM[99].INDEX> 30400
+;    EQUAL <$BOXITEM[99].INDEX> 30401
+;    EQUAL <$BOXITEM[99].INDEX> 30402
+;    EQUAL <$BOXITEM[99].INDEX> 30403
+;    EQUAL <$BOXITEM[99].INDEX> 30404
+;    EQUAL <$BOXITEM[99].INDEX> 30405
+;    EQUAL <$BOXITEM[99].INDEX> 30406
+;    EQUAL <$BOXITEM[99].INDEX> 30407
+;    EQUAL <$BOXITEM[99].INDEX> 30408
+;    EQUAL <$BOXITEM[99].INDEX> 30409
+;    EQUAL <$BOXITEM[99].INDEX> 30410
+;    EQUAL <$BOXITEM[99].INDEX> 30411
+;    EQUAL <$BOXITEM[99].INDEX> 30412
+;    EQUAL <$BOXITEM[99].INDEX> 30413
+;    EQUAL <$BOXITEM[99].INDEX> 30414
+;    EQUAL <$BOXITEM[99].INDEX> 30415
+;    EQUAL <$BOXITEM[99].INDEX> 30416
+;    EQUAL <$BOXITEM[99].INDEX> 30417
+;    EQUAL <$BOXITEM[99].INDEX> 30418
+;    EQUAL <$BOXITEM[99].INDEX> 30419
+;    EQUAL <$BOXITEM[99].INDEX> 30420
+;    EQUAL <$BOXITEM[99].INDEX> 30421
+;    EQUAL <$BOXITEM[99].INDEX> 30422
+;    EQUAL <$BOXITEM[99].INDEX> 30423
+;    EQUAL <$BOXITEM[99].INDEX> 30424
+;    EQUAL <$BOXITEM[99].INDEX> 30425
+;    EQUAL <$BOXITEM[99].INDEX> 30426
+;    EQUAL <$BOXITEM[99].INDEX> 30427
+;#ACT
+;    SetUpgradeItem 0
+;    MOV N$掉落装备附加威能属性IDX <$BOXITEM[99].INDEX>
+;    #CALL [\功能脚本\生肖威能.txt] @生肖威能
+
+;[@UserCmd10]
+;    #IF
+;    #ACT
+;        SENDMSG 5 G4:<$STR(G4)>
+
+;    #IF
+;        CheckNational 0
+;    #ACT
+;        SENDMSG 5 没有加入国家
+
+;    #IF
+;        CheckNational 1
+;    #ACT
+;        SENDMSG 5 加入了浩气盟
+
+;    #IF
+;        CheckNational 2
+;    #ACT
+;        SENDMSG 5 加入了恶人谷
+;    #IF
+;    #ACT
+;        INC J13 1
+;        MOV J14 <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)>
+;        MOV J15 1
+;        NEWPICKTASK <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)>
+;        SENDMSG 0 <$STR(Z13)>,ID=<$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)>
+;        CALCVAR HUMAN 主线任务进度 = 0
+;        SAVEVAR HUMAN 主线任务进度
+;        CALCVAR HUMAN 主线任务进度_僵尸 = 20
+;        SAVEVAR HUMAN 主线任务进度_僵尸
+;        CALCVAR HUMAN 主线任务进度_升星 = 0
+;        SAVEVAR HUMAN 主线任务进度_升星
+;        CALCVAR HUMAN 主线任务进度_洗炼 = 0
+;        SAVEVAR HUMAN 主线任务进度_洗炼
+;        CALCVAR HUMAN 主线任务进度_宝石 = 0
+;        SAVEVAR HUMAN 主线任务进度_宝石
+;        CALCVAR HUMAN 主线任务进度_称号 = 0
+;        SAVEVAR HUMAN 主线任务进度_称号
+;        CALCVAR HUMAN 主线任务进度_押镖 = 0
+;        SAVEVAR HUMAN 主线任务进度_押镖
+;        GOTO @初始化日常任务数据
+;        GOTO @初始化任务
+
+;[@UserCmd11]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆战(精良)
+;        GIVE 生肖牛◆战(精良)
+;        GIVE 生肖虎◆战(精良)
+;        GIVE 生肖兔◆战(精良)
+;        GIVE 生肖龙◆战(精良)
+;        GIVE 生肖蛇◆战(精良)
+;        GIVE 生肖马◆战(精良)
+;        GIVE 生肖羊◆战(精良)
+;        GIVE 生肖猴◆战(精良)
+;        GIVE 生肖鸡◆战(精良)
+;        GIVE 生肖狗◆战(精良)
+;        GIVE 生肖猪◆战(精良)
+
+
+;[@UserCmd12]
+;    #IF
+;    #ACT
+
+;        GIVE 生肖鼠◆战(神圣)
+;        GIVE 生肖牛◆战(神圣)
+;        GIVE 生肖虎◆战(神圣)
+;        GIVE 生肖兔◆战(神圣)
+;        GIVE 生肖龙◆战(神圣)
+;        GIVE 生肖蛇◆战(神圣)
+;        GIVE 生肖马◆战(神圣)
+;        GIVE 生肖羊◆战(神圣)
+;        GIVE 生肖猴◆战(神圣)
+;        GIVE 生肖鸡◆战(神圣)
+;        GIVE 生肖狗◆战(神圣)
+;        GIVE 生肖猪◆战(神圣)
+
+
+;[@UserCmd13]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆战(先祖)
+;        GIVE 生肖牛◆战(先祖)
+;        GIVE 生肖虎◆战(先祖)
+;        GIVE 生肖兔◆战(先祖)
+;        GIVE 生肖龙◆战(先祖)
+;        GIVE 生肖蛇◆战(先祖)
+;        GIVE 生肖马◆战(先祖)
+;        GIVE 生肖羊◆战(先祖)
+;        GIVE 生肖猴◆战(先祖)
+;        GIVE 生肖鸡◆战(先祖)
+;        GIVE 生肖狗◆战(先祖)
+;        GIVE 生肖猪◆战(先祖)
+
+
+;[@UserCmd14]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆法(精良)
+;        GIVE 生肖牛◆法(精良)
+;        GIVE 生肖虎◆法(精良)
+;        GIVE 生肖兔◆法(精良)
+;        GIVE 生肖龙◆法(精良)
+;        GIVE 生肖蛇◆法(精良)
+;        GIVE 生肖马◆法(精良)
+;        GIVE 生肖羊◆法(精良)
+;        GIVE 生肖猴◆法(精良)
+;        GIVE 生肖鸡◆法(精良)
+;        GIVE 生肖狗◆法(精良)
+;        GIVE 生肖猪◆法(精良)
+
+
+;[@UserCmd15]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆法(神圣)
+;        GIVE 生肖牛◆法(神圣)
+;        GIVE 生肖虎◆法(神圣)
+;        GIVE 生肖兔◆法(神圣)
+;        GIVE 生肖龙◆法(神圣)
+;        GIVE 生肖蛇◆法(神圣)
+;        GIVE 生肖马◆法(神圣)
+;        GIVE 生肖羊◆法(神圣)
+;        GIVE 生肖猴◆法(神圣)
+;        GIVE 生肖鸡◆法(神圣)
+;        GIVE 生肖狗◆法(神圣)
+;        GIVE 生肖猪◆法(神圣)
+;        GIVE 生肖鼠◆法(先祖)
+
+
+;[@UserCmd16]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆法(先祖)
+;        GIVE 生肖牛◆法(先祖)
+;        GIVE 生肖虎◆法(先祖)
+;        GIVE 生肖兔◆法(先祖)
+;        GIVE 生肖龙◆法(先祖)
+;        GIVE 生肖蛇◆法(先祖)
+;        GIVE 生肖马◆法(先祖)
+;        GIVE 生肖羊◆法(先祖)
+;        GIVE 生肖猴◆法(先祖)
+;        GIVE 生肖鸡◆法(先祖)
+;        GIVE 生肖狗◆法(先祖)
+;        GIVE 生肖猪◆法(先祖)
+
+
+;[@UserCmd17]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆道(精良)
+;        GIVE 生肖牛◆道(精良)
+;        GIVE 生肖虎◆道(精良)
+;        GIVE 生肖兔◆道(精良)
+;        GIVE 生肖龙◆道(精良)
+;        GIVE 生肖蛇◆道(精良)
+;        GIVE 生肖马◆道(精良)
+;        GIVE 生肖羊◆道(精良)
+;        GIVE 生肖猴◆道(精良)
+;        GIVE 生肖鸡◆道(精良)
+;        GIVE 生肖狗◆道(精良)
+;        GIVE 生肖猪◆道(精良)
+
+
+;[@UserCmd18]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆道(神圣)
+;        GIVE 生肖牛◆道(神圣)
+;        GIVE 生肖虎◆道(神圣)
+;        GIVE 生肖兔◆道(神圣)
+;        GIVE 生肖龙◆道(神圣)
+;        GIVE 生肖蛇◆道(神圣)
+;        GIVE 生肖马◆道(神圣)
+;        GIVE 生肖羊◆道(神圣)
+;        GIVE 生肖猴◆道(神圣)
+;        GIVE 生肖鸡◆道(神圣)
+;        GIVE 生肖狗◆道(神圣)
+;        GIVE 生肖猪◆道(神圣)
+
+;[@UserCmd19]
+;    #IF
+;    #ACT
+;        GIVE 生肖鼠◆道(先祖)
+;        GIVE 生肖牛◆道(先祖)
+;        GIVE 生肖虎◆道(先祖)
+;        GIVE 生肖兔◆道(先祖)
+;        GIVE 生肖龙◆道(先祖)
+;        GIVE 生肖蛇◆道(先祖)
+;        GIVE 生肖马◆道(先祖)
+;        GIVE 生肖羊◆道(先祖)
+;        GIVE 生肖猴◆道(先祖)
+;        GIVE 生肖鸡◆道(先祖)
+;        GIVE 生肖狗◆道(先祖)
+;        GIVE 生肖猪◆道(先祖)
+
+[@UserCmd20]
+#IF
+#ACT
+Navigation 102 8 widget:<RText|text=引导助手|size=16|color=251|x=-40|y=-8>
+
+
+}

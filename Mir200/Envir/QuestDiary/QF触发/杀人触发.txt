@@ -1,0 +1,82 @@
+[@杀人触发]
+{
+[@KillPlay]
+    #IF
+    #ACT
+        GOTO @判断是不是活动地图
+
+    #IF
+        EQUAL <$STR(N$当前地图是活动地图)> 1
+    #ACT
+        GOTO @玛法争雄活动
+    #ELSEACT
+        GOTO @增加杀人数
+        GOTO @行会功勋判断
+
+[@玛法争雄活动]
+    #IF
+        EQUAL <$MAP> jjc06
+    #ACT
+        INC U9 5
+        MOV N$当前阵营ID <$NATIONID> 
+        SENDMSG 7 您在玛法争雄活动中击败了敌对阵营玩家,积分+5
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$当前阵营ID)> 1
+    #ACT
+        DEC G6 1
+        DEC G7 1
+    
+    #IF
+        EQUAL <$STR(N$当前阵营ID)> 2
+    #ACT
+        DEC G5 1
+        DEC G7 1
+
+[@增加杀人数]
+    #IF
+    #ACT
+        INC U254 1
+        CALCVAR HUMAN 玩家击杀数量 + 1
+        SAVEVAR HUMAN 玩家击杀数量
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+        SendMsg 7 您的杀人数增加了1
+
+[@行会功勋判断]
+    #IF
+        NOT HAVEGUILD
+    #ACT
+        BREAK
+
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        BREAK
+
+    #IF
+        <$KILLPlayNAME>.HAVEGUILD
+    #ACT
+        INC U5 5
+        INC U6 5
+        REVGuildVAR <$STR(S9)> hhgx + 5
+        SAVEGuildVAR <$STR(S9)> hhgx
+        SendMsg 5 击杀对立行会玩家，个人功勋值+5，行会功勋值+5
+    #ELSEACT
+        INC U5 2
+        INC U6 2
+        GETGUILDINFO <$USERNAME> S9
+        REVGuildVAR <$STR(S9)> hhgx + 2
+        SAVEGuildVAR <$STR(S9)> hhgx
+        SendMsg 5 击杀无行会玩家，个人功勋值+2，行会功勋值+2
+
+[@判断是不是活动地图]
+    #OR
+        EQUAL <$MAP> bosszj
+        EQUAL <$MAP> jjc06
+    #ACT
+        MOV N$当前地图是活动地图 1
+    #ELSEACT
+        MOV N$当前地图是活动地图 0
+}

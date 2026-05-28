@@ -1,0 +1,618 @@
+[@词条附加测试]
+{
+    #IF
+        ISADMIN
+    #ACT
+    #ELSEACT
+        BREAK   
+
+    #IF
+    #ACT
+        MOV S$词条洗练属性显示文本 
+        MOV S$词条洗练属性显示文本0 
+        MOV S$词条洗练属性显示文本1 
+        MOV S$词条洗练属性显示文本2 
+        MOV S$词条洗练属性显示文本3 
+        MOV N$装备词条洗练默认勾选值0 0
+        MOV N$装备词条洗练默认勾选值1 0
+        MOV N$装备词条洗练默认勾选值2 0
+        MOV N$装备词条洗练默认勾选值3 0
+        MOV N$装备词条洗练_勾选值 0
+        GOTO @显示装备词条洗练页面
+
+[@显示装备词条洗练页面]
+    #IF
+    #SAY
+        <Img|x=155.0|y=77.0|width=700|height=482|show=0|esc=1|img=custom/hd/bg_ysxl.png|bg=1|loadDelay=1|move=1|reset=1>
+        <Layout|x=825.0|y=60.0|width=80|height=80|link=@exit>
+        <Button|x=854.0|y=77.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <ITEMBOX|x=315.0|y=265.0|width=66|height=66|boxindex=0|stdmode=*|img=public/1900000651_1.png>
+        <Button|x=264.8|y=496.0|width=160|rotate=0|color=255|size=18|nimg=custom/hd/bt_xl.png|pimg=custom/hd/bt_xl1.png|link=@附加词条测试>
+        <Button|x=544.5|y=494.5|width=160|rotate=0|color=255|size=18|nimg=custom/hd/bt_xl.png|pimg=custom/hd/bt_xl1.png|link=@附加威能测试>
+
+
+    #IF
+        NOT EQUAL <$STR(S$词条洗练属性显示文本0)> 
+    #SAY
+        <RText|x=542.0|y=148.0|color=103|size=16|text=<$STR(S$词条洗练属性显示文本0)>>
+        <CheckBox|x=497.0|y=143.0|nimg=public/1900000550.png|checkboxid=1|pimg=public/1900000551.png|default=<$STR(N$装备词条洗练默认勾选值0)>>
+        <Layout|x=496.0|y=145.0|width=330|height=25|rotate=0|link=@装备词条洗练勾选触发0>
+
+    #IF
+        NOT EQUAL <$STR(S$词条洗练属性显示文本1)> 
+    #SAY
+        <RText|x=543.0|y=183.0|color=103|size=16|text=<$STR(S$词条洗练属性显示文本1)>>
+        <CheckBox|x=497.0|y=178.0|nimg=public/1900000550.png|checkboxid=2|pimg=public/1900000551.png|default=<$STR(N$装备词条洗练默认勾选值1)>>
+        <Layout|x=496.0|y=180.0|width=330|height=25|rotate=0|link=@装备词条洗练勾选触发1>
+
+    #IF
+        NOT EQUAL <$STR(S$词条洗练属性显示文本2)> 
+    #SAY
+        <RText|x=543.0|y=218.0|color=103|size=16|text=<$STR(S$词条洗练属性显示文本2)>>
+        <CheckBox|x=497.0|y=213.0|nimg=public/1900000550.png|checkboxid=3|pimg=public/1900000551.png|default=<$STR(N$装备词条洗练默认勾选值2)>>
+        <Layout|x=496.0|y=215.0|width=330|height=25|rotate=0|link=@装备词条洗练勾选触发2>
+
+    #IF
+        NOT EQUAL <$STR(S$词条洗练属性显示文本3)> 
+    #SAY
+        <RText|x=543.0|y=253.0|color=103|size=16|text=<$STR(S$词条洗练属性显示文本3)>>
+        <CheckBox|x=497.0|y=248.0|nimg=public/1900000550.png|checkboxid=4|pimg=public/1900000551.png|default=<$STR(N$装备词条洗练默认勾选值3)>>
+        <Layout|x=496.0|y=250.0|width=330|height=25|rotate=0|link=@装备词条洗练勾选触发3>
+
+[@附加词条测试]
+    #IF
+    #ACT
+        GOTO @装备附加词条
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+        GOTO @装备词条洗_放进去显示所有属性
+
+[@附加威能测试]
+    #IF
+    #ACT
+        GOTO @装备附加词条
+
+[@ItemIntoBox0]
+    #IF
+    #ACT
+        SetUpgradeItem 0
+        MOV S$词条洗练属性显示文本 
+        MOV S$词条洗练属性显示文本0 
+        MOV S$词条洗练属性显示文本1 
+        MOV S$词条洗练属性显示文本2 
+        MOV S$词条洗练属性显示文本3 
+        MOV N$装备词条洗练默认勾选值0 0
+        MOV N$装备词条洗练默认勾选值1 0
+        MOV N$装备词条洗练默认勾选值2 0
+        MOV N$装备词条洗练默认勾选值3 0
+        MOV N$装备词条洗练_勾选值 0
+        goto @装备词条洗_放进去显示所有属性
+
+[@ItemOutBox0]
+    #IF
+    #ACT
+        MOV S$词条洗练属性显示文本 
+        MOV S$词条洗练属性显示文本0 
+        MOV S$词条洗练属性显示文本1 
+        MOV S$词条洗练属性显示文本2 
+        MOV S$词条洗练属性显示文本3 
+        MOV N$装备词条洗练默认勾选值0 0
+        MOV N$装备词条洗练默认勾选值1 0
+        MOV N$装备词条洗练默认勾选值2 0
+        MOV N$装备词条洗练默认勾选值3 0
+        MOV N$装备词条洗练_勾选值 0
+        GOTO @显示装备词条洗练页面
+
+[@装备词条洗_放进去显示所有属性]
+    #IF
+    #ACT
+        MOV S$词条洗练属性显示文本 
+        MOV S$词条洗练属性显示文本0 
+        MOV S$词条洗练属性显示文本1 
+        MOV S$词条洗练属性显示文本2 
+        MOV S$词条洗练属性显示文本3 
+        MOV N$装备词条洗练隐藏值 0
+        MOV N$装备词条洗练CP的值 0
+        MOV N$装备词条洗练隐藏1 0
+        MOV N$装备词条洗练隐藏2 0
+        MOV N$词条洗练费用_总数 0
+
+        GETCUSTOMPROPERTYVALUE -1 5 N$装备词条洗练隐藏值 0
+        GETCUSTOMPROPERTYPOS -1 5 N$装备词条洗练CP的值 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备词条洗练隐藏值)> N$装备词条洗练隐藏1 N$装备词条洗练隐藏2 0
+
+    #IF
+        EQUAL <$STR(N$装备词条洗练CP的值)> 900
+    #ACT
+        GOTO @装备洗练全词条可洗显示
+        break
+
+    #IF
+        EQUAL <$STR(N$装备词条洗练CP的值)> 901
+    #ACT
+        GOTO @装备洗练单一可洗显示第0条
+        break
+
+    #IF
+        EQUAL <$STR(N$装备词条洗练CP的值)> 902
+    #ACT
+        GOTO @装备洗练单一可洗显示第1条
+        break
+
+    #IF
+        EQUAL <$STR(N$装备词条洗练CP的值)> 903
+    #ACT
+        GOTO @装备洗练单一可洗显示第2条
+        break
+
+    #IF
+        EQUAL <$STR(N$装备词条洗练CP的值)> 904
+    #ACT
+        GOTO @装备洗练单一可洗显示第3条
+        break
+
+[@装备洗练全词条可洗显示]
+    #IF
+    #ACT
+        GETCUSTOMPROPERTYVALUE -1 0 N$装备词条洗练属性AT0 0
+        GETCUSTOMPROPERTYPOS -1 0 N$装备词条洗练属性CP0 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备词条洗练属性AT0)> N$装备词条洗练属性值0 N$装备词条洗练属性百分比值0 0
+        MOV N$装备词条洗练显示序号 0
+        MOV N$装备词条洗练属性CP值 <$STR(N$装备词条洗练属性CP0)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性值0)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性值0)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性百分比值0)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性百分比值0)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP0)> 0
+    #ACT
+        #CALL [\功能脚本\装备词条洗练显示.txt] @装备词条洗练显示装备词条
+        MOV S$词条洗练属性显示文本0 <$STR(S$词条洗练属性显示文本)>
+
+    #IF
+    #ACT
+        GETCUSTOMPROPERTYVALUE -1 1 N$装备词条洗练属性AT1 0
+        GETCUSTOMPROPERTYPOS -1 1 N$装备词条洗练属性CP1 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备词条洗练属性AT1)> N$装备词条洗练属性值1 N$装备词条洗练属性百分比值1 0
+        MOV N$装备词条洗练显示序号 1
+        MOV N$装备词条洗练属性CP值 <$STR(N$装备词条洗练属性CP1)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性值1)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性值1)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性百分比值1)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性百分比值1)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP1)> 0
+    #ACT
+        #CALL [\功能脚本\装备词条洗练显示.txt] @装备词条洗练显示装备词条
+        MOV S$词条洗练属性显示文本1 <$STR(S$词条洗练属性显示文本)>
+
+    #IF
+    #ACT
+        GETCUSTOMPROPERTYVALUE -1 2 N$装备词条洗练属性AT2 0
+        GETCUSTOMPROPERTYPOS -1 2 N$装备词条洗练属性CP2 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备词条洗练属性AT2)> N$装备词条洗练属性值2 N$装备词条洗练属性百分比值2 0
+        MOV N$装备词条洗练显示序号 1
+        MOV N$装备词条洗练属性CP值 <$STR(N$装备词条洗练属性CP2)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性值2)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性值2)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性百分比值2)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性百分比值2)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP2)> 0
+    #ACT
+        #CALL [\功能脚本\装备词条洗练显示.txt] @装备词条洗练显示装备词条
+        MOV S$词条洗练属性显示文本2 <$STR(S$词条洗练属性显示文本)>
+
+    #IF
+    #ACT
+        GETCUSTOMPROPERTYVALUE -1 3 N$装备词条洗练属性AT3 0
+        GETCUSTOMPROPERTYPOS -1 3 N$装备词条洗练属性CP3 0
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$装备词条洗练属性AT3)> N$装备词条洗练属性值3 N$装备词条洗练属性百分比值3 0
+        MOV N$装备词条洗练显示序号 1
+        MOV N$装备词条洗练属性CP值 <$STR(N$装备词条洗练属性CP3)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP3)> 0
+        NOT EQUAL <$STR(N$装备词条洗练属性值3)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性值3)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP3)> 0
+        NOT EQUAL <$STR(N$装备词条洗练属性百分比值3)> 0
+    #ACT
+        MOV N$装备词条洗练的真实值 <$STR(N$装备词条洗练属性百分比值3)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条洗练属性CP3)> 0
+    #ACT
+        #CALL [\功能脚本\装备词条洗练显示.txt] @装备词条洗练显示装备词条
+        MOV S$词条洗练属性显示文本3 <$STR(S$词条洗练属性显示文本)>
+
+    #IF
+    #ACT
+        MOV S$词条洗练属性显示文本 
+        goto @显示装备词条洗练页面
+
+[@装备附加词条]
+#OR
+    ;井中月
+    EQUAL <$BOXITEM[0].INDEX> 30017
+    ;银蛇
+    EQUAL <$BOXITEM[0].INDEX> 30018
+    ;炼狱
+    EQUAL <$BOXITEM[0].INDEX> 30021 
+    ;魔杖
+    EQUAL <$BOXITEM[0].INDEX> 30030
+    ;无极棍
+    EQUAL <$BOXITEM[0].INDEX> 30091
+    EQUAL <$BOXITEM[0].INDEX> 30074
+    EQUAL <$BOXITEM[0].INDEX> 30077
+    EQUAL <$BOXITEM[0].INDEX> 30072
+    EQUAL <$BOXITEM[0].INDEX> 30070
+    EQUAL <$BOXITEM[0].INDEX> 30085
+    EQUAL <$BOXITEM[0].INDEX> 30162
+    EQUAL <$BOXITEM[0].INDEX> 30103
+    EQUAL <$BOXITEM[0].INDEX> 30105
+    EQUAL <$BOXITEM[0].INDEX> 30116
+    EQUAL <$BOXITEM[0].INDEX> 30117
+    EQUAL <$BOXITEM[0].INDEX> 30179
+    EQUAL <$BOXITEM[0].INDEX> 30166
+    EQUAL <$BOXITEM[0].INDEX> 30183
+    EQUAL <$BOXITEM[0].INDEX> 30067
+    EQUAL <$BOXITEM[0].INDEX> 30011
+    EQUAL <$BOXITEM[0].INDEX> 30012
+    EQUAL <$BOXITEM[0].INDEX> 30013
+    EQUAL <$BOXITEM[0].INDEX> 30014
+    EQUAL <$BOXITEM[0].INDEX> 30015
+    EQUAL <$BOXITEM[0].INDEX> 30010
+    EQUAL <$BOXITEM[0].INDEX> 30213
+    EQUAL <$BOXITEM[0].INDEX> 30209
+    EQUAL <$BOXITEM[0].INDEX> 30175
+    EQUAL <$BOXITEM[0].INDEX> 30170
+    EQUAL <$BOXITEM[0].INDEX> 30113
+#ACT
+    MOV N$词条CP文件序列号增值 0
+    MOV N$最大词条数量 1
+    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[0].STDMODE>
+    BREAK
+
+#OR
+    ;裁决之杖30093
+    EQUAL <$BOXITEM[0].INDEX> 30093
+    ;骨玉权杖30108
+    EQUAL <$BOXITEM[0].INDEX> 30108
+    ;龙纹剑30109
+    EQUAL <$BOXITEM[0].INDEX> 30109
+    ;骑士手镯30078
+    EQUAL <$BOXITEM[0].INDEX> 30078
+    ;绿色项链30079
+    EQUAL <$BOXITEM[0].INDEX> 30079
+    ;三眼手镯30082
+    EQUAL <$BOXITEM[0].INDEX> 30082
+    ;灵魂项链30083
+    EQUAL <$BOXITEM[0].INDEX> 30083
+    ;恶魔铃铛30086
+    EQUAL <$BOXITEM[0].INDEX> 30086
+    ;力量戒指30104
+    EQUAL <$BOXITEM[0].INDEX> 30104
+    ;黑铁头盔30106
+    EQUAL <$BOXITEM[0].INDEX> 30106
+    ;紫碧螺30111
+    EQUAL <$BOXITEM[0].INDEX> 30111
+    ;泰坦戒指30112
+    EQUAL <$BOXITEM[0].INDEX> 30112
+    ;阎罗手套30114
+    EQUAL <$BOXITEM[0].INDEX> 30114
+    ;龙之手镯30115
+    EQUAL <$BOXITEM[0].INDEX> 30115
+    ;战神盔甲(男)30126
+    EQUAL <$BOXITEM[0].INDEX> 30126
+    ;战神盔甲(女)30127
+    EQUAL <$BOXITEM[0].INDEX> 30127
+    ;幽灵战衣(男)30128
+    EQUAL <$BOXITEM[0].INDEX> 30128
+    ;幽灵战衣(女)30129
+    EQUAL <$BOXITEM[0].INDEX> 30129
+    ;恶魔长袍(男)30130
+    EQUAL <$BOXITEM[0].INDEX> 30130
+    ;恶魔长袍(女)30131
+    EQUAL <$BOXITEM[0].INDEX> 30131
+    ;战神靴30161
+    EQUAL <$BOXITEM[0].INDEX> 30161
+    ;恶魔靴30165
+    EQUAL <$BOXITEM[0].INDEX> 30165
+    ;幽灵靴30169
+    EQUAL <$BOXITEM[0].INDEX> 30169
+    ;战神腰带30174
+    EQUAL <$BOXITEM[0].INDEX> 30174
+    ;恶魔腰带30178
+    EQUAL <$BOXITEM[0].INDEX> 30178
+    ;幽灵腰带30182
+    EQUAL <$BOXITEM[0].INDEX> 30182
+    ;青铜勋章30208
+    EQUAL <$BOXITEM[0].INDEX> 30208
+    ;青铜斗笠30212
+    EQUAL <$BOXITEM[0].INDEX> 30212
+#ACT
+    MOV N$词条CP文件序列号增值 0
+    MOV N$最大词条数量 1
+    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[0].STDMODE>
+    BREAK
+
+#OR
+    ;30017 屠龙
+    EQUAL <$BOXITEM[0].INDEX> 30107
+    ;30110 嗜魂法杖
+    EQUAL <$BOXITEM[0].INDEX> 30110
+    ;30156 霸者之刃
+    EQUAL <$BOXITEM[0].INDEX> 30134
+    EQUAL <$BOXITEM[0].INDEX> 30135
+    EQUAL <$BOXITEM[0].INDEX> 30136
+    EQUAL <$BOXITEM[0].INDEX> 30137
+    EQUAL <$BOXITEM[0].INDEX> 30138
+    EQUAL <$BOXITEM[0].INDEX> 30139
+    EQUAL <$BOXITEM[0].INDEX> 30140
+    EQUAL <$BOXITEM[0].INDEX> 30141
+    EQUAL <$BOXITEM[0].INDEX> 30142
+    EQUAL <$BOXITEM[0].INDEX> 30143
+    EQUAL <$BOXITEM[0].INDEX> 30144
+    EQUAL <$BOXITEM[0].INDEX> 30145
+    EQUAL <$BOXITEM[0].INDEX> 30150
+    EQUAL <$BOXITEM[0].INDEX> 30151
+    EQUAL <$BOXITEM[0].INDEX> 30152
+    EQUAL <$BOXITEM[0].INDEX> 30153
+    EQUAL <$BOXITEM[0].INDEX> 30154
+    EQUAL <$BOXITEM[0].INDEX> 30155
+    EQUAL <$BOXITEM[0].INDEX> 30156
+    EQUAL <$BOXITEM[0].INDEX> 30160
+    EQUAL <$BOXITEM[0].INDEX> 30164
+    EQUAL <$BOXITEM[0].INDEX> 30168
+    EQUAL <$BOXITEM[0].INDEX> 30173
+    EQUAL <$BOXITEM[0].INDEX> 30177
+    EQUAL <$BOXITEM[0].INDEX> 30181
+    EQUAL <$BOXITEM[0].INDEX> 30207
+    EQUAL <$BOXITEM[0].INDEX> 30211
+#ACT
+    MOV N$词条CP文件序列号增值 1000
+    MOV N$最大词条数量 2
+    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[0].STDMODE>
+    BREAK
+
+#OR
+;    30271 玄天
+    EQUAL <$BOXITEM[0].INDEX> 30265
+;    30271 开天
+    EQUAL <$BOXITEM[0].INDEX> 30266
+;    30271 镇天
+    EQUAL <$BOXITEM[0].INDEX> 30267
+;   鞋子
+    EQUAL <$BOXITEM[0].INDEX> 30159
+    EQUAL <$BOXITEM[0].INDEX> 30163
+    EQUAL <$BOXITEM[0].INDEX> 30167
+;   腰带
+    EQUAL <$BOXITEM[0].INDEX> 30172
+    EQUAL <$BOXITEM[0].INDEX> 30176
+    EQUAL <$BOXITEM[0].INDEX> 30180
+;   斗笠勋章
+    EQUAL <$BOXITEM[0].INDEX> 30206
+    EQUAL <$BOXITEM[0].INDEX> 30210
+    EQUAL <$BOXITEM[0].INDEX> 30218
+    EQUAL <$BOXITEM[0].INDEX> 30219
+    EQUAL <$BOXITEM[0].INDEX> 30220
+    EQUAL <$BOXITEM[0].INDEX> 30221
+    EQUAL <$BOXITEM[0].INDEX> 30222
+    EQUAL <$BOXITEM[0].INDEX> 30223
+    EQUAL <$BOXITEM[0].INDEX> 30224
+    EQUAL <$BOXITEM[0].INDEX> 30225
+    EQUAL <$BOXITEM[0].INDEX> 30226
+    EQUAL <$BOXITEM[0].INDEX> 30227
+    EQUAL <$BOXITEM[0].INDEX> 30228
+    EQUAL <$BOXITEM[0].INDEX> 30229
+    EQUAL <$BOXITEM[0].INDEX> 30230
+    EQUAL <$BOXITEM[0].INDEX> 30231
+    EQUAL <$BOXITEM[0].INDEX> 30232
+    EQUAL <$BOXITEM[0].INDEX> 30233
+    EQUAL <$BOXITEM[0].INDEX> 30234
+    EQUAL <$BOXITEM[0].INDEX> 30235
+#ACT
+    MOV N$词条CP文件序列号增值 2000
+    MOV N$最大词条数量 3
+    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[0].STDMODE>
+    BREAK
+
+#OR
+    EQUAL <$BOXITEM[0].INDEX> 30428
+    EQUAL <$BOXITEM[0].INDEX> 30429
+    EQUAL <$BOXITEM[0].INDEX> 30430
+    EQUAL <$BOXITEM[0].INDEX> 30431
+    EQUAL <$BOXITEM[0].INDEX> 30432
+    EQUAL <$BOXITEM[0].INDEX> 30433
+    EQUAL <$BOXITEM[0].INDEX> 30434
+    EQUAL <$BOXITEM[0].INDEX> 30435
+    EQUAL <$BOXITEM[0].INDEX> 30436
+    EQUAL <$BOXITEM[0].INDEX> 30437
+    EQUAL <$BOXITEM[0].INDEX> 30438
+    EQUAL <$BOXITEM[0].INDEX> 30439
+    EQUAL <$BOXITEM[0].INDEX> 30440
+    EQUAL <$BOXITEM[0].INDEX> 30441
+    EQUAL <$BOXITEM[0].INDEX> 30442
+    EQUAL <$BOXITEM[0].INDEX> 30443
+    EQUAL <$BOXITEM[0].INDEX> 30444
+    EQUAL <$BOXITEM[0].INDEX> 30445
+    EQUAL <$BOXITEM[0].INDEX> 30446
+    EQUAL <$BOXITEM[0].INDEX> 30447
+    EQUAL <$BOXITEM[0].INDEX> 30448
+    EQUAL <$BOXITEM[0].INDEX> 30449
+    EQUAL <$BOXITEM[0].INDEX> 30450
+    EQUAL <$BOXITEM[0].INDEX> 30451
+    EQUAL <$BOXITEM[0].INDEX> 30453
+    EQUAL <$BOXITEM[0].INDEX> 30452
+    EQUAL <$BOXITEM[0].INDEX> 30454
+    EQUAL <$BOXITEM[0].INDEX> 30455
+    EQUAL <$BOXITEM[0].INDEX> 30456
+    EQUAL <$BOXITEM[0].INDEX> 30457
+    EQUAL <$BOXITEM[0].INDEX> 30458
+    EQUAL <$BOXITEM[0].INDEX> 30459
+    EQUAL <$BOXITEM[0].INDEX> 30460
+    EQUAL <$BOXITEM[0].INDEX> 30461
+    EQUAL <$BOXITEM[0].INDEX> 30462
+    EQUAL <$BOXITEM[0].INDEX> 30463
+    EQUAL <$BOXITEM[0].INDEX> 30464
+    EQUAL <$BOXITEM[0].INDEX> 30465
+    EQUAL <$BOXITEM[0].INDEX> 30466
+    EQUAL <$BOXITEM[0].INDEX> 30467
+    EQUAL <$BOXITEM[0].INDEX> 30468
+    EQUAL <$BOXITEM[0].INDEX> 30469
+    EQUAL <$BOXITEM[0].INDEX> 30470
+    EQUAL <$BOXITEM[0].INDEX> 30471
+    EQUAL <$BOXITEM[0].INDEX> 30472
+    EQUAL <$BOXITEM[0].INDEX> 30473
+    EQUAL <$BOXITEM[0].INDEX> 30474
+    EQUAL <$BOXITEM[0].INDEX> 30475
+    EQUAL <$BOXITEM[0].INDEX> 30476
+    EQUAL <$BOXITEM[0].INDEX> 30477
+    EQUAL <$BOXITEM[0].INDEX> 30478
+    EQUAL <$BOXITEM[0].INDEX> 30480
+    EQUAL <$BOXITEM[0].INDEX> 30479
+    EQUAL <$BOXITEM[0].INDEX> 30481
+#ACT
+    MOV N$词条CP文件序列号增值 2000
+    MOV N$最大词条数量 4
+    MOV S$词条词条附加临时装备的STD值 <$BOXITEM[0].STDMODE>
+    BREAK
+
+#OR
+    EQUAL <$BOXITEM[0].INDEX> 30320
+    EQUAL <$BOXITEM[0].INDEX> 30321
+    EQUAL <$BOXITEM[0].INDEX> 30322
+    EQUAL <$BOXITEM[0].INDEX> 30323
+    EQUAL <$BOXITEM[0].INDEX> 30324
+    EQUAL <$BOXITEM[0].INDEX> 30325
+    EQUAL <$BOXITEM[0].INDEX> 30326
+    EQUAL <$BOXITEM[0].INDEX> 30327
+    EQUAL <$BOXITEM[0].INDEX> 30328
+    EQUAL <$BOXITEM[0].INDEX> 30329
+    EQUAL <$BOXITEM[0].INDEX> 30330
+    EQUAL <$BOXITEM[0].INDEX> 30331
+    EQUAL <$BOXITEM[0].INDEX> 30332
+    EQUAL <$BOXITEM[0].INDEX> 30333
+    EQUAL <$BOXITEM[0].INDEX> 30334
+    EQUAL <$BOXITEM[0].INDEX> 30335
+    EQUAL <$BOXITEM[0].INDEX> 30336
+    EQUAL <$BOXITEM[0].INDEX> 30337
+    EQUAL <$BOXITEM[0].INDEX> 30338
+    EQUAL <$BOXITEM[0].INDEX> 30339
+    EQUAL <$BOXITEM[0].INDEX> 30340
+    EQUAL <$BOXITEM[0].INDEX> 30341
+    EQUAL <$BOXITEM[0].INDEX> 30342
+    EQUAL <$BOXITEM[0].INDEX> 30343
+    EQUAL <$BOXITEM[0].INDEX> 30344
+    EQUAL <$BOXITEM[0].INDEX> 30345
+    EQUAL <$BOXITEM[0].INDEX> 30346
+    EQUAL <$BOXITEM[0].INDEX> 30347
+    EQUAL <$BOXITEM[0].INDEX> 30348
+    EQUAL <$BOXITEM[0].INDEX> 30349
+    EQUAL <$BOXITEM[0].INDEX> 30350
+    EQUAL <$BOXITEM[0].INDEX> 30351
+    EQUAL <$BOXITEM[0].INDEX> 30352
+    EQUAL <$BOXITEM[0].INDEX> 30353
+    EQUAL <$BOXITEM[0].INDEX> 30354
+    EQUAL <$BOXITEM[0].INDEX> 30355
+    EQUAL <$BOXITEM[0].INDEX> 30356
+    EQUAL <$BOXITEM[0].INDEX> 30357
+    EQUAL <$BOXITEM[0].INDEX> 30358
+    EQUAL <$BOXITEM[0].INDEX> 30359
+    EQUAL <$BOXITEM[0].INDEX> 30360
+    EQUAL <$BOXITEM[0].INDEX> 30361
+    EQUAL <$BOXITEM[0].INDEX> 30362
+    EQUAL <$BOXITEM[0].INDEX> 30363
+    EQUAL <$BOXITEM[0].INDEX> 30364
+    EQUAL <$BOXITEM[0].INDEX> 30365
+    EQUAL <$BOXITEM[0].INDEX> 30366
+    EQUAL <$BOXITEM[0].INDEX> 30367
+    EQUAL <$BOXITEM[0].INDEX> 30368
+    EQUAL <$BOXITEM[0].INDEX> 30369
+    EQUAL <$BOXITEM[0].INDEX> 30370
+    EQUAL <$BOXITEM[0].INDEX> 30371
+    EQUAL <$BOXITEM[0].INDEX> 30372
+    EQUAL <$BOXITEM[0].INDEX> 30373
+    EQUAL <$BOXITEM[0].INDEX> 30374
+    EQUAL <$BOXITEM[0].INDEX> 30375
+    EQUAL <$BOXITEM[0].INDEX> 30376
+    EQUAL <$BOXITEM[0].INDEX> 30377
+    EQUAL <$BOXITEM[0].INDEX> 30378
+    EQUAL <$BOXITEM[0].INDEX> 30379
+    EQUAL <$BOXITEM[0].INDEX> 30380
+    EQUAL <$BOXITEM[0].INDEX> 30381
+    EQUAL <$BOXITEM[0].INDEX> 30382
+    EQUAL <$BOXITEM[0].INDEX> 30383
+    EQUAL <$BOXITEM[0].INDEX> 30384
+    EQUAL <$BOXITEM[0].INDEX> 30385
+    EQUAL <$BOXITEM[0].INDEX> 30386
+    EQUAL <$BOXITEM[0].INDEX> 30387
+    EQUAL <$BOXITEM[0].INDEX> 30388
+    EQUAL <$BOXITEM[0].INDEX> 30389
+    EQUAL <$BOXITEM[0].INDEX> 30390
+    EQUAL <$BOXITEM[0].INDEX> 30391
+    EQUAL <$BOXITEM[0].INDEX> 30392
+    EQUAL <$BOXITEM[0].INDEX> 30393
+    EQUAL <$BOXITEM[0].INDEX> 30394
+    EQUAL <$BOXITEM[0].INDEX> 30395
+    EQUAL <$BOXITEM[0].INDEX> 30396
+    EQUAL <$BOXITEM[0].INDEX> 30397
+    EQUAL <$BOXITEM[0].INDEX> 30398
+    EQUAL <$BOXITEM[0].INDEX> 30399
+    EQUAL <$BOXITEM[0].INDEX> 30400
+    EQUAL <$BOXITEM[0].INDEX> 30401
+    EQUAL <$BOXITEM[0].INDEX> 30402
+    EQUAL <$BOXITEM[0].INDEX> 30403
+    EQUAL <$BOXITEM[0].INDEX> 30404
+    EQUAL <$BOXITEM[0].INDEX> 30405
+    EQUAL <$BOXITEM[0].INDEX> 30406
+    EQUAL <$BOXITEM[0].INDEX> 30407
+    EQUAL <$BOXITEM[0].INDEX> 30408
+    EQUAL <$BOXITEM[0].INDEX> 30409
+    EQUAL <$BOXITEM[0].INDEX> 30410
+    EQUAL <$BOXITEM[0].INDEX> 30411
+    EQUAL <$BOXITEM[0].INDEX> 30412
+    EQUAL <$BOXITEM[0].INDEX> 30413
+    EQUAL <$BOXITEM[0].INDEX> 30414
+    EQUAL <$BOXITEM[0].INDEX> 30415
+    EQUAL <$BOXITEM[0].INDEX> 30416
+    EQUAL <$BOXITEM[0].INDEX> 30417
+    EQUAL <$BOXITEM[0].INDEX> 30418
+    EQUAL <$BOXITEM[0].INDEX> 30419
+    EQUAL <$BOXITEM[0].INDEX> 30420
+    EQUAL <$BOXITEM[0].INDEX> 30421
+    EQUAL <$BOXITEM[0].INDEX> 30422
+    EQUAL <$BOXITEM[0].INDEX> 30423
+    EQUAL <$BOXITEM[0].INDEX> 30424
+    EQUAL <$BOXITEM[0].INDEX> 30425
+    EQUAL <$BOXITEM[0].INDEX> 30426
+    EQUAL <$BOXITEM[0].INDEX> 30427
+#ACT
+    SetUpgradeItem 0
+    MOV N$掉落装备附加威能属性IDX <$BOXITEM[0].INDEX>
+    #CALL [\功能脚本\生肖威能.txt] @生肖威能
+}

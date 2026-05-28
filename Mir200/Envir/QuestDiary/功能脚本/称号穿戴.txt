@@ -1,0 +1,54 @@
+[@≥∆∫≈¥©¥˜]
+{
+    #IF
+        EQUAL <$STR(U40)> 1
+    #ACT
+        GOTO @≤ªœ‘ æ≥∆∫≈
+    #ELSEACT
+        GOTO @œ‘ æ≥∆∫≈
+
+[@≤ªœ‘ æ≥∆∫≈]
+    #IF
+        NOT EQUAL <$STR(U20)> 1
+    #ACT
+        GOTO @œ‘ æ≥∆∫≈
+    #ELSEACT
+        SetIcon 0 1 30000 -58 -25 0 0
+
+[@œ‘ æ≥∆∫≈]
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 30504
+    #ACT
+        SetIcon 0 1 44002 0 5 0 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 30505
+    #ACT
+        SetIcon 0 1 44004 0 5 0 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 30506
+    #ACT
+        SetIcon 0 1 44003 -73 -35 0 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 30507
+    #ACT
+        SetIcon 0 1 44000 -3 3 0 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 30508
+    #ACT
+        SetIcon 0 1 44001 -3 5 0 0
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$µ±«∞≈Â¥˜≥∆∫≈ID)> 0
+    #ACT
+        SETICON 0 -1
+        BREAK
+}

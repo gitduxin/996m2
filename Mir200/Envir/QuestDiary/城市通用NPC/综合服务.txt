@@ -1,0 +1,370 @@
+[@综合服务]
+{
+#IF
+#SAY
+<Img|move=1|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=20|color=1005|size=18|text=<$NPCNAME>>
+<Img|x=33.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=60.0|y=55.0|rotate=0|color=1001|size=16|text=我要改名(500元宝)|link=@@InputString21>
+<Img|ax=0|x=33.0|y=98|img=public/btn_npcfh_03.png|esc=0>
+<RText|ax=0|x=60.0|y=99.0|rotate=0|color=1001|size=16|text=我要变性(500元宝)|link=@综合服务变性>
+<Img|x=33.0|y=138.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ay=1|x=60.0|y=139.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|ax=0|ay=1|x=15.0|y=49.0|width=250|height=40|rotate=0|link=@@InputString21>
+<Layout|ax=0|x=15.0|y=91.0|width=250|height=40|rotate=0|link=@综合服务变性>
+<Layout|ax=0|x=19.0|y=135.0|width=150|height=40|rotate=0|link=@exit>
+
+#IF
+CHECKNAMELIST ..\QuestDiary\数据文件\商行名单\商行.TXT
+#SAY
+<Img|x=300.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=327.0|y=55.0|rotate=0|color=1001|size=16|text=购买充值卷|link=@购买充值卷>
+<Layout|ax=0|ay=1|x=282.0|y=49.0|width=250|height=40|rotate=0|link=@购买充值卷>
+
+<Img|x=300.0|y=98.0|width=16|rotate=0|img=public/btn_npcfh_03.png>
+<RText|x=327.0|y=99.0|rotate=0|color=1001|size=16|text=购买返利卷|link=@购买返利卷>
+<Layout|ax=0|ay=1|x=282.0|y=92.0|width=150|height=40|rotate=0|link=@购买返利卷>
+
+[@购买返利卷]
+#IF
+#SAY
+<Img|x=0|y=0.0|height=220|reset=1|show=0|bg=1|move=0|img=public/bg_npc_01.png|loadDelay=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=20|color=1005|size=18|text=<$NPCNAME>>
+<Img|x=20.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=55.0|rotate=0|color=1001|size=16|text=10元宝返利卷|link=@10元宝返利卷>
+<Layout|ax=0|ay=1|x=13.0|y=49.0|width=160|height=40|rotate=0|link=@10元宝返利卷>
+<Img|x=199.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=55.0|rotate=0|color=1001|size=16|text=20元宝返利卷|link=@20元宝返利卷>
+<Layout|ax=0|ay=1|x=186.0|y=49.0|width=160|height=40|rotate=0|link=@20元宝返利卷>
+<Img|x=380.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=55.0|rotate=0|color=1001|size=16|text=50元宝返利卷|link=@50元宝返利卷>
+<Layout|ax=0|ay=1|x=367.0|y=49.0|width=160|height=40|rotate=0|link=@50元宝返利卷>
+<Img|x=20.0|y=95.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=95.0|rotate=0|color=1001|size=16|text=100元宝返利卷|link=@100元宝返利卷>
+<Layout|ax=0|ay=1|x=13.0|y=89.0|width=160|height=40|rotate=0|link=@100元宝返利卷>
+<Img|x=199.0|y=95.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=95.0|rotate=0|color=1001|size=16|text=500元宝返利卷|link=@500元宝返利卷>
+<Layout|ax=0|ay=1|x=186.0|y=89.0|width=160|height=40|rotate=0|link=@500元宝返利卷>
+<Img|x=380.0|y=95.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=95.0|rotate=0|color=1001|size=16|text=1000元宝返利卷|link=@1000元宝返利卷>
+<Layout|ax=0|ay=1|x=367.0|y=89.0|width=160|height=40|rotate=0|link=@1000元宝返利卷>
+<Img|x=20.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=135.0|rotate=0|color=1001|size=16|text=2000元宝返利卷|link=@2000元宝返利卷>
+<Layout|ax=0|ay=1|x=13.0|y=129.0|width=160|height=40|rotate=0|link=@2000元宝返利卷>
+<Img|x=199.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=135.0|rotate=0|color=1001|size=16|text=5000元宝返利卷|link=@5000元宝返利卷>
+<Layout|ax=0|ay=1|x=186.0|y=129.0|width=160|height=40|rotate=0|link=@5000元宝返利卷>
+<Img|x=380.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=135.0|rotate=0|color=1001|size=16|text=10000元宝返利卷|link=@10000元宝返利卷>
+<Layout|ax=0|ay=1|x=367.0|y=129.0|width=160|height=40|rotate=0|link=@10000元宝返利卷>
+<Img|x=22.0|y=178.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ay=1|x=49.0|y=178.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|ax=0|x=13.0|y=170.0|width=150|height=40|rotate=0|link=@exit>
+<Text|x=213.0|y=179.0|size=18|color=250|text=我的充值点：$STM(MONEY_11)>
+
+
+[@10元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 0
+#ACT
+MONEY 充值点 - 1
+GIVE 10元宝返利卷 1
+SendMsg 7 您消耗了1充值点购买了1个10元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要1个充值点！
+
+[@20元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 1
+#ACT
+MONEY 充值点 - 2
+GIVE 20元宝返利卷 1
+SendMsg 7 您消耗了2充值点购买了1个20元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要2个充值点！
+
+[@50元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 4
+#ACT
+MONEY 充值点 - 5
+GIVE 50元宝返利卷 1
+SendMsg 7 您消耗了5充值点购买了1个50元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要5个充值点！
+
+[@100元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 9
+#ACT
+MONEY 充值点 - 10
+GIVE 100元宝返利卷 1
+SendMsg 7 您消耗了10充值点购买了1个100元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要10个充值点！
+
+[@500元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 49
+#ACT
+MONEY 充值点 - 50
+GIVE 500元宝返利卷 1
+SendMsg 7 您消耗了50充值点购买了1个500元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要50个充值点！
+
+[@1000元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 99
+#ACT
+MONEY 充值点 - 100
+GIVE 1000元宝返利卷 1
+SendMsg 7 您消耗了100充值点购买了1个1000元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要100个充值点！
+
+[@2000元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 199
+#ACT
+MONEY 充值点 - 200
+GIVE 2000元宝返利卷 1
+SendMsg 7 您消耗了200充值点购买了1个2000元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要200个充值点！
+
+[@5000元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 499
+#ACT
+MONEY 充值点 - 500
+GIVE 5000元宝返利卷 1
+SendMsg 7 您消耗了500充值点购买了1个5000元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要500个充值点！
+
+[@10000元宝返利卷]
+#IF
+CHECKMONEY 充值点 > 999
+#ACT
+MONEY 充值点 - 1000
+GIVE 10000元宝返利卷 1
+SendMsg 7 您消耗了1000充值点购买了1个10000元宝返利卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要1000个充值点！
+
+[@购买充值卷]
+#IF
+#SAY
+<Img|x=0|y=0.0|height=220|reset=1|show=0|bg=1|move=0|img=public/bg_npc_01.png|loadDelay=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=30|y=20|color=1005|size=18|text=<$NPCNAME>>
+<Img|x=20.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=55.0|rotate=0|color=1001|size=16|text=10元宝充值卷|link=@10元宝充值卷>
+<Layout|ax=0|ay=1|x=13.0|y=49.0|width=160|height=40|rotate=0|link=@10元宝充值卷>
+<Img|x=199.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=55.0|rotate=0|color=1001|size=16|text=20元宝充值卷|link=@20元宝充值卷>
+<Layout|ax=0|ay=1|x=186.0|y=49.0|width=160|height=40|rotate=0|link=@20元宝充值卷>
+<Img|x=380.0|y=55.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=55.0|rotate=0|color=1001|size=16|text=50元宝充值卷|link=@50元宝充值卷>
+<Layout|ax=0|ay=1|x=367.0|y=49.0|width=160|height=40|rotate=0|link=@50元宝充值卷>
+<Img|x=20.0|y=100.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=95.0|rotate=0|color=1001|size=16|text=100元宝充值卷|link=@100元宝充值卷>
+<Layout|ax=0|ay=1|x=13.0|y=89.0|width=160|height=40|rotate=0|link=@100元宝充值卷>
+<Img|x=199.0|y=95.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=95.0|rotate=0|color=1001|size=16|text=500元宝充值卷|link=@500元宝充值卷>
+<Layout|ax=0|ay=1|x=186.0|y=89.0|width=160|height=40|rotate=0|link=@500元宝充值卷>
+<Img|x=380.0|y=95.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=95.0|rotate=0|color=1001|size=16|text=1000元宝充值卷|link=@1000元宝充值卷>
+<Layout|ax=0|ay=1|x=367.0|y=89.0|width=160|height=40|rotate=0|link=@1000元宝充值卷>
+<Img|x=20.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=47.0|y=135.0|rotate=0|color=1001|size=16|text=2000元宝充值卷|link=@2000元宝充值卷>
+<Layout|ax=0|ay=1|x=13.0|y=129.0|width=160|height=40|rotate=0|link=@2000元宝充值卷>
+<Img|x=199.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=226.0|y=135.0|rotate=0|color=1001|size=16|text=5000元宝充值卷|link=@5000元宝充值卷>
+<Layout|ax=0|ay=1|x=186.0|y=129.0|width=160|height=40|rotate=0|link=@5000元宝充值卷>
+<Img|x=380.0|y=135.0|img=public/btn_npcfh_03.png>
+<RText|x=407.0|y=135.0|rotate=0|color=1001|size=16|text=10000元宝充值卷|link=@10000元宝充值卷>
+<Layout|ax=0|ay=1|x=367.0|y=129.0|width=160|height=40|rotate=0|link=@10000元宝充值卷>
+<Img|x=22.0|y=179.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|ay=1|x=49.0|y=178.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|ax=0|x=13.0|y=170.0|width=150|height=40|rotate=0|link=@exit>
+<Text|x=213.0|y=179.0|color=250|size=18|text=我的充值点：$STM(MONEY_11)>
+
+[@10元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 0
+#ACT
+MONEY 充值点 - 1
+GIVE 10元宝充值卷 1
+SendMsg 7 您消耗了1充值点购买了1个10元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要1个充值点！
+
+[@20元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 1
+#ACT
+MONEY 充值点 - 2
+GIVE 20元宝充值卷 1
+SendMsg 7 您消耗了2充值点购买了1个20元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要2个充值点！
+
+[@50元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 4
+#ACT
+MONEY 充值点 - 5
+GIVE 50元宝充值卷 1
+SendMsg 7 您消耗了5充值点购买了1个50元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要5个充值点！
+
+[@100元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 9
+#ACT
+MONEY 充值点 - 10
+GIVE 100元宝充值卷 1
+SendMsg 7 您消耗了10充值点购买了1个100元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要10个充值点！
+
+[@500元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 49
+#ACT
+MONEY 充值点 - 50
+GIVE 500元宝充值卷 1
+SendMsg 7 您消耗了50充值点购买了1个500元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要50个充值点！
+
+[@1000元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 99
+#ACT
+MONEY 充值点 - 100
+GIVE 1000元宝充值卷 1
+SendMsg 7 您消耗了100充值点购买了1个1000元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要100个充值点！
+
+[@2000元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 199
+#ACT
+MONEY 充值点 - 200
+GIVE 2000元宝充值卷 1
+SendMsg 7 您消耗了200充值点购买了1个2000元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要200个充值点！
+
+[@5000元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 499
+#ACT
+MONEY 充值点 - 500
+GIVE 5000元宝充值卷 1
+SendMsg 7 您消耗了500充值点购买了1个5000元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要500个充值点！
+
+[@10000元宝充值卷]
+#IF
+CHECKMONEY 充值点 > 999
+#ACT
+MONEY 充值点 - 1000
+GIVE 10000元宝充值卷 1
+SendMsg 7 您消耗了1000充值点购买了1个10000元宝充值卷
+#ELSEACT
+MessageBox 您的充值点不够，此物品需要1000个充值点！
+
+
+[@InputString21]
+#IF
+CHECKGAMEGOLD < 500
+#ACT
+MessageBox 您的元宝不够，需要500元宝！
+break
+
+#IF
+Equal S21
+#ACT
+MessageBox 请输入一个正确的名称
+Break
+
+#OR
+CheckStringlength S21 > 20
+CheckStringlength S21 < 4
+#ACT
+MessageBox 输入名称长度不正确
+Break
+
+#IF
+#ACT
+CHANGEHUMNAME S21
+
+[@综合服务变性]
+#IF
+CHECKGAMEGOLD < 500
+#ACT
+MessageBox 您的元宝不够，需要500元宝！
+break
+
+#IF
+#ACT
+MessageBox 您是否确定要花费500元宝改变人物性别？ @确定变性 @取消
+
+[@确定变性]
+#IF
+CHECKGAMEGOLD > 499
+#ACT
+GAMEGOLD - 500
+#ELSEACT
+MessageBox 您的元宝不够，需要500元宝！
+break
+
+#IF
+gender man
+#ACT
+CHANGEGENDER 1
+SendMsg 7 您已经成功从男性改为女性角色了，小退以后生效！
+break
+
+#IF
+gender woman
+#ACT
+CHANGEGENDER 0
+SendMsg 7 您已经成功从女性改为男性角色了，小退以后生效！
+break
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

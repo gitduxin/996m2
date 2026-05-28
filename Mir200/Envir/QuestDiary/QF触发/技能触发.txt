@@ -1,0 +1,94 @@
+[@技能触发]
+{
+[@MagSelfFunc30]
+    #IF
+        CheckSkill 召唤神兽 > 2
+    #ACT
+        #CALL [\技能触发\道士威能技能联动.txt] @召唤神兽威能判断
+
+[@MagSelfFunc26]
+    #IF
+    #ACT
+        #CALL [\技能触发\战士威能技能联动.txt] @重置烈火威能判断
+
+[@MagSelfFunc71]
+    #IF
+    #ACT
+        RangeHarm <$ATTACKMONSTER_XEX> <$ATTACKMONSTER_YEX> 0 0 2 10 1 0 0 0
+
+[@攻击触发]
+    #IF
+        CHECKJOB WARRIOR
+    #ACT
+        #CALL [\技能触发\战士威能技能联动.txt] @开天斩威能判断
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        #CALL [\技能触发\道士威能技能联动.txt] @蛛网威能判断
+
+    #IF
+    #ACT
+        #CALL [\技能触发\通用威能技能联动.txt] @倍攻威能判断
+        #CALL [\技能触发\通用威能技能联动.txt] @百分比血量伤害威能判断
+        #CALL [\技能触发\通用威能技能联动.txt] @战恢威能判断
+
+[@CritTrigger]
+    #IF
+        CHECKJOB Wizard
+    #ACT
+    #ELSEACT
+        BREAK
+
+    ;群体技能不生效
+    #OR
+        Equal <$PARAM2> 24
+        Equal <$PARAM2> 23
+        Equal <$PARAM2> 33
+        Equal <$PARAM2> 58
+        Equal <$PARAM2> 84
+    #ACT
+    #ELSEACT    
+        #CALL [\技能触发\法师威能技能联动.txt] @分身威能判断
+
+
+[@MagicAttack]
+    #IF
+    #ACT
+        GOTO @攻击触发
+
+
+[@Attack]
+    #IF
+    #ACT
+        GOTO @攻击触发
+
+;被物理攻击触发
+[@Struck]
+    #IF
+    #ACT
+        GOTO @被攻击触发
+
+[@MagicStruck]
+    #IF
+    #ACT
+        GOTO @被攻击触发
+
+
+[@被攻击触发]
+    #IF
+        CHECKJOB WARRIOR
+    #ACT
+        #CALL [\技能触发\战士威能技能联动.txt] @武力盾威能判断
+
+    #IF
+        CHECKJOB Wizard
+        <$USERNAME>.checkHumanState 1
+    #ACT
+        #CALL [\技能触发\法师威能技能联动.txt] @魔法盾护身威能判断
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        #CALL [\技能触发\道士威能技能联动.txt] @道盾威能判断
+}

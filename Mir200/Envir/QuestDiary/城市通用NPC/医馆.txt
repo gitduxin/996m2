@@ -1,0 +1,632 @@
+[@医馆]
+{
+    #IF
+    #ACT
+        GOTO @初始化医馆
+        GOTO @医馆显示
+[@医馆显示]
+    #IF
+    #SAY
+<Img|x=0|y=0|reset=1|show=0|bg=1|move=0|img=custom/hd1/bg_yiguan.png|loadDelay=1|esc=1>
+<Layout|x=740.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=771.0|y=0.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=35.0|y=96.0|width=400|rotate=0|esc=0|img=custom/hd1/xian.png>
+<Text|x=35.0|y=61.0|color=103|size=16|text=江湖险恶，我可以帮忙保管你的药草，以备不时之需>
+<Img|ay=1|x=24.0|y=235|width=728|rotate=0|img=custom/hd1/xian2.png|esc=0>
+<Text|x=35.0|y=113.0|color=151|size=18|text=1捆>
+<Text|x=71.0|y=113.0|color=255|size=18|text=强效太阳水包>
+<Text|x=216.0|y=113.0|color=151|size=18|text=10捆>
+<Text|x=260.0|y=113.0|color=255|size=18|text=强效太阳水包>
+<Text|x=405.0|y=113.0|color=151|size=18|text=1捆>
+<Text|x=443.0|y=113.0|color=255|size=18|text=万年雪霜包>
+<Text|x=583.0|y=113.0|color=151|size=18|text=10捆>
+<Text|x=631.0|y=113.0|color=255|size=18|text=万年雪霜包>
+<Text|x=35.0|y=258.0|color=151|size=18|text=1捆>
+<Text|x=71.0|y=258.0|color=255|size=18|text=疗伤药包>
+<Text|x=216.0|y=258.0|color=151|size=18|text=10捆>
+<Text|x=260.0|y=258.0|color=255|size=18|text=疗伤药包>
+<Text|x=402.0|y=258.0|color=151|size=18|text=1捆>
+<Text|ay=1|x=437.0|y=258.0|color=255|size=18|text=强效疗伤药包>
+<Text|x=583.0|y=258.0|color=151|size=18|text=10捆>
+<Text|ay=1|x=623.0|y=258.0|color=255|size=18|text=强效疗伤药包>
+<Text|x=25.0|y=385.0|color=103|size=18|text=已存入>
+<Text|x=107.0|y=385.0|color=103|size=18|text=强效太阳水包>
+<Text|x=290.0|y=385.0|color=103|size=18|text=万年雪霜包>
+<Text|x=473.0|y=385.0|color=103|size=18|text=疗伤药包>
+<Text|x=621.0|y=385.0|color=103|size=18|text=强效疗伤药包>
+<RText|x=107.0|y=407.0|color=255|size=18|text=<(/FCOLOR=103><<$STR(U67)>/FCOLOR=250><)/FCOLOR=103>>
+<RText|x=290.0|y=407.0|color=255|size=18|text=<(/FCOLOR=103><<$STR(U70)>/FCOLOR=250><)/FCOLOR=103>>
+<RText|x=473.0|y=407.0|color=255|size=18|text=<(/FCOLOR=103><<$STR(U68)>/FCOLOR=250><)/FCOLOR=103>>
+<RText|x=621.0|y=407.0|color=255|size=18|text=<(/FCOLOR=103><<$STR(U69)>/FCOLOR=250><)/FCOLOR=103>>
+
+<Button|x=35.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入强效太阳水包1>
+<Button|x=112.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出强效太阳水包1>
+<Button|x=216.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入强效太阳水包10>
+<Button|x=298.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出强效太阳水包10>
+<Button|x=402.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入万年雪霜包1>
+<Button|x=477.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出万年雪霜包1>
+<Button|x=583.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入万年雪霜包10>
+<Button|x=662.0|y=145.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出万年雪霜包10>
+<Button|x=402.0|y=290.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入强效疗伤药包1>
+<Button|ay=1|x=477.0|y=290.0|nimg=custom/hd1/bt_quhui.png|color=255|pimg=custom/hd1/bt_quhui1.png|size=18|link=@取出强效疗伤药包1>
+<Button|ay=1|x=584.0|y=290.0|nimg=custom/hd1/bt_baoguan.png|color=255|pimg=custom/hd1/bt_baoguan1.png|size=18|link=@存入强效疗伤药包10>
+<Button|ay=1|x=662.0|y=290.0|nimg=custom/hd1/bt_quhui.png|color=255|pimg=custom/hd1/bt_quhui1.png|size=18|link=@取出强效疗伤药包10>
+<Button|x=35.0|y=290.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入疗伤药包1>
+<Button|x=113.0|y=290.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出疗伤药包1>
+<Button|x=216.0|y=290.0|color=255|size=18|pimg=custom/hd1/bt_baoguan1.png|nimg=custom/hd1/bt_baoguan.png|link=@存入疗伤药包10>
+<Button|x=298.0|y=290.0|color=255|size=18|pimg=custom/hd1/bt_quhui1.png|nimg=custom/hd1/bt_quhui.png|link=@取出疗伤药包10>
+
+<Button|x=33.0|y=185.0|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@强效太阳水包全部存入>
+<Button|x=113.0|y=185.0|nimg=custom/hd1/bt_quanqu.png|color=255|size=18|pimg=custom/hd1/bt_quanqu1.png|link=@强效太阳水包全部取出>
+<Button|x=216.0|y=185.0|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@强效太阳水包全部存入>
+<Button|x=298.0|y=185.0|nimg=custom/hd1/bt_quanqu.png|color=255|size=18|pimg=custom/hd1/bt_quanqu1.png|link=@强效太阳水包全部取出>
+<Button|x=402.0|y=185.0|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@万年雪霜包全部存入>
+<Button|x=477.0|y=185.0|nimg=custom/hd1/bt_quanqu.png|color=255|size=18|pimg=custom/hd1/bt_quanqu1.png|link=@万年雪霜包全部取出>
+<Button|x=583.0|y=185.0|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.pngg|link=@万年雪霜包全部存入>
+<Button|x=662.0|y=185.0|nimg=custom/hd1/bt_quanqu.png|color=255|size=18|pimg=custom/hd1/bt_quanqu1.png|link=@万年雪霜包全部取出>
+<Button|x=33.0|y=330.0|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@疗伤药包全部存入>
+<Button|x=113.0|y=330.0|nimg=custom/hd1/bt_quanqu.png|color=255|size=18|pimg=custom/hd1/bt_quanqu1.png|link=@疗伤药包全部取出>
+<Button|x=216.0|y=330|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@疗伤药包全部存入>
+<Button|ay=1|x=298.0|y=330|nimg=custom/hd1/bt_quanqu.png|size=18|pimg=custom/hd1/bt_quanqu1.png|color=255|link=@疗伤药包全部取出>
+<Button|x=402.0|y=330|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@强效疗伤药包全部存入>
+<Button|ay=1|x=477.0|y=330|nimg=custom/hd1/bt_quanqu.png|size=18|pimg=custom/hd1/bt_quanqu1.png|color=255|link=@强效疗伤药包全部取出>
+<Button|x=583.0|y=330|nimg=custom/hd1/bt_quancun.png|color=255|size=18|pimg=custom/hd1/bt_quancun1.png|link=@强效疗伤药包全部存入>
+<Button|ay=1|x=662.0|y=330|nimg=custom/hd1/bt_quanqu.png|size=18|pimg=custom/hd1/bt_quanqu1.png|color=255|link=@强效疗伤药包全部取出>
+
+
+[@初始化医馆]
+#IF
+    SMALL <$STR(U67)> 0
+#ACT
+    MOV U67 0
+
+#IF
+    SMALL <$STR(U68)> 0
+#ACT
+    MOV U68 0
+
+#IF
+    SMALL <$STR(U69)> 0
+#ACT
+    MOV U69 0
+
+#IF
+    SMALL <$STR(U70)> 0
+#ACT
+    MOV U70 0
+
+
+[@强效太阳水包全部存入]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 强效太阳水包 N$强效太阳水包
+
+    #IF
+        EQUAL <$STR(N$强效太阳水包)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有能存入的药品！</font>
+        BREAK
+    #ELSEACT
+        TAKE 强效太阳水包 <$STR(N$强效太阳水包)>
+        INC U67 <$STR(N$强效太阳水包)>
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        GOTO @MAIN
+
+[@万年雪霜包全部存入]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 万年雪霜包 N$万年雪霜包
+
+    #IF
+        EQUAL <$STR(N$万年雪霜包)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有能存入的药品！</font>
+        BREAK
+    #ELSEACT
+        TAKE 万年雪霜包 <$STR(N$万年雪霜包)>
+        INC U70 <$STR(N$万年雪霜包)>
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        GOTO @MAIN
+
+[@疗伤药包全部存入]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 疗伤药包 N$疗伤药包
+
+    #IF
+        EQUAL <$STR(N$疗伤药包)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有能存入的药品！</font>
+        BREAK
+    #ELSEACT
+        TAKE 疗伤药包 <$STR(N$疗伤药包)>
+        INC U68 <$STR(N$疗伤药包)>
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        GOTO @MAIN
+
+[@强效疗伤药包全部存入]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 强效疗伤药包 N$强效疗伤药包
+    #IF
+        EQUAL <$STR(N$强效疗伤药包)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有能存入的药品！</font>
+        BREAK
+    #ELSEACT
+        TAKE 强效疗伤药包 <$STR(N$强效疗伤药包)>
+        INC U69 <$STR(N$强效疗伤药包)>
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        GOTO @MAIN
+
+
+[@强效太阳水包全部取出]
+    #IF
+    #ACT
+        FORMULATION <$MAXBW>-<$BW> N$剩余背包重量
+
+    #IF
+        EQUAL <$STR(U67)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有药品！</font>
+        BREAK
+
+    #IF
+    #ACT
+        mov N$背包最大存入强效太阳水包数 <$BAGNILCOUNT>
+        FORMULATION <$STR(N$剩余背包重量)>/6 N$背包负重最大能存入强效太阳水包数 1
+    #IF
+        LARGE <$BAGNILCOUNT> <$STR(N$背包负重最大能存入强效太阳水包数)>
+    #ACT
+        mov N$背包最大存入强效太阳水包数 <$STR(N$背包负重最大能存入强效太阳水包数)>
+    #IF
+        NOT SMALL <$STR(N$背包最大存入强效太阳水包数)> <$STR(U67)>
+    #ACT
+        GIVE 强效太阳水包 <$STR(U67)>
+        DEC U67 <$STR(U67)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        
+        GOTO @MAIN
+    #ELSEACT
+        GIVE 强效太阳水包 <$STR(N$背包最大存入强效太阳水包数)>
+        DEC U67 <$STR(N$背包最大存入强效太阳水包数)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font> 
+        GOTO @MAIN   
+
+[@万年雪霜包全部取出]
+    #IF
+    #ACT
+        FORMULATION <$MAXBW>-<$BW> N$剩余背包重量
+
+    #IF
+        EQUAL <$STR(U70)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有药品！</font>
+        BREAK
+
+    #IF
+    #ACT
+        mov N$背包最大存入万年雪霜包数 <$BAGNILCOUNT>
+        FORMULATION <$STR(N$剩余背包重量)>/6 N$背包负重最大能存入万年雪霜包数 1
+    #IF
+        LARGE <$BAGNILCOUNT> <$STR(N$背包负重最大能存入万年雪霜包数)>
+    #ACT
+        mov N$背包最大存入万年雪霜包数 <$STR(N$背包负重最大能存入万年雪霜包数)>
+    #IF
+        NOT SMALL <$STR(N$背包最大存入万年雪霜包数)> <$STR(U70)>
+    #ACT
+        GIVE 万年雪霜包 <$STR(U70)>
+        DEC U70 <$STR(U70)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+    #ELSEACT
+        GIVE 万年雪霜包 <$STR(N$背包最大存入万年雪霜包数)>
+        DEC U70 <$STR(N$背包最大存入万年雪霜包数)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+
+[@疗伤药包全部取出]
+    #IF
+    #ACT
+        FORMULATION <$MAXBW>-<$BW> N$剩余背包重量
+
+    #IF
+        EQUAL <$STR(U68)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有药品！</font>
+        BREAK
+
+    #IF
+    #ACT
+        mov N$背包最大存入疗伤药包数 <$BAGNILCOUNT>
+        FORMULATION <$STR(N$剩余背包重量)>/6 N$背包负重最大能存入疗伤药包数 1
+    #IF
+        LARGE <$BAGNILCOUNT> <$STR(N$背包负重最大能存入疗伤药包数)>
+    #ACT
+        mov N$背包最大存入疗伤药包数 <$STR(N$背包负重最大能存入疗伤药包数)>
+    #IF
+        NOT SMALL <$STR(N$背包最大存入疗伤药包数)> <$STR(U68)>
+    #ACT
+        GIVE 疗伤药包 <$STR(U68)>
+        DEC U68 <$STR(U68)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+    #ELSEACT
+        GIVE 疗伤药包 <$STR(N$背包最大存入疗伤药包数)>
+        DEC U68 <$STR(N$背包最大存入疗伤药包数)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+
+[@强效疗伤药包全部取出]
+    #IF
+    #ACT
+        FORMULATION <$MAXBW>-<$BW> N$剩余背包重量
+
+    #IF
+        EQUAL <$STR(U69)> 0
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有药品！</font>
+        BREAK
+
+    #IF
+    #ACT
+        mov N$背包最大存入强效疗伤药包数 <$BAGNILCOUNT>
+        FORMULATION <$STR(N$剩余背包重量)>/6 N$背包负重最大能存入强效疗伤药包数 1
+    #IF
+        LARGE <$BAGNILCOUNT> <$STR(N$背包负重最大能存入强效疗伤药包数)>
+    #ACT
+        mov N$背包最大存入强效疗伤药包数 <$STR(N$背包负重最大能存入强效疗伤药包数)>
+    #IF
+        NOT SMALL <$STR(N$背包最大存入强效疗伤药包数)> <$STR(U69)>
+    #ACT
+        GIVE 强效疗伤药包 <$STR(U69)>
+        DEC U69 <$STR(U69)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+    #ELSEACT
+        GIVE 强效疗伤药包 <$STR(N$背包最大存入强效疗伤药包数)>
+        DEC U69 <$STR(N$背包最大存入强效疗伤药包数)>
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        GOTO @MAIN  
+
+
+
+[@存入强效太阳水包1]
+    #IF
+        NOT CHECKITEM 强效太阳水包 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 强效太阳水包 1
+    #ACT
+        TAKE 强效太阳水包 1
+        INC U67 1
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+
+[@存入强效太阳水包10]
+    #IF
+        NOT CHECKITEM 强效太阳水包 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 强效太阳水包 10
+    #ACT
+        TAKE 强效太阳水包 10
+        INC U67 10
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+;-----------------------------------------------------------------------------
+[@存入万年雪霜包1]
+    #IF
+        NOT CHECKITEM 万年雪霜包 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 万年雪霜包 1
+    #ACT
+        TAKE 万年雪霜包 1
+        INC U70 1
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+
+[@存入万年雪霜包10]
+    #IF
+        NOT CHECKITEM 万年雪霜包 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 万年雪霜包 10
+    #ACT
+        TAKE 万年雪霜包 10
+        INC U70 10
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+;------------------------------------------------------------------------------------------
+[@存入疗伤药包1]
+    #IF
+        NOT CHECKITEM 疗伤药包 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 疗伤药包 1
+    #ACT
+        TAKE 疗伤药包 1
+        INC U68 1
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+[@存入疗伤药包10]
+    #IF
+        NOT CHECKITEM 疗伤药包 10
+    #ACT
+       SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 疗伤药包 10
+    #ACT
+        TAKE 疗伤药包 10
+        INC U68 10
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+
+;-----------------------------------------------------------
+[@存入强效疗伤药包1]
+    #IF
+        NOT CHECKITEM 强效疗伤药包 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 强效疗伤药包 1
+    #ACT
+        TAKE 强效疗伤药包 1
+        INC U69 1
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        
+        goto @main
+
+[@存入强效疗伤药包10]
+    #IF
+        NOT CHECKITEM 强效疗伤药包 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前背包没有足够的药品！</font>
+        break
+
+    #IF
+        CHECKITEM 强效疗伤药包 10
+    #ACT
+        TAKE 强效疗伤药包 10
+        INC U69 10
+        SENDMSG 9  <font color='#ff0000'>存入成功</font>
+        goto @main
+
+
+;----------------------------------------------------------------------------------------
+[@取出强效太阳水包1]
+    #IF
+        SMALL U67 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 1
+        SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 1
+        NOT SMALL U67 1
+        NOT SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        DEC U67 1
+        GIVE 强效太阳水包 1
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        
+        goto @main
+
+[@取出强效太阳水包10]
+    #IF
+        SMALL U67 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 10
+        SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 10
+        NOT SMALL U67 10
+        NOT SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        DEC U67 10
+        GIVE 强效太阳水包 10
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+;-------------------------------------------------------------------------------------------------------------------------------------------
+[@取出万年雪霜包1]
+    #IF
+        SMALL U70 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 1
+        SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 1
+        NOT SMALL U70 1
+        NOT SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        DEC U70 1
+        GIVE 万年雪霜包 1
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+
+[@取出万年雪霜包10]
+    #IF
+        SMALL U70 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 10
+        SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 10
+        NOT SMALL U70 10
+        NOT SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        DEC U70 10
+        GIVE 万年雪霜包 10
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+
+;-------------------------------------------------------------------------------------------------------------------------------------------
+[@取出疗伤药包1]
+    #IF
+        SMALL U68 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 1
+        SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 1
+        NOT SMALL U68 1
+        NOT SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        DEC U68 1
+        GIVE 疗伤药包 1
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+
+[@取出疗伤药包10]
+    #IF
+        SMALL U68 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 10
+        SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 10
+        NOT SMALL U68 10
+        NOT SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        DEC U68 10
+        GIVE 疗伤药包 10
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+
+;-------------------------------------------------------------------------------------------------------------------------------
+[@取出强效疗伤药包1]
+    #IF
+        SMALL U69 1
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 1
+        SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 1
+        NOT SMALL U69 1
+        NOT SMALL <$STR(N$剩余背包重量)> 6
+    #ACT
+        DEC U69 1
+        GIVE 强效疗伤药包 1
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+
+[@取出强效疗伤药包10]
+    #IF
+        SMALL U69 10
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>当前医馆没有足够的药品！</font>
+        break
+    #ELSEACT
+        FORMULATION <$MAXBW>-<$BW>  N$剩余背包重量
+
+    #OR
+        NOT CHECKBAGSIZE 10
+        SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        SENDMSG 9  <font color='#ff0000'>负重不足或背包格子数不足！</font>
+        break
+
+    #IF
+        CHECKBAGSIZE 10
+        NOT SMALL U69 10
+        NOT SMALL <$STR(N$剩余背包重量)> 60
+    #ACT
+        DEC U69 10
+        GIVE 强效疗伤药包 10
+        SENDMSG 9  <font color='#ff0000'>取出成功</font>
+        goto @main
+}

@@ -1,0 +1,834 @@
+[@高级称号大使]
+{
+    #IF
+    #ACT
+        #CALL [\任务系统\任务管理.txt] @任务管理
+        MOV N$恭喜发财选中 0
+        MOV N$怪物克星选中 0
+        MOV N$斩妖除魔选中 1
+        MOV N$激情无限选中 0
+        MOV N$跪下唱征服选中 0
+
+;    主线任务
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 < 1
+    #ACT
+        CALCVAR HUMAN 主线任务进度_称号 = 1
+        SAVEVAR HUMAN 主线任务进度_称号
+        GOTO @主线任务状态
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+
+[@激活恭喜发财]
+    #IF
+        EQUAL <$STR(U21)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您已经激活了称号【恭喜发财】</font>
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 40
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级达到40级才可以激活该称号</font>
+        BREAK
+    
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 1000000
+        INC U21 1
+        INC U100 5
+        SENDMSG 9 <font color='#0dff00'>激活成功</font>
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+
+    #IF
+        EQUAL <$STR(U21)> 4
+    #ACT
+        INC U26 1
+        SENDMSG 7 您成功激活称号【恭喜发财】
+        CONFERTITLE 恭喜发财
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+
+[@激活怪物克星]
+    #IF
+        NOT EQUAL <$STR(U21)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您需要先激活【恭喜发财】称号！</font>
+        BREAK
+    
+    #IF
+        CHECKLEVELEX < 42
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级达到42级才可以激活该称号</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(U22)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您已经激活了称号【怪物克星】</font>
+        BREAK
+    #ELSEACT
+        MOVR N$称号激活概率 100
+        INC N$称号激活概率 1
+    
+    #IF
+        CHECKMONEY 金币 < 1500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 1500000
+
+    #IF
+        LARGE <$STR(N$称号激活概率)> 70
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>激活失败</font>
+        BREAK
+
+    #IF
+    #ACT
+        INC U22 1
+        INC U101 100
+        SENDMSG 9 <font color='#0dff00'>激活成功</font>
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+
+    #IF
+        EQUAL <$STR(U22)> 4
+    #ACT
+        INC U26 1
+        SENDMSG 7 您成功激活称号【怪物克星】
+        CONFERTITLE 怪物克星
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+[@激活斩妖除魔]
+    #IF
+        NOT EQUAL <$STR(U22)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您需要先激活【怪物克星】称号！</font>
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 44
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级达到44级才可以激活该称号</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(U23)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您已经激活了称号【斩妖除魔】</font>
+        BREAK
+    #ELSEACT
+        MOVR N$称号激活概率 100
+        INC N$称号激活概率 1
+    
+    #IF
+        CHECKMONEY 金币 < 2000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 金币 - 2000000
+
+    #IF
+        LARGE <$STR(N$称号激活概率)> 60
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>激活失败</font>
+        BREAK
+
+    #IF
+    #ACT
+        INC U23 1
+        INC U102 100
+        SENDMSG 9 <font color='#0dff00'>激活成功</font>
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+
+    #IF
+        EQUAL <$STR(U23)> 4
+    #ACT
+        INC U26 1
+        SENDMSG 7 您成功激活称号【斩妖除魔】
+        CONFERTITLE 斩妖除魔
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+[@激活激情无限]
+    #IF
+        NOT EQUAL <$STR(U23)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您需要先激活【斩妖除魔】称号！</font>
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 46
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级达到46级才可以激活该称号</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(U24)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您已经激活了称号【激情无限】</font>
+        BREAK
+    #ELSEACT
+        MOVR N$称号激活概率 100
+        INC N$称号激活概率 1
+    
+    #IF
+        NOT CHECKITEM 金条 2
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金条不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        TAKE 金条 2
+
+    #IF
+        LARGE <$STR(N$称号激活概率)> 50
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>激活失败</font>
+        BREAK
+
+    #IF
+    #ACT
+        INC U24 1
+        INC U103 1
+        SENDMSG 9 <font color='#0dff00'>激活成功</font>
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+
+    #IF
+        EQUAL <$STR(U24)> 4
+    #ACT
+        INC U26 1
+        SENDMSG 7 您成功激活称号【激情无限】
+        CONFERTITLE 激情无限
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+
+[@激活跪下唱征服]
+    #IF
+        NOT EQUAL <$STR(U24)> 4
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您需要先激活【激情无限】称号！</font>
+        BREAK
+
+    #IF
+        CHECKLEVELEX < 48
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>人物等级达到48级才可以激活该称号</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(U25)> 5
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您已经激活了称号【跪下唱征服】</font>
+        BREAK
+    #ELSEACT
+        MOVR N$称号激活概率 100
+        INC N$称号激活概率 1
+    
+    #IF
+        NOT CHECKITEM 金条 2
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金条不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        TAKE 金条 2
+
+    #IF
+        LARGE <$STR(N$称号激活概率)> 40
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>激活失败</font>
+        BREAK
+
+    #IF
+    #ACT
+        INC U25 1
+        INC U104 100
+        SENDMSG 9 <font color='#0dff00'>激活成功</font>
+        #CALL [\功能脚本\属性调整.txt] @属性调整
+
+    #IF
+        EQUAL <$STR(U25)> 5
+    #ACT
+        INC U26 1
+        SENDMSG 7 您成功激活称号【跪下唱征服】
+        CONFERTITLE 跪下唱征服
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+
+[@构建称号选中资源]
+    #IF
+        EQUAL <$STR(N$恭喜发财选中)> 1
+    #ACT
+        GOTO @恭喜发财界面显示
+
+    #IF
+        EQUAL <$STR(N$怪物克星选中)> 1
+    #ACT
+        GOTO @怪物克星界面显示
+
+    #IF
+        EQUAL <$STR(N$斩妖除魔选中)> 1
+    #ACT
+        GOTO @斩妖除魔界面显示
+
+    #IF
+        EQUAL <$STR(N$激情无限选中)> 1
+    #ACT
+        GOTO @激情无限界面显示
+
+    #IF
+        EQUAL <$STR(N$跪下唱征服选中)> 1
+    #ACT
+        GOTO @跪下唱征服界面显示
+
+[@界面选择]
+    #IF
+        EQUAL <$STR(S$称号名称)> 恭喜发财
+    #ACT
+        MOV N$恭喜发财选中 1
+        MOV N$怪物克星选中 0
+        MOV N$斩妖除魔选中 0
+        MOV N$激情无限选中 0
+        MOV N$跪下唱征服选中 0
+
+    #IF
+        EQUAL <$STR(S$称号名称)> 怪物克星
+    #ACT
+        MOV N$恭喜发财选中 0
+        MOV N$怪物克星选中 1
+        MOV N$斩妖除魔选中 0
+        MOV N$激情无限选中 0
+        MOV N$跪下唱征服选中 0
+
+    #IF
+        EQUAL <$STR(S$称号名称)> 斩妖除魔
+    #ACT
+        MOV N$恭喜发财选中 0
+        MOV N$怪物克星选中 0
+        MOV N$斩妖除魔选中 1
+        MOV N$激情无限选中 0
+        MOV N$跪下唱征服选中 0
+
+    #IF
+        EQUAL <$STR(S$称号名称)> 激情无限
+    #ACT
+        MOV N$恭喜发财选中 0
+        MOV N$怪物克星选中 0
+        MOV N$斩妖除魔选中 0
+        MOV N$激情无限选中 1
+        MOV N$跪下唱征服选中 0
+
+    #IF
+        EQUAL <$STR(S$称号名称)> 跪下唱征服
+    #ACT
+        MOV N$恭喜发财选中 0
+        MOV N$怪物克星选中 0
+        MOV N$斩妖除魔选中 0
+        MOV N$激情无限选中 0
+        MOV N$跪下唱征服选中 1
+
+    #IF
+    #ACT
+        GOTO @构建称号选中资源
+        GOTO @显示
+
+[@恭喜发财界面显示]
+    #IF
+        EQUAL <$STR(U21)> 0
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_gong1.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_xi1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_fa1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_cai1.png>
+        INC S$称号界面展示 <Text|x=288.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=407.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=527.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=648.0|y=200.0|color=7|size=18|text=HP+5>
+
+    #IF
+        EQUAL <$STR(U21)> 1
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_gong.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_xi1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_fa1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_cai1.png>
+        INC S$称号界面展示 <Text|x=288.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=407.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=527.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=648.0|y=200.0|color=7|size=18|text=HP+5>
+
+    #IF
+        EQUAL <$STR(U21)> 2
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_gong.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_xi.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_fa1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_cai1.png>
+        INC S$称号界面展示 <Text|x=288.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=407.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=527.0|y=200.0|color=7|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=648.0|y=200.0|color=7|size=18|text=HP+5>
+
+    #IF
+        EQUAL <$STR(U21)> 3
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_gong.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_xi.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_fa.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_cai1.png>
+        INC S$称号界面展示 <Text|x=288.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=407.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=527.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=648.0|y=200.0|color=7|size=18|text=HP+5>
+
+    #IF
+        EQUAL <$STR(U21)> 4
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_gong.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_xi.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_fa.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_cai.png>
+        INC S$称号界面展示 <Text|x=288.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=407.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=527.0|y=200.0|color=250|size=18|text=HP+5>
+        INC S$称号界面展示 <Text|x=648.0|y=200.0|color=250|size=18|text=HP+5>
+
+    #IF
+    #ACT
+        INC S$称号界面展示 <Img|x=417.0|y=249.0|img=custom/zdy/img_chenghaoshuxing.png|esc=0>
+        INC S$称号界面展示 <Img|x=264.0|y=286.0|esc=0|img=custom/zdy/bnt_chenghaotiao.png>
+        INC S$称号界面展示 <Text|x=443.0|y=293.0|color=103|size=18|text=攻魔道+1>
+        INC S$称号界面展示 <Button|x=411.0|y=349.0|color=255|pimg=custom/zdy/btn_chenghaojihuo1.png|nimg=custom/zdy/btn_chenghaojihuo.png|size=18|link=@激活恭喜发财>
+        INC S$称号界面展示 <Text|x=374.0|y=425.0|color=250|size=18|text=消耗材料:>
+        INC S$称号界面展示 <ItemShow|x=449.0|y=400.0|width=70|height=70|itemid=1|itemcount=1|bgtype=1|showtips=1>
+        INC S$称号界面展示 <Text|x=512.0|y=425.0|color=250|size=18|text=X1000000>
+        INC S$称号界面展示 <Text|x=341.0|y=485.0|color=103|size=18|text=所有字全部点亮获得称号【恭喜发财】>
+        INC S$称号界面展示 <Text|x=248.0|y=540.0|color=251|size=18|text=注意：该称号需要人物等级达到40级才可激活>
+        INC S$称号界面展示 <Text|x=248.0|y=560.0|color=249|size=18|text=注意：激活完整称号才能解锁下一个称号>
+        INC S$称号界面展示 <Text|x=248.0|y=520.0|color=250|size=18|text=注意：当前激活概率为100%>
+
+[@怪物克星界面显示]
+    #IF
+        EQUAL <$STR(U22)> 0
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_guai1.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_wu1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_ke1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+
+    #IF
+        EQUAL <$STR(U22)> 1
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_guai.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_wu1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_ke1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+
+    #IF
+        EQUAL <$STR(U22)> 2
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_guai.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_wu.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_ke1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+
+    #IF
+        EQUAL <$STR(U22)> 3
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_guai.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_wu.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_ke.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=对怪增伤+1%>
+
+    #IF
+        EQUAL <$STR(U22)> 4
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_guai.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_wu.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_ke.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xing.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=250|size=16|text=对怪增伤+1%>
+
+    #IF
+    #ACT
+        INC S$称号界面展示 <Img|x=417.0|y=249.0|img=custom/zdy/img_chenghaoshuxing.png|esc=0>
+        INC S$称号界面展示 <Img|x=264.0|y=286.0|esc=0|img=custom/zdy/bnt_chenghaotiao.png>
+        INC S$称号界面展示 <Text|x=385.0|y=293.0|color=103|size=18|text=攻魔道+2、对怪增伤+1%>
+        INC S$称号界面展示 <Button|x=411.0|y=349.0|color=255|pimg=custom/zdy/btn_chenghaojihuo1.png|nimg=custom/zdy/btn_chenghaojihuo.png|size=18|link=@激活怪物克星>
+        INC S$称号界面展示 <Text|x=374.0|y=425.0|color=250|size=18|text=消耗材料:>
+        INC S$称号界面展示 <ItemShow|x=449.0|y=400.0|width=70|height=70|itemid=1|itemcount=1|bgtype=1|showtips=1>
+        INC S$称号界面展示 <Text|x=512.0|y=425.0|color=250|size=18|text=X1500000>
+        INC S$称号界面展示 <Text|x=341.0|y=485.0|color=103|size=18|text=所有字全部点亮获得称号【怪物克星】>
+        INC S$称号界面展示 <Text|x=248.0|y=540.0|color=251|size=18|text=注意：该称号需要人物等级达到42级才可激活>
+        INC S$称号界面展示 <Text|x=248.0|y=560.0|color=249|size=18|text=注意：激活完整称号才能解锁下一个称号>
+        INC S$称号界面展示 <Text|x=248.0|y=520.0|color=250|size=18|text=注意：当前激活概率为70%>
+
+[@斩妖除魔界面显示]
+    #IF
+        EQUAL <$STR(U23)> 0
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_zhan1.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_yao1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_chu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+
+    #IF
+        EQUAL <$STR(U23)> 1
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_zhan.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_yao1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_chu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+
+    #IF
+        EQUAL <$STR(U23)> 2
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_zhan.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_yao.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_chu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+
+    #IF
+        EQUAL <$STR(U23)> 3
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_zhan.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_yao.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_chu.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=掉落概率+1%>
+
+    #IF
+        EQUAL <$STR(U23)> 4
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_zhan.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_yao.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_chu.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_mo.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=250|size=16|text=掉落概率+1%>
+
+    #IF
+    #ACT
+        INC S$称号界面展示 <Img|x=417.0|y=249.0|img=custom/zdy/img_chenghaoshuxing.png|esc=0>
+        INC S$称号界面展示 <Img|x=264.0|y=286.0|esc=0|img=custom/zdy/bnt_chenghaotiao.png>
+        INC S$称号界面展示 <Text|x=385.0|y=293.0|color=103|size=18|text=攻魔道+3、掉落概率+1%>
+        INC S$称号界面展示 <Button|x=411.0|y=349.0|color=255|pimg=custom/zdy/btn_chenghaojihuo1.png|nimg=custom/zdy/btn_chenghaojihuo.png|size=18|link=@激活斩妖除魔>
+        INC S$称号界面展示 <Text|x=374.0|y=425.0|color=250|size=18|text=消耗材料:>
+        INC S$称号界面展示 <ItemShow|x=449.0|y=400.0|width=70|height=70|itemid=1|itemcount=1|bgtype=1|showtips=1>
+        INC S$称号界面展示 <Text|x=512.0|y=425.0|color=250|size=18|text=X2000000>
+        INC S$称号界面展示 <Text|x=341.0|y=485.0|color=103|size=18|text=所有字全部点亮获得称号【斩妖除魔】>
+        INC S$称号界面展示 <Text|x=248.0|y=540.0|color=251|size=18|text=注意：该称号需要人物等级达到44级才可激活>
+        INC S$称号界面展示 <Text|x=248.0|y=560.0|color=249|size=18|text=注意：激活完整称号才能解锁下一个称号>
+        INC S$称号界面展示 <Text|x=248.0|y=520.0|color=250|size=18|text=注意：当前激活概率为60%>
+
+[@激情无限界面显示]
+    #IF
+        EQUAL <$STR(U24)> 0
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_ji1.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_qing1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_wuu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xiann1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+
+    #IF
+        EQUAL <$STR(U24)> 1
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_ji.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_qing1.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_wuu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xiann1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+
+    #IF
+        EQUAL <$STR(U24)> 2
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_ji.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_qing.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_wuu1.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xiann1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+
+    #IF
+        EQUAL <$STR(U24)> 3
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_ji.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_qing.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_wuu.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xiann1.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=7|size=16|text=玩家爆率+1%>
+
+    #IF
+        EQUAL <$STR(U24)> 4
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=270.0|y=125.0|img=custom/zdy/img_ji.png|esc=0>
+        INC S$称号界面展示 <Img|x=390.0|y=125.0|esc=0|img=custom/zdy/img_qing.png>
+        INC S$称号界面展示 <Img|x=510.0|y=125.0|esc=0|img=custom/zdy/img_wuu.png>
+        INC S$称号界面展示 <Img|x=630.0|y=125.0|esc=0|img=custom/zdy/img_xiann.png>
+        INC S$称号界面展示 <Text|x=269.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=388.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=508.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+        INC S$称号界面展示 <Text|x=623.0|y=200.0|color=250|size=16|text=玩家爆率+1%>
+
+    #IF
+    #ACT
+        INC S$称号界面展示 <Img|x=417.0|y=249.0|img=custom/zdy/img_chenghaoshuxing.png|esc=0>
+        INC S$称号界面展示 <Img|x=264.0|y=286.0|esc=0|img=custom/zdy/bnt_chenghaotiao.png>
+        INC S$称号界面展示 <Text|x=385.0|y=293.0|color=103|size=18|text=攻魔道+4、玩家爆率+1%>
+        INC S$称号界面展示 <Button|x=411.0|y=349.0|color=255|pimg=custom/zdy/btn_chenghaojihuo1.png|nimg=custom/zdy/btn_chenghaojihuo.png|size=18|link=@激活激情无限>
+        INC S$称号界面展示 <Text|x=404.0|y=425.0|color=250|size=18|text=消耗材料:>
+        INC S$称号界面展示 <ItemShow|x=479.0|y=400.0|width=70|height=70|itemid=10074|itemcount=1|bgtype=1|showtips=1>
+        INC S$称号界面展示 <Text|x=542.0|y=425.0|color=250|size=18|text=x2>
+        INC S$称号界面展示 <Text|x=341.0|y=485.0|color=103|size=18|text=所有字全部点亮获得称号【激情无限】>
+        INC S$称号界面展示 <Text|x=248.0|y=540.0|color=251|size=18|text=注意：该称号需要人物等级达到46级才可激活>
+        INC S$称号界面展示 <Text|x=248.0|y=560.0|color=249|size=18|text=注意：激活完整称号才能解锁下一个称号>
+        INC S$称号界面展示 <Text|x=248.0|y=520.0|color=250|size=18|text=注意：当前激活概率为50%>
+
+[@跪下唱征服界面显示]
+    #IF
+        EQUAL <$STR(U25)> 0
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui1.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia1.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang1.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng1.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu1.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+
+    #IF
+        EQUAL <$STR(U25)> 1
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia1.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang1.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng1.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu1.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+
+    #IF
+        EQUAL <$STR(U25)> 2
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang1.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng1.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu1.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+
+
+    #IF
+        EQUAL <$STR(U25)> 3
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng1.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu1.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+
+    #IF
+        EQUAL <$STR(U25)> 4
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu1.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=7|size=16|text=PK增伤+1%>
+
+    #IF
+        EQUAL <$STR(U25)> 5
+    #ACT
+        MOV S$称号界面展示
+        INC S$称号界面展示 <Img|x=240.0|y=125.0|img=custom/zdy/img_gui.png|esc=0>
+        INC S$称号界面展示 <Img|x=345.0|y=125.0|img=custom/zdy/img_xia.png|esc=0>
+        INC S$称号界面展示 <Img|x=450.0|y=124.0|img=custom/zdy/img_chang.png|esc=0>
+        INC S$称号界面展示 <Img|x=556.0|y=125.0|img=custom/zdy/img_zheng.png|esc=0>
+        INC S$称号界面展示 <Img|x=660.0|y=125.0|img=custom/zdy/img_fu.png|esc=0>
+        INC S$称号界面展示 <Text|x=240.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=345.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=450.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=556.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+        INC S$称号界面展示 <Text|x=660.0|y=200.0|color=250|size=16|text=PK增伤+1%>
+
+    #IF
+    #ACT
+        INC S$称号界面展示 <Img|x=417.0|y=249.0|img=custom/zdy/img_chenghaoshuxing.png|esc=0>
+        INC S$称号界面展示 <Img|x=264.0|y=286.0|esc=0|img=custom/zdy/bnt_chenghaotiao.png>
+        INC S$称号界面展示 <Text|x=385.0|y=293.0|color=103|size=18|text=攻魔道+5、玩家爆率+1%>
+        INC S$称号界面展示 <Button|x=411.0|y=349.0|color=255|pimg=custom/zdy/btn_chenghaojihuo1.png|nimg=custom/zdy/btn_chenghaojihuo.png|size=18|link=@激活跪下唱征服>
+        INC S$称号界面展示 <Text|x=404.0|y=425.0|color=250|size=18|text=消耗材料:>
+        INC S$称号界面展示 <ItemShow|x=479.0|y=400.0|width=70|height=70|itemid=10074|itemcount=1|bgtype=1|showtips=1>
+        INC S$称号界面展示 <Text|x=542.0|y=425.0|color=250|size=18|text=x2>
+        INC S$称号界面展示 <Text|x=341.0|y=485.0|color=103|size=18|text=所有字全部点亮获得称号【跪下唱征服】>
+        INC S$称号界面展示 <Text|x=248.0|y=540.0|color=251|size=18|text=注意：该称号需要人物等级达到46级才可激活>
+        INC S$称号界面展示 <Text|x=248.0|y=560.0|color=249|size=18|text=注意：激活完整称号才能解锁下一个称号>
+        INC S$称号界面展示 <Text|x=248.0|y=520.0|color=250|size=18|text=注意：当前激活概率为40%>
+[@显示]
+    #IF
+    #SAY
+        <Img|x=37.0|y=48.0|show=0|img=custom/zdy/bg_chenghao.png|bg=1|loadDelay=1|esc=1|move=0|reset=1>
+        <Layout|x=746.0|y=30.0|width=80|height=80|link=@exit>
+        <Button|x=767.0|y=48.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Img|x=0.0|y=26.0|img=custom/zdy/btn_chenghaolong.png|esc=0>
+        <Button|x=58.0|y=100.0|color=255|nimg=custom/zdy/btn_chenghaoxuanzhong<$STR(N$斩妖除魔选中)>.png|size=18|link=@界面选择#称号名称=斩妖除魔>
+        <Button|x=58.0|y=155.0|color=255|nimg=custom/zdy/btn_chenghaoxuanzhong<$STR(N$激情无限选中)>.png|size=18|link=@界面选择#称号名称=激情无限>
+        <Button|x=58.0|y=210.0|color=255|nimg=custom/zdy/btn_chenghaoxuanzhong<$STR(N$跪下唱征服选中)>.png|size=18|link=@界面选择#称号名称=跪下唱征服>
+        <Effect|x=70.0|y=98.0|scale=1|speed=1|effectid=44003|effecttype=0|dir=5|act=0|link=@界面选择#称号名称=斩妖除魔>
+        <Effect|x=139.0|y=193.0|scale=1|speed=1|effectid=44000|effecttype=0|dir=5|act=0|link=@界面选择#称号名称=激情无限>
+        <Effect|x=138.0|y=248.0|scale=1|speed=1|effectid=44001|effecttype=0|dir=5|act=0|link=@界面选择#称号名称=跪下唱征服>
+
+
+    #IF
+    #SAY
+        <$STR(S$称号界面展示)>
+
+
+    #OR
+        EQUAL <$STR(U26)> 0
+        EQUAL <$STR(U26)> 1
+    #SAY
+        <Button|x=58.0|y=100.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=斩妖除魔>
+        <Button|x=58.0|y=155.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=激情无限>
+        <Button|x=58.0|y=210.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=跪下唱征服>
+
+    #IF
+        EQUAL <$STR(U26)> 2
+    #SAY
+        <Button|x=58.0|y=155.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=激情无限>
+        <Button|x=58.0|y=210.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=跪下唱征服>
+
+    #IF
+        EQUAL <$STR(U26)> 3
+    #SAY
+        <Button|x=58.0|y=210.0|color=255|nimg=custom/zdy/img_chenghaosuoding.png|size=18|link=@界面选择#称号名称=跪下唱征服>
+
+}

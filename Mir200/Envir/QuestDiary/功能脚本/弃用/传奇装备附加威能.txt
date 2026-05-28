@@ -1,0 +1,124 @@
+[@传奇装备附加威能]
+{
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 5
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 6
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_武器<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 10
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 11
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_衣服<$STR(N$传奇装备附加威能_级别)>)>
+
+    #IF
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 15
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_头盔<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 19
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 20
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 21
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_项链<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 22
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 23
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_戒指<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 24
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 26
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_手镯<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 54
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 64
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_腰带<$STR(N$传奇装备附加威能_级别)>)>
+
+    #OR
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 52
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 62
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_鞋子<$STR(N$传奇装备附加威能_级别)>)>
+
+    #IF
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 30
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_勋章<$STR(N$传奇装备附加威能_级别)>)>
+
+    #IF
+        EQUAL <$STR(S$威能附加临时装备的STD值)> 16
+    #ACT
+        MOV S$威能_总随机权重字符串 <$GLOBAL(威能初始化_总随机权重字符串_斗笠<$STR(N$传奇装备附加威能_级别)>)>
+
+
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(S$威能_总随机权重字符串)> # S$威能_总字符串变量 N$威能_总字符串总数
+        MOVR N$装备附加威能随机值_序列号 <$STR(N$威能_总字符串总数)>
+        INC N$装备附加威能随机值_序列号 1
+        MOV N$威能_CPID <$STR(S$威能_总字符串变量<$STR(N$装备附加威能随机值_序列号)>)>
+        GOTO @掉落附加威能_判断行号
+
+    #IF
+    #ACT
+        CHANGECUSTOMITEMTEXT -1 [附加威能]: 1
+        CHANGECUSTOMITEMTEXTCOLOR -1 69 1
+        goto @掉落装备附加威能属性
+        UpDateBoxItem 0
+        SENDUPGRADEITEM
+
+[@掉落附加威能_判断行号]
+    #IF
+        SMALL <$STR(N$威能_CPID)> 700
+    #ACT
+        FORMULATION <$STR(N$威能_CPID)>-599 N$威能XLS行号
+        BREAK
+    
+    #IF
+        LARGE <$STR(N$威能_CPID)> 699
+    #ACT
+        FORMULATION <$STR(N$威能_CPID)>-678 N$威能XLS行号
+        BREAK
+
+[@掉落装备附加威能属性]
+    #IF
+        EQUAL <$GLOBAL(wn_<$STR(N$威能XLS行号)>_6)> 1
+    #ACT
+        MOV N$威能属性值万分比特殊处理值 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_4)>
+        FORMULATION <$STR(N$威能属性值万分比特殊处理值)>-<$GLOBAL(wn_<$STR(N$威能XLS行号)>_3)>+1 N$威能属性值万分比特殊处理值
+        MOVR N$威能属性值随机数 <$STR(N$威能属性值万分比特殊处理值)>
+        INC N$威能属性值随机数 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_3)>
+        ;CHANGECUSTOMITEMABIL -1 0 0 149 1
+        CHANGECUSTOMITEMABIL -1 0 1 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_5)> 1
+        CHANGECUSTOMITEMABIL -1 0 2 <$STR(N$威能_CPID)> 1
+        CHANGECUSTOMITEMABIL -1 0 3 0 1
+        CHANGECUSTOMITEMABIL -1 0 4 0 1
+        CHANGECUSTOMITEMVALUE -1 0 = <$STR(N$威能属性值随机数)> 1
+        BREAK
+
+    #OR
+        EQUAL <$GLOBAL(wn_<$STR(N$威能XLS行号)>_6)> 2
+        EQUAL <$GLOBAL(wn_<$STR(N$威能XLS行号)>_6)> 3
+    #ACT
+        MOV N$威能属性值万分比特殊处理值 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_4)>
+        FORMULATION <$STR(N$威能属性值万分比特殊处理值)>-<$GLOBAL(wn_<$STR(N$威能XLS行号)>_3)>+1 N$威能属性值万分比特殊处理值
+        MOVR N$威能属性值随机数 <$STR(N$威能属性值万分比特殊处理值)>
+        INC N$威能属性值随机数 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_3)>
+        ;CHANGECUSTOMITEMABIL -1 0 0 149 1
+        CHANGECUSTOMITEMABIL -1 0 1 <$GLOBAL(wn_<$STR(N$威能XLS行号)>_5)> 1
+        CHANGECUSTOMITEMABIL -1 0 2 <$STR(N$威能_CPID)> 1
+        CHANGECUSTOMITEMABIL -1 0 3 1 1
+        CHANGECUSTOMITEMABIL -1 0 4 0 1
+        CHANGECUSTOMITEMVALUE -1 0 = <$STR(N$威能属性值随机数)> 1
+        BREAK
+
+}

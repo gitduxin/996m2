@@ -1,0 +1,788 @@
+[@成就]
+{
+<Img|ay=1|x=40|y=30|img=custom/hd1/bg_chengjiu.png|bg=1|esc=1|move=0|loadDelay=1|reset=1|show=0>
+<Layout|x=843.0|y=12.0|width=80|height=80|link=@exit>
+<Button|x=872.0|y=31.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|ax=0|x=7.0|y=12.0|esc=0|img=custom/hd/long2.png>
+<Text|x=353.0|y=495.0|color=69|size=16|text=(注：活动地图怪物击杀不计数)>
+<Button|x=282.0|y=523.0|nimg=custom/hd1/bt_shangyiye.png|color=255|pimg=custom/hd1/bt_shangyiye1.png|size=18>
+<Button|x=494.0|y=523.0|size=18|nimg=custom/hd1/bt_xiayiye.png|color=255|pimg=custom/hd1/bt_xiayiye1.png|link=@成就第二页>
+<Text|x=446.0|y=533.0|color=103|size=18|text=(1/3)>
+<Img|x=65.0|y=143|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=211|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=279|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=347|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=415|width=780|esc=0|img=custom/hd1/xian.png>
+<Text|x=150.0|y=87.0|color=250|size=18|text=击杀1000只尸王 (组队无效)>
+<Text|x=150.0|y=155.0|color=250|size=18|text=击杀1000只白野猪 (组队无效)>
+<Text|x=150.0|y=223.0|color=250|size=18|text=击杀1000只邪恶钳虫 (组队无效)>
+<Text|x=150.0|y=291.0|color=250|size=18|text=击杀1000只沃玛卫士 (组队无效)>
+<Text|x=150.0|y=359.0|color=250|size=18|text=击杀极品祖玛或者黄泉道怪物1000只 (组队无效)>
+<Text|x=150.0|y=427.0|color=250|size=18|text=击杀初级地图BOSS  (组队无效)>
+<Text|x=150.0|y=111.0|color=103|size=16|text=奖励称号：“驱魔一族”(经验倍率+3%)>
+<Text|x=150.0|y=179.0|color=103|size=16|text=奖励称号：“午夜屠猪男”(每秒回蓝+2  生命恢复+1)>
+<Text|x=150.0|y=247.0|color=103|size=16|text=奖励称号：“虫族天敌”(每秒回蓝+1  生命恢复+2)>
+<Text|x=150.0|y=315.0|color=103|size=16|text=奖励称号：“沃尼玛”(经验倍率+6%)>
+<Text|x=150.0|y=383.0|color=103|size=16|text=奖励称号：“猎魔高手”(生命恢复+10)>
+<Text|x=150.0|y=451.0|color=103|size=16|text=奖励称号：“觉醒者”(生命加成+3%)>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 驱魔一族 = 0
+    #SAY
+<RText|x=735.0|y=87.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_尸王)>/FCOLOR=250></1000)/FCOLOR=103>>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 驱魔一族 = 1
+    #SAY
+<Button|x=720.0|y=98.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就驱魔一族>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 驱魔一族 = 2
+    #SAY
+<Img|x=729.0|y=87.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 午夜屠猪男 = 0
+    #SAY
+<RText|x=735.0|y=155.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_白野猪)>/FCOLOR=250></1000)/FCOLOR=103>>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 午夜屠猪男 = 1
+    #SAY
+<Button|x=720.0|y=166.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就午夜屠猪男>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 午夜屠猪男 = 2
+    #SAY
+<Img|x=729.0|y=155.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 虫族天敌 = 0
+    #SAY
+<RText|x=735.0|y=223.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_邪恶钳虫)>/FCOLOR=250></1000)/FCOLOR=103>>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 虫族天敌 = 1
+    #SAY
+<Button|x=720.0|y=234.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就虫族天敌>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 虫族天敌 = 2
+    #SAY
+<Img|x=729.0|y=223.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 沃尼玛 = 0
+    #SAY
+<RText|x=735.0|y=291.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_沃玛卫士)>/FCOLOR=250></1000)/FCOLOR=103>>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 沃尼玛 = 1
+    #SAY
+<Button|x=720.0|y=302.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就沃尼玛>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 沃尼玛 = 2
+    #SAY
+<Img|x=729.0|y=291.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 猎魔高手 = 0
+    #SAY
+<RText|x=735.0|y=359.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_极品祖玛卫士_黄泉道怪物)>/FCOLOR=250></1000)/FCOLOR=103>>
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 猎魔高手 = 1
+    #SAY
+<Button|x=720.0|y=370.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就猎魔高手>
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 猎魔高手 = 2
+    #SAY
+<Img|x=729.0|y=359.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+    #SAY
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 1
+    #SAY
+<Button|x=720.0|y=438.0|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|nimg=custom/hd1/bt_chengjiulingqujiangli.png|link=@领取成就觉醒者>
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 2
+    #SAY
+<Img|x=729.0|y=427.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_触龙神 = 0
+    #SAY
+<Text|x=625.0|y=427.0|color=249|size=16|text=触龙神>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_触龙神 > 0
+    #SAY
+<Text|x=625.0|y=427.0|color=103|size=16|text=触龙神>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_野猪统领 = 0
+    #SAY
+<Text|x=684.0|y=427.0|color=249|size=16|text=野猪统领>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_野猪统领 > 0
+    #SAY
+<Text|x=684.0|y=427.0|color=103|size=16|text=野猪统领>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_沃玛将军 = 0
+    #SAY
+<Text|x=755.0|y=427.0|color=249|size=16|text=沃玛将军>
+
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 0
+        CHECKVAR HUMAN 成就击杀_沃玛将军 > 0
+    #SAY
+<Text|x=755.0|y=427.0|color=103|size=16|text=沃玛将军>
+
+[@成就第二页]
+<Img|ay=1|x=40|y=30|img=custom/hd1/bg_chengjiu.png|bg=1|esc=1|move=0|loadDelay=1|reset=1|show=0>
+<Layout|x=843.0|y=12.0|width=80|height=80|link=@exit>
+<Button|x=872.0|y=31.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|ax=0|x=7.0|y=12.0|esc=0|img=custom/hd/long2.png>
+<Text|x=353.0|y=495.0|color=69|size=16|text=(注：活动地图怪物击杀不计数)>
+<Button|x=282.0|y=523.0|size=18|nimg=custom/hd1/bt_shangyiye.png|color=255|pimg=custom/hd1/bt_shangyiye1.png|link=@成就>
+<Button|x=494.0|y=523.0|size=18|nimg=custom/hd1/bt_xiayiye.png|color=255|pimg=custom/hd1/bt_xiayiye1.png|link=@成就第三页>
+<Text|x=446.0|y=533.0|color=103|size=18|text=(2/3)>
+<Img|x=65.0|y=143|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=211|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=279|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=347|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=415|width=780|esc=0|img=custom/hd1/xian.png>
+<Text|x=150.0|y=87.0|color=250|size=18|text=击杀祖玛寺庙、封魔殿、骨魔洞BOSS (组队无效)>
+<Text|x=150.0|y=155.0|color=250|size=18|text=击杀牛魔寺庙、赤月峡谷、逆魔古沙、将军坟墓BOSS (组队无效)>
+<Text|x=151.5|y=223.0|color=250|size=18|text=击杀逆魔古沙、将军坟墓地图怪物2000只 (组队无效)>
+<Text|x=150.0|y=291.0|color=250|size=18|text=击杀域外战场、黑暗神殿、废弃寺庙地图怪物2000只 (组队无效)>
+<Text|x=150.0|y=359.0|color=250|size=18|text=击杀中级地图所有秘境BOSS(组队有效)>
+<Text|x=150.0|y=427.0|color=250|size=18|text=击杀初级地图所有秘境BOSS（组队有效）>
+<Text|x=150.0|y=111.0|color=103|size=16|text=奖励称号：“不朽者”(受怪减伤+5%)>
+<Text|x=150.0|y=179.0|color=103|size=16|text=奖励称号：“龙血玄黄”(生命吸取+1.5%)>
+<Text|x=150.0|y=247.0|color=103|size=16|text=奖励称号：“暴刀未老”(暴击+2%,暴击伤害+5%)>
+<Text|x=150.0|y=315.0|color=103|size=16|text=奖励称号：“少妇杀手”(攻魔道伤+3%)>
+<Text|x=150.0|y=383.0|color=103|size=16|text=奖励称号：“千古一帝”(神圣一击概率+1%)>
+<Text|x=150.0|y=451.0|color=103|size=16|text=奖励称号：“此人不一般”(药品恢复加成：30%)>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+    #SAY
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 不朽者 = 1
+    #SAY
+<Button|x=720.0|y=96.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就不朽者>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 不朽者 = 2
+    #SAY
+<Img|x=729.0|y=84.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_祖玛食人魔 = 0
+    #SAY
+<Text|x=594.0|y=87.0|color=249|size=16|text=祖玛食人魔>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_祖玛食人魔 > 0
+    #SAY
+<Text|x=594.0|y=87.0|color=103|size=16|text=祖玛食人魔>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_半兽血魔 = 0
+    #SAY
+<Text|x=688.0|y=87|color=249|size=16|text=半兽血魔>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_半兽血魔 > 0
+    #SAY
+<Text|x=688.0|y=87|color=103|size=16|text=半兽血魔>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_裂骨血魔 = 0
+    #SAY
+<Text|ay=1|x=766.0|y=87|size=16|color=249|text=裂骨血魔>
+
+    #IF
+        CHECKVAR HUMAN 不朽者 = 0
+        CHECKVAR HUMAN 成就击杀_裂骨血魔 > 0
+    #SAY
+<Text|ay=1|x=766.0|y=87|size=16|color=103|text=裂骨血魔>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+    #SAY
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 1
+    #SAY
+<Button|x=720.0|y=166.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就龙血玄黄>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 2
+    #SAY
+<Img|x=729.0|y=155.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_迦楼罗 = 0
+    #SAY
+<Text|ay=1|x=674.0|y=154.0|color=249|size=16|text=迦楼罗>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_迦楼罗 > 0
+    #SAY
+<Text|ay=1|x=674.0|y=154.0|color=103|size=16|text=迦楼罗>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_虚空掠食者 = 0
+    #SAY
+<Text|ay=1|x=749.0|y=154|size=16|color=249|text=虚空掠食者>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_虚空掠食者 > 0
+    #SAY
+<Text|ay=1|x=749.0|y=154 |size=16|color=103|text=虚空掠食者>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_毒尸煞 = 0
+    #SAY
+<Text|ay=1|x=673.0|y=179|size=16|color=249|text=毒尸煞>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_毒尸煞 > 0
+    #SAY
+<Text|ay=1|x=673.0|y=179|size=16|color=103|text=毒尸煞>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_墓地镇守统领 = 0
+    #SAY
+<Text|ay=1|x=742.0|y=179.0|size=16|color=249|text=墓地镇守统领>
+
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 0
+        CHECKVAR HUMAN 成就击杀_墓地镇守统领 > 0
+    #SAY
+<Text|ay=1|x=742.0|y=179.0|size=16|color=103|text=墓地镇守统领>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 暴刀未老 = 0
+    #SAY
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+<RText|x=760.0|y=223.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_中级地图击杀怪物)>/FCOLOR=250></2000)/FCOLOR=103>>
+    #IF
+        CHECKVAR HUMAN 暴刀未老 = 1
+    #SAY
+<Button|x=720.0|y=234.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就暴刀未老>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 暴刀未老 = 2
+    #SAY
+<Img|x=729.0|y=223.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 少妇杀手 = 0
+    #SAY
+<RText|x=760.0|y=291.0|color=255|size=18|text=<(/FCOLOR=103><<$HUMAN(成就击杀_高级地图击杀怪物)>/FCOLOR=250></2000)/FCOLOR=103>>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 少妇杀手 = 1
+    #SAY
+<Button|x=720.0|y=302.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就少妇杀手>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 少妇杀手 = 2
+    #SAY
+<Img|x=729.0|y=291.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=299.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+    #SAY
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 1
+    #SAY
+<Button|x=720.0|y=370.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就千古一帝>
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 2
+    #SAY
+<Img|x=729.0|y=359.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=367.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_祖玛领主 = 0
+    #SAY
+<Text|ax=0|ay=1|x=595.5|y=358.3|size=16|color=249|text=祖玛领主>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_祖玛领主 > 0
+    #SAY
+<Text|ax=0|ay=1|x=595.5|y=358.3|size=16|color=103|text=祖玛领主>
+
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_镇殿统领 = 0
+    #SAY
+<Text|x=681.0|y=359.0|color=249|size=16|text=镇殿统领>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_镇殿统领 > 0
+    #SAY
+<Text|x=681.0|y=359.0|color=103|size=16|text=镇殿统领>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_邪恶骨王 = 0
+    #SAY
+<Text|x=766.0|y=359.0|color=249|size=16|text=邪恶骨王>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_邪恶骨王 > 0
+    #SAY
+<Text|x=766.0|y=359.0|color=103|size=16|text=邪恶骨王>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_火牛神 = 0
+    #SAY
+<Text|x=527.0|y=384.0|color=249|size=16|text=火牛神>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_火牛神 > 0
+    #SAY
+<Text|x=527.0|y=384.0|color=103|size=16|text=火牛神>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_虚空领主 = 0
+    #SAY
+<Text|ax=0|ay=1|x=595.0|y=384.0|size=16|color=249|text=虚空领主>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_虚空领主 > 0
+    #SAY
+<Text|ax=0|ay=1|x=595.0|y=384.0|size=16|color=103|text=虚空领主>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_不屈之魂 = 0
+    #SAY
+<Text|ax=0|ay=1|x=681|y=383.3|size=16|color=249|text=不屈之魂>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_不屈之魂 > 0
+    #SAY
+<Text|ax=0|ay=1|x=681|y=383.3|size=16|color=103|text=不屈之魂>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_魔化饕餮 = 0
+    #SAY
+<Text|ax=0|ay=1|x=765.0|y=384.0|size=16|color=249|text=魔化饕餮>
+
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 0
+        CHECKVAR HUMAN 成就击杀_魔化饕餮 > 0
+    #SAY
+<Text|ax=0|ay=1|x=765.0|y=384.0|size=16|color=103|text=魔化饕餮>
+
+;----------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+    #SAY
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 1
+    #SAY
+<Button|x=720.0|y=438.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就此人不一般>
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 2
+    #SAY
+<Img|x=729.0|y=427.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=435.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_暗之触龙神 = 0
+    #SAY
+<Text|x=577.0|y=424.0|color=249|size=16|text=暗之触龙神>
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_暗之触龙神 > 0
+    #SAY
+<Text|x=577.0|y=424.0|color=103|size=16|text=暗之触龙神>
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_万年尸王 = 0
+    #SAY
+<Text|x=681.0|y=424.0|color=249|size=16|text=万年尸王>
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_万年尸王 > 0
+    #SAY
+<Text|x=681.0|y=424.0|color=103|size=16|text=万年尸王>
+
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_沃玛领主 = 0
+    #SAY
+<Text|x=766.0|y=424.0|color=249|size=16|text=沃玛领主>
+
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 0
+        CHECKVAR HUMAN 成就击杀_沃玛领主 > 0
+    #SAY
+<Text|x=766.0|y=424.0|color=103|size=16|text=沃玛领主>
+
+
+[@成就第三页]
+<Img|ay=1|x=40|y=30|img=custom/hd1/bg_chengjiu.png|bg=1|esc=1|move=0|loadDelay=1|reset=1|show=0>
+<Layout|x=843.0|y=12.0|width=80|height=80|link=@exit>
+<Button|x=872.0|y=31.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|ax=0|x=7.0|y=12.0|esc=0|img=custom/hd/long2.png>
+<Text|x=353.0|y=495.0|color=69|size=16|text=(注：活动地图怪物击杀不计数)>
+<Button|x=282.0|y=523.0|size=18|nimg=custom/hd1/bt_shangyiye.png|color=255|pimg=custom/hd1/bt_shangyiye1.png|link=@成就第二页>
+<Button|x=494.0|y=523.0|size=18|nimg=custom/hd1/bt_xiayiye.png|color=255|pimg=custom/hd1/bt_xiayiye1.png|link=@成就第三页>
+<Text|x=446.0|y=533.0|color=103|size=18|text=(3/3)>
+<Img|x=65.0|y=143|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=211|width=780|esc=0|img=custom/hd1/xian.png>
+<Img|x=65.0|y=279|width=780|esc=0|img=custom/hd1/xian.png>
+<Text|x=150.0|y=87.0|color=250|size=18|text=击杀域外战场秘境BOSS (组队有效)>
+<Text|x=150.0|y=155.0|color=250|size=18|text=击杀黑暗神殿秘境BOSS (组队有效)>
+<Text|x=150.0|y=222.3|color=250|size=18|text=击杀废弃寺庙秘境BOSS (组队有效)>
+<Text|x=150.0|y=111.0|color=103|size=16|text=奖励称号：“西域驸马”(人物死亡时爆率降低+30%)>
+<Text|x=150.0|y=179.0|color=103|size=16|text=奖励称号：“烈焰赤魂”(幸运+1，神圣一击概率+1%)>
+<Text|x=150.0|y=247.0|color=103|size=16|text=奖励称号：“武林盟主”(幸运+2,神圣一击概率+1%)>
+
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 0
+    #SAY
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 1
+    #SAY
+<Button|x=720.0|y=96.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就西域驸马>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 2
+    #SAY
+<Img|x=729.0|y=84.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=95.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 0
+        CHECKVAR HUMAN 成就击杀_混沌主宰 = 0
+    #SAY
+<Text|x=748.8|y=87.0|color=249|size=16|text=混沌主宰>
+
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 0
+        CHECKVAR HUMAN 成就击杀_混沌主宰 > 0
+    #SAY
+<Text|x=748.8|y=87.0|color=103|size=16|text=混沌主宰>
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 0
+    #SAY
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 1
+    #SAY
+<Button|x=720.0|y=164.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就烈焰赤魂>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 2
+    #SAY
+<Img|x=729.0|y=152.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=163.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 0
+        CHECKVAR HUMAN 成就击杀_镇殿魔龙 = 0
+    #SAY
+<Text|ay=1|x=747.3|y=155|size=16|color=249|text=镇殿魔龙>
+
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 0
+        CHECKVAR HUMAN 成就击杀_镇殿魔龙 > 0
+    #SAY
+<Text|ay=1|x=747.3|y=155|size=16|color=103|text=镇殿魔龙>
+
+;-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    #IF
+        CHECKVAR HUMAN 武林盟主 = 0
+    #SAY
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng1.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 武林盟主 = 1
+    #SAY
+<Button|x=720.0|y=232.0|nimg=custom/hd1/bt_chengjiulingqujiangli.png|color=255|size=18|pimg=custom/hd1/bt_chengjiulingqujiangli1.png|link=@领取成就武林盟主>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+    #IF
+        CHECKVAR HUMAN 武林盟主 = 2
+    #SAY
+<Img|x=729.0|y=220.0|img=custom/hd1/chengjiuwancheng.png|esc=0>
+<Img|x=86.0|y=231.0|img=custom/hd1/chengjiutubiaowancheng.png|esc=0>
+
+ #IF
+        CHECKVAR HUMAN 武林盟主 = 0
+        CHECKVAR HUMAN 成就击杀_堕落骑士 = 0
+    #SAY
+<Text|x=748.0|y=222.3|color=249|size=16|text=堕落骑士>
+
+    #IF
+        CHECKVAR HUMAN 武林盟主 = 0
+        CHECKVAR HUMAN 成就击杀_堕落骑士 > 0
+    #SAY
+<Text|x=748.0|y=222.3|color=103|size=16|text=堕落骑士>
+
+
+[@领取成就驱魔一族]
+    #IF
+        CHECKVAR HUMAN 驱魔一族 = 1
+    #ACT
+        CONFERTITLE 驱魔一族
+        CALCVAR HUMAN  驱魔一族 = 2
+        SAVEVAR HUMAN  驱魔一族
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《驱魔一族》
+
+[@领取成就午夜屠猪男]
+    #IF
+        CHECKVAR HUMAN 午夜屠猪男 = 1
+    #ACT
+        CONFERTITLE 午夜屠猪男
+        CALCVAR HUMAN  午夜屠猪男 = 2
+        SAVEVAR HUMAN  午夜屠猪男
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《午夜屠猪男》
+
+[@领取成就虫族天敌]
+    #IF
+        CHECKVAR HUMAN 虫族天敌 = 1
+    #ACT
+        CONFERTITLE 虫族天敌
+        CALCVAR HUMAN  虫族天敌 = 2
+        SAVEVAR HUMAN  虫族天敌
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《虫族天敌》
+
+
+[@领取成就沃尼玛]
+    #IF
+        CHECKVAR HUMAN 沃尼玛 = 1
+    #ACT
+        CONFERTITLE 沃尼玛
+        CALCVAR HUMAN  沃尼玛 = 2
+        SAVEVAR HUMAN  沃尼玛
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《沃尼玛》
+
+
+[@领取成就猎魔高手]
+    #IF
+        CHECKVAR HUMAN 猎魔高手 = 1
+    #ACT
+        CONFERTITLE 猎魔高手
+        CALCVAR HUMAN  猎魔高手 = 2
+        SAVEVAR HUMAN  猎魔高手
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《猎魔高手》
+
+
+[@领取成就觉醒者]
+    #IF
+        CHECKVAR HUMAN 觉醒者 = 1
+    #ACT
+        CONFERTITLE 觉醒者
+        CALCVAR HUMAN  觉醒者 = 2
+        SAVEVAR HUMAN  觉醒者
+        INC U256 1
+        GOTO @成就
+        SENDMSG 7 您已成功领取称号《觉醒者》
+
+
+[@领取成就不朽者]
+    #IF
+        CHECKVAR HUMAN 不朽者 = 1
+    #ACT
+        CONFERTITLE 不朽者
+        CALCVAR HUMAN  不朽者 = 2
+        SAVEVAR HUMAN  不朽者
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《不朽者》
+
+
+[@领取成就龙血玄黄]
+    #IF
+        CHECKVAR HUMAN 龙血玄黄 = 1
+    #ACT
+        CONFERTITLE 龙血玄黄
+        CALCVAR HUMAN  龙血玄黄 = 2
+        SAVEVAR HUMAN  龙血玄黄
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《龙血玄黄》
+
+
+[@领取成就暴刀未老]
+    #IF
+        CHECKVAR HUMAN 暴刀未老 = 1
+    #ACT
+        CONFERTITLE 暴刀未老
+        CALCVAR HUMAN  暴刀未老 = 2
+        SAVEVAR HUMAN  暴刀未老
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《暴刀未老》
+
+
+[@领取成就少妇杀手]
+    #IF
+        CHECKVAR HUMAN 少妇杀手 = 1
+    #ACT
+        CONFERTITLE 少妇杀手
+        CALCVAR HUMAN  少妇杀手 = 2
+        SAVEVAR HUMAN  少妇杀手
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《少妇杀手》
+
+
+[@领取成就千古一帝]
+    #IF
+        CHECKVAR HUMAN 千古一帝 = 1
+    #ACT
+        CONFERTITLE 千古一帝
+        CALCVAR HUMAN  千古一帝 = 2
+        SAVEVAR HUMAN  千古一帝
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《千古一帝》
+
+[@领取成就此人不一般]
+    #IF
+        CHECKVAR HUMAN 此人不一般 = 1
+    #ACT
+        CONFERTITLE 此人不一般
+        CALCVAR HUMAN  此人不一般 = 2
+        SAVEVAR HUMAN  此人不一般
+        INC U256 1
+        GOTO @成就第二页
+        SENDMSG 7 您已成功领取称号《此人不一般》
+
+
+[@领取成就西域驸马]
+    #IF
+        CHECKVAR HUMAN 西域驸马 = 1
+    #ACT
+        CONFERTITLE 西域驸马
+        CALCVAR HUMAN  西域驸马 = 2
+        SAVEVAR HUMAN  西域驸马
+        INC U256 1
+        GOTO @成就第三页
+        SENDMSG 7 您已成功领取称号《西域驸马》
+
+
+
+[@领取成就烈焰赤魂]
+    #IF
+        CHECKVAR HUMAN 烈焰赤魂 = 1
+    #ACT
+        CONFERTITLE 烈焰赤魂
+        CALCVAR HUMAN  烈焰赤魂 = 2
+        SAVEVAR HUMAN  烈焰赤魂
+        INC U256 1
+        GOTO @成就第三页
+        SENDMSG 7 您已成功领取称号《烈焰赤魂》
+
+[@领取成就武林盟主]
+    #IF
+        CHECKVAR HUMAN 武林盟主 = 1
+    #ACT
+        CONFERTITLE 武林盟主
+        CALCVAR HUMAN  武林盟主 = 2
+        SAVEVAR HUMAN  武林盟主
+        INC U256 1
+        GOTO @成就第三页
+        SENDMSG 7 您已成功领取称号《武林盟主》
+}

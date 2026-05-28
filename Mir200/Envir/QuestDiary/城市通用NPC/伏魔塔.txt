@@ -1,0 +1,10 @@
+[@伏魔塔]
+{
+#IF
+#SAY
+<Img|bg=1|img=custom/hd/bg_wrjy.png|show=4>
+<Layout|x=100.0|y=50.0|width=0|height=0>
+<RText|x=150.0|y=30.0|size=18|color=251|text=伏魔塔>
+<RText|x=50.0|y=70.0|size=14|color=103|text=功能开发中...>
+<Button|x=250.0|y=120.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+}

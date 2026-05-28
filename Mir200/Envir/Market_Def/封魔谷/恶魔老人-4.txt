@@ -1,0 +1,13 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+不要说我没提醒你, \
+这座烽火魔城很可能成为你的一场恶梦,\
+你真的还打算进去吗? \ \
+<确定/@EXIT>
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\封魔谷\恶魔老人-4.TXT] @SETTINGS

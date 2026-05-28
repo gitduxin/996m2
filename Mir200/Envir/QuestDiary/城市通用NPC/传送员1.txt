@@ -1,0 +1,148 @@
+[@传送员]
+{
+    #IF
+    #ACT
+    #SAY
+        <Img|a=0|x=0.0|y=0.0|width=841|height=428|scale9l=10|scale9b=100|esc=1|scale9r=220|bg=1|img=custom/hd/bg_chuansong.png|scale9t=100>
+        <Button|a=0|x=814.0|y=27.0|pimg=public/1900000511.png|nimg=public/1900000510.png|size=18|color=255|link=@EXIT>
+        <Layout|a=0|x=788.0|y=7.0|width=80|height=80|link=@EXIT>
+        <Button|a=0|x=125.0|y=100.0|size=16|nimg=custom/hd/bt_mr.png|color=250|text=比奇大城（2000金币）|link=@比奇大城>
+        <Button|a=0|x=328.0|y=100|size=16|nimg=custom/hd/bt_mr.png|color=250|text=银杏山谷（2000金币）|link=@银杏山谷>
+        <Button|a=0|x=531.0|y=100|size=16|nimg=custom/hd/bt_mr.png|color=250|text=新手小村（2000金币）|link=@新手小村>
+        <Button|a=0|ay=1|x=328.0|y=160|size=16|nimg=custom/hd/bt_mr.png|color=250|text=毒蛇山谷（2000金币）|link=@毒蛇山谷>
+        <Button|a=0|ay=1|x=125.0|y=160|size=16|nimg=custom/hd/bt_mr.png|color=250|text=白日天门（2000金币）|link=@白日天门>
+        <Button|a=0|ax=0|ay=1|x=531|y=160|color=250|size=16|nimg=custom/hd/bt_mr.png|text=盟重土城（2000金币）|link=@盟重土城>
+        <Button|a=0|ay=1|x=125|y=220|size=16|nimg=custom/hd/bt_mr.png|color=250|text=封魔神谷（2000金币）|link=@封魔神谷>
+        <Button|a=0|ay=1|x=328.0|y=220|nimg=custom/hd/bt_mr.png|size=16|color=250|text=苍月神岛（2000金币）|link=@苍月神岛>
+        <Button|a=0|ax=0|ay=1|x=531|y=220|color=250|size=16|nimg=custom/hd/bt_mr.png|text=虎卫堂（2000金币）|link=@白日门虎卫堂>
+        <Button|a=0|ax=0|ay=1|x=125|y=280|color=250|size=16|nimg=custom/hd/bt_mr.png|text=未知暗殿（2000金币）|link=@未知暗殿3>
+        <Button|a=0|ax=0|ay=1|x=328.0|y=280.0|nimg=custom/hd/bt_mr.png|color=250|size=16|text=魔龙城（2000金币）|link=@魔龙城>
+
+
+[@魔龙城]
+    #IF
+        CHECKMONEY 金币 < 2000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足</FONT>
+        BREAK
+    #ELSEACT
+        MONEY 金币 - 2000
+        MAPMOVE 6 125 156 5
+
+;======其他传送======
+[@白日门虎卫堂]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 1002 10 15
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+;======城市传送======
+
+[@毒蛇山谷]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 2 503 482 
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@比奇大城]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 333 268 
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@银杏山谷]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 649 627
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@新手小村]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 0 288 615
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@白日天门]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove 11 177 324
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@盟重土城]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 3 330 330
+        break 
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@封魔神谷]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 4 241 202
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+
+[@苍月神岛]
+    #IF
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 5 140 338
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+
+[@沃玛森林]
+    #IF 
+        CHECKGOLD 2000 
+    #ACT
+        take 金币 2000
+        mapmove 1 315 77
+        break
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+        break
+
+[@未知暗殿3]
+    #IF
+        CHECKGOLD 2000
+    #ACT
+        take 金币 2000
+        mapmove M001
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>你的金币不足！</FONT>
+}

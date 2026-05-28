@@ -1,0 +1,48 @@
+[@通用威能技能联动]
+{
+
+[@倍攻威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_倍攻秒数)> 0
+        LARGE <$STR(N$威能技能判断_倍攻伤害)> 0
+    #ACT
+        GOTO @倍攻威能实现
+
+[@倍攻威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_倍攻概率)>
+    #ACT
+        CLEARPLAYEFFECT 103
+        POWERRATE <$STR(N$威能技能判断_倍攻伤害)> <$STR(N$威能技能判断_倍攻秒数)>
+        FORMULATION <$STR(N$威能技能判断_倍攻秒数)>*2 N$威能特效播放次数
+        PLAYEFFECT 103 1 1 <$STR(N$威能特效播放次数)> 0 0
+        SENDMSG 7 您触发了一次倍攻BUFF，持续<$STR(N$威能技能判断_倍攻秒数)>秒
+
+[@战恢威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_战恢概率)> 0
+        LARGE <$STR(N$威能技能判断_战恢数值)> 0
+    #ACT
+        GOTO @战恢威能实现
+
+[@战恢威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_战恢概率)>
+    #ACT
+        AddhpPer + <$STR(N$威能技能判断_战恢数值)>
+        SENDMSG 7 您的攻击触发了一次回血
+
+[@百分比血量伤害威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_百分比血量伤害值)> 0
+        LARGE <$STR(N$威能技能判断_百分比血量伤害概率)> 0
+    #ACT
+        GOTO @百分比血量伤害威能实现
+
+[@百分比血量伤害威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_百分比血量伤害概率)>
+    #ACT
+        RangeHarm <$ATTACKMONSTER_XEX> <$ATTACKMONSTER_YEX> 0 0 13 <$STR(N$威能技能判断_百分比血量伤害值)> 1 0 0 0
+        SENDMSG 7 您触发了一次狂暴攻击，伤害为目标最大生命值的<$STR(N$威能技能判断_百分比血量伤害值)>%
+}

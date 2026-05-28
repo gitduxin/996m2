@@ -1,0 +1,619 @@
+[@升级触发]
+{
+    #IF
+    #ACT
+        #CALL [\活动\通用方法.txt] @通用方法
+
+[@PlayLevelUp]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 1
+        CHECKLEVELEX > 6
+    #ACT
+        NEWCOMPLETETASK 2
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 2
+        CHECKLEVELEX > 14
+    #ACT
+        NEWCOMPLETETASK 3
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 3
+        CHECKLEVELEX > 21
+    #ACT
+        NEWCOMPLETETASK 4
+
+    #IF
+        CHECKLEVELEX > 34
+    #ACT
+        GOTO @初始化任务
+
+    #IF
+        CHECKLEVELEX = 38
+    #ACT
+        GOTO @38级冲级奖励
+
+    #IF
+        CHECKLEVELEX = 46
+    #ACT
+        GOTO @46级冲级奖励
+
+    #IF
+        CHECKLEVELEX = 50
+    #ACT
+        GOTO @50级冲级奖励
+    #IF
+    #ACT
+        GOTO @追赶BUFF
+
+[@DelayPlayLevelUp]
+    #IF
+        LARGE <$LEVEL> <$STR(G2)>
+    #ACT
+        MOV G2 <$LEVEL>
+
+[@38级冲级奖励]
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 38
+        checkjob warrior
+        SMALL G8 3
+    #ACT
+        INC G8 1
+        CalcVar GLOBAL 冲级_战士_38_<$STR(G8)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_战士_38_<$STR(G8)>_时间
+        CalcVar GLOBAL 冲级_战士_38_<$STR(G8)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_战士_38_<$STR(G8)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有战士玩家中第<$STR(G8)>个升级到了38级。
+        MOV N$战士38级冲级奖励领取 0
+        GOTO @战士38级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 38
+        checkjob wizard
+        SMALL G9 3
+    #ACT
+        INC G9 1
+        CalcVar GLOBAL 冲级_法师_38_<$STR(G9)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_法师_38_<$STR(G9)>_时间
+        CalcVar GLOBAL 冲级_法师_38_<$STR(G9)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_法师_38_<$STR(G9)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有法师玩家中第<$STR(G9)>个升级到了38级。
+        MOV N$法师38级冲级奖励领取 0
+        GOTO @法师38级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 38
+        checkjob taoist
+        SMALL G10 3
+    #ACT
+        INC G10 1
+        CalcVar GLOBAL 冲级_道士_38_<$STR(G10)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_道士_38_<$STR(G10)>_时间
+        CalcVar GLOBAL 冲级_道士_38_<$STR(G10)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_道士_38_<$STR(G10)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有道士玩家中第<$STR(G10)>个升级到了38级。
+        MOV N$道士38级冲级奖励领取 0
+        GOTO @道士38级冲级奖励领取
+        break
+
+[@46级冲级奖励]
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 46
+        checkjob warrior
+        SMALL G11 3
+    #ACT
+        INC G11 1
+        CalcVar GLOBAL 冲级_战士_46_<$STR(G11)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_战士_46_<$STR(G11)>_时间
+        CalcVar GLOBAL 冲级_战士_46_<$STR(G11)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_战士_46_<$STR(G11)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有战士玩家中第<$STR(G11)>个升级到了46级。
+        MOV N$战士46级冲级奖励领取 0
+        GOTO @战士46级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 46
+        checkjob wizard
+        SMALL G12 3
+    #ACT
+        INC G12 1
+        CalcVar GLOBAL 冲级_法师_46_<$STR(G12)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_法师_46_<$STR(G12)>_时间
+        CalcVar GLOBAL 冲级_法师_46_<$STR(G12)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_法师_46_<$STR(G12)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有法师玩家中第<$STR(G12)>个升级到了46级。
+        MOV N$法师46级冲级奖励领取 0
+        GOTO @法师46级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 46
+        checkjob taoist
+        SMALL G13 3
+    #ACT
+        INC G13 1
+        CalcVar GLOBAL 冲级_道士_46_<$STR(G13)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_道士_46_<$STR(G13)>_时间
+        CalcVar GLOBAL 冲级_道士_46_<$STR(G13)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_道士_46_<$STR(G13)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有道士玩家中第<$STR(G13)>个升级到了46级。
+        MOV N$道士46级冲级奖励领取 0
+        GOTO @道士46级冲级奖励领取
+        break
+
+[@50级冲级奖励]
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 50
+        checkjob warrior
+        SMALL G14 3
+    #ACT
+        INC G14 1
+        CalcVar GLOBAL 冲级_战士_50_<$STR(G14)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_战士_50_<$STR(G14)>_时间
+        CalcVar GLOBAL 冲级_战士_50_<$STR(G14)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_战士_50_<$STR(G14)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有战士玩家中第<$STR(G14)>个升级到了50级。
+        MOV N$战士50级冲级奖励领取 0
+        GOTO @战士50级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 50
+        checkjob wizard
+        SMALL G15 3
+    #ACT
+        INC G15 1
+        CalcVar GLOBAL 冲级_法师_50_<$STR(G15)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_法师_50_<$STR(G15)>_时间
+        CalcVar GLOBAL 冲级_法师_50_<$STR(G15)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_法师_50_<$STR(G15)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有法师玩家中第<$STR(G15)>个升级到了50级。
+        MOV N$法师50级冲级奖励领取 0
+        GOTO @法师50级冲级奖励领取
+        break
+
+    #IF
+        NOT IsAdmin
+        CHECKLEVELEX = 50
+        checkjob taoist
+        SMALL G16 3
+    #ACT
+        INC G16 1
+        CalcVar GLOBAL 冲级_道士_50_<$STR(G16)>_时间 = <$YEAR>-<$MONTH>-<$DAY>，<$HOUR>：<$MINUTE>：<$SECOND>
+        SaveVar GLOBAL 冲级_道士_50_<$STR(G16)>_时间
+        CalcVar GLOBAL 冲级_道士_50_<$STR(G16)>_玩家 = <$USERNAME>
+        SaveVar GLOBAL 冲级_道士_50_<$STR(G16)>_玩家
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在所有道士玩家中第<$STR(G16)>个升级到了50级。
+        MOV N$道士50级冲级奖励领取 0
+        GOTO @道士50级冲级奖励领取
+        break
+
+[@战士38级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$战士38级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$战士38级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G8)> 1
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+
+   #IF
+        EQUAL <$STR(G8)> 2
+    #ACT
+        MONEY 金币 + 800000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币80万
+
+   #IF
+        EQUAL <$STR(G8)> 3
+    #ACT
+        MONEY 金币 + 500000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币50万
+
+    #IF
+    #ACT
+        MOV N$三级宝石领取 0
+        GOTO @随机三级宝石
+
+[@法师38级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$法师38级冲级奖励领取)> 0
+    #ACT
+        BREAK
+        
+    #IF
+    #ACT
+        MOV N$法师38级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G9)> 1
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+
+   #IF
+        EQUAL <$STR(G9)> 2
+    #ACT
+        MONEY 金币 + 800000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币80万
+
+   #IF
+        EQUAL <$STR(G9)> 3
+    #ACT
+        MONEY 金币 + 500000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币50万
+        
+    #IF
+    #ACT
+        MOV N$三级宝石领取 0
+        GOTO @随机三级宝石
+
+[@道士38级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$道士38级冲级奖励领取)> 0
+    #ACT
+        BREAK
+        
+    #IF
+    #ACT
+        MOV N$道士38级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G10)> 1
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+
+   #IF
+        EQUAL <$STR(G10)> 2
+    #ACT
+        MONEY 金币 + 800000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币80万
+
+   #IF
+        EQUAL <$STR(G10)> 3
+    #ACT
+        MONEY 金币 + 500000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币50万
+        
+    #IF
+    #ACT
+        MOV N$三级宝石领取 0
+        GOTO @随机三级宝石
+[@战士46级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$战士46级冲级奖励领取)> 0
+    #ACT
+        BREAK
+        
+    #IF
+    #ACT
+        MOV N$战士46级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G11)> 1
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+
+   #IF
+        EQUAL <$STR(G11)> 2
+    #ACT
+        MONEY 金币 + 3000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币300万
+
+   #IF
+        EQUAL <$STR(G11)> 3
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+        
+    #IF
+    #ACT
+        MOV N$四级宝石领取 0
+        GOTO @随机四级宝石
+
+[@法师46级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$法师46级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$法师46级冲级奖励领取 1
+
+
+    #IF
+        EQUAL <$STR(G12)> 1
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+
+   #IF
+        EQUAL <$STR(G12)> 2
+    #ACT
+        MONEY 金币 + 3000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币300万
+
+   #IF
+        EQUAL <$STR(G12)> 3
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+        
+    #IF
+    #ACT
+        MOV N$四级宝石领取 0
+        GOTO @随机四级宝石
+
+[@道士46级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$道士46级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$道士46级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G13)> 1
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+
+   #IF
+        EQUAL <$STR(G13)> 2
+    #ACT
+        MONEY 金币 + 3000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币300万
+
+   #IF
+        EQUAL <$STR(G13)> 3
+    #ACT
+        MONEY 金币 + 1000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币100万
+        
+    #IF
+    #ACT
+        MOV N$四级宝石领取 0
+        GOTO @随机四级宝石
+
+[@战士50级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$战士50级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$战士50级冲级奖励领取 1
+   
+    #IF
+        EQUAL <$STR(G14)> 1
+    #ACT
+        MONEY 金币 + 10000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币1000万
+
+   #IF
+        EQUAL <$STR(G14)> 2
+    #ACT
+        MONEY 金币 + 8000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币800万
+
+   #IF
+        EQUAL <$STR(G14)> 3
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+        
+    #IF
+    #ACT
+        MOV N$五级宝石领取 0
+        GOTO @随机五级宝石
+
+[@法师50级冲级奖励领取]
+     #IF
+        NOT EQUAL <$STR(N$法师50级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$法师50级冲级奖励领取 1
+ 
+    #IF
+        EQUAL <$STR(G15)> 1
+    #ACT
+        MONEY 金币 + 10000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币1000万
+
+   #IF
+        EQUAL <$STR(G15)> 2
+    #ACT
+        MONEY 金币 + 8000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币800万
+
+   #IF
+        EQUAL <$STR(G15)> 3
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+        
+    #IF
+    #ACT
+        MOV N$五级宝石领取 0
+        GOTO @随机五级宝石
+
+[@道士50级冲级奖励领取]
+    #IF
+        NOT EQUAL <$STR(N$道士50级冲级奖励领取)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$道士50级冲级奖励领取 1
+
+    #IF
+        EQUAL <$STR(G16)> 1
+    #ACT
+        MONEY 金币 + 10000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币1000万
+
+   #IF
+        EQUAL <$STR(G16)> 2
+    #ACT
+        MONEY 金币 + 8000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币800万
+
+   #IF
+        EQUAL <$STR(G16)> 3
+    #ACT
+        MONEY 金币 + 5000000
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得金币500万
+        
+    #IF
+    #ACT
+        MOV N$五级宝石领取 0
+        GOTO @随机五级宝石
+[@随机三级宝石]
+    #IF
+        EQUAL <$STR(N$三级宝石领取)> 0
+    #ACT
+        MOVR N$随机宝石3  5
+        INC N$随机宝石3  1
+        MOV N$三级宝石领取 1
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$随机宝石3)> 1
+    #ACT
+        GIVE  攻击宝石◆3级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《攻击宝石◆3级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石3)> 2
+    #ACT
+        GIVE  防御宝石◆3级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《防御宝石◆3级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石3)> 3
+    #ACT
+        GIVE  魔防宝石◆3级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《魔防宝石◆3级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石3)> 4
+    #ACT
+        GIVE  生命宝石◆3级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《生命宝石◆3级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石3)> 5
+    #ACT
+        GIVE  暴击宝石◆3级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《暴击宝石◆3级》
+
+
+[@随机四级宝石]
+    #IF
+        EQUAL <$STR(N$四级宝石领取)> 0
+    #ACT
+        MOVR N$随机宝石4  5
+        INC N$随机宝石4  1
+        MOV N$四级宝石领取 1
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$随机宝石4)> 1
+    #ACT
+        GIVE  攻击宝石◆4级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《攻击宝石◆4级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石4)> 2
+    #ACT
+        GIVE  防御宝石◆4级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《防御宝石◆4级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石4)> 3
+    #ACT
+        GIVE  魔防宝石◆4级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《魔防宝石◆4级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石4)> 4
+    #ACT
+        GIVE  生命宝石◆4级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《生命宝石◆4级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石4)> 5
+    #ACT
+        GIVE  暴击宝石◆4级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《暴击宝石◆4级》
+
+
+[@随机五级宝石]
+    #IF
+        EQUAL <$STR(N$五级宝石领取)> 0
+    #ACT
+        MOVR N$随机宝石5  5
+        INC N$随机宝石5  1
+        MOV N$五级宝石领取 1
+    #ELSEACT
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$随机宝石5)> 1
+    #ACT
+        GIVE  攻击宝石◆5级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《攻击宝石◆5级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石5)> 2
+    #ACT
+        GIVE  防御宝石◆5级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《防御宝石◆5级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石5)> 3
+    #ACT
+        GIVE  魔防宝石◆5级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《魔防宝石◆5级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石5)> 4
+    #ACT
+        GIVE  生命宝石◆5级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《生命宝石◆5级》
+
+    #IF
+        EQUAL <$STR(N$随机宝石5)> 5
+    #ACT
+        GIVE  暴击宝石◆5级 1
+        SENDMSG 0 恭喜玩家「<$USERNAME>」在冲级活动中获得了《暴击宝石◆5级》
+}

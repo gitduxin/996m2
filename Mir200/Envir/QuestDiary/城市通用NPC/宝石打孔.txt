@@ -1,0 +1,1631 @@
+[@宝石打孔]
+{
+    #IF
+    #ACT
+        #CALL [\任务系统\任务管理.txt] @任务管理
+
+;    主线任务
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 < 1
+    #ACT
+        CALCVAR HUMAN 主线任务进度_宝石 = 1
+        SAVEVAR HUMAN 主线任务进度_宝石
+        GOTO @主线任务状态
+
+
+    ;每日升星任务
+;    #IF
+;        EQUAL <$STR(J34)> 0
+;        EQUAL <$STR(J14)> 119
+;    #ACT
+;        MOV J34 1
+;        GOTO @日常任务状态
+
+
+    #IF
+    #ACT
+        MOV N$装备打孔重复打开 0
+        GOTO @装备打孔界面
+
+[@装备打孔界面]
+    #IF
+        CHECKMONEY 金币 > 999999
+    #ACT
+        MOV N$金币 250
+    #ELSEACT
+        MOV N$金币 249
+
+    #IF
+        EQUAL N$装备打孔重复打开 0
+    #SAY
+<Img|x=29.0|y=21.0|width=700|height=482|img=custom/hd/bg_bsdk.png|reset=1|esc=1|show=0|bg=1|move=0|loadDelay=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit装备打孔重复打开>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit装备打孔重复打开>
+<Img|x=0.0|y=4.0|width=105|height=500|img=custom/hd/long.png|esc=0>
+<Button|x=47.0|y=64.0|size=18|color=255|nimg=custom/hd/bt_zbdk.png|link=@宝石打孔>
+<Button|x=47.0|y=117.0|size=18|color=255|nimg=custom/hd/bt_bshc.png|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|size=18|color=255|nimg=custom/hd/bt_bsxq.png|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|size=18|color=255|nimg=custom/hd/bt_bszq.png|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=64.0|esc=0|img=custom/hd/bt_xz4.png>
+<Img|x=368.0|y=85.0|img=custom/hd/fabaoxl_kuang.png|esc=0>
+<Button|x=404.0|y=335.0|size=18|color=255|nimg=custom/hd/bt_zbkk.png|link=@装备打孔>
+<RText|x=333.0|y=400.0|size=16|color=255|text=<注意：每次开孔需消耗100万金币/FCOLOR=249>>
+<RText|x=265.0|y=423.0|size=16|color=255|text=<衣服武器可以打两个孔，其余装备部位均只能打一个孔/FCOLOR=249>>
+<ITEMBOX|x=410.0|y=133.0|width=80|height=80|rotate=0|boxindex=0|stdmode=10,11,5,6,30,19,20,21,15,24,26,22,23,52,54,64,62,16,28,48,66,67|img=custom/hd1/kuang2232323.png>
+<Text|x=386.0|y=271.0|size=16|color=<$STR(N$金币)>|text=1000000 / $STM(ITEMCOUNT_1)>
+<ItemShow|x=334.0|y=248.0|width=70|height=70|itemid=1|itemcount=1|showtips=1>
+<RText|x=264.0|y=448.0|size=16|color=255|text=<第一个孔开孔概率为/FCOLOR=249>< 50%/FCOLOR=250>< ，第二个孔开孔概率为/FCOLOR=249>< 30%/FCOLOR=250>>
+
+
+
+    #IF
+    #ACT
+        ReturnBoxItem 1
+        ReturnBoxItem 2
+        ReturnBoxItem 3
+        ReturnBoxItem 4
+
+[@exit装备打孔重复打开]
+    #IF
+    #ACT
+        MOV N$装备打孔重复打开 1
+        CLOSE
+
+
+[@装备打孔]
+    #IF
+        NOT CheckBoxItemCount 0 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入需要打孔的装备！</font>
+    #ELSEACT
+        GetDBItemFieldValue <$BOXITEM[0].NAME> stdmode S$获取物品类型
+        SetUpgradeItem 0
+        GOTO @检测放入装备类型
+
+[@检测放入装备类型]
+    #OR
+        EQUAL S$获取物品类型 10
+        EQUAL S$获取物品类型 11
+        EQUAL S$获取物品类型 5
+        EQUAL S$获取物品类型 6
+    #ACT
+        GOTO @衣服武器装备打孔
+        BREAK
+
+    #OR
+        EQUAL S$获取物品类型 30
+        EQUAL S$获取物品类型 19
+        EQUAL S$获取物品类型 20
+        EQUAL S$获取物品类型 21
+        EQUAL S$获取物品类型 15
+        EQUAL S$获取物品类型 24
+        EQUAL S$获取物品类型 26
+        EQUAL S$获取物品类型 22
+        EQUAL S$获取物品类型 23
+        EQUAL S$获取物品类型 64
+        EQUAL S$获取物品类型 62
+        EQUAL S$获取物品类型 16
+        EQUAL S$获取物品类型 48
+        EQUAL S$获取物品类型 52
+        EQUAL S$获取物品类型 54
+    #ACT
+        GOTO @其余装备打孔
+        BREAK
+
+    #OR
+        EQUAL S$获取物品类型 66
+        EQUAL S$获取物品类型 67
+    #ACT
+        GOTO @其余装备打孔
+        BREAK    
+    #IF
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入正确的装备部位！</font>
+        BREAK
+
+
+[@衣服武器装备打孔]
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 0
+    #ACT
+        GOTO @打第一个孔
+        break
+
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 1
+    #ACT
+        GOTO @打第二个孔
+        break
+
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 2
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该装备已经打满了2个孔，不能继续打孔了</font>
+        break
+
+
+[@其余装备打孔]
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该装备已经打满了1个孔，不能继续打孔了</font>
+        MessageBox   
+        break
+
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 0
+    #ACT
+        GOTO @打第一个孔
+        break
+
+
+[@打第一个孔]
+    #IF
+        CHECKMONEY 金币 > 999999
+    #ACT
+        GOTO @打第一个孔11
+        break
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+
+[@打第一个孔11]
+    #IF
+        NOT CHECKMONEY 金币 > 999999
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 金币 - 1000000
+
+    #IF
+        RANDOM 2
+    #ACT
+        DRILLHOLE -1 0 1
+        UpDateBoxItem 0
+        GOTO @装备打孔界面
+        SENDMSG 9 <font color='#0dff00'>您成功为装备【<$BOXITEM[0].NAME>】增加了一个宝石孔，当前孔数为：1</font>
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的装备【<$BOXITEM[0].NAME>】本次打孔失败！</font>
+        GOTO @装备打孔界面
+
+[@打第二个孔]
+    #IF
+        CHECKMONEY 金币 > 999999
+    #ACT
+        GOTO @打第二个孔11
+        break
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+
+[@打第二个孔11]
+    #IF
+        NOT CHECKMONEY 金币 > 999999
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的金币不足！</font>
+        BREAK
+    #ELSEACT
+        MONEY 金币 - 1000000
+        
+    #IF
+        RANDOM 3
+    #ACT
+        DRILLHOLE -1 1 1
+        UpDateBoxItem 0
+        GOTO @装备打孔界面
+        SENDMSG 9 <font color='#0dff00'>您成功为装备【<$BOXITEM[0].NAME>】增加了一个宝石孔，当前孔数为：2</font>
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的装备【<$BOXITEM[0].NAME>】本次打孔失败！</font>
+        GOTO @装备打孔界面
+
+;------------------------------------------------------------------攻击宝石合成页面----------------------------------------------------------
+[@攻击宝石合成]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 攻击宝石◆1级 N$攻击宝石◆1级数量
+        GETBAGITEMCOUNT 攻击宝石◆2级 N$攻击宝石◆2级数量
+        GETBAGITEMCOUNT 攻击宝石◆3级 N$攻击宝石◆3级数量
+        GETBAGITEMCOUNT 攻击宝石◆4级 N$攻击宝石◆4级数量
+        GETBAGITEMCOUNT 攻击宝石◆5级 N$攻击宝石◆5级数量
+
+    #IF
+    #ACT
+        ReturnBoxItem 0
+        ReturnBoxItem 1
+        ReturnBoxItem 2
+        ReturnBoxItem 3
+        ReturnBoxItem 4
+
+    #IF
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|show=0|reset=1|bg=1|move=0|loadDelay=1|img=custom/hd/bg_bsdk.png|esc=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Button|x=47.0|y=64.0|nimg=custom/hd/bt_zbdk.png|color=255|size=18|link=@宝石打孔>
+<Button|x=47.0|y=117.0|nimg=custom/hd/bt_bshc.png|color=255|size=18|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|nimg=custom/hd/bt_bsxq.png|color=255|size=18|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|nimg=custom/hd/bt_bszq.png|color=255|size=18|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=117|img=custom/hd/bt_xz4.png|esc=0>
+
+<Button|x=218.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_gjbshc.png|link=@攻击宝石合成>
+<Button|x=341.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_fybshc1.png|link=@防御宝石合成>
+<Button|x=465.0|y=435.0|nimg=custom/hd/bt_smbshc1.png|color=255|size=18|link=@生命宝石合成>
+<Button|x=587.0|y=435.0|size=18|color=255|nimg=custom/hd/bt_bjbshc1.png|link=@暴击宝石合成>
+
+<Img|x=235.0|y=71.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|x=224.0|y=59.0|width=70|height=70|itemid=10327|itemcount=1|showtips=1>
+<RText|x=287.0|y=72.0|size=14|color=254|text=攻击宝石◆2级>
+<Button|x=605.0|y=82.0|color=255|size=18|pimg=custom/hd/bt_baoshihc1.png|nimg=custom/hd/bt_baoshihc.png|link=@合成二级攻击宝石>
+
+<Img|x=235.0|y=136.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=124.0|width=70|height=70|itemid=10328|itemcount=1|showtips=1>
+<RText|x=287.0|y=137.0|size=14|color=251|text=攻击宝石◆3级>
+<Button|ay=1|x=605.0|y=146.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成三级攻击宝石>
+
+<Img|ay=1|x=235.0|y=201.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=189.0|width=70|height=70|itemid=10329|itemcount=1|showtips=1>
+<RText|x=287.0|y=202.0|size=14|color=252|text=攻击宝石◆4级>
+<Button|ay=1|x=605.0|y=209.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成四级攻击宝石>
+
+<Img|ay=1|x=235.0|y=266.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=255.0|width=70|height=70|itemid=10330|itemcount=1|showtips=1>
+<RText|x=287.0|y=267.0|size=14|color=253|text=攻击宝石◆5级>
+<Button|ay=1|x=605.0|y=275.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成五级攻击宝石>
+
+<Img|x=214.0|y=427.0|width=495|rotate=0|esc=0|img=custom/hd/bg_szjm_01.png>
+<Img|ay=1|x=235.0|y=125.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235.0|y=190.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235|y=255|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ax=0|ay=1|x=235|y=320|width=445|img=public/1900000667_1.png|esc=0>
+<RText|x=287.0|y=97.0|size=14|color=255|text=<条件:攻击宝石◆1级*5/FCOLOR=250><【当前:<$STR(N$攻击宝石◆1级数量)>个】/FCOLOR=255><、金币20万/FCOLOR=250>>
+<RText|x=287.0|y=163.0|size=14|color=255|text=<条件:攻击宝石◆2级*5/FCOLOR=250><【当前:<$STR(N$攻击宝石◆2级数量)>个】/FCOLOR=255><、金币50万/FCOLOR=250>>
+<RText|x=287.0|y=226.0|size=14|color=255|text=<条件:攻击宝石◆3级*5/FCOLOR=250><【当前:<$STR(N$攻击宝石◆3级数量)>个】/FCOLOR=255><、金币100万/FCOLOR=250>>
+<RText|x=286.0|y=292.0|size=14|color=255|text=<条件:攻击宝石◆4级*5/FCOLOR=250><【当前:<$STR(N$攻击宝石◆4级数量)>个】/FCOLOR=255><、金币500万/FCOLOR=250>>
+
+;------------------------合成二级攻击宝石----------------------------------
+[@合成二级攻击宝石]
+    #IF
+        CHECKMONEY 金币 < 200000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包已满</font>
+        BREAK
+
+    #IF
+        CHECKITEM 攻击宝石◆1级 5
+    #ACT
+        MONEY 金币 - 200000
+        TAKE 攻击宝石◆1级 5
+        GIVE 攻击宝石◆2级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【攻击宝石◆2级】X1</font>
+        goto @攻击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【攻击宝石◆1级】数量不足</font>
+
+;------------------------合成三级攻击宝石----------------------------------
+[@合成三级攻击宝石]
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 攻击宝石◆2级 5
+    #ACT
+        MONEY 金币 - 500000
+        TAKE 攻击宝石◆2级 5
+        GIVE 攻击宝石◆3级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【攻击宝石◆3级】X1</font>
+        goto @攻击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【攻击宝石◆2级】数量不足</font>
+
+;------------------------合成四级攻击宝石----------------------------------
+[@合成四级攻击宝石]
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 攻击宝石◆3级 5
+    #ACT
+        MONEY 金币 - 1000000
+        TAKE 攻击宝石◆3级 5
+        GIVE 攻击宝石◆4级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【攻击宝石◆4级】X1</font>
+        goto @攻击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【攻击宝石◆3级】数量不足</font>
+
+;------------------------合成五级攻击宝石----------------------------------
+[@合成五级攻击宝石]
+    #IF
+        CHECKMONEY 金币 < 5000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 攻击宝石◆4级 5
+    #ACT
+        MONEY 金币 - 5000000
+        TAKE 攻击宝石◆4级 5
+        GIVE 攻击宝石◆5级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【攻击宝石◆5级】X1</font>
+        SendMsg 0 【恭喜】恭喜玩家【<$USERNAME>】合成了『攻击宝石◆5级』
+        goto @攻击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【攻击宝石◆4级】数量不足</font>
+
+
+;--------------------------------------------------------------------------防御宝石合成页面----------------------------------------------------------------------------
+[@防御宝石合成]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 防御宝石◆1级 N$防御宝石◆1级数量
+        GETBAGITEMCOUNT 防御宝石◆2级 N$防御宝石◆2级数量
+        GETBAGITEMCOUNT 防御宝石◆3级 N$防御宝石◆3级数量
+        GETBAGITEMCOUNT 防御宝石◆4级 N$防御宝石◆4级数量
+        GETBAGITEMCOUNT 防御宝石◆5级 N$防御宝石◆5级数量
+
+        GETBAGITEMCOUNT 魔防宝石◆1级 N$魔防宝石◆1级数量
+        GETBAGITEMCOUNT 魔防宝石◆2级 N$魔防宝石◆2级数量
+        GETBAGITEMCOUNT 魔防宝石◆3级 N$魔防宝石◆3级数量
+        GETBAGITEMCOUNT 魔防宝石◆4级 N$魔防宝石◆4级数量
+        GETBAGITEMCOUNT 魔防宝石◆5级 N$魔防宝石◆5级数量
+    #IF
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|loadDelay=1|show=0|esc=1|bg=1|img=custom/hd/bg_bsdk.png|move=0|reset=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Button|x=47.0|y=64.0|nimg=custom/hd/bt_zbdk.png|color=255|size=18|link=@宝石打孔>
+<Button|x=47.0|y=117.0|nimg=custom/hd/bt_bshc.png|color=255|size=18|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|nimg=custom/hd/bt_bsxq.png|color=255|size=18|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|nimg=custom/hd/bt_bszq.png|color=255|size=18|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=117|img=custom/hd/bt_xz4.png|esc=0>
+
+<Button|x=218.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_gjbshc1.png|link=@攻击宝石合成>
+<Button|x=341.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_fybshc.png|link=@防御宝石合成>
+<Button|x=465.0|y=435.0|nimg=custom/hd/bt_smbshc1.png|color=255|size=18|link=@生命宝石合成>
+<Button|x=587.0|y=435.0|size=18|color=255|nimg=custom/hd/bt_bjbshc1.png|link=@暴击宝石合成>
+
+<ListView|children={容器底}|x=223.0|y=65.0|width=480|height=350|rotate=0|direction=1|margin=0|reload=0|loadDelay=0>
+<Layout|id=容器底|children={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48}|x=0.0|y=0.0|width=480|height=630>
+<Img|id=1|x=13.0|y=7.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=2|x=13.0|y=86|img=custom/hd/kuang.png|esc=0>
+<Img|id=3|x=13.0|y=165.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=4|x=13.0|y=244.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=5|x=13.0|y=323.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=6|x=13.0|y=402.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=7|x=13.0|y=481.0|img=custom/hd/kuang.png|esc=0>
+<Img|id=8|x=13.0|y=560.0|img=custom/hd/kuang.png|esc=0>
+
+<ItemShow|id=9|x=2|y=-4.0|width=70|height=70|itemid=10332|itemcount=1|showtips=1>
+<ItemShow|id=10|x=2|y=75|width=70|height=70|itemid=10333|itemcount=1|showtips=1>
+<ItemShow|id=11|x=2|y=154|width=70|height=70|itemid=10334|itemcount=1|showtips=1>
+<ItemShow|id=12|x=2|y=233.0|width=70|height=70|itemid=10335|itemcount=1|showtips=1>
+
+<ItemShow|id=13|x=2|y=312.0|width=70|height=70|itemid=10349|itemcount=1|showtips=1>
+<ItemShow|id=14|x=2|y=391.0|width=70|height=70|itemid=10350|itemcount=1|showtips=1>
+<ItemShow|id=15|x=2|y=470.0|width=70|height=70|itemid=10351|itemcount=1|showtips=1>
+<ItemShow|id=16|x=2|y=549.0|width=70|height=70|itemid=10352|itemcount=1|showtips=1>
+
+<RText|id=17|x=72.0|y=11|size=14|color=254|text=防御宝石◆2级>
+<RText|id=18|x=72.0|y=90|size=14|color=251|text=防御宝石◆3级>
+<RText|id=19|x=72.0|y=169.0|size=14|color=252|text=防御宝石◆4级>
+<RText|id=20|x=72.0|y=248.0|size=14|color=253|text=防御宝石◆5级>
+
+<RText|id=21|x=72.0|y=327.0|size=14|color=254|text=魔防宝石◆2级>
+<RText|id=22|x=72.0|y=406.0|size=14|color=251|text=魔防宝石◆3级>
+<RText|id=23|x=72.0|y=485.0|size=14|color=252|text=魔防宝石◆4级>
+<RText|id=24|x=72.0|y=564.0|size=14|color=253|text=魔防宝石◆5级>
+
+
+<Button|id=25|x=379.0|y=13.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成二级防御宝石>
+<Button|id=26|x=379.0|y=92.0|pimg=custom/hd/bt_baoshihc1.png|nimg=custom/hd/bt_baoshihc.png|color=255|size=18|link=@合成三级防御宝石>
+<Button|id=27|x=379.0|y=171.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成四级防御宝石>
+<Button|id=28|x=379.0|y=250.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成五级防御宝石>
+
+<Button|id=29|x=379.0|y=329.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成二级魔防宝石>
+<Button|id=30|x=379.0|y=408.0|pimg=custom/hd/bt_baoshihc1.png|nimg=custom/hd/bt_baoshihc.png|color=255|size=18|link=@合成三级魔防宝石>
+<Button|id=31|x=379.0|y=487.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成四级魔防宝石>
+<Button|id=32|x=379.0|y=566.0|pimg=custom/hd/bt_baoshihc1.png|color=255|size=18|nimg=custom/hd/bt_baoshihc.png|link=@合成五级魔防宝石>
+
+<RText|id=33|x=72.0|y=34.0|color=255|size=14|text=<条件:防御宝石◆1级*5/FCOLOR=250><【当前:<$STR(N$防御宝石◆1级数量)>个】/FCOLOR=255><、金币20万/FCOLOR=250>>
+<RText|id=34|x=72.0|y=113.0|color=255|size=14|text=<条件:防御宝石◆2级*5/FCOLOR=250><【当前:<$STR(N$防御宝石◆2级数量)>个】/FCOLOR=255><、金币50万/FCOLOR=250>>
+<RText|id=35|x=72.0|y=192.0|color=255|size=14|text=<条件:防御宝石◆3级*5/FCOLOR=250><【当前:<$STR(N$防御宝石◆3级数量)>个】/FCOLOR=255><、金币100万/FCOLOR=250>>
+<RText|id=36|x=72.0|y=271.0|color=255|size=14|text=<条件:防御宝石◆4级*5/FCOLOR=250><【当前:<$STR(N$防御宝石◆4级数量)>个】/FCOLOR=255><、金币500万/FCOLOR=250>>
+
+<RText|id=37|x=72.0|y=350.0|color=255|size=14|text=<条件:防御宝石◆1级*5/FCOLOR=250><【当前:<$STR(N$魔防宝石◆1级数量)>个】/FCOLOR=255><、金币20万/FCOLOR=250>>
+<RText|id=38|x=72.0|y=429.0|color=255|size=14|text=<条件:防御宝石◆2级*5/FCOLOR=250><【当前:<$STR(N$魔防宝石◆2级数量)>个】/FCOLOR=255><、金币50万/FCOLOR=250>>
+<RText|id=39|x=72.0|y=508.0|color=255|size=14|text=<条件:防御宝石◆3级*5/FCOLOR=250><【当前:<$STR(N$魔防宝石◆3级数量)>个】/FCOLOR=255><、金币100万/FCOLOR=250>>
+<RText|id=40|x=72.0|y=587.0|color=255|size=14|text=<条件:防御宝石◆4级*5/FCOLOR=250><【当前:<$STR(N$魔防宝石◆4级数量)>个】/FCOLOR=255><、金币500万/FCOLOR=250>>
+
+
+<Img|id=41|x=15.0|y=68.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=42|x=15.0|y=147.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=43|x=15.0|y=226.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=44|x=15.0|y=305.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=45|x=15.0|y=384.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=46|x=15.0|y=463.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=47|x=15.0|y=542.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|id=48|x=15.0|y=621.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|x=214.0|y=427.0|width=495|rotate=0|esc=0|img=custom/hd/bg_szjm_01.png>
+
+;----------------------------合成二级防御宝石-----------------------------
+[@合成二级防御宝石]
+    #IF
+        CHECKMONEY 金币 < 200000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 防御宝石◆1级 5
+    #ACT
+        MONEY 金币 - 200000
+        TAKE 防御宝石◆1级 5
+        GIVE 防御宝石◆2级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【防御宝石◆2级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【防御宝石◆1级】不足</font>
+
+;----------------------------合成三级防御宝石-----------------------------
+[@合成三级防御宝石]
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 防御宝石◆2级 5
+    #ACT
+        MONEY 金币 - 500000
+        TAKE 防御宝石◆2级 5
+        GIVE 防御宝石◆3级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【防御宝石◆3级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【防御宝石◆2级】不足</font>
+
+;----------------------------合成四级防御宝石-----------------------------
+[@合成四级防御宝石]
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 防御宝石◆3级 5
+    #ACT
+        MONEY 金币 - 1000000
+        TAKE 防御宝石◆3级 5
+        GIVE 防御宝石◆4级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【防御宝石◆4级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【防御宝石◆3级】不足</font>
+
+;----------------------------合成五级防御宝石-----------------------------
+[@合成五级防御宝石]
+    #IF
+        CHECKMONEY 金币 < 5000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 防御宝石◆4级 5
+    #ACT
+        MONEY 金币 - 5000000
+        TAKE 防御宝石◆4级 5
+        GIVE 防御宝石◆5级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【防御宝石◆5级】X1</font>
+        SendMsg 0 【宝石信息】恭喜玩家【<$USERNAME>】合成了『防御宝石◆5级』
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【防御宝石◆4级】不足</font>
+
+;----------------------------合成二级魔防宝石-----------------------------
+[@合成二级魔防宝石]
+    #IF
+        CHECKMONEY 金币 < 200000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 魔防宝石◆1级 5
+    #ACT
+        MONEY 金币 - 200000
+        TAKE 魔防宝石◆1级 5
+        GIVE 魔防宝石◆2级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【魔防宝石◆2级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【魔防宝石◆1级】不足</font>
+;----------------------------合成三级魔防宝石-----------------------------
+[@合成三级魔防宝石]
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 魔防宝石◆2级 5
+    #ACT
+        MONEY 金币 - 500000
+        TAKE 魔防宝石◆2级 5
+        GIVE 魔防宝石◆3级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【魔防宝石◆3级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【魔防宝石◆2级】不足</font>
+
+
+;----------------------------合成四级魔防宝石-----------------------------
+[@合成四级魔防宝石]
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 魔防宝石◆3级 5
+    #ACT
+        MONEY 金币 - 1000000
+        TAKE 魔防宝石◆3级 5
+        GIVE 魔防宝石◆4级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【魔防宝石◆4级】X1</font>
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【魔防宝石◆3级】不足</font>
+
+
+;----------------------------合成五级魔防宝石-----------------------------
+[@合成五级魔防宝石]
+    #IF
+        CHECKMONEY 金币 < 5000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 魔防宝石◆4级 5
+    #ACT
+        MONEY 金币 - 5000000
+        TAKE 魔防宝石◆4级 5
+        GIVE 魔防宝石◆5级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【魔防宝石◆5级】X1</font>
+        SendMsg 0 【宝石信息】恭喜玩家【<$USERNAME>】合成了『魔防宝石◆5级』
+        goto @防御宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【魔防宝石◆4级】不足</font>
+
+;-----------------------------------------------------------生命宝石合成页面---------------------------------------------------------------------
+[@生命宝石合成]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 生命宝石◆1级 N$生命宝石◆1级数量
+        GETBAGITEMCOUNT 生命宝石◆2级 N$生命宝石◆2级数量
+        GETBAGITEMCOUNT 生命宝石◆3级 N$生命宝石◆3级数量
+        GETBAGITEMCOUNT 生命宝石◆4级 N$生命宝石◆4级数量
+        GETBAGITEMCOUNT 生命宝石◆5级 N$生命宝石◆5级数量
+
+    #IF
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|show=0|reset=1|bg=1|move=0|loadDelay=1|img=custom/hd/bg_bsdk.png|esc=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Button|x=47.0|y=64.0|nimg=custom/hd/bt_zbdk.png|color=255|size=18|link=@宝石打孔>
+<Button|x=47.0|y=117.0|nimg=custom/hd/bt_bshc.png|color=255|size=18|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|nimg=custom/hd/bt_bsxq.png|color=255|size=18|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|nimg=custom/hd/bt_bszq.png|color=255|size=18|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=117|img=custom/hd/bt_xz4.png|esc=0>
+
+<Button|x=218.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_gjbshc1.png|link=@攻击宝石合成>
+<Button|x=341.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_fybshc1.png|link=@防御宝石合成>
+<Button|x=465.0|y=435.0|nimg=custom/hd/bt_smbshc.png|color=255|size=18|link=@生命宝石合成>
+<Button|x=587.0|y=435.0|size=18|color=255|nimg=custom/hd/bt_bjbshc1.png|link=@暴击宝石合成>
+
+<Img|x=235.0|y=71.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|x=224.0|y=59.0|width=70|height=70|itemid=10337|itemcount=1|showtips=1>
+<RText|x=287.0|y=72.0|size=14|color=254|text=生命宝石◆2级>
+<Button|x=605.0|y=82.0|color=255|size=18|pimg=custom/hd/bt_baoshihc1.png|nimg=custom/hd/bt_baoshihc.png|link=@合成二级生命宝石>
+<Img|x=235.0|y=136.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=124.0|width=70|height=70|itemid=10338|itemcount=1|showtips=1>
+<RText|x=287.0|y=137.0|size=14|color=251|text=生命宝石◆3级>
+<Button|ay=1|x=605.0|y=146.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成三级生命宝石>
+<Img|ay=1|x=235.0|y=201.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=189.0|width=70|height=70|itemid=10339|itemcount=1|showtips=1>
+<RText|x=287.0|y=202.0|size=14|color=252|text=生命宝石◆4级>
+<Button|ay=1|x=605.0|y=209.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成四级生命宝石>
+<Img|ay=1|x=235.0|y=266.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=255.0|width=70|height=70|itemid=10340|itemcount=1|showtips=1>
+<RText|x=287.0|y=267.0|size=14|color=253|text=生命宝石◆5级>
+<Button|ay=1|x=605.0|y=275.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成五级生命宝石>
+<Img|x=214.0|y=427.0|width=495|rotate=0|esc=0|img=custom/hd/bg_szjm_01.png>
+<Img|ay=1|x=235.0|y=125.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235.0|y=190.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235|y=255|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ax=0|ay=1|x=235|y=320|width=445|img=public/1900000667_1.png|esc=0>
+<RText|x=287.0|y=97.0|size=14|color=255|text=<条件:生命宝石◆1级*5/FCOLOR=250><【当前:<$STR(N$生命宝石◆1级数量)>个】/FCOLOR=255><、金币20万/FCOLOR=250>>
+<RText|x=287.0|y=163.0|size=14|color=255|text=<条件:生命宝石◆2级*5/FCOLOR=250><【当前:<$STR(N$生命宝石◆2级数量)>个】/FCOLOR=255><、金币50万/FCOLOR=250>>
+<RText|x=287.0|y=226.0|size=14|color=255|text=<条件:生命宝石◆3级*5/FCOLOR=250><【当前:<$STR(N$生命宝石◆3级数量)>个】/FCOLOR=255><、金币100万/FCOLOR=250>>
+<RText|x=286.0|y=292.0|size=14|color=255|text=<条件:生命宝石◆4级*5/FCOLOR=250><【当前:<$STR(N$生命宝石◆4级数量)>个】/FCOLOR=255><、金币500万/FCOLOR=250>>
+
+;--------------合成二级生命宝石--------------------------------
+[@合成二级生命宝石]
+    #IF
+        CHECKMONEY 金币 < 200000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 生命宝石◆1级 5
+    #ACT
+        MONEY 金币 - 200000
+        TAKE 生命宝石◆1级 5
+        GIVE 生命宝石◆2级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【生命宝石◆2级】X1</font>
+        goto @生命宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【生命宝石◆1级】不足</font>
+
+
+;--------------合成三级生命宝石--------------------------------
+[@合成三级生命宝石]
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 生命宝石◆2级 5
+    #ACT
+        MONEY 金币 - 500000
+        TAKE 生命宝石◆2级 5
+        GIVE 生命宝石◆3级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【生命宝石◆3级】X1</font>
+        goto @生命宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【生命宝石◆2级】不足</font>
+
+
+;--------------合成四级生命宝石--------------------------------
+[@合成四级生命宝石]
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 生命宝石◆3级 5
+    #ACT
+        MONEY 金币 - 1000000
+        TAKE 生命宝石◆3级 5
+        GIVE 生命宝石◆4级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【生命宝石◆4级】X1</font>
+        goto @生命宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【生命宝石◆3级】不足</font>
+
+
+;--------------合成五级生命宝石--------------------------------
+[@合成五级生命宝石]
+    #IF
+        CHECKMONEY 金币 < 5000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 生命宝石◆4级 5
+    #ACT
+        MONEY 金币 - 5000000
+        TAKE 生命宝石◆4级 5
+        GIVE 生命宝石◆5级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【生命宝石◆5级】X1</font>
+        SendMsg 0 【宝石信息】恭喜玩家【<$USERNAME>】合成了『生命宝石◆5级』
+        goto @生命宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【生命宝石◆4级】不足</font>
+
+
+;-------------------------------------------------------------暴击宝石合成页面----------------------------------------------------------------------------
+[@暴击宝石合成]
+    #IF
+    #ACT
+        GETBAGITEMCOUNT 暴击宝石◆1级 N$暴击宝石◆1级数量
+        GETBAGITEMCOUNT 暴击宝石◆2级 N$暴击宝石◆2级数量
+        GETBAGITEMCOUNT 暴击宝石◆3级 N$暴击宝石◆3级数量
+        GETBAGITEMCOUNT 暴击宝石◆4级 N$暴击宝石◆4级数量
+        GETBAGITEMCOUNT 暴击宝石◆5级 N$暴击宝石◆5级数量
+
+    #IF
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|show=0|reset=1|bg=1|move=0|loadDelay=1|img=custom/hd/bg_bsdk.png|esc=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Button|x=47.0|y=64.0|nimg=custom/hd/bt_zbdk.png|color=255|size=18|link=@宝石打孔>
+<Button|x=47.0|y=117.0|nimg=custom/hd/bt_bshc.png|color=255|size=18|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|nimg=custom/hd/bt_bsxq.png|color=255|size=18|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|nimg=custom/hd/bt_bszq.png|color=255|size=18|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=117|img=custom/hd/bt_xz4.png|esc=0>
+
+<Button|x=218.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_gjbshc1.png|link=@攻击宝石合成>
+<Button|x=341.0|y=435.0|color=255|size=18|nimg=custom/hd/bt_fybshc1.png|link=@防御宝石合成>
+<Button|x=465.0|y=435.0|nimg=custom/hd/bt_smbshc1.png|color=255|size=18|link=@生命宝石合成>
+<Button|x=587.0|y=435.0|size=18|color=255|nimg=custom/hd/bt_bjbshc.png|link=@暴击宝石合成>
+
+<Img|x=235.0|y=71.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|x=224.0|y=59.0|width=70|height=70|itemid=10344|itemcount=1|showtips=1>
+<RText|x=287.0|y=72.0|size=14|color=254|text=暴击宝石◆2级>
+<Button|x=605.0|y=82.0|color=255|size=18|pimg=custom/hd/bt_baoshihc1.png|nimg=custom/hd/bt_baoshihc.png|link=@合成二级暴击宝石>
+
+<Img|x=235.0|y=136.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=124.0|width=70|height=70|itemid=10345|itemcount=1|showtips=1>
+<RText|x=287.0|y=137.0|size=14|color=251|text=暴击宝石◆3级>
+<Button|ay=1|x=605.0|y=146.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成三级暴击宝石>
+
+<Img|ay=1|x=235.0|y=201.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=189.0|width=70|height=70|itemid=10346|itemcount=1|showtips=1>
+<RText|x=287.0|y=202.0|size=14|color=252|text=暴击宝石◆4级>
+<Button|ay=1|x=605.0|y=209.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成四级暴击宝石>
+
+<Img|ay=1|x=235.0|y=266.0|img=custom/hd/kuang.png|esc=0>
+<ItemShow|ay=1|x=224.0|y=255.0|width=70|height=70|itemid=10347|itemcount=1|showtips=1>
+<RText|x=287.0|y=267.0|size=14|color=253|text=暴击宝石◆5级>
+<Button|ay=1|x=605.0|y=275.0|nimg=custom/hd/bt_baoshihc.png|color=255|pimg=custom/hd/bt_baoshihc1.png|size=18|link=@合成五级暴击宝石>
+
+<Img|x=214.0|y=427.0|width=495|rotate=0|esc=0|img=custom/hd/bg_szjm_01.png>
+<Img|ay=1|x=235.0|y=125.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235.0|y=190.0|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ay=1|x=235|y=255|width=445|esc=0|img=public/1900000667_1.png>
+<Img|ax=0|ay=1|x=235|y=320|width=445|img=public/1900000667_1.png|esc=0>
+<RText|x=287.0|y=97.0|size=14|color=255|text=<条件:生命宝石◆1级*5/FCOLOR=250><【当前:<$STR(N$暴击宝石◆1级数量)>个】/FCOLOR=255><、金币20万/FCOLOR=250>>
+<RText|x=287.0|y=163.0|size=14|color=255|text=<条件:生命宝石◆2级*5/FCOLOR=250><【当前:<$STR(N$暴击宝石◆2级数量)>个】/FCOLOR=255><、金币50万/FCOLOR=250>>
+<RText|x=287.0|y=226.0|size=14|color=255|text=<条件:生命宝石◆3级*5/FCOLOR=250><【当前:<$STR(N$暴击宝石◆3级数量)>个】/FCOLOR=255><、金币100万/FCOLOR=250>>
+<RText|x=286.0|y=292.0|size=14|color=255|text=<条件:生命宝石◆4级*5/FCOLOR=250><【当前:<$STR(N$暴击宝石◆4级数量)>个】/FCOLOR=255><、金币500万/FCOLOR=250>>
+
+
+;--------------合成二级暴击宝石--------------------------------
+[@合成二级暴击宝石]
+    #IF
+        CHECKMONEY 金币 < 200000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 暴击宝石◆1级 5
+    #ACT
+        MONEY 金币 - 200000
+        TAKE 暴击宝石◆1级 5
+        GIVE 暴击宝石◆2级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【暴击宝石◆2级】X1</font>
+        goto @暴击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【暴击宝石◆1级】不足</font>
+
+
+;--------------合成三级暴击宝石--------------------------------
+[@合成三级暴击宝石]
+    #IF
+        CHECKMONEY 金币 < 500000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 暴击宝石◆2级 5
+    #ACT
+        MONEY 金币 - 500000
+        TAKE 暴击宝石◆2级 5
+        GIVE 暴击宝石◆3级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【暴击宝石◆3级】X1</font>
+        goto @暴击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【暴击宝石◆2级】不足</font>
+
+
+;--------------合成四级暴击宝石--------------------------------
+[@合成四级暴击宝石]
+    #IF
+        CHECKMONEY 金币 < 1000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 暴击宝石◆3级 5
+    #ACT
+        MONEY 金币 - 1000000
+        TAKE 暴击宝石◆3级 5
+        GIVE 暴击宝石◆4级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【暴击宝石◆4级】X1</font>
+        goto @暴击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【暴击宝石◆3级】不足</font>
+
+
+;--------------合成五级暴击宝石--------------------------------
+[@合成五级暴击宝石]
+    #IF
+        CHECKMONEY 金币 < 5000000
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>金币不足！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        MESSAGEBOX 您的背包已满
+
+    #IF
+        CHECKITEM 暴击宝石◆4级 5
+    #ACT
+        MONEY 金币 - 5000000
+        TAKE 暴击宝石◆4级 5
+        GIVE 暴击宝石◆5级 1
+        SENDMSG 9 <font color='#0dff00'>成功合成【暴击宝石◆5级】X1</font>
+        SendMsg 0 【宝石信息】恭喜玩家【<$USERNAME>】合成了『暴击宝石◆5级』
+        goto @暴击宝石合成
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>【暴击宝石◆4级】不足</font>
+
+
+
+;-----------------------------------------------------------宝石摘取页面------------------------------------------------------------------
+[@宝石摘取]
+    #IF
+    #ACT
+        MOV N$宝石摘取重复打开 0
+        GOTO @宝石摘取页面
+
+
+[@宝石摘取页面]
+    #IF
+        EQUAL N$宝石摘取重复打开 0
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|img=custom/hd/bg_bsdk.png|reset=1|esc=1|show=0|bg=1|move=0|loadDelay=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit宝石摘取重复打开>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit宝石摘取重复打开>
+<Img|x=0.0|y=4.0|width=105|height=500|img=custom/hd/long.png|esc=0>
+<Button|x=47.0|y=64.0|size=18|color=255|nimg=custom/hd/bt_zbdk.png|link=@宝石打孔>
+<Button|x=47.0|y=117.0|size=18|color=255|nimg=custom/hd/bt_bshc.png|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|size=18|color=255|nimg=custom/hd/bt_bsxq.png|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|size=18|color=255|nimg=custom/hd/bt_bszq.png|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=223.0|esc=0|img=custom/hd/bt_xz4.png>
+<Img|x=281.0|y=72.0|img=custom/hd/zhuangbeikong.png|esc=0>
+<Img|x=250.8|y=64.0|img=custom/hd/xz8.png|esc=0>
+<ITEMBOX|x=439.0|y=216.0|width=60|height=60|boxindex=4|stdmode=10,11,5,6,30,19,20,21,15,24,26,22,23,52,54,64,62,16,28,48,66,67|img=custom/hd1/kuang233.png>
+<RText|x=265.0|y=72.3|size=16|color=255|text=<摘取一级宝石、二级宝石需消耗/FCOLOR=103><1/FCOLOR=250><金条/FCOLOR=103>>
+<RText|x=265.0|y=99.0|size=16|color=255|text=<摘取三级宝石、四级宝石需消耗/FCOLOR=103><2/FCOLOR=250><金条/FCOLOR=103>>
+<RText|x=265.0|y=126.0|size=16|color=255|text=<摘取五级宝石需消耗/FCOLOR=103><3/FCOLOR=250><金条/FCOLOR=103>>
+
+    #IF
+    #ACT
+        ReturnBoxItem 0
+        ReturnBoxItem 1
+        ReturnBoxItem 2
+        ReturnBoxItem 3
+
+    #IF
+        CheckBoxItemCount 4 1
+    #SAY
+<$STR(S$摘取宝石孔位)>
+
+[@exit宝石摘取重复打开]
+    #IF
+    #ACT
+        MOV N$宝石摘取重复打开 1
+        CLOSE
+
+[@ItemOutBox4]
+    #IF
+    #ACT
+        MOV S$镶嵌宝石孔位
+        GOTO @宝石摘取页面
+
+[@ItemIntoBox4]
+    #IF
+    #ACT
+        SetUpgradeItem 4
+        MOV S$摘取宝石孔位
+        GOTO @判断装备宝石情况
+
+[@判断装备宝石情况]
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 0
+    #ACT
+        ReturnBoxItem 4
+        SENDMSG 9 <font color='#ff0000'>放入的装备还没有开孔，请先去开孔！</font>
+        BREAK
+
+    #IF
+    #ACT
+        MOV S$摘取宝石孔位
+
+    #IF
+        CHECKSOCKETABLEITEM -1 0 N$摘除一号孔宝石IDX S$摘除一号孔宝石名字
+    #ACT
+        MOV S$摘取宝石孔位 <Img|x=420.0|y=345.0|img=custom/hd/bsk1.png|esc=0>
+        INC S$摘取宝石孔位 <Button|x=423.0|y=375.0|color=255|size=18|pimg=custom/hd/bt_zhaiqu1.png|nimg=custom/hd/bt_zhaiqu.png|link=@摘除1号孔宝石>
+
+    #IF
+        CHECKSOCKETABLEITEM -1 1 N$摘除二号孔宝石IDX S$摘除二号孔宝石名字
+    #ACT
+        MOV S$摘取宝石孔位 <Img|x=420.0|y=345.0|img=custom/hd/bsk2.png|esc=0>
+        INC S$摘取宝石孔位 <Button|x=423.0|y=375.0|color=255|size=18|pimg=custom/hd/bt_zhaiqu1.png|nimg=custom/hd/bt_zhaiqu.png|link=@摘除2号孔宝石>
+
+    #IF
+        CHECKSOCKETABLEITEM -1 0 N$摘除一号孔宝石IDX S$摘除一号孔宝石名字
+        CHECKSOCKETABLEITEM -1 1 N$摘除二号孔宝石IDX S$摘除二号孔宝石名字
+    #ACT
+        MOV S$摘取宝石孔位 <Img|x=344.0|y=345.0|img=custom/hd/bsk1.png|esc=0>
+        INC S$摘取宝石孔位 <Img|x=501.0|y=345.0|img=custom/hd/bsk2.png|esc=0>
+        INC S$摘取宝石孔位 <Button|x=346.0|y=375.0|color=255|size=18|pimg=custom/hd/bt_zhaiqu1.png|nimg=custom/hd/bt_zhaiqu.png|link=@摘除1号孔宝石>
+        INC S$摘取宝石孔位 <Button|x=503.0|y=375.0|color=255|size=18|pimg=custom/hd/bt_zhaiqu1.png|nimg=custom/hd/bt_zhaiqu.png|link=@摘除2号孔宝石>
+
+    #IF
+    #ACT
+        GOTO @宝石摘取页面
+
+[@摘除1号孔宝石]
+    #IF
+        Not CheckBoxItemCount 4 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要摘除宝石的装备！</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包已满!</font>
+        BREAK
+
+    #IF
+    #ACT
+        SetUpgradeItem 4
+    #IF
+        NOT CHECKSOCKETABLEITEM -1 0 N$摘除一号孔宝石IDX S$摘除一号孔宝石名字
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该孔内没有镶嵌宝石,摘除失败！</font>
+        break
+
+;-------------------------一级宝石--------------------------
+    #OR
+        EQUAL N$摘除一号孔宝石IDX 10326
+        EQUAL N$摘除一号孔宝石IDX 10331
+        EQUAL N$摘除一号孔宝石IDX 10336
+        EQUAL N$摘除一号孔宝石IDX 10343
+        EQUAL N$摘除一号孔宝石IDX 10348
+    #ACT
+        MOV N$摘除一号孔金条 1
+
+;--------------------------二级宝石------------------------
+    #OR
+        EQUAL N$摘除一号孔宝石IDX 10327
+        EQUAL N$摘除一号孔宝石IDX 10332
+        EQUAL N$摘除一号孔宝石IDX 10337
+        EQUAL N$摘除一号孔宝石IDX 10344
+        EQUAL N$摘除一号孔宝石IDX 10349
+    #ACT
+        MOV N$摘除一号孔金条 1
+
+;--------------------------三级宝石------------------------
+    #OR
+        EQUAL N$摘除一号孔宝石IDX 10328
+        EQUAL N$摘除一号孔宝石IDX 10333
+        EQUAL N$摘除一号孔宝石IDX 10338
+        EQUAL N$摘除一号孔宝石IDX 10345
+        EQUAL N$摘除一号孔宝石IDX 10350
+    #ACT
+        MOV N$摘除一号孔金条 2
+
+;--------------------------四级宝石------------------------
+    #OR
+        EQUAL N$摘除一号孔宝石IDX 10329
+        EQUAL N$摘除一号孔宝石IDX 10334
+        EQUAL N$摘除一号孔宝石IDX 10339
+        EQUAL N$摘除一号孔宝石IDX 10346
+        EQUAL N$摘除一号孔宝石IDX 10351
+    #ACT
+        MOV N$摘除一号孔金条 2
+
+;--------------------------五级宝石------------------------
+    #OR
+        EQUAL N$摘除一号孔宝石IDX 10330
+        EQUAL N$摘除一号孔宝石IDX 10335
+        EQUAL N$摘除一号孔宝石IDX 10340
+        EQUAL N$摘除一号孔宝石IDX 10347
+        EQUAL N$摘除一号孔宝石IDX 10352
+    #ACT
+        MOV N$摘除一号孔金条 3
+
+    #IF
+        CHECKITEM 金条 <$STR(N$摘除一号孔金条)>
+    #ACT
+        TAKE 金条 <$STR(N$摘除一号孔金条)>
+        SOCKETABLEITEM -1 0 0
+        GIVE <$STR(S$摘除一号孔宝石名字)> 1
+        UpDateBoxItem 4
+        SENDMSG 9 <font color='#0dff00'>消耗金条x<$STR(N$摘除一号孔金条)>,摘除宝石成功,您获得了1个【<$STR(S$摘除一号孔宝石名字)>】</font>
+
+        goto @判断装备宝石情况
+        break
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>您的金条不足,需要金条x<$STR(N$摘除一号孔金条)>!</font>
+
+[@摘除2号孔宝石]
+    #IF
+        Not CheckBoxItemCount 4 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要摘除宝石的装备!</font>
+        break
+
+    #IF
+        SMALL <$BAGNILCOUNT> 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您的背包已满!</font>
+        BREAK
+
+    #IF
+    #ACT
+        SetUpgradeItem 4
+    #IF
+        NOT CHECKSOCKETABLEITEM -1 1 N$摘除二号孔宝石IDX S$摘除二号孔宝石名字
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>该孔内没有镶嵌宝石,摘除失败!</font>
+        break
+
+;-------------------------一级宝石--------------------------
+    #OR
+        EQUAL N$摘除二号孔宝石IDX 10326
+        EQUAL N$摘除二号孔宝石IDX 10331
+        EQUAL N$摘除二号孔宝石IDX 10336
+        EQUAL N$摘除二号孔宝石IDX 10343
+        EQUAL N$摘除二号孔宝石IDX 10348
+    #ACT
+        MOV N$摘除二号孔金条 1
+
+;--------------------------二级宝石------------------------
+    #OR
+        EQUAL N$摘除二号孔宝石IDX 10327
+        EQUAL N$摘除二号孔宝石IDX 10332
+        EQUAL N$摘除二号孔宝石IDX 10337
+        EQUAL N$摘除二号孔宝石IDX 10344
+        EQUAL N$摘除二号孔宝石IDX 10349
+    #ACT
+        MOV N$摘除二号孔金条 1
+
+;--------------------------三级宝石------------------------
+    #OR
+        EQUAL N$摘除二号孔宝石IDX 10328
+        EQUAL N$摘除二号孔宝石IDX 10333
+        EQUAL N$摘除二号孔宝石IDX 10338
+        EQUAL N$摘除二号孔宝石IDX 10345
+        EQUAL N$摘除二号孔宝石IDX 10350
+    #ACT
+        MOV N$摘除二号孔金条 2
+
+;--------------------------四级宝石------------------------
+    #OR
+        EQUAL N$摘除二号孔宝石IDX 10329
+        EQUAL N$摘除二号孔宝石IDX 10334
+        EQUAL N$摘除二号孔宝石IDX 10339
+        EQUAL N$摘除二号孔宝石IDX 10346
+        EQUAL N$摘除二号孔宝石IDX 10351
+    #ACT
+        MOV N$摘除二号孔金条 2
+
+;--------------------------五级宝石------------------------
+    #OR
+        EQUAL N$摘除二号孔宝石IDX 10330
+        EQUAL N$摘除二号孔宝石IDX 10335
+        EQUAL N$摘除二号孔宝石IDX 10340
+        EQUAL N$摘除二号孔宝石IDX 10347
+        EQUAL N$摘除二号孔宝石IDX 10352
+    #ACT
+        MOV N$摘除二号孔金条 3
+
+    #IF
+        CHECKITEM 金条 <$STR(N$摘除二号孔金条)>
+    #ACT
+        TAKE 金条 <$STR(N$摘除二号孔金条)>
+        SOCKETABLEITEM -1 1 0
+        GIVE <$STR(S$摘除二号孔宝石名字)> 1
+        UpDateBoxItem 4
+        SENDMSG 9 <font color='#0dff00'>消耗金条x<$STR(N$摘除二号孔金条)>,摘除宝石成功,您获得了1个【<$STR(S$摘除二号孔宝石名字)>】</font>
+        goto @判断装备宝石情况
+        break
+    #ELSEACT
+        MESSAGEBOX 
+        SENDMSG 9 <font color='#ff0000'>您的金条不足,需要金条x<$STR(N$摘除二号孔金条)>!</font>
+;---------------------------------------------------------------------------------------------宝石镶嵌页面----------------------------------------------------------------------------------
+[@宝石镶嵌]
+    #IF
+    #ACT
+        MOV N$宝石镶嵌重复打开 0
+        GOTO @宝石镶嵌页面
+
+[@宝石镶嵌页面]
+    #IF
+        EQUAL <$STR(N$宝石镶嵌重复打开)> 0
+    #SAY
+<Img|x=30.0|y=21.0|width=700|height=482|loadDelay=1|show=0|esc=1|bg=1|img=custom/hd/bg_bsdk.png|move=0|reset=1>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit宝石镶嵌重复打开>
+<Button|x=730.0|y=21.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit宝石镶嵌重复打开>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Button|x=47.0|y=64.0|nimg=custom/hd/bt_zbdk.png|color=255|size=18|link=@宝石打孔>
+<Button|x=47.0|y=117.0|nimg=custom/hd/bt_bshc.png|color=255|size=18|link=@攻击宝石合成>
+<Button|x=47.0|y=170.0|nimg=custom/hd/bt_bsxq.png|color=255|size=18|link=@宝石镶嵌>
+<Button|x=47.0|y=223.0|nimg=custom/hd/bt_bszq.png|color=255|size=18|link=@宝石摘取>
+<Img|ay=1|x=47.0|y=170.0|img=custom/hd/bt_xz4.png|esc=0>
+<Img|x=281.0|y=72.0|img=custom/hd/zhuangbeikong.png|esc=0>
+<ITEMBOX|x=439.0|y=214.0|width=60|height=60|boxindex=1|stdmode=10,11,5,6,30,19,20,21,15,24,26,22,23,52,54,64,62,16,28,48,66,67|img=custom/hd1/kuang233.png>
+<Img|x=250.0|y=64.0|img=custom/hd/xz8.png|esc=0>
+<RText|x=265.0|y=68.0|color=255|size=16|text=<攻击宝石镶嵌部位：/FCOLOR=103><武器，腰带，项链/FCOLOR=250>>
+<RText|x=265.0|y=89.0|color=255|size=16|text=<防御宝石镶嵌部位：/FCOLOR=103><手镯，鞋子，戒指/FCOLOR=250>>
+<RText|x=265.0|y=111.0|color=255|size=16|text=<生命宝石镶嵌部位：/FCOLOR=103><衣服，头盔，盾牌/FCOLOR=250>>
+<RText|x=265.0|y=133.0|color=255|size=16|text=<暴击宝石镶嵌部位：/FCOLOR=103><斗笠，勋章/FCOLOR=250>>
+
+
+    #IF
+    #ACT
+        ReturnBoxItem 0
+        ReturnBoxItem 4
+
+    #IF
+    #ACT
+        MOV N$宝石孔匹配 0
+
+    #IF
+        CheckBoxItemCount 1
+    #SAY
+<$STR(S$镶嵌宝石孔位)>
+
+[@exit宝石镶嵌重复打开]
+    #IF
+    #ACT
+        MOV N$宝石镶嵌重复打开 1
+        CLOSE
+
+[@ItemOutBox1]
+    #IF
+    #ACT
+        ReturnBoxItem 1
+        ReturnBoxItem 2
+        ReturnBoxItem 3
+        MOV S$镶嵌宝石孔位
+        GOTO @宝石镶嵌页面
+
+
+[@ItemIntoBox1]
+    #IF
+    #ACT
+        SetUpgradeItem 1
+        ReturnBoxItem 2
+        ReturnBoxItem 3
+        MOV S$镶嵌宝石孔位
+        GOTO @判断装备孔位情况
+
+[@判断装备孔位情况]
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 0
+    #ACT
+        ReturnBoxItem 1
+        SENDMSG 9 <font color='#ff0000'>放入的装备还没有开孔，请先去开孔！</font>
+        BREAK
+
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 1
+    #ACT
+        MOV S$镶嵌宝石孔位 <Img|x=420.0|y=309.0|img=custom/hd/bsk1.png|esc=0>
+        INC S$镶嵌宝石孔位 <Button|x=424.0|y=418.0|color=255|size=18|pimg=custom/hd/bt_xiangqian1.png|nimg=custom/hd/bt_xiangqian.png|link=@镶嵌1号孔宝石>
+        INC S$镶嵌宝石孔位 <ITEMBOX|x=439.0|y=338.0|width=60|height=60|boxindex=2|stdmode=42|img=custom/hd1/kuang.png>
+        GOTO @宝石镶嵌页面
+
+    #IF
+        CHECKDRILLHOLECOUNT -1 = 2
+    #ACT
+        MOV S$镶嵌宝石孔位 <Img|x=344.0|y=309.0|img=custom/hd/bsk1.png|esc=0>
+        INC S$镶嵌宝石孔位 <Img|x=501.0|y=309.0|img=custom/hd/bsk2.png|esc=0>
+        INC S$镶嵌宝石孔位 <Button|x=344.0|y=418.0|color=255|size=18|pimg=custom/hd/bt_xiangqian1.png|nimg=custom/hd/bt_xiangqian.png|link=@镶嵌1号孔宝石>
+        INC S$镶嵌宝石孔位 <Button|x=508.0|y=418.0|color=255|size=18|pimg=custom/hd/bt_xiangqian1.png|nimg=custom/hd/bt_xiangqian.png|link=@镶嵌2号孔宝石>
+        INC S$镶嵌宝石孔位 <ITEMBOX|x=361.0|y=338.0|width=60|height=60|boxindex=2|stdmode=42|img=custom/hd1/kuang.png>
+        INC S$镶嵌宝石孔位 <ITEMBOX|x=521.0|y=338.0|width=60|height=60|boxindex=3|stdmode=42|img=custom/hd1/kuang.png>
+        GOTO @宝石镶嵌页面
+
+[@镶嵌1号孔宝石]
+    #IF
+        Not CheckBoxItemCount 1 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要镶嵌宝石的装备!</font>
+        break
+
+    #IF
+        Not CheckBoxItemCount 2 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要镶嵌的宝石!</font>
+        break
+
+    #IF
+    #ACT
+        MOV N$获取物品类型 <$BOXITEM[1].STDMODE>
+        MOV N$获取物品ID <$BOXITEM[2].INDEX>
+        GOTO @装备宝石镶嵌匹配
+
+    #IF
+        EQUAL N$宝石孔匹配 1
+    #ACT
+        SetUpgradeItem 1
+        GOTO @镶嵌一号孔宝石
+        MOV N$宝石孔匹配 0
+
+[@镶嵌2号孔宝石]
+    #IF
+        Not CheckBoxItemCount 1 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要镶嵌宝石的装备!</font>
+        break
+
+    #IF
+        Not CheckBoxItemCount 3 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>请放入要镶嵌的宝石!</font>
+        break
+
+    #IF
+    #ACT
+        MOV N$获取物品类型 <$BOXITEM[1].STDMODE>
+        MOV N$获取物品ID <$BOXITEM[3].INDEX>
+        GOTO @装备宝石镶嵌匹配
+
+    #IF
+        EQUAL N$宝石孔匹配 1
+    #ACT
+        SetUpgradeItem 1
+        GOTO @镶嵌二号孔宝石
+        MOV P$宝石孔匹配 0
+
+[@镶嵌一号孔宝石]
+    #IF
+        CHECKSOCKETABLEITEM -1 0 N$一号孔宝石IDX S$一号孔宝石名字
+    #ACT
+
+    #OR
+        EQUAL N$一号孔宝石IDX 10326
+        EQUAL N$一号孔宝石IDX 10327
+        EQUAL N$一号孔宝石IDX 10328
+        EQUAL N$一号孔宝石IDX 10329
+        EQUAL N$一号孔宝石IDX 10330
+
+        EQUAL N$一号孔宝石IDX 10331
+        EQUAL N$一号孔宝石IDX 10332
+        EQUAL N$一号孔宝石IDX 10333
+        EQUAL N$一号孔宝石IDX 10334
+        EQUAL N$一号孔宝石IDX 10335
+
+        EQUAL N$一号孔宝石IDX 10336
+        EQUAL N$一号孔宝石IDX 10337
+        EQUAL N$一号孔宝石IDX 10338
+        EQUAL N$一号孔宝石IDX 10339
+        EQUAL N$一号孔宝石IDX 10340
+
+        EQUAL N$一号孔宝石IDX 10343
+        EQUAL N$一号孔宝石IDX 10344
+        EQUAL N$一号孔宝石IDX 10345
+        EQUAL N$一号孔宝石IDX 10346
+        EQUAL N$一号孔宝石IDX 10347
+
+        EQUAL N$一号孔宝石IDX 10348
+        EQUAL N$一号孔宝石IDX 10349
+        EQUAL N$一号孔宝石IDX 10350
+        EQUAL N$一号孔宝石IDX 10351
+        EQUAL N$一号孔宝石IDX 10352
+
+    #ACT
+        MessageBox  您的该位置已经镶嵌了宝石，是否要直接覆盖此宝石？ @覆盖一号孔宝石 @取消
+    #ELSEACT
+        SOCKETABLEITEM -1 0 <$BOXITEM[2].INDEX>
+        DELBOXITEM 2 1
+        UpDateBoxItem 1
+        UpDateBoxItem 2
+        ReturnBoxItem 2
+        MessageBox  
+        SENDMSG 9 <font color='#0dff00'>镶嵌成功!</font>
+
+[@覆盖一号孔宝石]
+    #IF
+    #ACT
+        SOCKETABLEITEM -1 0 <$BOXITEM[2].INDEX>
+        DELBOXITEM 2 1
+        UpDateBoxItem 1
+        UpDateBoxItem 2
+        ReturnBoxItem 2
+        SENDMSG 9 <font color='#0dff00'>镶嵌成功!</font>
+
+[@镶嵌二号孔宝石]
+    #IF
+        CHECKSOCKETABLEITEM -1 1 N$二号孔宝石IDX S$二号孔宝石名字
+    #ACT
+
+    #OR
+        EQUAL N$二号孔宝石IDX 10326
+        EQUAL N$二号孔宝石IDX 10327
+        EQUAL N$二号孔宝石IDX 10328
+        EQUAL N$二号孔宝石IDX 10329
+        EQUAL N$二号孔宝石IDX 10330
+
+        EQUAL N$二号孔宝石IDX 10331
+        EQUAL N$二号孔宝石IDX 10332
+        EQUAL N$二号孔宝石IDX 10333
+        EQUAL N$二号孔宝石IDX 10334
+        EQUAL N$二号孔宝石IDX 10335
+
+        EQUAL N$二号孔宝石IDX 10336
+        EQUAL N$二号孔宝石IDX 10337
+        EQUAL N$二号孔宝石IDX 10338
+        EQUAL N$二号孔宝石IDX 10339
+        EQUAL N$二号孔宝石IDX 10340
+
+        EQUAL N$二号孔宝石IDX 10343
+        EQUAL N$二号孔宝石IDX 10344
+        EQUAL N$二号孔宝石IDX 10345
+        EQUAL N$二号孔宝石IDX 10346
+        EQUAL N$二号孔宝石IDX 10347
+
+        EQUAL N$二号孔宝石IDX 10348
+        EQUAL N$二号孔宝石IDX 10349
+        EQUAL N$二号孔宝石IDX 10350
+        EQUAL N$二号孔宝石IDX 10351
+        EQUAL N$二号孔宝石IDX 10352
+    #ACT
+        MessageBox  您的该位置已经镶嵌了宝石，是否要直接覆盖此宝石？ @覆盖二号孔宝石 @取消
+    #ELSEACT
+        SOCKETABLEITEM -1 1 <$BOXITEM[3].INDEX>
+        DELBOXITEM 3 1
+        UpDateBoxItem 1
+        UpDateBoxItem 3
+        ReturnBoxItem 3
+        SENDMSG 9 <font color='#0dff00'>镶嵌成功!</font>
+
+[@覆盖二号孔宝石]
+    #IF
+    #ACT
+        SOCKETABLEITEM -1 1 <$BOXITEM[3].INDEX>
+        DELBOXITEM 3 1
+        UpDateBoxItem 1
+        UpDateBoxItem 3
+        ReturnBoxItem 3
+        SENDMSG 9 <font color='#0dff00'>镶嵌成功!</font>
+
+[@装备宝石镶嵌匹配]
+    #OR
+        EQUAL <$STR(N$获取物品类型)> 5
+        EQUAL <$STR(N$获取物品类型)> 6
+        EQUAL <$STR(N$获取物品类型)> 64
+        EQUAL <$STR(N$获取物品类型)> 54
+        EQUAL <$STR(N$获取物品类型)> 19
+        EQUAL <$STR(N$获取物品类型)> 20
+        EQUAL <$STR(N$获取物品类型)> 21
+    #ACT
+        GOTO @是否是攻击宝石
+        STOP
+        BREAK
+
+    #OR
+        EQUAL <$STR(N$获取物品类型)> 24
+        EQUAL <$STR(N$获取物品类型)> 26
+        EQUAL <$STR(N$获取物品类型)> 62
+        EQUAL <$STR(N$获取物品类型)> 52
+        EQUAL <$STR(N$获取物品类型)> 22
+        EQUAL <$STR(N$获取物品类型)> 23
+    #ACT
+        GOTO @是否是防御宝石
+        STOP
+        BREAK
+
+    #OR
+        EQUAL <$STR(N$获取物品类型)> 10
+        EQUAL <$STR(N$获取物品类型)> 11
+        EQUAL <$STR(N$获取物品类型)> 15
+        EQUAL <$STR(N$获取物品类型)> 48
+    #ACT
+        GOTO @是否是生命宝石
+        STOP
+        BREAK
+
+    #OR
+        EQUAL <$STR(N$获取物品类型)> 16
+        EQUAL <$STR(N$获取物品类型)> 30
+    #ACT
+        GOTO @是否是暴击宝石
+        STOP
+        BREAK
+
+    #OR
+        EQUAL <$STR(N$获取物品类型)> 66
+        EQUAL <$STR(N$获取物品类型)> 67
+    #ACT
+        MOV N$宝石孔匹配 1
+;GOTO @所有宝石匹配
+        STOP
+        BREAK
+
+[@是否是攻击宝石]
+    #OR
+        EQUAL <$STR(N$获取物品ID)> 10326
+        EQUAL <$STR(N$获取物品ID)> 10327
+        EQUAL <$STR(N$获取物品ID)> 10328
+        EQUAL <$STR(N$获取物品ID)> 10329
+        EQUAL <$STR(N$获取物品ID)> 10330
+    #ACT
+        MOV N$宝石孔匹配 1
+        BREAK
+    #ELSEACT
+        MessageBox  !
+        SENDMSG 9 <font color='#ff0000'>请放入正确的宝石，该装备只能镶嵌攻击宝石!</font>
+        MOV N$宝石孔匹配 0
+
+[@是否是防御宝石]
+    #OR
+        EQUAL <$STR(N$获取物品ID)> 10331
+        EQUAL <$STR(N$获取物品ID)> 10332
+        EQUAL <$STR(N$获取物品ID)> 10333
+        EQUAL <$STR(N$获取物品ID)> 10334
+        EQUAL <$STR(N$获取物品ID)> 10335
+
+        EQUAL <$STR(N$获取物品ID)> 10348
+        EQUAL <$STR(N$获取物品ID)> 10349
+        EQUAL <$STR(N$获取物品ID)> 10350
+        EQUAL <$STR(N$获取物品ID)> 10351
+        EQUAL <$STR(N$获取物品ID)> 10352
+    #ACT
+        MOV N$宝石孔匹配 1
+        BREAK
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>请放入正确的宝石，该装备只能镶嵌防御宝石!</font>
+        MOV N$宝石孔匹配 0
+
+
+[@是否是生命宝石]
+    #OR
+        EQUAL <$STR(N$获取物品ID)> 10336
+        EQUAL <$STR(N$获取物品ID)> 10337
+        EQUAL <$STR(N$获取物品ID)> 10338
+        EQUAL <$STR(N$获取物品ID)> 10339
+        EQUAL <$STR(N$获取物品ID)> 10340
+    #ACT
+        MOV N$宝石孔匹配 1
+        BREAK
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>请放入正确的宝石，该装备只能镶嵌生命宝石!</font>
+        MOV N$宝石孔匹配 0
+
+[@是否是暴击宝石]
+    #OR
+        EQUAL <$STR(N$获取物品ID)> 10343
+        EQUAL <$STR(N$获取物品ID)> 10344
+        EQUAL <$STR(N$获取物品ID)> 10345
+        EQUAL <$STR(N$获取物品ID)> 10346
+        EQUAL <$STR(N$获取物品ID)> 10347
+    #ACT
+        MOV N$宝石孔匹配 1
+        BREAK
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>请放入正确的宝石，该装备只能镶嵌暴击宝石!</font>
+        MOV N$宝石孔匹配 0
+}

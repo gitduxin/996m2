@@ -1,0 +1,90 @@
+(@REPAIR @S_REPAIR )
+%200
++19
++20
++21
++22
++23
++24
++26
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\主城通用商人.TXT] @主城通用商人
+
+[@NPC_1]
+#IF
+#ACT
+Mov S$名字  <Text|id=5|text=<$NPCNAME>|x=30|y=20|size=18|color=1005>
+Mov S$内容1 <Text|id=6|text=你也是为了寻找新的东西才来到这里的吗？|x=30|y=60|size=16>
+Mov S$内容2 <Text|id=7|text=你也应该知道这里很危险。|x=30|y=80|size=16>
+Mov S$内容3 <Text|id=8|text=我能够帮你的就是修理装饰品。|x=30|y=100|size=16>
+
+Mov S$标识1 <Img|id=9|img=public/btn_npcfh_03.png|x=35|y=138>
+Mov S$范围1 <Layout|id=10|x=35|y=120|width=80|height=50|link=@repair>
+Mov S$按钮1 <Text|id=11|text=修理|x=60|y=133|size=16|color=1001|link=@repair>
+
+Mov S$标识2 <Img|id=12|img=public/btn_npcfh_03.png|x=125|y=138>
+Mov S$范围2 <Layout|id=13|x=125|y=120|width=80|height=50|link=@s_repair>
+Mov S$按钮2 <Text|id=14|text=特殊修理|x=150|y=133|size=16|color=1001|link=@s_repair>
+
+;buy sell repair
+
+Mov S$购买1 <Text|id=21|text=您想买些什么武器？|x=30|y=60|size=16>
+
+Mov S$出售1 <Text|id=24|text=给我您要卖的武器|x=30|y=60|size=16>
+
+Mov S$修理1 <Text|id=27|text=您要修理首饰吗？|x=30|y=60|size=16>
+Mov S$修理2 <Text|id=28|text=给我您要修理的首饰。|x=30|y=80|size=16>
+
+Mov S$修理4 <Text|id=30|text=你确定要修理？不过我要收取你三倍的价格！|x=30|y=60|size=16>
+
+Mov S$返回1 <Img|id=33|img=public/btn_npcfh_03.png|x=35|y=138>
+Mov S$返回2 <Layout|id=34|x=35|y=120|width=80|height=50|link=@main>
+Mov S$返回3 <Text|id=35|text=返回|x=60|y=133|size=16|color=1001|link=@main>
+
+[@物品列表]
+#IF
+#ACT
+Mov N$当前页数 1
+
+Mov S$ItemList1 
+Mov S$ItemList2 
+Mov S$ItemList3 
+Mov S$ItemList4 
+Mov S$ItemList5 
+Mov S$ItemList6
+Mov S$ItemList7
+Mov S$ItemList8
+Mov S$ItemList9
+Mov S$ItemList10
+Mov S$ItemList11
+Mov S$ItemList12
+Mov S$ItemList13
+Mov S$ItemList14
+Mov S$ItemList15
+Mov S$ItemList16
+Mov S$ItemList17
+Mov S$ItemList18
+Mov S$ItemList19
+Mov S$ItemList20
+Mov S$ItemList21
+Mov S$ItemList22
+Mov S$ItemList23
+Mov S$ItemList24
+Mov S$ItemList25
+Mov S$ItemList26
+Mov S$ItemList27
+Mov S$ItemList28
+Mov S$ItemList29
+Mov S$ItemList30
+
+[@REPAIR]
+#IF
+#ACT
+#CALL [通用NPC\主城通用商人.TXT] @MOBILE_REPAIR
+
+[@S_REPAIR]
+#IF
+#ACT
+#CALL [通用NPC\主城通用商人.TXT] @MOBILE_S_REPAIR

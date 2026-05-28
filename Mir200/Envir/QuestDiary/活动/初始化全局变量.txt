@@ -1,0 +1,77 @@
+[@初始化全局变量]
+{
+#IF
+#ACT
+;冲级活动变量
+Var String GLOBAL 武林盟主1
+Var String GLOBAL 武林盟主2
+Var String GLOBAL 武林盟主3
+Var String GLOBAL 武林盟主4
+Var String GLOBAL 武林盟主1名称
+Var String GLOBAL 武林盟主2名称
+Var String GLOBAL 武林盟主3名称
+Var String GLOBAL 武林盟主4名称
+
+Var String GLOBAL 冲级_法师_50_1_时间
+Var String GLOBAL 冲级_战士_50_1_时间
+Var String GLOBAL 冲级_道士_50_1_时间
+Var String GLOBAL 冲级_法师_50_1_玩家
+Var String GLOBAL 冲级_战士_50_1_玩家
+Var String GLOBAL 冲级_道士_50_1_玩家
+
+Var String GLOBAL 冲级_法师_50_2_时间
+Var String GLOBAL 冲级_战士_50_2_时间
+Var String GLOBAL 冲级_道士_50_2_时间
+Var String GLOBAL 冲级_法师_50_2_玩家
+Var String GLOBAL 冲级_战士_50_2_玩家
+Var String GLOBAL 冲级_道士_50_2_玩家
+
+Var String GLOBAL 冲级_法师_50_3_时间
+Var String GLOBAL 冲级_战士_50_3_时间
+Var String GLOBAL 冲级_道士_50_3_时间
+Var String GLOBAL 冲级_法师_50_3_玩家
+Var String GLOBAL 冲级_战士_50_3_玩家
+Var String GLOBAL 冲级_道士_50_3_玩家
+
+Var String GLOBAL 冲级_战士_38_1_时间
+Var String GLOBAL 冲级_战士_38_1_玩家
+Var String GLOBAL 冲级_战士_38_2_时间
+Var String GLOBAL 冲级_战士_38_2_玩家
+Var String GLOBAL 冲级_战士_38_3_时间
+Var String GLOBAL 冲级_战士_38_3_玩家
+
+Var String GLOBAL 冲级_法师_38_1_时间
+Var String GLOBAL 冲级_法师_38_1_玩家
+Var String GLOBAL 冲级_法师_38_2_时间
+Var String GLOBAL 冲级_法师_38_2_玩家
+Var String GLOBAL 冲级_法师_38_3_时间
+Var String GLOBAL 冲级_法师_38_3_玩家
+
+Var String GLOBAL 冲级_道士_38_1_时间
+Var String GLOBAL 冲级_道士_38_1_玩家
+Var String GLOBAL 冲级_道士_38_2_时间
+Var String GLOBAL 冲级_道士_38_2_玩家
+Var String GLOBAL 冲级_道士_38_3_时间
+Var String GLOBAL 冲级_道士_38_3_玩家
+
+Var String GLOBAL 冲级_战士_46_1_时间
+Var String GLOBAL 冲级_战士_46_1_玩家
+Var String GLOBAL 冲级_战士_46_2_时间
+Var String GLOBAL 冲级_战士_46_2_玩家
+Var String GLOBAL 冲级_战士_46_3_时间
+Var String GLOBAL 冲级_战士_46_3_玩家
+
+Var String GLOBAL 冲级_法师_46_1_时间
+Var String GLOBAL 冲级_法师_46_1_玩家
+Var String GLOBAL 冲级_法师_46_2_时间
+Var String GLOBAL 冲级_法师_46_2_玩家
+Var String GLOBAL 冲级_法师_46_3_时间
+Var String GLOBAL 冲级_法师_46_3_玩家
+
+Var String GLOBAL 冲级_道士_46_1_时间
+Var String GLOBAL 冲级_道士_46_1_玩家
+Var String GLOBAL 冲级_道士_46_2_时间
+Var String GLOBAL 冲级_道士_46_2_玩家
+Var String GLOBAL 冲级_道士_46_3_时间
+Var String GLOBAL 冲级_道士_46_3_玩家
+}

@@ -1,0 +1,13 @@
+(@BUY @SELL )
+%100
++40
++1
+[@MAIN]
+#IF
+#ACT
+#CALL [通用NPC\沙巴克\主城屠夫.TXT] @主城屠夫
+
+[@SELL]
+#IF
+#ACT
+#CALL [通用NPC\沙巴克\主城屠夫.TXT] @MOBILE_SELL

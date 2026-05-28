@@ -1,0 +1,75 @@
+[@万人敬仰]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -20
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+#ACT
+GOTO @显示
+
+[@显示]
+#IF
+#SAY
+<Img|children={容器}|percentx=-0|percenty=<$STR(S$背景Y坐标)>|width=700|height=400|move=0|esc=1|bg=1|loadDelay=0|reset=1|img=custom/hd/bg_wrjy.png|show=4>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}|x=109.0|y=33.0|width=0|height=0|rotate=0>
+<Button|id=2|x=506.0|y=71.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Effect|id=3|x=2.0|y=13.0|scale=1|effecttype=0|effectid=30000>
+<Img|id=4|x=20.0|y=71.0|width=10|height=10|esc=0|img=custom/hd/point.png>
+<Img|id=5|x=20.0|y=93.0|width=10|height=10|esc=0|img=custom/hd/point.png>
+<Img|id=6|x=20.0|y=114.0|width=10|height=10|esc=0|img=custom/hd/point.png>
+<Img|id=7|x=20.0|y=137.0|width=10|height=10|esc=0|img=custom/hd/point.png>
+<Img|id=8|x=20.0|y=158.0|width=10|height=10|esc=0|img=custom/hd/point.png>
+<RText|id=9|x=35.0|y=68.0|size=13|color=103|text=开启万人敬仰称号后获得属性:>
+<RText|id=10|x=35.0|y=90.0|size=13|color=250|text=攻魔道+5%,HP、MP+5%,暴击几率+5%>
+<RText|id=11|x=35.0|y=112.0|size=13|color=103|text=开启需要50元宝>
+<RText|id=12|x=35.0|y=134.0|size=13|color=103|text=被怪杀死和下线不消失,被玩家击杀消失>
+<RText|id=13|x=35.0|y=156.0|size=13|color=103|text=携带万人敬仰后,击杀万人敬仰的玩家可获得25元宝>
+<Button|id=14|ax=0|x=172.0|y=262.0|width=130|height=38|color=255|size=18|nimg=custom/hd/bt_wrjy.png|pimg=custom/hd/bt_wrjy1.png|link=@开启万人敬仰>
+<CheckBox|id=15|x=22.0|y=212.0|pimg=public/1900000551.png|checkboxid=1|default=<$STR(U40)>|nimg=public/1900000550.png>
+<Text|id=16|x=62.0|y=217.0|size=18|color=251|text=开启称号外显>
+<Layout|id=17|x=9.0|y=206.0|width=180|height=40|rotate=0|link=@开启称号外显>
+<Layout|id=1|x=572.0|y=58.0|width=120|height=120|link=@exit>
+
+[@开启称号外显]
+#IF
+EQUAL <$STR(U40)> 0
+#ACT
+MOV U40 1
+SENDMSG 9 <font color='#0dff00'>已开启称号外显</font>
+#ELSEACT
+MOV U40 0
+SENDMSG 9 <font color='#0dff00'>已关闭称号外显</font>
+
+#IF
+#ACT
+#CALL [\功能脚本\称号穿戴.txt] @称号穿戴
+GOTO @显示
+
+
+[@开启万人敬仰]
+#IF
+EQUAL <$STR(U20)> 1
+#ACT
+SENDMSG 9 <font color='#ff0000'>您已经开启了【万人敬仰】</font>
+BREAK
+
+#IF
+CHECKGAMEGOLD < 50
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的元宝不足！</font>
+BREAK
+
+#IF
+EQUAL <$STR(U20)> 0
+#ACT
+MOV U20 1
+MOV U40 1
+GAMEGOLD - 50
+#CALL [\功能脚本\属性调整.txt] @属性调整
+SENDMSG 9 <font color='#0dff00'>恭喜您开启了【万人敬仰】称号，攻魔道伤+5%、HP、MP+5%、暴击几率+5%！</font>
+CLOSE
+}

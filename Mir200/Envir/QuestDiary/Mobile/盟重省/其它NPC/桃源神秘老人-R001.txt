@@ -1,0 +1,48 @@
+[@Settings]
+{
+#IF
+checklevel 48
+#SAY
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=25|y=20|color=1005|size=14|text=<$NPCNAME>>
+<RText|x=25|y=20|color=255|size=16|text=\ \ \我清楚你的能力,可是里面太恐怖了.. \你做好充分准备了吗?\ \>
+<Img|x=25.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=25.0|y=118.0|width=120|height=50|link=@exit_1>
+<RText|x=50|y=130|color=1005|size=16|text=进入未知世界|link=@exit_1>
+<Img|x=180.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=175.0|y=118.0|width=120|height=50|link=@mwmove>
+<RText|x=210|y=130|color=1005|size=16|text=回到盟重|link=@mwmove>
+<Img|x=330.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=330.0|y=116.0|width=120|height=50|link=@exit>
+<RText|x=360|y=130|color=1005|size=16|text=继续留在这里|link=@exit>
+
+
+
+#ELSESAY
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=25|y=20|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=25|y=20|text=\ \ \里面是一个危险的未知世界， \最以你现在的实力还不能去那里， \等以后再来吧！ \我可以把你送回你原来的世界。>
+<Img|x=30.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=24.0|y=117.0|width=120|height=50|link=@mwmove>
+<RText|x=50|y=130|color=1005|size=16|text=回到盟重|link=@mwmove>
+<Img|x=180.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=186.0|y=116.0|width=120|height=50|link=@exit>
+<RText|x=210|y=130|color=1005|size=16|text=继续留在这里|link=@exit>
+
+
+
+
+[@exit_1]
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=25|y=20|color=1005|size=18|text=<$NPCNAME>>
+<RText|x=25|y=20|text=\ \ \非常抱歉,由于服务器资源原因,更多神秘未知地图\将在近期开放,请您时刻关注我们的官方网站的更新情况>
+<Img|x=25.0|y=130.0|img=public/btn_npcfh_03.png>
+<Layout|x=15.0|y=117.0|width=120|height=50|link=@main>
+<RText|x=50|y=130|color=1005|size=16|text=返 回|link=@main>
+}

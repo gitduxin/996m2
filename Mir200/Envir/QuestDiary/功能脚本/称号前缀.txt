@@ -1,0 +1,10 @@
+[@称号前缀]
+{
+#IF
+CHECKNAMELIST ..\QuestDiary\数据文件\商行名单\客服.TXT
+#ACT
+SetIcon 0 -1
+SetIcon 0 1 30002 -38 -25 0 0
+SetChatPrefix [官方客服人员] 69
+break
+}

@@ -1,0 +1,112 @@
+[@道士威能技能联动]
+{
+[@召唤神兽威能判断]
+    #IF
+    #ACT
+        GetMagicLevel 召唤神兽 0 N$技能释放执行_召唤神兽技能等级
+
+    #IF
+        CHECKJOB Taoist
+    #ACT
+        MOV N$召唤神兽威能_临时等级 <$STR(N$技能释放执行_召唤神兽技能等级)>
+        MOV N$道士召唤神兽技能召唤宝宝数量 1
+        GOTO @召唤神兽白虎威能
+
+[@召唤神兽白虎威能]
+    #IF
+        LARGE <$STR(N$威能技能判断_召唤神兽宝宝等级)> 0
+    #ACT
+        MOV N$召唤神兽威能_临时等级 <$STR(N$威能技能判断_召唤神兽宝宝等级)>
+
+    #IF
+        CheckSkill 召唤神兽 = 4
+    #ACT
+        MOV N$道士召唤神兽技能召唤宝宝数量 2
+    #ELSEACT
+        MOV N$道士召唤神兽技能召唤宝宝数量 1
+
+    #OR
+        EQUAL <$STR(S$押镖状态)> 押镖中1
+        EQUAL <$STR(S$押镖状态)> 押镖中2
+        EQUAL <$STR(S$押镖状态)> 押镖中3
+    #ACT
+        INC N$道士召唤神兽技能召唤宝宝数量 1
+
+    #IF
+        CHECKSLAVECOUNT < <$STR(N$道士召唤神兽技能召唤宝宝数量)>
+        CHECKLEVELEX > 47
+        EQUAL <$STR(N$威能技能判断_召唤神兽)> 3
+    #ACT
+        RECALLMOB 强化白虎 <$STR(N$召唤神兽威能_临时等级)> 240 0
+        BREAK
+
+    #IF
+        CHECKSLAVECOUNT < <$STR(N$道士召唤神兽技能召唤宝宝数量)>
+        EQUAL <$STR(N$威能技能判断_召唤神兽)> 2
+        CHECKLEVELEX > 44
+    #ACT
+        RECALLMOB 白虎 <$STR(N$召唤神兽威能_临时等级)> 240 0
+        BREAK
+
+    #IF
+        CHECKSLAVECOUNT < <$STR(N$道士召唤神兽技能召唤宝宝数量)>
+        EQUAL <$STR(N$威能技能判断_召唤神兽)> 1
+        CHECKLEVELEX > 41
+    #ACT
+        RECALLMOB 圣兽 <$STR(N$召唤神兽威能_临时等级)> 240 0
+        BREAK
+
+    #IF
+        CHECKLEVELEX > 34
+        CHECKSLAVECOUNT < <$STR(N$道士召唤神兽技能召唤宝宝数量)>
+    #ACT
+        RECALLMOB 神兽 <$STR(N$召唤神兽威能_临时等级)> 240 0
+        BREAK
+
+[@道盾威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_道盾概率)> 0
+        LARGE <$STR(N$威能技能判断_道盾等级)> 0
+    #ACT
+        GOTO @道盾威能实现
+
+[@道盾威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_道盾概率)>
+    #ACT
+        GOTO @道盾等级判断
+        SENDMSG 7 您触发了一次道力盾
+
+[@道盾等级判断]
+    #IF
+        EQUAL <$STR(N$威能技能判断_道盾等级)> 1
+    #ACT
+        ReleaseMagic 73 0 1 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_道盾等级)> 2
+    #ACT
+        ReleaseMagic 73 0 2 2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能技能判断_道盾等级)> 3
+    #ACT
+        ReleaseMagic 73 0 3 2
+        BREAK
+
+[@蛛网威能判断]
+    #IF
+        LARGE <$STR(N$威能技能判断_蛛网概率)> 0
+        LARGE <$STR(N$威能技能判断_蛛网时间)> 0
+    #ACT
+        GOTO @蛛网威能实现
+
+[@蛛网威能实现]
+    #IF
+        RANDOM <$STR(N$威能技能判断_蛛网概率)>
+    #ACT
+        RangeHarm <$ATTACKMONSTER_XEX> <$ATTACKMONSTER_YEX> 0 0 7 <$STR(N$威能技能判断_蛛网时间)> 1 0 0 0
+        SENDMSG 7 您触发了一次蛛网威能
+}

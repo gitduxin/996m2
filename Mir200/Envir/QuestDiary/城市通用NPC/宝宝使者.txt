@@ -1,0 +1,158 @@
+[@宝宝使者]
+{
+#IF
+#ACT
+    GOTO @显示
+    
+[@显示]
+#IF
+#SAY
+<Img|x=2.3|y=23.3|loadDelay=1|esc=1|bg=1|reset=1|move=0|show=0|img=custom/zdy/bg_baobaokuang.png>
+<Layout|x=787.3|y=31.5|width=80|height=80|link=@exit>
+<Button|x=813.0|y=50.5|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Effect|x=159.0|y=139.0|scale=1|speed=1|effecttype=2|effectid=91>
+<Effect|x=407.0|y=163.0|scale=1|speed=1|effecttype=2|effectid=102>
+<Effect|x=664.0|y=146.0|scale=1|speed=1|effecttype=2|effectid=243>
+<Text|x=135.0|y=214.0|size=18|color=250|text=巨型多角虫>
+<Text|x=395.0|y=214.0|size=18|color=250|text=半兽勇士>
+<Text|x=655.0|y=215.0|size=18|color=250|text=剧毒蜘蛛>
+<Button|ay=1|x=114.0|y=267.0|color=255|size=18|pimg=custom/zdy/btn_zhaohuan1.png|nimg=custom/zdy/btn_zhaohuan.png|link=@召唤巨型多角虫>
+<Button|ay=1|x=356.0|y=267.0|color=255|size=18|pimg=custom/zdy/btn_zhaohuan1.png|nimg=custom/zdy/btn_zhaohuan.png|link=@召唤半兽勇士>
+<Button|x=617.0|y=267.0|nimg=custom/zdy/btn_zhaohuan.png|size=18|pimg=custom/zdy/btn_zhaohuan1.png|color=255|link=@召唤剧毒蜘蛛>
+<Img|x=136.0|y=313.0|esc=0|img=custom/zdy/img_gold.png>
+<Img|x=382.0|y=311.0|esc=0|img=custom/zdy/img_gold.png>
+<Img|x=641.0|y=312.5|esc=0|img=custom/zdy/img_gold.png>
+<Text|x=171.0|y=315.0|size=18|color=103|text=x100万>
+<Text|x=417.0|y=316.0|size=18|color=103|text=x200万>
+<Text|x=674.8|y=315.0|size=18|color=103|text=x300万>
+<Text|x=131.5|y=345.5|size=18|color=103|text=角色达到27级>
+<Text|x=372.0|y=346.0|size=18|color=103|text=角色达到46级>
+<Text|x=637.0|y=346.0|size=18|color=103|text=角色达到48级>
+<Text|x=602.0|y=372.0|size=18|color=103|text=(需装备剧毒蜘蛛威能)>
+
+
+
+[@召唤巨型多角虫]
+#IF
+#ACT
+    MESSAGEBOX 确定召唤该宝宝吗？\您携带的宝宝将会消失 @召唤巨型多角虫11 @CLOSE
+
+[@召唤半兽勇士]
+#IF
+#ACT
+    MESSAGEBOX 确定召唤该宝宝吗？\您携带的宝宝将会消失 @召唤半兽勇士11 @CLOSE
+
+[@召唤剧毒蜘蛛]
+#IF
+#ACT
+    MESSAGEBOX 确定召唤该宝宝吗？\您携带的宝宝将会消失 @召唤剧毒蜘蛛11 @CLOSE
+
+
+[@召唤巨型多角虫11]
+#IF
+    CHECKMONEY 金币  < 1000000
+#ACT
+    SENDMSG 9 <font color='#ff0000'>金币不足100万</font>
+    BREAK
+
+#IF
+    NOT CHECKJOB Wizard
+#ACT
+    SENDMSG 9 <font color='#ff0000'>你不是法师！</font>
+    BREAK
+
+#IF
+   CHECKLEVELEX < 27
+#ACT
+   SENDMSG 9 <font color='#ff0000'>召唤巨型多角虫需等级27级</font>
+   BREAK
+
+#IF
+#ACT
+    GOTO @杀死宝宝
+
+#IF
+#ACT
+    MONEY 金币 - 1000000
+    RECALLMOBEX 巨型多角虫1 0 0 0 5 21600
+    SENDMSG 9 <font color='#0dff00'>召唤成功</font>
+
+
+[@召唤半兽勇士11]
+#IF
+    CHECKMONEY 金币 < 2000000
+#ACT
+    SENDMSG 9 <font color='#ff0000'>金币不足200万</font>
+    BREAK
+
+#IF
+    NOT CHECKJOB Wizard
+#ACT
+    SENDMSG 9 <font color='#ff0000'>你不是法师！</font>
+    BREAK
+
+#IF
+   CHECKLEVELEX < 46
+#ACT
+   SENDMSG 9 <font color='#ff0000'>召唤半兽勇士需等级46级</font>
+   BREAK
+
+#IF
+#ACT
+    GOTO @杀死宝宝
+
+#IF
+#ACT
+    MONEY 金币 - 2000000
+    RECALLMOBEX 半兽勇士1 0 0 0 5 21600
+    SENDMSG 9 <font color='#0dff00'>召唤成功</font>
+
+[@召唤剧毒蜘蛛11]
+#IF
+    CHECKMONEY 金币 < 3000000
+#ACT
+    SENDMSG 9 <font color='#ff0000'>金币不足300万</font>
+    BREAK
+
+#IF
+    NOT CHECKJOB Wizard
+#ACT
+    SENDMSG 9 <font color='#ff0000'>你不是法师！</font>
+    BREAK
+
+#IF
+   CHECKLEVELEX < 48
+#ACT
+   SENDMSG 9 <font color='#ff0000'>召唤剧毒蜘蛛需等级48级</font>
+   BREAK
+
+
+#IF
+    EQUAL <$STR(N$威能技能判断_剧毒蜘蛛)> 0
+#ACT
+    SENDMSG 9 <font color='#ff0000'>您没拥有剧毒蜘蛛威能</font>
+    BREAK
+   
+
+#IF
+#ACT
+    GOTO @杀死宝宝
+
+#IF
+#ACT
+    MONEY 金币 - 3000000
+    RECALLMOBEX 剧毒蜘蛛1 0 0 0 <$STR(N$威能技能判断_剧毒蜘蛛)> 21600
+    SENDMSG 9 <font color='#0dff00'>召唤成功</font>
+
+[@杀死宝宝]
+#IF
+#ACT
+    KILLCALLMOB 巨型多角虫 5
+    KILLCALLMOB 巨型多角虫1 5
+    KILLCALLMOB 半兽勇士 5
+    KILLCALLMOB 半兽勇士1 5
+    KILLCALLMOB 剧毒蜘蛛 5
+    KILLCALLMOB 剧毒蜘蛛1 5
+    KILLCALLMOB 虎卫 5
+    KILLCALLMOB 鹰卫 5
+}

@@ -1,0 +1,12 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+这是一个极度危险的地方，请你三思！\
+现在后悔还老的及！\ \
+<我不怕/@EXIT>
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\白日门\白日门勇士-1.TXT] @SETTINGS

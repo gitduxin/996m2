@@ -1,0 +1,60 @@
+[@攻击前触发]
+{
+
+[@AttackDamage]
+    #IF
+        LARGE <$DAMAGEVALUE> <$STR(U8)>
+    #act
+        MOV U8 <$DAMAGEVALUE>
+        CALCVAR HUMAN 最大伤害排行榜 = <$DAMAGEVALUE>
+        SAVEVAR HUMAN 最大伤害排行榜
+        
+    #IF
+        CHECKCURRTARGETRACE = 1
+        EQUAL <$STR(G2)> 1
+    #ACT
+        GOTO @世界boss伤害排行榜执行
+        
+[@世界boss伤害排行榜执行]
+    #OR
+        EQUAL <$CURRRTARGETNAME> 魔龙教主
+        EQUAL <$CURRRTARGETNAME> 火龙神
+        EQUAL <$CURRRTARGETNAME> 莉莉丝
+        EQUAL <$CURRRTARGETNAME> 妖魔道士
+        EQUAL <$CURRRTARGETNAME> 赤炎狐妖
+    #ACT
+        INC J3 <$DAMAGEVALUE>
+        CALCVAR HUMAN 世界BOSS排行榜 = <$STR(J3)>
+        SAVEVAR HUMAN 世界BOSS排行榜
+
+
+[@AttackDamageBB]
+    #IF
+    #ACT
+        ChangeDamageValue 1 + <$STR(U124)>
+
+    #IF
+        CHECKCURRTARGETRACE = 1
+    #ACT
+        GOTO @世界boss伤害排行榜执行
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,68 @@
+[@幻境使者]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -30
+#ELSEACT
+MOV S$背景Y坐标 0
+
+
+#IF
+#SAY
+<Img|children={容器}|x=0.0|percenty=<$STR(S$背景Y坐标)>|width=600|height=306|esc=1|reset=1|loadDelay=0|move=0|img=custom/hd/bg_huanjing.png|bg=1|show=4>
+<Layout|id=容器|children={2,3,4,5,6,7,8}|x=75.0|y=79.0|width=0|height=0|rotate=0>
+<Layout|id=2|x=472.0|y=-90.0|width=100|height=100|link=@exit>
+<Button|id=3|x=506.0|y=-59.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Text|id=4|x=-16.0|y=-19.0|color=103|size=16|text=尊敬的玩家您好！玖日传奇感恩一路有你>
+<Img|id=5|x=-28.0|y=9.0|width=350|esc=0|img=public/1900000667_1.png>
+<RText|id=6|x=-16.0|y=21.0|color=253|size=15|text=1、该地图死亡或者下线，将会传出该地图并返回盟重\ \2、该地图所有怪物均为双倍经验、双倍爆率\ \>
+<Button|id=7|x=261.0|y=166.0|width=220|height=30|rotate=0|size=18|mimg=custom/hd/bt_hj6.png|nimg=custom/hd/bt_hj6_1.png|color=255|pimg=custom/hd/bt_hj6.png|link=@进入幻境2>
+<Button|id=8|ay=1|x=-19.0|y=166.0|width=220|height=30|rotate=0|pimg=custom/hd/bt_hj1.png|nimg=custom/hd/bt_hj1_1.png|color=255|size=18|mimg=custom/hd/bt_hj1.png|link=@进入幻境1>
+
+[@进入幻境1]
+#IF
+CHECKLEVELEX < 32
+#ACT
+SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要32级才能进入！</FONT>
+BREAK
+
+;    #IF
+;        NOT EQUAL A103 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+#IF
+CHECKMONEY 金币 > 199999
+#ACT
+TAKE 金币 200000
+MAPMOVE H001 73 68
+SENDMSG 9 <font color='#00c8ff'>你消耗了20万金币进入了幻境一层</font>
+BREAK
+#ELSEACT
+MESSAGEBOX 您的金币不够，需要20万金币！
+
+[@进入幻境2]
+#IF
+CHECKLEVELEX < 36
+#ACT
+SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要36级才能进入！</FONT>
+BREAK
+
+;    #IF
+;        NOT EQUAL A103 开
+;    #ACT
+;        MessageBox 此地图当前服务器未开放，开放时间请留意系统公告！
+;        break
+
+#IF
+CHECKMONEY 金币 > 499999
+#ACT
+TAKE 金币 500000
+Map H006
+SENDMSG 9 <font color='#ff0000'>你消耗了50万金币进入了幻境六层</font>
+BREAK
+#ELSEACT
+MESSAGEBOX 您的金币不够，需要50万金币！
+}

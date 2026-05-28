@@ -1,0 +1,171 @@
+[@材料]
+{
+    #IF
+    #SAY
+<Img|x=0.0|y=25.0|move=0|img=custom/zdy/bg_cailiao.png|reset=1|esc=1|loadDelay=1|show=0|bg=1>
+<Layout|x=304.3|y=10.5|width=80|height=80|link=@exit>
+<Button|x=338.0|y=26.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=138.0|y=110.0|esc=0|img=custom/zdy/bt_cailiao_shuzhi.png>
+<Img|ax=0|ay=1|x=138.0|y=160.0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+<Img|ay=1|x=138.0|y=210.0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+<Img|ay=1|x=138.0|y=260.0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+<Img|ax=0|ay=1|x=138.0|y=310.0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+<Img|ax=0|ay=1|x=138.0|y=359.0|img=custom/zdy/bt_cailiao_shuzhi.png|esc=0>
+<Button|x=255.0|y=108.5|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER10>
+<Button|x=255.0|y=159.0|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER11>
+<Button|x=255.0|y=208.0|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER12>
+<Button|x=255.0|y=259.0|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER13>
+<Button|x=255.0|y=309.0|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER14>
+<Button|x=255.0|y=358.0|size=18|color=255|nimg=custom/zdy/btn_tiqu.png|pimg=custom/zdy/btn_tiqu1.png|link=@@INPUTINTEGER15>
+<ItemShow|x=7.5|y=88.8|width=70|height=70|itemid=21|itemcount=1|showtips=1>
+<ItemShow|x=7.0|y=141.0|width=70|height=70|itemid=22|itemcount=1|showtips=1>
+<ItemShow|x=7.0|y=189.0|width=70|height=70|itemid=23|itemcount=1|showtips=1>
+<ItemShow|x=7.0|y=240.0|width=70|height=70|itemid=24|itemcount=1|showtips=1>
+<ItemShow|x=7.0|y=290.0|width=70|height=70|itemid=25|itemcount=1|showtips=1>
+<ItemShow|x=7.0|y=339.3|width=70|height=70|itemid=26|itemcount=1|showtips=1>
+<Text|x=62.0|y=113.3|size=18|color=251|text=沃玛碎片>
+<Text|x=61.3|y=163.5|size=18|color=251|text=祖玛碎片>
+<Text|x=63.5|y=211.5|size=18|color=251|text=赤月碎片>
+<Text|x=62.0|y=263.0|size=18|color=251|text=雷霆碎片>
+<Text|x=62.0|y=313.0|size=18|color=251|text=传说碎片>
+<Text|x=72.0|y=363.0|size=18|color=251|text=五彩石>
+<Text|x=163.0|y=114.0|size=18|color=255|text=$STM(MONEY_21)>
+<Text|x=163.0|y=164.0|size=18|color=255|text=$STM(MONEY_22)>
+<Text|x=163.0|y=214.0|size=18|color=255|text=$STM(MONEY_23)>
+<Text|x=163.0|y=265.0|size=18|color=255|text=$STM(MONEY_24)>
+<Text|x=163.0|y=314.0|size=18|color=255|text=$STM(MONEY_25)>
+<Text|x=163.0|y=363.0|size=18|color=255|text=$STM(MONEY_26)>
+<Layout|x=221.0|y=112.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER10>
+<Layout|x=219.0|y=162.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER11>
+<Layout|x=221.0|y=211.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER12>
+<Layout|x=221.0|y=262.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER13>
+<Layout|x=222.0|y=312.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER14>
+<Layout|x=221.0|y=361.0|width=100|height=25|rotate=0|link=@@INPUTINTEGER15>
+
+
+[@INPUTINTEGER10]
+#IF
+#ACT
+MOV N$提取沃玛碎片数量 <$npcparams(1,N10)>
+
+#IF
+    CHECKMONEY 沃玛碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 沃玛碎片不足！
+    BREAK
+    
+#IF
+    CHECKMONEY 沃玛碎片 > <$STR(N$提取沃玛碎片数量)>
+#ACT
+    GIVE 货币◆沃玛碎片 <$STR(N$提取沃玛碎片数量)>
+    MONEY 沃玛碎片 - <$STR(N$提取沃玛碎片数量)>
+#ELSEACT
+    GIVE 货币◆沃玛碎片 <$MONEY(沃玛碎片)>
+    MONEY 沃玛碎片  -  <$MONEY(沃玛碎片)>
+
+[@INPUTINTEGER11]
+#IF
+#ACT
+MOV N$提取祖玛碎片数量 <$npcparams(1,N11)>
+
+#IF
+    CHECKMONEY 祖玛碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 祖玛碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 祖玛碎片 > <$STR(N$提取祖玛碎片数量)>
+#ACT
+    GIVE 货币◆祖玛碎片 <$STR(N$提取祖玛碎片数量)>
+    MONEY 祖玛碎片 - <$STR(N$提取祖玛碎片数量)>
+#ELSEACT
+    GIVE 货币◆祖玛碎片 <$MONEY(祖玛碎片)>
+    MONEY 祖玛碎片  -  <$MONEY(祖玛碎片)>
+
+[@INPUTINTEGER12]
+#IF
+#ACT
+MOV N$提取赤月碎片数量 <$npcparams(1,N12)>
+
+#IF
+    CHECKMONEY 赤月碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 赤月碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 赤月碎片 > <$STR(N$提取赤月碎片数量)>
+#ACT
+    GIVE 货币◆赤月碎片 <$STR(N$提取赤月碎片数量)>
+    MONEY 赤月碎片 - <$STR(N$提取赤月碎片数量)>
+#ELSEACT
+    GIVE 货币◆赤月碎片 <$MONEY(赤月碎片)>
+    MONEY 赤月碎片  -  <$MONEY(赤月碎片)>
+
+[@INPUTINTEGER13]
+#IF
+#ACT
+MOV N$提取雷霆碎片数量 <$npcparams(1,N13)>
+
+#IF
+    CHECKMONEY 雷霆碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 雷霆碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 雷霆碎片 > <$STR(N$提取雷霆碎片数量)>
+#ACT
+    GIVE 货币◆雷霆碎片 <$STR(N$提取雷霆碎片数量)>
+    MONEY 雷霆碎片 - <$STR(N$提取雷霆碎片数量)>
+#ELSEACT
+    GIVE 货币◆雷霆碎片 <$MONEY(雷霆碎片)>
+    MONEY 雷霆碎片  -  <$MONEY(雷霆碎片)>
+
+[@INPUTINTEGER14]
+#IF
+#ACT
+MOV N$提取传说碎片数量 <$npcparams(1,N14)>
+
+#IF
+    CHECKMONEY 传说碎片 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 传说碎片不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 传说碎片 > <$STR(N$提取传说碎片数量)>
+#ACT
+    GIVE 货币◆传说碎片 <$STR(N$提取传说碎片数量)>
+    MONEY 传说碎片 - <$STR(N$提取传说碎片数量)>
+#ELSEACT
+    GIVE 货币◆传说碎片 <$MONEY(传说碎片)>
+    MONEY 传说碎片  -  <$MONEY(传说碎片)>
+
+[@INPUTINTEGER15]
+#IF
+#ACT
+MOV N$提取五彩石数量 <$npcparams(1,N15)>
+
+#IF
+    CHECKMONEY 五彩石 > 0
+#ACT
+#ELSEACT
+    MESSAGEBOX 五彩石不足！
+    BREAK
+    STOP
+#IF
+    CHECKMONEY 五彩石 > <$STR(N$提取五彩石数量)>
+#ACT
+    GIVE 货币◆五彩石 <$STR(N$提取五彩石数量)>
+    MONEY 五彩石 - <$STR(N$提取五彩石数量)>
+#ELSEACT
+    GIVE 货币◆五彩石 <$MONEY(五彩石)>
+    MONEY 五彩石  -  <$MONEY(五彩石)>
+}

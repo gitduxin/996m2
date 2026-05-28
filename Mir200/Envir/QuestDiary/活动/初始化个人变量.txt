@@ -1,0 +1,156 @@
+[@初始化个人变量]
+{
+#IF
+#ACT
+;押镖变量初始化
+;MOV N$押镖级别 0
+;MOV N$镖局总管_任务可交 0
+
+#IF
+#ACT
+VAR INTEGER HUMAN 主线任务是否完成
+VAR INTEGER HUMAN 主线任务进度
+VAR INTEGER HUMAN 当前任务是否完成
+
+
+;回收变量
+;Var INTEGER Human 沃玛装备_金币
+;Var INTEGER Human 祖玛装备_金币
+;Var INTEGER Human 赤月装备_金币
+;Var INTEGER Human 雷霆装备_金币
+;Var INTEGER Human 基础装备_金币
+;Var INTEGER Human 技能书_金币
+;Var INTEGER Human 玖日装备_金币
+;Var INTEGER Human 极玖日装备_金币
+;Var INTEGER Human 生肖装备_金币
+
+;Var INTEGER Human 沃玛装备_材料
+;Var INTEGER Human 祖玛装备_材料
+;Var INTEGER Human 赤月装备_材料
+;Var INTEGER Human 雷霆装备_材料
+;Var INTEGER Human 玖日装备_材料
+;Var INTEGER Human 极玖日装备_材料
+;Var INTEGER Human 生肖装备_材料
+
+Var INTEGER Human 回收_是否自动回收
+
+;VAR INTEGER HUMAN 主线任务进度
+;VAR INTEGER HUMAN 主线任务进度_僵尸
+;VAR INTEGER HUMAN 主线任务进度_升星
+;VAR INTEGER HUMAN 主线任务进度_洗炼
+;VAR INTEGER HUMAN 主线任务进度_宝石
+;VAR INTEGER HUMAN 主线任务进度_称号
+;VAR INTEGER HUMAN 主线任务进度_押镖
+
+GETGUILDINFO <$USERNAME> S9
+Var INTEGER Human 功勋排名_<$STR(S9)>
+
+;累计充值奖励
+VAR INTEGER HUMAN 累计充值奖励_18
+VAR INTEGER HUMAN 累计充值奖励_38
+VAR INTEGER HUMAN 累计充值奖励_58
+VAR INTEGER HUMAN 累计充值奖励_98
+
+;成就boss击杀次数
+;VAR INTEGER HUMAN 成就击杀_尸王
+;VAR INTEGER HUMAN 成就击杀_白野猪
+;VAR INTEGER HUMAN 成就击杀_邪恶钳虫
+;VAR INTEGER HUMAN 成就击杀_沃玛卫士
+;VAR INTEGER HUMAN 成就击杀_极品祖玛卫士_黄泉道怪物
+
+;VAR INTEGER HUMAN 成就击杀_触龙神
+;VAR INTEGER HUMAN 成就击杀_野猪统领
+;VAR INTEGER HUMAN 成就击杀_沃玛将军
+
+;VAR INTEGER HUMAN 成就击杀_祖玛食人魔
+;VAR INTEGER HUMAN 成就击杀_半兽血魔
+;VAR INTEGER HUMAN 成就击杀_裂骨血魔
+
+;VAR INTEGER HUMAN 成就击杀_迦楼罗
+;VAR INTEGER HUMAN 成就击杀_虚空掠食者
+;VAR INTEGER HUMAN 成就击杀_火蚩牛
+;VAR INTEGER HUMAN 成就击杀_毒尸煞
+;VAR INTEGER HUMAN 成就击杀_风妖魈
+;VAR INTEGER HUMAN 成就击杀_雷狰狞
+;VAR INTEGER HUMAN 成就击杀_冰玄魁
+;VAR INTEGER HUMAN 成就击杀_墓地镇守统领
+
+;VAR INTEGER HUMAN 成就击杀_万年尸王
+;VAR INTEGER HUMAN 成就击杀_沃玛领主
+;VAR INTEGER HUMAN 成就击杀_暗之触龙神
+
+;VAR INTEGER HUMAN 成就击杀_中级地图击杀怪物
+;VAR INTEGER HUMAN 成就击杀_高级地图击杀怪物
+
+;VAR INTEGER HUMAN 成就击杀_祖玛领主
+;VAR INTEGER HUMAN 成就击杀_镇殿统领
+;VAR INTEGER HUMAN 成就击杀_邪恶骨王
+;VAR INTEGER HUMAN 成就击杀_火牛神
+;VAR INTEGER HUMAN 成就击杀_虚空领主
+;VAR INTEGER HUMAN 成就击杀_不屈之魂
+;VAR INTEGER HUMAN 成就击杀_魔化饕餮
+
+;VAR INTEGER HUMAN 成就击杀_混沌主宰
+;VAR INTEGER HUMAN 成就击杀_镇殿魔龙
+;VAR INTEGER HUMAN 成就击杀_堕落骑士
+
+;成就完成
+;VAR INTEGER HUMAN 成就_已完成数
+;VAR INTEGER HUMAN 驱魔一族
+;VAR INTEGER HUMAN 午夜屠猪男
+;VAR INTEGER HUMAN 虫族天敌
+;VAR INTEGER HUMAN 沃尼玛
+;VAR INTEGER HUMAN 猎魔高手
+;VAR INTEGER HUMAN 觉醒者
+;VAR INTEGER HUMAN 不朽者
+;VAR INTEGER HUMAN 龙血玄黄
+;VAR INTEGER HUMAN 暴刀未老
+;VAR INTEGER HUMAN 少妇杀手
+;VAR INTEGER HUMAN 千古一帝
+;VAR INTEGER HUMAN 美丽冻人
+;VAR INTEGER HUMAN 情丝难解
+;VAR INTEGER HUMAN 武林盟主
+;VAR INTEGER HUMAN 西域驸马
+;VAR INTEGER HUMAN 此人不一般
+;VAR INTEGER HUMAN 烈焰赤魂
+
+;行会等级成就领取
+VAR INTEGER HUMAN 成就_行会等级1
+VAR INTEGER HUMAN 成就_行会等级2
+VAR INTEGER HUMAN 成就_行会等级3
+
+MOV N$攻击触发暴躁攻击次数 0
+MOV N$人物当前是否死亡 0
+MOV N$安全复活时间 10
+Var INTEGER Human 玩家击杀数量
+Var INTEGER Human 玩家战力值
+Var INTEGER Human 最大伤害排行榜
+Var INTEGER Human 世界BOSS排行榜
+;VAR INTEGER GLOBAL <$USERNAME>_威能技能判断_解毒概率
+VAR INTEGER GLOBAL <$USERNAME>_战斗力
+CALCVAR HUMAN 玩家战力值 = <$PLAYERPOWER>
+SAVEVAR HUMAN 玩家战力值
+CALCVAR GLOBAL <$USERNAME>_战斗力 = <$PLAYERPOWER>
+SAVEVAR GLOBAL <$USERNAME>_战斗力
+MOV T1 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45
+
+
+#IF
+EQUAL <$KFDAY> 1
+EQUAL <$STR(J13)> 0
+#ACT
+MOV Z13 101,102,110,111,112,115,122,123,124,125,126,127
+
+#IF
+LARGE  <$KFDAY> 1
+SMALL  <$KFDAY> 3
+EQUAL <$STR(J13)> 0
+#ACT
+MOV Z13 101,102,103,110,111,112,113,115,117,121,122,123,124,125,126,127
+
+#IF
+LARGE <$KFDAY> 3
+EQUAL <$STR(J13)> 0
+#ACT
+MOV Z13 101,102,103,104,105,106,110,111,112,113,114,115,116,117,118,120,121,122,123,124,125,126,127
+}

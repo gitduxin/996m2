@@ -1,0 +1,44 @@
+[@首充]
+{
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -20
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+#SAY
+<Img|children={容器}|percentx=0.0|percenty=<$STR(S$背景Y坐标)>|loadDelay=1|reset=1|show=4|move=0|bg=1|img=custom/hd1/bg_shouchongjiangli.png|esc=1|loadDelay=0>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11}|x=-2.0|y=61.0|width=0|height=0|rotate=0>
+<Layout|id=2|x=610.0|y=-4.0|width=100|height=100|rotate=0|link=@exit>
+<Button|id=3|x=643.0|y=24.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|id=4|x=190.0|y=76.0|width=320|rotate=0|esc=0|img=custom/hd1/kuang2.png>
+<Text|id=5|x=235.0|y=80.0|size=18|color=255|text=充值>
+<Text|id=6|x=279.0|y=81.0|size=18|color=250|text=任意金额>
+<Text|id=7|x=359.0|y=82.0|size=18|color=255|text=赠送超强法宝>
+<Img|id=8|x=320.0|y=140.0|width=60|height=60|esc=0|img=custom/hd1/kuang.png>
+<ItemShow|id=9|x=318.0|y=138.0|width=70|height=70|itemid=30309|itemcount=1|showtips=1>
+
+#IF
+EQUAL U11 0
+#SAY
+<Button|id=10|x=280.0|y=251.0|color=255|nimg=custom/hd1/bt_lingqushouchongjiangli.png|pimg=custom/hd1/bt_lingqushouchongjiangli1.png|size=18|link=@判断领取首充奖励条件>
+#ELSESAY
+<Text|id=11|x=308.0|y=261.0|size=18|color=103|text=已领取奖励>
+
+[@判断领取首充奖励条件]
+#IF
+LARGE U15 0
+EQUAL <$STR(U11)> 0
+#ELSEACT
+messagebox 您的领取条件不足！
+BREAK
+
+#IF
+#ACT
+MOV U11 1
+GIVE 天书
+GOTO @主界面首充
+BREAK
+}

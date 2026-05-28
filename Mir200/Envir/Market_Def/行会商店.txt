@@ -1,0 +1,57 @@
+(@BUY @SELL )
+%100
++0
++3
++42
+
+[@MAIN]
+#IF
+#ACT
+#CALL [行会领地\行会商店.TXT] @行会商店
+
+[@物品列表]
+#IF
+#ACT
+Mov N$当前页数 1
+
+Mov S$ItemList1  太阳水
+Mov S$ItemList2  强效太阳水
+Mov S$ItemList3  超级金创药
+Mov S$ItemList4  超级魔法药
+Mov S$ItemList5  强化金创药包
+Mov S$ItemList6  强化魔法药包
+Mov S$ItemList7
+;Mov S$ItemList5  超级护身符
+;Mov S$ItemList6  超级黄色药粉
+;Mov S$ItemList7  超级灰色药粉
+Mov S$ItemList8
+Mov S$ItemList9
+Mov S$ItemList10 
+Mov S$ItemList11 
+Mov S$ItemList12 
+
+Mov S$ItemList13 
+Mov S$ItemList14 
+Mov S$ItemList15
+Mov S$ItemList16
+Mov S$ItemList17
+Mov S$ItemList18
+
+Mov S$ItemList19
+Mov S$ItemList20
+Mov S$ItemList21
+Mov S$ItemList22
+Mov S$ItemList23
+Mov S$ItemList24
+
+Mov S$ItemList25
+Mov S$ItemList26
+Mov S$ItemList27
+Mov S$ItemList28
+Mov S$ItemList29
+Mov S$ItemList30
+
+[@SELL]
+#IF
+#ACT
+#CALL [行会领地\行会商店.TXT] @MOBILE_SELL

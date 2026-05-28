@@ -1,0 +1,157 @@
+[@秘境使者]
+{
+#IF
+#ACT
+    #CALL [\活动\通用方法.txt] @通用方法
+    #CALL [\任务系统\任务管理.txt] @任务管理
+    MOV N$沃玛秘境选中 1
+    MOV N$祖玛秘境选中 0
+    MOV N$赤月秘境选中 0
+    MOV N$雷霆秘境选中 0
+    MOV S$副本名称 沃玛秘境
+    MOV S$材料名称 沃玛秘境凭证
+    MOV S$地图编号 mijin1
+    MOV N$当前怪物波次 0
+    MOV S$当前怪物名称
+    MOV S$BOSS真伪 0
+    MOV N$当前怪物真假 0
+    MOV S$地图产出 <Text|x=252.0|y=414.0|size=16|color=251|text=沃玛装备、生肖装备(精良)、秘境凭证>
+    GOTO @显示页面
+
+[@显示页面]
+    #IF
+    #SAY
+<Img|x=40|y=25|show=0|img=custom/zdy/img_move.png|esc=1|bg=1|reset=1|loadDelay=1|move=0>
+<Layout|x=618|y=25|width=80|height=80|link=@exit>
+<Button|x=649|y=27|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Button|ay=1|x=60|y=125|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$沃玛秘境选中)>.png|text=沃玛秘境|link=@选择地图#传送地图名=沃玛秘境#展示图片=mijin1>
+<Button|ay=1|x=60|y=180|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$祖玛秘境选中)>.png|text=祖玛秘境|link=@选择地图#传送地图名=祖玛秘境#展示图片=mijin2>
+<Button|ay=1|x=60|y=235|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$赤月秘境选中)>.png|text=赤月秘境|link=@选择地图#传送地图名=赤月秘境#展示图片=mijin3>
+<Button|ay=1|x=60|y=290|color=103|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$雷霆秘境选中)>.png|text=雷霆秘境|link=@选择地图#传送地图名=雷霆秘境#展示图片=mijin4>
+<Img|x=241|y=75|width=380|height=280|esc=0|img=custom/zdy/<$STR(S$地图编号)>.png>
+<Button|x=485|y=518|color=103|nimg=custom/zdy/btn_move.png|size=18|link=@进入副本>
+<Img|x=-2.0|y=5.3|img=custom/zdy/long.png|esc=0>
+<RText|x=238.0|y=467|size=14|color=255|text=<进入条件:秘境凭证*1/FCOLOR=251>\<副本共计10波,每波刷新一只怪物,限时10分钟,倒计时结束后自/FCOLOR=250>\<动退出副本,成功击杀后自动进入下一波/FCOLOR=250>\<怪物分为真伪两种,波次怪物随机刷新/FCOLOR=249>\<全部击杀后可挑战秘境BOSS/FCOLOR=249>>
+<$STR(S$地图产出)>
+
+[@选择地图]
+    #IF
+        EQUAL <$STR(S$传送地图名)> 沃玛秘境
+    #ACT
+        MOV N$沃玛秘境选中 1
+        MOV N$祖玛秘境选中 0
+        MOV N$赤月秘境选中 0
+        MOV N$雷霆秘境选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=沃玛装备、生肖装备(精良)、秘境凭证>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 祖玛秘境
+    #ACT
+        MOV N$沃玛秘境选中 0
+        MOV N$祖玛秘境选中 1
+        MOV N$赤月秘境选中 0
+        MOV N$雷霆秘境选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=祖玛装备、生肖装备(神圣)、秘境凭证>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 赤月秘境
+    #ACT
+        MOV N$沃玛秘境选中 0
+        MOV N$祖玛秘境选中 0
+        MOV N$赤月秘境选中 1
+        MOV N$雷霆秘境选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=赤月装备、生肖装备(神圣)、秘境凭证>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 雷霆秘境
+    #ACT
+        MOV N$沃玛秘境选中 0
+        MOV N$祖玛秘境选中 0
+        MOV N$赤月秘境选中 0
+        MOV N$雷霆秘境选中 1
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=雷霆装备、生肖装备(先祖)、秘境凭证>
+
+    #IF
+    #ACT
+        MOV S$地图编号 <$STR(S$展示图片)>
+        MOV S$副本名称 <$STR(S$传送地图名)>
+        MOV S$材料名称 <$STR(S$传送地图名)>凭证
+        GOTO @显示页面
+
+[@进入副本]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+        NOT CHECKITEM <$STR(S$材料名称)> 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'><$STR(S$材料名称)>不足!</font>
+        BREAK
+    #ELSEACT
+        TAKE <$STR(S$材料名称)> 1
+
+    #IF
+        EQUAL <$STR(U13)> 0
+    #ACT
+        MOV U13 1
+
+    #OR
+        NOT CheckMirrorMap <$STR(S$副本名称)>_<$USERNAME>
+    #ACT
+        AddMirrorMap D9999 <$STR(S$副本名称)>_<$USERNAME> <$STR(S$副本名称)>_<$USERNAME> 65535 3 106 330 330
+    #ELSEACT
+        MirrorMapTime <$STR(S$副本名称)>_<$USERNAME> 65535
+
+    #IF
+    #ACT
+        CLEARITEMMAP <$STR(S$副本名称)>_<$USERNAME> 23 24 50
+        CLEARMAPMON <$STR(S$副本名称)>_<$USERNAME>
+        MOV N$关底BOSS已刷新 0
+
+    #IF
+    #ACT
+        MAPMOVE <$STR(S$副本名称)>_<$USERNAME>
+        SETONTIMER 101 2
+        SETONTIMER 102 2
+        GOTO @每日任务判断
+[@每日任务判断]
+    #IF
+        EQUAL <$STR(S$副本名称)> 沃玛秘境
+        EQUAL <$STR(J26)> 0
+    #ACT
+        MOV J26 1
+        GOTO @日常任务状态
+        BREAK
+    
+    #IF
+        EQUAL <$STR(S$副本名称)> 祖玛秘境
+        EQUAL <$STR(J27)> 0
+    #ACT
+        MOV J27 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$副本名称)> 赤月秘境
+        EQUAL <$STR(J28)> 0
+    #ACT
+        MOV J28 1
+        GOTO @日常任务状态
+        BREAK
+    
+    #IF
+        EQUAL <$STR(S$副本名称)> 雷霆秘境
+        EQUAL <$STR(J29)> 0
+    #ACT
+        MOV J29 1
+        GOTO @日常任务状态
+        BREAK
+
+[@秘境怪物检测定时器]
+    #IF
+    #ACT
+        SETONTIMER 101 2
+}

@@ -1,0 +1,12 @@
+[@引导触发]
+{
+[@新手引导]
+#IF
+#ACT
+Navigation 110 1 widget:<RText|text=这是一行\蓝色的引导|size=16|color=254|x=-60|y=-20><TIME|x=30|link=@删除引导>
+
+[@删除引导]
+#IF
+#ACT
+;Navigation 200 999 可以用空的引导覆盖上一个引导
+}

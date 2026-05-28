@@ -1,0 +1,931 @@
+[@初始化生肖威能属性]
+{
+#IF
+#ACT
+SET [207] 0
+SET [206] 0
+SET [205] 0
+SET [204] 0
+SET [203] 0
+SET [202] 0
+SET [201] 0
+
+MOV U120 0
+MOV U121 0
+MOV U122 0
+MOV U123 0
+MOV U124 0
+MOV U125 0
+MOV U126 0
+
+;四级技能
+MOV N$词条计算4级技能_烈火剑法 0
+MOV N$词条计算4级技能_冰咆哮 0
+MOV N$词条计算4级技能_召唤神兽 0
+
+MOV N$词条计算4级技能_无极真气 0
+MOV N$词条计算4级技能_裂神符 0
+MOV N$词条计算4级技能_擒龙手 0
+MOV N$词条计算4级技能_灭天火 0
+MOV N$词条计算4级技能_流星火雨 0
+MOV N$词条计算4级技能_开天斩 0
+
+MOV N$词条计算4级技能_刺杀剑术 0
+MOV N$词条计算4级技能_魔法盾 0
+MOV N$词条计算4级技能_灵魂火符 0
+
+MOV N$词条计算4级技能_基本剑术 0
+MOV N$词条计算4级技能_雷电术 0
+MOV N$词条计算4级技能_施毒术 0
+
+MOV N$词条计算4级技能_攻杀剑术 0
+MOV N$词条计算4级技能_火墙 0
+MOV N$词条计算4级技能_治愈术 0
+
+MOV N$词条计算4级技能_野蛮冲撞 0
+MOV N$词条计算4级技能_疾光电影 0
+MOV N$词条计算4级技能_群体治愈术 0
+
+;技能伤害
+MOV N$技能伤害变量赋值_雷电术_值 0
+MOV N$技能伤害变量赋值_火墙_值 0
+MOV N$技能伤害变量赋值_疾光电影_值 0
+MOV N$技能伤害变量赋值_冰咆哮_值 0
+MOV N$技能伤害变量赋值_治愈术_值 0
+MOV N$技能伤害变量赋值_灵魂火符_值 0
+MOV N$技能伤害变量赋值_施毒术_值 0
+MOV N$技能伤害变量赋值_宝宝攻击_值 0
+MOV N$技能伤害变量赋值_半月弯刀_值 0
+MOV N$技能伤害变量赋值_攻杀剑术_值 0
+MOV N$技能伤害变量赋值_刺杀剑术_值 0
+MOV N$技能伤害变量赋值_烈火剑法_值 0
+MOV N$人物词条_幸运一击概率 0
+
+;减免CD
+MOV N$技能减少CD_擒龙手_值 0
+MOV N$技能减少CD_灭天火_值 0
+MOV N$技能减少CD_无极真气_值 0
+MOV N$技能减少CD_开天斩_值 0
+MOV N$技能减少CD_流星火雨_值 0
+MOV N$技能减少CD_裂神符_值 0
+
+;战士特殊
+MOV N$威能技能判断_开天斩概率 0
+MOV N$威能技能判断_开天斩等级 0
+MOV N$威能技能判断_武力盾概率 0
+MOV N$威能技能判断_武力盾等级 0
+MOV N$威能技能判断_重置烈火概率 0
+
+;法师特殊
+MOV N$威能技能判断_灭天火概率 0
+MOV N$威能技能判断_灭天火等级 0
+MOV N$威能技能判断_剧毒蜘蛛 0
+MOV N$威能技能判断_魔法盾护身时间 0
+MOV N$威能技能判断_魔法盾护身概率 0
+
+;道士特殊
+MOV N$威能技能判断_道盾概率 0
+MOV N$威能技能判断_道盾等级 0
+MOV N$威能技能判断_蛛网概率 0
+MOV N$威能技能判断_蛛网时间 0
+MOV N$威能技能判断_召唤神兽 0
+
+;通用特殊
+MOV N$威能技能判断_倍攻概率 0
+MOV N$威能技能判断_倍攻秒数 0
+MOV N$威能技能判断_倍攻伤害 0
+MOV N$威能技能判断_百分比血量伤害值 0
+MOV N$威能技能判断_百分比血量伤害概率 0
+MOV N$威能技能判断_战恢概率 0
+MOV N$威能技能判断_战恢数值 0
+
+#IF
+CHECKJOB Warrior
+#ACT
+GOTO @战士威能效果计算
+GOTO @战士四级技能穿戴
+
+#IF
+CHECKJOB Wizard
+#ACT
+GOTO @法师威能效果计算
+GOTO @法师四级技能穿戴
+
+#IF
+CHECKJOB Taoist
+#ACT
+GOTO @道士威能效果计算
+GOTO @道士四级技能穿戴
+
+#IF
+#ACT
+GETHUMCUSTOMITEMVALUE 0 260 N$技能伤害变量赋值_真实值 N$技能伤害变量赋值_宝宝攻击_值 1 0
+MOV U124 <$STR(N$技能伤害变量赋值_宝宝攻击_值)>
+GOTO @通用威能效果计算
+GOTO @计算技能伤害
+#CALL [\功能脚本\词条四级技能执行.txt] @词条四级技能执行
+
+[@道士威能效果计算]
+;精良、神圣、先祖道鼠 四级群体治疗
+#OR
+    EQUAL <$USEITEMID[30]> 30392
+    EQUAL <$USEITEMID[30]> 30404
+    EQUAL <$USEITEMID[30]> 30416
+#ACT
+    MOV N$词条计算4级技能_群体治愈术 1
+
+
+;精良道牛 四级治疗
+#OR
+    EQUAL <$USEITEMID[31]> 30393
+#ACT
+    MOV N$词条计算4级技能_治愈术 1
+
+;神圣道牛 四级治疗 治疗效果
+#OR
+    EQUAL <$USEITEMID[31]> 30405
+#ACT
+    MOV N$词条计算4级技能_治愈术 1
+    INC N$技能伤害变量赋值_治愈术_值 3
+
+
+;先祖道牛 四级治疗 治疗效果
+#OR
+    EQUAL <$USEITEMID[31]> 30417
+#ACT
+    MOV N$词条计算4级技能_治愈术 1
+    INC N$技能伤害变量赋值_治愈术_值 7
+
+
+;精良道虎 四级灵魂火符
+#OR
+    EQUAL <$USEITEMID[32]> 30394
+#ACT
+    MOV N$词条计算4级技能_灵魂火符 1
+
+
+;神圣道虎 四级灵魂火符 灵魂火符伤害
+#OR
+    EQUAL <$USEITEMID[32]> 30406
+#ACT
+    MOV N$词条计算4级技能_灵魂火符 1
+    INC N$技能伤害变量赋值_灵魂火符_值 1
+
+
+;先祖道虎 四级灵魂火符 灵魂火符伤害
+#OR
+    EQUAL <$USEITEMID[32]> 30418
+#ACT
+    MOV N$词条计算4级技能_灵魂火符 1
+    INC N$技能伤害变量赋值_灵魂火符_值 7
+
+;精良道兔 四级施毒
+#OR
+    EQUAL <$USEITEMID[33]> 30395
+#ACT
+    MOV N$词条计算4级技能_施毒术 1
+
+;神圣道兔 四级施毒 施毒伤害
+#OR
+    EQUAL <$USEITEMID[33]> 30407
+#ACT
+    MOV N$词条计算4级技能_施毒术 1
+    INC N$技能伤害变量赋值_施毒术_值 1
+
+
+;先祖道兔 四级施毒 施毒效果
+#OR
+    EQUAL <$USEITEMID[33]> 30419
+#ACT
+    MOV N$词条计算4级技能_施毒术 1
+    INC N$技能伤害变量赋值_施毒术_值 7
+
+;精良道龙 道力盾
+#OR
+    EQUAL <$USEITEMID[34]> 30396
+#ACT
+    MOV N$威能技能判断_道盾等级 1
+;    MOV N$威能技能判断_道盾概率 300
+    FORMULATION 1/(300/10000) N$威能技能判断_道盾概率
+
+;神圣道龙 道力盾
+#OR
+    EQUAL <$USEITEMID[34]> 30408
+#ACT
+    MOV N$威能技能判断_道盾等级 2
+;    MOV N$威能技能判断_道盾概率 500
+    FORMULATION 1/(500/10000) N$威能技能判断_道盾概率
+
+;先祖道龙 道力盾
+#OR
+    EQUAL <$USEITEMID[34]> 30420
+#ACT
+    MOV N$威能技能判断_道盾等级 3
+;    MOV N$威能技能判断_道盾概率 800
+    FORMULATION 1/(800/10000) N$威能技能判断_道盾概率
+
+;精良道蛇 蛛网
+#OR
+    EQUAL <$USEITEMID[35]> 30397
+#ACT
+    MOV N$威能技能判断_蛛网时间 1
+;    MOV N$威能技能判断_蛛网概率 100
+    FORMULATION 1/(100/10000) N$威能技能判断_蛛网概率
+
+;神圣道蛇 蛛网
+#OR
+    EQUAL <$USEITEMID[35]> 30409
+#ACT
+    MOV N$威能技能判断_蛛网时间 2
+;    MOV N$威能技能判断_蛛网概率 300
+    FORMULATION 1/(300/10000) N$威能技能判断_蛛网概率
+
+;先祖道蛇 蛛网
+#OR
+    EQUAL <$USEITEMID[35]> 30421
+#ACT
+    MOV N$威能技能判断_蛛网时间 3
+;    MOV N$威能技能判断_蛛网概率 500
+    FORMULATION 1/(500/10000) N$威能技能判断_蛛网概率
+
+
+;精良道马 召唤圣兽
+#OR
+    EQUAL <$USEITEMID[36]> 30398
+#ACT
+    MOV N$威能技能判断_召唤神兽 1
+
+;神圣道马 召唤白虎
+#OR
+    EQUAL <$USEITEMID[36]> 30410
+#ACT
+    MOV N$威能技能判断_召唤神兽 2
+
+;先祖道马 四级裂神符 裂神符CD
+#OR
+    EQUAL <$USEITEMID[36]> 30422
+#ACT
+    MOV N$词条计算4级技能_裂神符 1
+    INC N$技能减少CD_裂神符_值 8
+
+
+;精良道猴 灵魂火符伤害
+#OR
+    EQUAL <$USEITEMID[38]> 30400
+#ACT
+    INC N$技能伤害变量赋值_灵魂火符_值 3
+
+;神圣道猴 灵魂火符伤害
+#OR
+    EQUAL <$USEITEMID[38]> 30412
+#ACT
+    INC N$技能伤害变量赋值_灵魂火符_值 4
+
+;先祖道猴 四级无极真气 无极真气CD
+#OR
+    EQUAL <$USEITEMID[38]> 30424
+#ACT
+    MOV N$词条计算4级技能_无极真气 1
+    INC N$技能减少CD_无极真气_值 10
+
+;精良道鸡 施毒术伤害
+#OR
+    EQUAL <$USEITEMID[39]> 30401
+#ACT
+    INC N$技能伤害变量赋值_施毒术_值 3
+
+;神圣道鸡 施毒术伤害
+#OR
+    EQUAL <$USEITEMID[39]> 30413
+#ACT
+    INC N$技能伤害变量赋值_施毒术_值 4
+
+;先祖道鸡 四级召唤神兽
+#OR
+    EQUAL <$USEITEMID[39]> 30425
+#ACT
+    MOV N$词条计算4级技能_召唤神兽 1
+    MOV N$威能技能判断_召唤神兽 3
+
+[@法师威能效果计算] 
+;精良、神圣、先祖法鼠 四级盾
+#OR
+    EQUAL <$USEITEMID[30]> 30356
+    EQUAL <$USEITEMID[30]> 30368
+    EQUAL <$USEITEMID[30]> 30380
+#ACT
+    MOV N$词条计算4级技能_魔法盾 1
+
+;精良法牛、四级雷电
+#OR
+    EQUAL <$USEITEMID[31]> 30357
+#ACT
+    MOV N$词条计算4级技能_雷电术 1
+
+
+;神圣法牛  四级雷电 雷电术伤害
+#OR
+    EQUAL <$USEITEMID[31]> 30369
+#ACT
+    MOV N$词条计算4级技能_雷电术 1
+    INC N$技能伤害变量赋值_雷电术_值 1
+
+
+
+;先祖法牛  四级雷电，雷电术伤害
+#OR
+    EQUAL <$USEITEMID[31]> 30381
+#ACT
+    MOV N$词条计算4级技能_雷电术 1
+    INC N$技能伤害变量赋值_雷电术_值 7
+    
+;精良法虎 四级火墙
+#OR
+    EQUAL <$USEITEMID[32]> 30358
+#ACT
+    MOV N$词条计算4级技能_火墙 1
+
+;神圣法虎四级火墙 火墙术伤害
+#OR
+    EQUAL <$USEITEMID[32]> 30370
+#ACT
+    MOV N$词条计算4级技能_火墙 1
+    INC  N$技能伤害变量赋值_火墙_值 1
+
+;先祖法虎四级火墙，火墙伤害
+#OR
+    EQUAL <$USEITEMID[32]> 30382
+#ACT
+    MOV N$词条计算4级技能_火墙 1
+    MOV N$技能伤害变量赋值_火墙_值 7
+
+
+;精良法兔四级疾光电影
+#OR
+    EQUAL <$USEITEMID[33]> 30359
+#ACT
+    MOV N$词条计算4级技能_疾光电影 1
+
+
+;神圣法兔四级疾光电影 疾光电影 伤害
+#OR
+    EQUAL <$USEITEMID[33]> 30371
+#ACT
+    MOV N$词条计算4级技能_疾光电影 1
+    INC N$技能伤害变量赋值_疾光电影_值 1
+
+;精良法龙 触发灭天火
+#OR
+    EQUAL <$USEITEMID[34]> 30360
+#ACT
+MOV N$威能技能判断_分身秒数 3
+MOV N$威能技能判断_分身属性 30
+FORMULATION 1/(300/10000) N$威能技能判断_分身概率
+;    MOV N$威能技能判断_灭天火等级 1
+;    MOV N$威能技能判断_灭天火概率 300
+;    FORMULATION 1/(300/10000) N$威能技能判断_灭天火概率
+
+;神圣法龙 触发灭天火
+#OR
+    EQUAL <$USEITEMID[34]> 30372
+#ACT
+MOV N$威能技能判断_分身秒数 5
+MOV N$威能技能判断_分身属性 40
+FORMULATION 1/(500/10000) N$威能技能判断_分身概率
+;    MOV N$威能技能判断_灭天火等级 2
+;    MOV N$威能技能判断_灭天火概率 300
+;    FORMULATION 1/(500/10000) N$威能技能判断_灭天火概率
+
+;先祖法龙 触发灭天火
+#OR
+    EQUAL <$USEITEMID[34]> 30384
+#ACT
+MOV N$威能技能判断_分身秒数 10
+MOV N$威能技能判断_分身属性 50
+FORMULATION 1/(1000/10000) N$威能技能判断_分身概率
+;    MOV N$威能技能判断_灭天火等级 3
+;    MOV N$威能技能判断_灭天火概率 300
+;    FORMULATION 1/(700/10000) N$威能技能判断_灭天火概率
+
+
+;精良法蛇 剧毒蜘蛛
+#OR
+    EQUAL <$USEITEMID[35]> 30361
+#ACT
+    MOV N$威能技能判断_剧毒蜘蛛 2
+
+;神圣法蛇 剧毒蜘蛛
+#OR
+    EQUAL <$USEITEMID[35]> 30373
+#ACT
+    MOV N$威能技能判断_剧毒蜘蛛 4
+
+;先祖法蛇 剧毒蜘蛛
+#OR
+    EQUAL <$USEITEMID[35]> 30385
+#ACT
+    MOV N$威能技能判断_剧毒蜘蛛 5
+
+;精良法马 护身
+#OR
+    EQUAL <$USEITEMID[36]> 30362
+#ACT
+    MOV N$威能技能判断_魔法盾护身时间 1
+;    MOV N$威能技能判断_魔法盾护身概率 300
+    FORMULATION 1/(300/10000) N$威能技能判断_魔法盾护身概率
+
+;神圣法马 护身
+#OR
+    EQUAL <$USEITEMID[36]> 30374
+#ACT
+    MOV N$威能技能判断_魔法盾护身时间 3
+;    MOV N$威能技能判断_魔法盾护身概率 500
+    FORMULATION 1/(500/10000) N$威能技能判断_魔法盾护身概率
+
+;先祖法马 护身
+#OR
+    EQUAL <$USEITEMID[36]> 30386
+#ACT
+    MOV N$威能技能判断_魔法盾护身时间 5
+;    MOV N$威能技能判断_魔法盾护身概率 800
+    FORMULATION 1/(800/10000) N$威能技能判断_魔法盾护身概率
+
+;精良法猴 雷电术伤害
+#OR
+    EQUAL <$USEITEMID[38]> 30364
+#ACT
+    INC N$技能伤害变量赋值_雷电术_值 3
+
+;神圣法猴 雷电术伤害
+#OR
+    EQUAL <$USEITEMID[38]> 30376
+#ACT
+    INC N$技能伤害变量赋值_雷电术_值 4
+
+;先祖法猴 四级冰咆哮 冰咆哮伤害
+#OR
+    EQUAL <$USEITEMID[38]> 30388
+#ACT
+    MOV N$词条计算4级技能_冰咆哮 1
+    INC N$技能伤害变量赋值_冰咆哮_值 7
+
+;精良法鸡
+#OR
+    EQUAL <$USEITEMID[39]> 30365
+#ACT
+    INC N$技能伤害变量赋值_火墙_值 3
+
+;神圣法鸡
+#OR
+    EQUAL <$USEITEMID[39]> 30377
+#ACT
+    INC N$技能伤害变量赋值_火墙_值 4
+
+;先祖法鸡
+#OR
+    EQUAL <$USEITEMID[39]> 30389
+#ACT
+    MOV N$词条计算4级技能_流星火雨 1
+    INC N$技能减少CD_流星火雨_值 8
+
+;先祖法狗
+#OR
+    EQUAL <$USEITEMID[40]> 30390
+#ACT
+    MOV N$词条计算4级技能_灭天火 1
+    INC N$技能减少CD_灭天火_值 8
+
+[@通用威能效果计算]
+#OR
+EQUAL <$USEITEMID[41]> 30331
+EQUAL <$USEITEMID[41]> 30367
+EQUAL <$USEITEMID[41]> 30403
+#ACT
+MOV N$威能技能判断_百分比血量伤害值 1
+;MOV N$威能技能判断_百分比血量伤害概率 300
+FORMULATION 1/(300/10000) N$威能技能判断_百分比血量伤害概率
+
+#OR
+EQUAL <$USEITEMID[41]> 30343
+EQUAL <$USEITEMID[41]> 30379
+EQUAL <$USEITEMID[41]> 30415
+#ACT
+MOV N$威能技能判断_百分比血量伤害值 3
+;MOV N$威能技能判断_百分比血量伤害概率 500
+FORMULATION 1/(500/10000) N$威能技能判断_百分比血量伤害概率
+
+#OR
+EQUAL <$USEITEMID[41]> 30355
+EQUAL <$USEITEMID[41]> 30391
+EQUAL <$USEITEMID[41]> 30427
+#ACT
+MOV N$威能技能判断_百分比血量伤害值 5
+;MOV N$威能技能判断_百分比血量伤害概率 700
+FORMULATION 1/(700/10000) N$威能技能判断_百分比血量伤害概率
+
+#OR
+EQUAL <$USEITEMID[37]> 30327
+EQUAL <$USEITEMID[37]> 30363
+EQUAL <$USEITEMID[37]> 30399
+#ACT
+;MOV N$威能技能判断_战恢概率 100
+MOV N$威能技能判断_战恢数值 3
+FORMULATION 1/(100/10000) N$威能技能判断_战恢概率
+
+#OR
+EQUAL <$USEITEMID[37]> 30339
+EQUAL <$USEITEMID[37]> 30375
+EQUAL <$USEITEMID[37]> 30411
+#ACT
+;MOV N$威能技能判断_战恢概率 300
+MOV N$威能技能判断_战恢数值 5
+FORMULATION 1/(300/10000) N$威能技能判断_战恢概率
+
+#OR
+EQUAL <$USEITEMID[37]> 30351
+EQUAL <$USEITEMID[37]> 30387
+EQUAL <$USEITEMID[37]> 30423
+#ACT
+;MOV N$威能技能判断_战恢概率 500
+MOV N$威能技能判断_战恢数值 10
+FORMULATION 1/(500/10000) N$威能技能判断_战恢概率
+
+#OR
+EQUAL <$USEITEMID[40]> 30330
+EQUAL <$USEITEMID[40]> 30366
+EQUAL <$USEITEMID[40]> 30402
+#ACT
+;MOV N$威能技能判断_倍攻概率 300
+FORMULATION 1/(300/10000) N$威能技能判断_倍攻概率
+MOV N$威能技能判断_倍攻秒数 3
+MOV N$威能技能判断_倍攻伤害 105
+
+#OR
+EQUAL <$USEITEMID[40]> 30342
+EQUAL <$USEITEMID[40]> 30378
+EQUAL <$USEITEMID[40]> 30414
+#ACT
+;MOV N$威能技能判断_倍攻概率 500
+FORMULATION 1/(700/10000) N$威能技能判断_倍攻概率
+MOV N$威能技能判断_倍攻秒数 5
+MOV N$威能技能判断_倍攻伤害 110
+
+#OR
+EQUAL <$USEITEMID[33]> 30383
+EQUAL <$USEITEMID[40]> 30354
+EQUAL <$USEITEMID[40]> 30426
+#ACT
+;MOV N$威能技能判断_倍攻概率 700
+FORMULATION 1/(700/10000) N$威能技能判断_倍攻概率
+MOV N$威能技能判断_倍攻秒数 5
+MOV N$威能技能判断_倍攻伤害 115
+
+
+
+[@战士威能效果计算]
+;精良战鼠 四级攻杀
+#OR
+EQUAL <$USEITEMID[30]> 30320
+#ACT
+MOV N$词条计算4级技能_攻杀剑术 1
+
+;神圣战鼠 四级攻杀 攻杀伤害
+#IF
+EQUAL <$USEITEMID[30]> 30332
+#ACT
+MOV N$词条计算4级技能_攻杀剑术 1
+INC N$技能伤害变量赋值_攻杀剑术_值 1
+
+;先祖战鼠 四级攻杀、四级基本 半月弯刀伤害 攻杀剑术伤害
+#IF
+EQUAL <$USEITEMID[30]> 30344
+#ACT
+MOV N$词条计算4级技能_攻杀剑术 1
+MOV N$词条计算4级技能_基本剑术 1
+INC N$技能伤害变量赋值_攻杀剑术_值 7
+INC N$技能伤害变量赋值_半月弯刀_值 7
+
+;精良战牛 四级刺杀
+#OR
+EQUAL <$USEITEMID[31]> 30321
+#ACT
+MOV N$词条计算4级技能_刺杀剑术 1
+
+
+;神圣战牛 四级刺杀 刺杀伤害
+#OR
+EQUAL <$USEITEMID[31]> 30333
+#ACT
+MOV N$词条计算4级技能_刺杀剑术 1
+INC N$技能伤害变量赋值_刺杀剑术_值 1
+
+
+;先祖战牛 四级刺杀、刺杀伤害
+#IF
+EQUAL <$USEITEMID[31]> 30345
+#ACT
+MOV N$词条计算4级技能_刺杀剑术 1
+INC N$技能伤害变量赋值_刺杀剑术_值 7
+
+;精良、神圣、先祖战虎 四级野蛮
+#OR
+EQUAL <$USEITEMID[32]> 30322
+EQUAL <$USEITEMID[32]> 30334
+EQUAL <$USEITEMID[32]> 30346
+#ACT
+MOV N$词条计算4级技能_野蛮冲撞 1
+
+;精良战兔 四级基本
+#OR
+EQUAL <$USEITEMID[33]> 30323
+#ACT
+MOV N$词条计算4级技能_基本剑术 1
+
+;神圣战兔 四级基本 半月弯刀伤害
+#OR
+EQUAL <$USEITEMID[33]> 30335
+#ACT
+MOV N$词条计算4级技能_基本剑术 1
+INC N$技能伤害变量赋值_半月弯刀_值 1
+
+;先祖战兔 四级开天，开天CD
+#IF
+EQUAL <$USEITEMID[33]> 30347
+#ACT
+MOV N$词条计算4级技能_开天斩 1
+INC N$技能减少CD_开天斩_值 8
+
+;精良战龙
+#IF
+EQUAL <$USEITEMID[34]> 30324
+#ACT
+;MOV N$威能技能判断_开天斩概率 300
+FORMULATION 1/(300/10000) N$威能技能判断_开天斩概率
+MOV N$威能技能判断_开天斩等级 1
+
+;神圣战龙
+#IF
+EQUAL <$USEITEMID[34]> 30336
+#ACT
+;MOV N$威能技能判断_开天斩概率 500
+FORMULATION 1/(500/10000) N$威能技能判断_开天斩概率
+MOV N$威能技能判断_开天斩等级 2
+
+;先祖战龙
+#IF
+EQUAL <$USEITEMID[34]> 30348
+#ACT
+;MOV N$威能技能判断_开天斩概率 700
+FORMULATION 1/(700/10000) N$威能技能判断_开天斩概率
+MOV N$威能技能判断_开天斩等级 3
+
+;精良战蛇
+#IF
+EQUAL <$USEITEMID[35]> 30325
+#ACT
+;MOV N$威能技能判断_武力盾概率 300
+FORMULATION 1/(300/10000) N$威能技能判断_武力盾概率
+MOV N$威能技能判断_武力盾等级 1
+
+;神圣战蛇
+#IF
+EQUAL <$USEITEMID[35]> 30337
+#ACT
+;MOV N$威能技能判断_武力盾概率 500
+FORMULATION 1/(500/10000) N$威能技能判断_武力盾概率
+MOV N$威能技能判断_武力盾等级 2
+
+;先祖战蛇
+#IF
+EQUAL <$USEITEMID[35]> 30349
+#ACT
+;MOV N$威能技能判断_武力盾概率 800
+FORMULATION 1/(800/10000) N$威能技能判断_武力盾概率
+MOV N$威能技能判断_武力盾等级 3
+
+;精良战马
+#IF
+EQUAL <$USEITEMID[36]> 30326
+#ACT
+;MOV N$威能技能判断_重置烈火概率 300
+FORMULATION 1/(300/10000) N$威能技能判断_重置烈火概率
+
+;神圣战马
+#IF
+EQUAL <$USEITEMID[36]> 30338
+#ACT
+;MOV N$威能技能判断_重置烈火概率 500
+FORMULATION 1/(500/10000) N$威能技能判断_重置烈火概率
+
+;先祖战马
+#IF
+EQUAL <$USEITEMID[36]> 30350
+#ACT
+;MOV N$威能技能判断_重置烈火概率 700
+FORMULATION 1/(700/10000) N$威能技能判断_重置烈火概率
+
+;精良战猴
+#OR
+EQUAL <$USEITEMID[38]> 30327
+#ACT
+INC N$技能伤害变量赋值_刺杀剑术_值 3
+
+;神圣战猴
+#OR
+EQUAL <$USEITEMID[38]> 30339
+#ACT
+INC N$技能伤害变量赋值_刺杀剑术_值 4
+
+;先祖战猴
+#OR
+EQUAL <$USEITEMID[38]> 30352
+#ACT
+MOV N$词条计算4级技能_烈火剑法 1
+INC 技能伤害变量赋值_烈火剑法_值 7
+
+
+;精良战鸡
+#OR
+EQUAL <$USEITEMID[39]> 30328
+#ACT
+INC N$技能伤害变量赋值_半月弯刀_值 3
+
+
+;神圣战鸡
+#OR
+EQUAL <$USEITEMID[39]> 30340
+#ACT
+INC N$技能伤害变量赋值_半月弯刀_值 4
+
+;先祖战鸡
+#OR
+EQUAL <$USEITEMID[39]> 30353
+#ACT
+MOV N$词条计算4级技能_擒龙手 1
+INC N$技能减少CD_擒龙手_值 10
+
+
+[@计算技能伤害]
+#IF
+CHECKJOB Warrior
+#ACT
+MOV U120 <$STR(N$技能伤害变量赋值_半月弯刀_值)>
+MOV U121 <$STR(N$技能伤害变量赋值_攻杀剑术_值)>
+MOV U122 <$STR(N$技能伤害变量赋值_刺杀剑术_值)>
+MOV U123 <$STR(N$技能伤害变量赋值_烈火剑法_值)>
+MOV U125 <$STR(N$技能减少CD_擒龙手_值)>
+MOV U126 <$STR(N$技能减少CD_开天斩_值)>
+
+#IF
+CHECKJOB Wizard
+#ACT
+MOV U120 <$STR(N$技能伤害变量赋值_雷电术_值)>
+MOV U121 <$STR(N$技能伤害变量赋值_火墙_值)>
+MOV U122 <$STR(N$技能伤害变量赋值_疾光电影_值)>
+MOV U123 <$STR(N$技能伤害变量赋值_冰咆哮_值)>
+MOV U124 <$STR(N$技能伤害变量赋值_宝宝攻击_值)>
+MOV U125 <$STR(N$技能减少CD_灭天火_值)>
+MOV U126 <$STR(N$技能减少CD_流星火雨_值)>
+
+#IF
+CHECKJOB Taoist
+#ACT
+MOV U120 <$STR(N$技能伤害变量赋值_治愈术_值)>
+MOV U121 <$STR(N$技能伤害变量赋值_灵魂火符_值)>
+MOV U122 <$STR(N$技能伤害变量赋值_施毒术_值)>
+MOV U124 <$STR(N$技能伤害变量赋值_宝宝攻击_值)>
+MOV U125 <$STR(N$技能减少CD_无极真气_值)>
+MOV U126 <$STR(N$技能减少CD_裂神符_值)>
+
+
+[@战士四级技能穿戴]
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_开天斩)> 1
+#ACT
+SET [207] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_擒龙手)> 1
+#ACT
+SET [206] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_野蛮冲撞)> 1
+#ACT
+SET [205] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_攻杀剑术)> 1
+#ACT
+SET [204] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_基本剑术)> 1
+#ACT
+SET [203] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_刺杀剑术)> 1
+#ACT
+SET [202] 1
+
+#IF
+CHECKJOB Warrior
+EQUAL <$STR(N$词条计算4级技能_烈火剑法)> 1
+#ACT
+SET [201] 1
+
+
+[@法师四级技能穿戴]
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_流星火雨)> 1
+#ACT
+SET [207] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_灭天火)> 1
+#ACT
+SET [206] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_疾光电影)> 1
+#ACT
+SET [205] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_火墙)> 1
+#ACT
+SET [204] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_雷电术)> 1
+#ACT
+SET [203] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_魔法盾)> 1
+#ACT
+SET [202] 1
+
+#IF
+CHECKJOB Wizard
+EQUAL <$STR(N$词条计算4级技能_冰咆哮)> 1
+#ACT
+SET [201] 1
+
+
+[@道士四级技能穿戴]
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_裂神符)> 1
+#ACT
+SET [207] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_无极真气)> 1
+#ACT
+SET [206] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_群体治愈术)> 1
+#ACT
+SET [205] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_治愈术)> 1
+#ACT
+SET [204] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_施毒术)> 1
+#ACT
+SET [203] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_灵魂火符)> 1
+#ACT
+SET [202] 1
+
+#IF
+CHECKJOB Taoist
+EQUAL <$STR(N$词条计算4级技能_召唤神兽)> 1
+#ACT
+SET [201] 1
+}

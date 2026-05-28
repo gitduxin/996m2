@@ -1,0 +1,156 @@
+[@掉落添加词条]
+{
+[@添加词条逻辑]
+    #IF
+        EQUAL <$STR(N$最大词条数量)> 0
+    #ACT
+        BREAK
+
+    #IF
+    #ACT
+        sendmsg 5 <$BOXITEM[99].STDMODE>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 5
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 6
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_武器0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 10
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 11
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_衣服0)>
+
+    #IF
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 15
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_头盔0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 19
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 20
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 21
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_项链0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 22
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 23
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_戒指0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 24
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 26
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_手镯0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 54
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 64
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_腰带0)>
+
+    #OR
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 52
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 62
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_鞋子0)>
+
+    #IF
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 30
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_勋章0)>
+
+    #IF
+        EQUAL <$STR(S$词条词条附加临时装备的STD值)> 16
+    #ACT
+        MOV S$词条_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_斗笠0)>
+
+    #IF
+        NOT EQUAL <$STR(N$最大词条数量)> 0
+    #ACT
+        CHANGECUSTOMITEMTEXT -1 [词条属性]: 0
+        CHANGECUSTOMITEMTEXTCOLOR -1 251 0
+
+    #IF
+        NOT EQUAL <$STR(N$最大词条数量)> 0
+    #ACT
+        MOV N$装备附加词条总数_序号 0
+        While N$装备附加词条总数_序号 < <$STR(N$最大词条数量)>
+        GETVALIDSTRSUPER <$STR(S$词条_总随机权重字符串)> # S$词条_总字符串变量 N$词条_总字符串总数
+        MOVR N$装备附加词条随机值_序列号 <$STR(N$词条_总字符串总数)>
+        INC N$装备附加词条随机值_序列号 1
+        MOV S$装备附加词条_获取到的CP <$STR(S$词条_总字符串变量<$STR(N$装备附加词条随机值_序列号)>)>
+        FORMULATION <$STR(S$装备附加词条_获取到的CP)>+<$STR(N$词条CP文件序列号增值)> S$装备附加词条_获取到的CP
+        AnsiReplaceText S$词条_总随机权重字符串 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_9)>
+        goto @掉落装备附加词条属性
+        INC N$装备附加词条总数_序号 1
+        EndWhile
+
+        CHANGECUSTOMITEMABIL -1 5 0 254 0
+        CHANGECUSTOMITEMABIL -1 5 1 200 0
+        CHANGECUSTOMITEMABIL -1 5 2 900 0
+        CHANGECUSTOMITEMABIL -1 5 3 0 0
+        CHANGECUSTOMITEMABIL -1 5 4 5 0
+        CHANGECUSTOMITEMVALUE -1 5 = 0 0
+
+        ;新增装备洗练次数重置
+;        CHANGECUSTOMITEMABIL -1 6 0 254 0
+;        CHANGECUSTOMITEMABIL -1 6 1 278 0
+;        CHANGECUSTOMITEMABIL -1 6 2 2517 0
+;        CHANGECUSTOMITEMABIL -1 6 3 0 0
+;        CHANGECUSTOMITEMABIL -1 6 4 6 0
+;        CHANGECUSTOMITEMVALUE -1 6 = 0 0
+
+        UpDateBoxItem 0
+        SENDUPGRADEITEM
+        RETURNBOXITEM 99
+
+[@掉落装备附加词条属性]
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_6)> 1
+    #ACT
+        MOV N$词条属性值万分比特殊处理值 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_4)>
+        FORMULATION <$STR(N$词条属性值万分比特殊处理值)>-<$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>+1 N$词条属性值万分比特殊处理值
+        MOVR N$词条属性值随机数 <$STR(N$词条属性值万分比特殊处理值)>
+        INC N$词条属性值随机数 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 0 253 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 2 <$STR(S$装备附加词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 3 0 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 4 <$STR(N$装备附加词条总数_序号)> 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备附加词条总数_序号)> = <$STR(N$词条属性值随机数)> 0
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_6)> 2
+    #ACT
+        MOV N$词条属性值万分比特殊处理值 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_4)>
+        FORMULATION <$STR(N$词条属性值万分比特殊处理值)>-<$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>+1 N$词条属性值万分比特殊处理值
+        MOVR N$词条属性值随机数 <$STR(N$词条属性值万分比特殊处理值)>
+        INC N$词条属性值随机数 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 0 253 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 2 <$STR(S$装备附加词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 3 1 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 4 <$STR(N$装备附加词条总数_序号)> 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备附加词条总数_序号)> = <$STR(N$词条属性值随机数)> 0
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_6)> 3
+    #ACT
+        MOV N$词条属性值万分比特殊处理值 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_4)>
+        FORMULATION <$STR(N$词条属性值万分比特殊处理值)>-<$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>+1 N$词条属性值万分比特殊处理值
+        MOVR N$词条属性值随机数 <$STR(N$词条属性值万分比特殊处理值)>
+        INC N$词条属性值随机数 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_3)>
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 0 253 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备附加词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 2 <$STR(S$装备附加词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 3 1 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备附加词条总数_序号)> 4 <$STR(N$装备附加词条总数_序号)> 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备附加词条总数_序号)> = <$STR(N$词条属性值随机数)> 0
+        break
+}

@@ -1,0 +1,306 @@
+[@装备词条洗练显示]
+{
+[@装备词条洗练显示装备词条]
+    #IF
+    #ACT
+        MOV S$装备词条洗练_显示文字前缀 <$GLOBAL(cp_<$STR(N$装备词条洗练属性CP值)>_2)>
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(N$装备词条洗练属性CP值)>_6)> 1
+    #ACT
+        MOV S$词条洗练属性显示文本 <$STR(S$装备词条洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性显示文本 +%s ><+<$STR(N$装备词条洗练的真实值)>/FCOLOR=251><
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(N$装备词条洗练属性CP值)>_6)> 2
+    #ACT
+        MOV S$词条洗练属性显示文本 <$STR(S$装备词条洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性显示文本 +%s ><+<$STR(N$装备词条洗练的真实值)>%/FCOLOR=251><
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(N$装备词条洗练属性CP值)>_6)> 3
+    #ACT
+        MOV S$装备词条洗练临时字符串 <$STR(N$装备词条洗练的真实值)>
+        goto @装备词条洗练万分比字符串处理
+        MOV S$词条洗练属性显示文本 <$STR(S$装备词条洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性显示文本 +%s ><+<$STR(S$装备词条洗练万分比数值)>%/FCOLOR=251><
+        break
+
+[@装备词条洗练选中替换属性]
+    #IF
+    #ACT
+        MOV N$装备洗练选中词条总数_序号 <$STR(N$装备词条洗练_勾选值)>
+        FORMULATION <$STR(N$装备洗练选中词条总数_序号)>-1 N$装备洗练选中词条总数_序号
+        MOV S$装备洗练词条_获取到的CP <$STR(S$装备洗练词条_获取到的CP<$STR(N$装备词条洗练选中默认勾选值)>)>
+        MOV N$词条洗练属性值随机数 <$STR(N$词条洗练属性值随机数<$STR(N$装备词条洗练选中默认勾选值)>)>
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_6)> 1
+    #ACT
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 2 <$STR(S$装备洗练词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 3 0 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备洗练选中词条总数_序号)> = <$STR(N$词条洗练属性值随机数)> 0
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_6)> 2
+    #ACT
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 2 <$STR(S$装备洗练词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 3 1 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备洗练选中词条总数_序号)> = <$STR(N$词条洗练属性值随机数)> 0
+        break
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_6)> 3
+    #ACT
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 1 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP)>_5)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 2 <$STR(S$装备洗练词条_获取到的CP)> 0
+        CHANGECUSTOMITEMABIL -1 <$STR(N$装备洗练选中词条总数_序号)> 3 1 0
+        CHANGECUSTOMITEMVALUE -1 <$STR(N$装备洗练选中词条总数_序号)> = <$STR(N$词条洗练属性值随机数)> 0
+        break
+
+
+[@装备词条洗练随机获取2条洗练属性]
+    #IF
+    #ACT
+        MOV S$词条洗练临时装备的STD值 <$BOXITEM[0].STDMODE>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 5
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 6
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_武器<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 10
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 11
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_衣服<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #IF
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 15
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_头盔<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 19
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 20
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 21
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_项链<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 22
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 23
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_戒指<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 24
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 26
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_手镯<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 54
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 64
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_腰带<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #OR
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 52
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 62
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_鞋子<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #IF
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 30
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_勋章<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #IF
+        EQUAL <$STR(S$词条洗练临时装备的STD值)> 16
+    #ACT
+        MOV S$词条洗练_总随机权重字符串 <$GLOBAL(词条初始化_总随机权重字符串_斗笠<$STR(N$装备词条洗练_当前装备星星数量)>)>
+
+    #IF
+    #ACT
+        MOV N$装备词条确定洗练属性CP值0 0
+        MOV N$装备词条确定洗练属性CP值1 0
+        MOV N$装备词条确定洗练属性CP值2 0
+        MOV N$装备词条确定洗练属性CP值3 0
+        MOV N$装备词条洗练CP增值 0
+        GETCUSTOMPROPERTYPOS -1 0 N$装备词条确定洗练属性CP值0 0
+        GETCUSTOMPROPERTYPOS -1 1 N$装备词条确定洗练属性CP值1 0
+        GETCUSTOMPROPERTYPOS -1 2 N$装备词条确定洗练属性CP值2 0
+        GETCUSTOMPROPERTYPOS -1 3 N$装备词条确定洗练属性CP值3 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值0)> 0
+        SMALL <$STR(N$装备词条确定洗练属性CP值0)> 1001
+    #ACT
+        MOV N$装备词条洗练CP增值 0
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值0)> 0
+        LARGE <$STR(N$装备词条确定洗练属性CP值0)> 1000
+        SMALL <$STR(N$装备词条确定洗练属性CP值0)> 2001
+    #ACT
+        MOV N$装备词条洗练CP增值 1000
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值0)> 0
+        LARGE <$STR(N$装备词条确定洗练属性CP值0)> 2000
+        SMALL <$STR(N$装备词条确定洗练属性CP值0)> 3001
+    #ACT
+        MOV N$装备词条洗练CP增值 2000
+
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值0)> 0
+        NOT EQUAL <$STR(N$装备词条洗练_勾选值)> 1
+    #ACT
+        AnsiReplaceText S$词条洗练_总随机权重字符串 <$GLOBAL(cp_<$STR(N$装备词条确定洗练属性CP值0)>_9)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值1)> 0
+        NOT EQUAL <$STR(N$装备词条洗练_勾选值)> 2
+    #ACT
+        AnsiReplaceText S$词条洗练_总随机权重字符串 <$GLOBAL(cp_<$STR(N$装备词条确定洗练属性CP值1)>_9)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值2)> 0
+        NOT EQUAL <$STR(N$装备词条洗练_勾选值)> 3
+    #ACT
+        AnsiReplaceText S$词条洗练_总随机权重字符串 <$GLOBAL(cp_<$STR(N$装备词条确定洗练属性CP值2)>_9)>
+
+    #IF
+        NOT EQUAL <$STR(N$装备词条确定洗练属性CP值3)> 0
+        NOT EQUAL <$STR(N$装备词条洗练_勾选值)> 4
+    #ACT
+        AnsiReplaceText S$词条洗练_总随机权重字符串 <$GLOBAL(cp_<$STR(N$装备词条确定洗练属性CP值3)>_9)>
+
+;-----------------------------------------------------------------------------------------------------------------------------
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(S$词条洗练_总随机权重字符串)> # S$词条洗练_总字符串变量 N$词条洗练_总字符串总数
+        MOVR N$装备洗练词条随机值_序列号 <$STR(N$词条洗练_总字符串总数)>
+        INC N$装备洗练词条随机值_序列号 1
+        MOV S$装备洗练词条_获取到的CP0 <$STR(S$词条洗练_总字符串变量<$STR(N$装备洗练词条随机值_序列号)>)>
+        FORMULATION <$STR(S$装备洗练词条_获取到的CP0)>+<$STR(N$装备词条洗练CP增值)> S$装备洗练词条_获取到的CP0
+        MOV S$装备词条确认洗练_显示文字前缀 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_2)>
+        AnsiReplaceText S$词条洗练_总随机权重字符串 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_9)>
+        MOV N$词条洗练属性值万分比特殊处理值 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_4)>
+        FORMULATION <$STR(N$词条洗练属性值万分比特殊处理值)>-<$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_3)>+1 N$词条洗练属性值万分比特殊处理值
+        MOVR N$词条洗练属性值随机数0 <$STR(N$词条洗练属性值万分比特殊处理值)>
+        INC N$词条洗练属性值随机数0 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_3)>
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_6)> 1
+    #ACT
+        MOV S$词条洗练属性选中显示文本0 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本0 +%s ><+<$STR(N$词条洗练属性值随机数0)>/FCOLOR=251><
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_6)> 2
+    #ACT
+        MOV S$词条洗练属性选中显示文本0 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本0 +%s ><+<$STR(N$词条洗练属性值随机数0)>%/FCOLOR=251><
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP0)>_6)> 3
+    #ACT
+        MOV S$装备词条洗练临时字符串 <$STR(N$词条洗练属性值随机数0)>
+        goto @装备词条洗练万分比字符串处理
+        MOV S$词条洗练属性选中显示文本0 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本0 +%s ><+<$STR(S$装备词条洗练万分比数值)>%/FCOLOR=251><
+
+;-----------------------------------------------------------------------------------------------------------------------------
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(S$词条洗练_总随机权重字符串)> # S$词条洗练_总字符串变量 N$词条洗练_总字符串总数
+        MOVR N$装备洗练词条随机值_序列号 <$STR(N$词条洗练_总字符串总数)>
+        INC N$装备洗练词条随机值_序列号 1
+        MOV S$装备洗练词条_获取到的CP1 <$STR(S$词条洗练_总字符串变量<$STR(N$装备洗练词条随机值_序列号)>)>
+        FORMULATION <$STR(S$装备洗练词条_获取到的CP1)>+<$STR(N$装备词条洗练CP增值)> S$装备洗练词条_获取到的CP1
+        MOV S$装备词条确认洗练_显示文字前缀 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_2)>
+        MOV N$词条洗练属性值万分比特殊处理值 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_4)>
+        FORMULATION <$STR(N$词条洗练属性值万分比特殊处理值)>-<$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_3)>+1 N$词条洗练属性值万分比特殊处理值
+        MOVR N$词条洗练属性值随机数1 <$STR(N$词条洗练属性值万分比特殊处理值)>
+        INC N$词条洗练属性值随机数1 <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_3)>
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_6)> 1
+    #ACT
+        MOV S$词条洗练属性选中显示文本1 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本1 +%s ><+<$STR(N$词条洗练属性值随机数1)>/FCOLOR=251><
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_6)> 2
+    #ACT
+        MOV S$词条洗练属性选中显示文本1 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本1 +%s ><+<$STR(N$词条洗练属性值随机数1)>%/FCOLOR=251><
+
+    #IF
+        EQUAL <$GLOBAL(cp_<$STR(S$装备洗练词条_获取到的CP1)>_6)> 3
+    #ACT
+        MOV S$装备词条洗练临时字符串 <$STR(N$词条洗练属性值随机数1)>
+        goto @装备词条洗练万分比字符串处理
+        MOV S$词条洗练属性选中显示文本1 <$STR(S$装备词条确认洗练_显示文字前缀)>
+        AnsiReplaceText S$词条洗练属性选中显示文本1 +%s ><+<$STR(S$装备词条洗练万分比数值)>%/FCOLOR=251><
+
+[@装备词条洗练万分比字符串处理]
+    #IF
+        CheckStringlength <$STR(S$装备词条洗练临时字符串)> = 2
+    #ACT
+        MOV S$装备词条洗练万分比数值 0.<$STR(S$装备词条洗练临时字符串)>
+        break
+
+    #IF
+        CheckStringlength <$STR(S$装备词条洗练临时字符串)> = 3
+    #ACT
+        LeftStr <$STR(S$装备词条洗练临时字符串)> 1 S$装备词条洗练临时获取字符串
+        FORMULATION <$STR(S$装备词条洗练临时字符串)>%100 N$装备词条洗练临时余数
+        GOTO @装备词条洗练万分比字符串处理_3字符_余数1位处理
+        break
+
+    #IF
+        CheckStringlength <$STR(S$装备词条洗练临时字符串)> = 4
+    #ACT
+        LeftStr <$STR(S$装备词条洗练临时字符串)> 2 S$装备词条洗练临时获取字符串
+        FORMULATION <$STR(S$装备词条洗练临时字符串)>%1000 N$装备词条洗练临时余数
+        FORMULATION <$STR(N$装备词条洗练临时余数)>%100 N$装备词条洗练临时余数1
+        GOTO @装备词条洗练万分比字符串处理_4字符_余数1位处理
+        break
+
+[@装备词条洗练万分比字符串处理_3字符_余数1位处理]
+    #IF
+        CheckStringlength <$STR(N$装备词条洗练临时余数)> = 1
+    #ACT
+        MOV S$装备词条洗练万分比数值 <$STR(S$装备词条洗练临时获取字符串)>.0<$STR(N$装备词条洗练临时余数)>
+        BREAK
+
+    #IF
+        CheckStringlength <$STR(N$装备词条洗练临时余数)> = 2
+    #ACT
+        MOV S$装备词条洗练万分比数值 <$STR(S$装备词条洗练临时获取字符串)>.<$STR(N$装备词条洗练临时余数)>
+        BREAK
+
+[@装备词条洗练万分比字符串处理_4字符_余数1位处理]
+    #IF
+        CheckStringlength <$STR(N$装备词条洗练临时余数1)> = 1
+    #ACT
+        MOV S$装备词条洗练万分比数值 <$STR(S$装备词条洗练临时获取字符串)>.0<$STR(N$装备词条洗练临时余数1)>
+        BREAK
+
+    #IF
+        CheckStringlength <$STR(N$装备词条洗练临时余数1)> = 2
+    #ACT
+        MOV S$装备词条洗练万分比数值 <$STR(S$装备词条洗练临时获取字符串)>.<$STR(N$装备词条洗练临时余数1)>
+        BREAK
+
+}

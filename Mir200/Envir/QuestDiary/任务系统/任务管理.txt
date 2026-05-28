@@ -1,0 +1,595 @@
+[@任务管理]
+{
+[@初始化任务]
+;    主线任务逻辑
+    #IF
+        CHECKVAR HUMAN 主线任务进度 < 11
+    #ACT
+        GOTO @主线任务状态
+        
+;    行会任务逻辑
+    #IF
+        HAVEGUILD
+    #ACT
+        GOTO @行会任务状态
+
+
+;    日常任务逻辑 35级开始
+    #IF
+        EQUAL <$STR(J13)> 0
+        CHECKLEVELEX > 34
+    #ACT
+        NEWPICKTASK 100
+
+;    日常任务进行中
+    #IF
+        LARGE <$STR(J13)> 0
+        SMALL <$STR(J13)> 11
+        CHECKLEVELEX > 34
+    #ACT
+;        NEWPICKTASK <$STR(J14)>
+        GOTO @日常任务状态
+
+[@初始化日常任务数据]
+    #IF
+        CHECKLEVELEX > 34
+    #ACT
+        NEWDELETETASK 100
+        NEWDELETETASK 101
+        NEWDELETETASK 102
+        NEWDELETETASK 103
+        NEWDELETETASK 104
+        NEWDELETETASK 105
+        NEWDELETETASK 106
+;        NEWDELETETASK 107
+;        NEWDELETETASK 108
+;        NEWDELETETASK 109
+        NEWDELETETASK 110
+        NEWDELETETASK 111
+        NEWDELETETASK 112
+        NEWDELETETASK 113
+        NEWDELETETASK 114
+        NEWDELETETASK 115
+        NEWDELETETASK 116
+        NEWDELETETASK 117
+        NEWDELETETASK 118
+;        NEWDELETETASK 119
+        NEWDELETETASK 120
+        NEWDELETETASK 121
+        NEWDELETETASK 122
+        NEWDELETETASK 123
+        NEWDELETETASK 124
+        NEWDELETETASK 125
+        NEWDELETETASK 126
+        MOV J13 0
+        MOV J14 100
+        MOV J15 0
+        MOV J16 0
+        MOV J17 0
+        MOV J18 0
+        MOV J19 0
+        MOV J20 0
+        MOV J21 0
+;        MOV J22 0
+;        MOV J23 0
+;        MOV J24 0
+        MOV J25 0
+        MOV J26 0
+        MOV J27 0
+        MOV J28 0
+        MOV J29 0
+        MOV J30 0
+        MOV J31 0
+        MOV J32 0
+        MOV J33 0
+;        MOV J34 0
+        MOV J35 0
+        MOV J36 0
+        MOV J37 0
+        MOV J38 0
+        MOV J39 0
+        MOV J40 0
+        MOV J41 0
+        DELBUFF 10015
+        DELBUFF 10016
+        DELBUFF 10017
+
+    #IF
+        EQUAL <$KFDAY> 1
+    #ACT
+        MOV Z13 101,102,110,111,112,115,122,123,124,125,126,127
+    
+    #IF
+        LARGE  <$KFDAY> 1
+        SMALL  <$KFDAY> 3
+    #ACT
+        MOV Z13 101,102,103,110,111,112,113,115,117,121,122,123,124,125,126,127
+
+    #IF
+        LARGE <$KFDAY> 3
+    #ACT
+        MOV Z13 101,102,103,104,105,106,110,111,112,113,114,115,116,117,118,120,121,122,123,124,125,126,127
+    
+    #IF
+    #ACT
+        SENDMSG 5 日常任务进度已重置
+
+[@行会任务状态]
+    #IF
+        NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+        NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 1
+        NOT CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 2
+        CheckLevelEx > 34
+    #ACT
+        NEWDELETETASK 21
+        Var INTEGER Human 行会副本任务_<$YEAR>_<$MONTH>_<$DAY>
+        CALCVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+        SAVEVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY>
+
+    #IF
+        CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 0
+        CheckLevelEx > 34
+    #ACT
+        NEWPICKTASK 21
+
+    #IF
+        CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 1
+        CheckLevelEx > 34
+    #ACT
+        NEWCHANGETASK 21
+
+    #IF
+        CHECKVAR HUMAN 行会副本任务_<$YEAR>_<$MONTH>_<$DAY> = 2
+        CheckLevelEx > 34
+    #ACT
+        NEWDELETETASK 21
+
+[@主线任务状态]
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 0
+    #ACT
+        NEWPICKTASK 1
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 1
+        CheckLevelEx < 7
+    #ACT
+        NEWPICKTASK 2
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 1
+        CheckLevelEx > 6
+    #ACT
+        NEWCOMPLETETASK 2
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 2
+        CheckLevelEx < 15
+    #ACT
+        NEWPICKTASK 3
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 2
+        CheckLevelEx > 14
+    #ACT
+        NEWCOMPLETETASK 3
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 3
+        CheckLevelEx < 22
+    #ACT
+        NEWPICKTASK 4
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 3
+        CheckLevelEx > 21
+    #ACT
+        NEWCOMPLETETASK 4
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 < 20
+    #ACT
+        NEWPICKTASK 5
+        NEWCHANGETASK 5 <$HUMAN(主线任务进度_僵尸)>
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 = 20
+    #ACT
+        NEWCOMPLETETASK 5
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_升星 < 1
+    #ACT
+        NEWPICKTASK 6
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_升星 = 1
+    #ACT
+        NEWCOMPLETETASK 6
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_洗炼 < 1
+    #ACT
+        NEWPICKTASK 7
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_洗炼 = 1
+    #ACT
+        NEWCOMPLETETASK 7
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 < 1
+    #ACT
+        NEWPICKTASK 8
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石 = 1
+    #ACT
+        NEWCOMPLETETASK 8
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 < 1
+    #ACT
+        NEWPICKTASK 9
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号 = 1
+    #ACT
+        NEWCOMPLETETASK 9
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 < 1
+    #ACT
+        NEWPICKTASK 10
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 = 1
+    #ACT
+        NEWCOMPLETETASK 10
+        BREAK
+
+[@刷新主线任务状态]
+
+    #IF
+        SMALL <$HUMAN(主线任务进度)> 5
+    #ACT
+        BREAK
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 < 20
+    #ACT
+        NEWCHANGETASK 5 <$HUMAN(主线任务进度_僵尸)>
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 = 20
+    #ACT
+        NEWCOMPLETETASK 5
+
+    #ACT
+        NEWCOMPLETETASK 6
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 6
+        CHECKVAR HUMAN 主线任务进度_装备升星 = 1
+    #ACT
+        NEWCOMPLETETASK 6
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 7
+        CHECKVAR HUMAN 主线任务进度_词条洗炼 = 1
+    #ACT
+        NEWCOMPLETETASK 7
+
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 8
+        CHECKVAR HUMAN 主线任务进度_宝石系统 = 1
+    #ACT
+        NEWCOMPLETETASK 8
+
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 9
+        CHECKVAR HUMAN 主线任务进度_称号系统 = 1
+    #ACT
+        NEWCOMPLETETASK 9
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 = 10
+        CHECKVAR HUMAN 主线任务进度_押镖 = 1
+    #ACT
+        NEWCOMPLETETASK 10
+
+[@日常任务状态]
+    #IF
+    #ACT
+        NEWCHANGETASK <$STR(J14)> <$STR(J13)>
+
+    #IF
+        EQUAL <$STR(J14)> 101
+        EQUAL <$STR(J16)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 102
+        EQUAL <$STR(J17)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 103
+        EQUAL <$STR(J18)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 104
+        EQUAL <$STR(J19)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 105
+        EQUAL <$STR(J20)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 106
+        EQUAL <$STR(J21)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 107
+        EQUAL <$STR(J22)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 108
+        EQUAL <$STR(J23)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 109
+        EQUAL <$STR(J24)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 110
+        EQUAL <$STR(J25)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 110
+        SMALL <$STR(J25)> 1
+    #ACT
+        NEWCHANGETASK 110 <$STR(J13)> <$STR(J25)>
+
+    #IF
+        EQUAL <$STR(J14)> 111
+        EQUAL <$STR(J26)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 112
+        EQUAL <$STR(J27)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 113
+        EQUAL <$STR(J28)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+
+    #IF
+        EQUAL <$STR(J14)> 114
+        EQUAL <$STR(J29)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 115
+        EQUAL <$STR(J30)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 116
+        EQUAL <$STR(J31)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 117
+        EQUAL <$STR(J32)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 117
+        SMALL <$STR(J32)> 1
+    #ACT
+        NEWCHANGETASK 117 <$STR(J13)> <$STR(J32)>
+
+    #IF
+        EQUAL <$STR(J14)> 118
+        EQUAL <$STR(J33)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 119
+        EQUAL <$STR(J34)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 120
+        EQUAL <$STR(J35)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 121
+        EQUAL <$STR(J36)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 121
+        SMALL <$STR(J36)> 1
+    #ACT
+        NEWCHANGETASK 121 <$STR(J13)> <$STR(J36)>
+
+
+    #IF
+        EQUAL <$STR(J14)> 122
+        EQUAL <$STR(J37)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 122
+        SMALL <$STR(J37)> 1
+    #ACT
+        NEWCHANGETASK 122 <$STR(J13)> <$STR(J37)>
+
+
+    #IF
+        EQUAL <$STR(J14)> 123
+        EQUAL <$STR(J38)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 123
+        SMALL <$STR(J38)> 1
+    #ACT
+        NEWCHANGETASK 123 <$STR(J13)> <$STR(J38)>
+
+    #IF
+        EQUAL <$STR(J14)> 124
+        EQUAL <$STR(J39)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 124
+        SMALL <$STR(J39)> 1
+    #ACT
+        NEWCHANGETASK 124 <$STR(J13)> <$STR(J39)>
+
+    #IF
+        EQUAL <$STR(J14)> 125
+        EQUAL <$STR(J40)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 125
+        SMALL <$STR(J40)> 1
+    #ACT
+        NEWCHANGETASK 125 <$STR(J13)> <$STR(J40)>
+
+    #IF
+        EQUAL <$STR(J14)> 126
+        EQUAL <$STR(J41)> 1
+    #ACT
+        NEWCOMPLETETASK <$STR(J14)>
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(J14)> 126
+        SMALL <$STR(J41)> 1
+    #ACT
+        NEWCHANGETASK 126 <$STR(J13)> <$STR(J41)>
+
+
+[@随机抽取任务]
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(Z13)> , N$任务ID分割字符串变量 N$任务ID分割字符串总数
+        DEC N$任务ID分割字符串总数 1
+        MOVR N$任务ID变量随机序号 <$STR(N$任务ID分割字符串总数)>
+        INC N$任务ID变量随机序号 1
+        INC J13 1
+        MOV J14 <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)>
+        MOV J15 1
+        ANSIREPLACETEXT Z13 <$STR(J14)>
+        GOTO @日常任务状态
+}

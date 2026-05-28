@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+#SAY
+<Img|a=0|x=0|y=0.0|width=530|height=250|rotate=0|scale9l=10|scale9b=100|scale9r=220|bg=1|img=public/bg_npc_11.jpg|scale9t=100>
+<Button|a=0|x=528.0|y=1.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<RText|a=0|x=9.0|y=42.0|color=243|size=18|text=<$NPCNAME>>
+<RText|a=0|x=131.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+<RText|a=0|x=245.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+<Button|a=0|x=51.0|y=190.0|width=180|rotate=0|nimg=public/1900000660.png|pimg=public/1900000661.png|color=251|size=18|text=挑战地宫领主|link=@挑战地宫领主>
+<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=-------------------------------------------------------------------------------------->
+<Layout|a=0|x=523.0|y=2.0|width=80|height=80|link=@EXIT>
+<RText|x=14.0|y=85.0|size=16|color=1001|text=1、如果你能打败当前地图内的地宫典狱长，我就想办法送你去挑战地宫\   领主！\2、如果你能打败当前地图内的地宫食人魔，我就想办法送你去挑战地宫\   霸主！>
+<Button|a=0|x=288.0|y=190.0|width=180|rotate=0|color=251|size=18|pimg=public/1900000661.png|nimg=public/1900000660.png|text=挑战地宫霸主|link=@挑战镇殿蓝龙>
+
+
+[@挑战地宫领主]
+#IF
+CheckMapSameMonCount d05662 地宫典狱长 = 0
+#ACT
+MapMove d05659 43 48
+#ELSEACT
+MessageBox 你还没有打败地宫典狱长，暂时无法挑战地宫领主！
+
+[@挑战镇殿蓝龙]
+#IF
+CheckMapSameMonCount d05662 地宫食人魔 = 0
+#ACT
+MapMove d05663 52 51
+#ELSEACT
+MessageBox 你还没有打败地宫食人魔，暂时无法挑战地宫霸主！

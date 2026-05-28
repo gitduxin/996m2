@@ -1,0 +1,320 @@
+[@MAIN]
+38级后可以收20级以下的玩家为徒弟\
+徒弟出师等级为：36级\
+出师后,师傅可以获得5点声望\
+╔┄┄┄┄╗     ╔┄┄┄┄╗     ╔┄┄┄┄╗\
+┆<我要拜师/@MASTER>┆     ┆<拜师条件/@TIAOJIAN>┆     ┆<查询声望/@CHSHW>┆\
+╚┄┄┄┄╝     ╚┄┄┄┄╝     ╚┄┄┄┄╝ \
+╔┄┄┄┄╗     ╔┄┄┄┄╗     ╔┄┄┄┄╗\
+┆<离开师父/@离开师父>┆     ┆<开除徒弟/@离开徒弟>┆     ┆<等待添加/@HQXZ是倒萨大大神>┆\
+╚┄┄┄┄╝     ╚┄┄┄┄╝     ╚┄┄┄┄╝ \
+
+[@MASTER]
+想拜师呀，你要拜的师父来了没有？\
+与你师父面对面站好，开始拜师。\ \
+<准备好了/@AGREE>\
+<我知道了/@exit>\ \
+<返回/@MAIN>
+[@AGREE]
+;检查是不是已经是别人的师父
+#IF
+CHECKISMASTER
+#ACT
+BREAK
+#SAY
+没事别来这玩！！！\ \
+<返回/@MAIN>
+;检查是不是已经拜师了
+#IF
+CHECKMASTER
+#ACT
+BREAK
+#SAY
+你都都已经拜了别人为师，怎么还拜师！！！ \ \
+<返回/@MAIN>
+;检查对面的人物是不是别人的徒弟
+#IF
+CHECKPOSEMASTER
+#SAY
+你找了个什么人做师父，怎么现在还是别人的徒弟？\ \
+<返回/@MAIN>
+#ACT
+BREAK
+;检查二个有没站好位置
+#IF
+CHECKPOSEDIR
+#ELSESAY
+你们二个面对面站好呀，不要乱动。\ \
+<返回/@MAIN>
+#ELSEACT
+BREAK
+#IF
+CHECKLEVEL 28
+#SAY
+你都28多级了还要找师父？\ \
+<返回/@MAIN>
+#ACT
+BREAK
+;检查对方等级
+#IF
+CHECKPOSELEVEL > 37
+#ELSESAY
+你找个什么师父呀，等级这么低？\ \
+<返回/@MAIN>
+#ELSEACT
+BREAK
+#ACT
+MASTER
+[@STARTGETMASTER]
+拜师仪式正式开始。\ \
+你是否确认拜师？\ \
+<确认/@REQUESTMASTER>
+[@STARTMASTER]
+拜师仪式正式开始。\ \
+对方已经向你提出拜师请求。\ \
+[@REQUESTMASTER]
+;检查所需物品
+#IF
+;CHECKITEMW 力量戒指 1
+#ELSESAY
+你都没信物，怎么拜呀！！！\ \
+<返回/@MAIN>
+#ELSEACT
+BREAK
+#IF
+#ACT
+;TAKEW 力量戒指 1
+MASTER REQUESTMASTER
+[@WATEMASTER]
+你已向对方请求拜师，请耐心等待对方的答复。
+[@REVMASTER]
+对方想拜你为师，你是否想收此人为徒？ \ \
+<同意/@RESPOSEMASTER> \
+<不同意/@RESPOSEMASTERFAIL>
+[@RESPOSEMASTER]
+#IF
+#ACT
+MASTER RESPONSEMASTER OK
+[@RESPOSEMASTERFAIL]
+#IF
+#ACT
+MASTER RESPONSEMASTER FAIL
+[@ENDMASTER]
+你们二个已经是师徒关系了。\ \
+<关闭/@exit>
+[@ENDMASTERFAIL]
+拜师失败！\ \
+<关闭/@exit>
+[@MASTERDIRERR]
+对方没站好位置
+[@MASTERCHECKDIR]
+请站好位置\ \
+[@HUMANTYPEERR]
+此人不可以做你的师父。
+;==========================================
+;开始
+[@离开师父]
+#IF
+CHECKGOLD  1000000
+HAVEMASTER
+#ACT
+TAKE 金币 1000000
+UNMASTER REQUESTUNMASTER FORCE
+SENDMSG 4 [%S]已经和他的『师父』强行脱离师徒关系！
+#ELSESAY
+你不是别人的徒弟，或者你金币不够？\
+<确定/@exit>
+
+[@离开徒弟]
+#IF
+CHECKGOLD  1000000
+HAVEMASTER
+#ACT
+TAKE 金币 1000000
+UNMASTER REQUESTUNMASTER FORCE
+SENDMSG 4 [%S]已经和他的『徒弟』强行脱离师徒关系！
+#SAY
+你已经将你的徒弟逐出师门了。\
+<离开/@exit>
+#ELSESAY
+你不是别人的师傅，或者你金币不够？\
+<离开/@exit>
+;=======================================================
+[@UNMASTERCHECKDIR]
+按正常出师步骤，必须二个人对面对站好位置，\
+如果人来不了你只能选择强行出师了。\ \
+<我要强行出师/@FUNMASTER>\
+<返回/@MAIN>
+;=======================================================
+;对面位置不是人物时显示的信息
+[@UNMASTERTYPEERR]
+你对面站了个什么东西，怎么不太象人来的。\ \
+<返回/@MAIN>
+[@UNISMASTER]
+必须由徒弟发出请求！！！\ \
+<返回/@MAIN>
+[@UNMASTERERROR]
+不要来捣乱！！！\ \
+<返回/@MAIN>
+;=======================================================
+;开始程序后，双方显示的信息
+[@STARTUNMASTER]
+出师仪式现在开始！！！\ \
+是否确定真的要脱离师徒关系？\ \
+<确定/@REQUESTUNMASTER>
+[@WATEUNMASTER]
+出师仪式现在开始！！！\ \
+;=======================================================
+;发出请求
+[@REQUESTUNMASTER]
+#IF
+HAVEMASTER
+#ACT
+UNMASTER REQUESTUNMASTER
+;=======================================================
+;回应请求
+[@RESPOSEUNMASTER]
+#IF
+HAVEMASTER
+#ACT
+UNMASTER RESPONSEUNMASTER
+;===============================================
+;请求后显示的信息
+[@WATEUNMASTER]
+你已向对方发出请求，请耐心等待对方的答复。
+;===============================================
+;请求后对方显示的信息
+[@REVUNMASTER]
+对方向你请求，你是否答应？ \ \
+<我愿意/@REQUESTUNMASTER>
+<返回/@MAIN>
+;===============================================
+[@EXEMASTERFAIL]
+你都没师父，跑来做什么？ \ \
+[返回/@MAIN]
+;==============================================
+;完成后的提示信息
+[@UNMASTEREND]
+#IF
+#SAY
+从今以后，你们已经脱离了师徒关系！！！
+[@TIAOJIAN]
+<1.>拜师时师徒必须面对面站好!请求提出必需由徒弟提出\
+徒弟等级只能在38级以下!!\
+<2.>徒弟36级出师,师傅可以得到十点声望值+十点属性\
+<3.>强行解除师徒关系的需要一百万金币!\
+<4.>出师后38级可以当别人的师傅!\
+;-------------------------------------------------
+[@CHSHW]
+#IF
+#ACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+;-----------------------------------------------------------------------------------
+[@GRXX]
+╔┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╗\
+\   <$GAMEGOLDNAME>:   <$MONEY(元宝)>\
+\   <ＰＫ点数值>: <$PKPOINT>\
+\   <您的等级>: <$LEVEL>         <当前经验值>: <$EXP>\
+\   <您的能量>: <$HUNGER>          <最大经验值>: <$MAXEXP>\
+\   <人物名称>: <$USERNAME>\
+\   <当前时间>: <$DATETIME>\
+╚┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╝
+
+
+[@HQXZ]
+#IF
+#SAY
+5  点声望可以换取20号以上勋章\
+15 点声望可以换取30号以上勋章\
+30 点声望可以换取40号以上勋章\
+<23号勋章/@XZ1>　<24号勋章/@XZ2>　<25号勋章/@XZ3>　\
+<33号勋章/@XZ4>　<34号勋章/@XZ5>　<35号勋章/@XZ6>　\
+<43号勋章/@XZ7>　<44号勋章/@XZ8>　<45号勋章/@XZ9>　\
+
+[@XZ1]
+#IF
+CHECKCREDITPOINT > 4
+#ACT
+GIVE 荣誉勋章23号 1
+CREDITPOINT - 5
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+[@XZ2]
+#IF
+CHECKCREDITPOINT > 4
+#ACT
+GIVE 荣誉勋章24号 1
+CREDITPOINT - 5
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+[@XZ3]
+#IF
+CHECKCREDITPOINT > 4
+#ACT
+CREDITPOINT - 5
+GIVE 荣誉勋章25号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+
+
+
+[@XZ4]
+#IF
+CHECKCREDITPOINT > 9
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章33号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+[@XZ5]
+#IF
+CHECKCREDITPOINT > 9
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章33号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+[@XZ6]
+#IF
+CHECKCREDITPOINT > 9
+#ACT
+CREDITPOINT - 10
+GIVE 荣誉勋章35号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+
+[@XZ7]
+#IF
+CHECKCREDITPOINT > 29
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章43号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+
+
+[@XZ8]
+#IF
+CHECKCREDITPOINT > 29
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章44号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>
+
+
+
+[@XZ9]
+#IF
+CHECKCREDITPOINT > 29
+#ACT
+CREDITPOINT - 30
+GIVE 荣誉勋章45号 1
+#ELSEACT
+MESSAGEBOX 您的声望指数是:<$CREDITPOINT>

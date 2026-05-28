@@ -1,0 +1,843 @@
+[@行会总管]
+{
+#IF
+#ACT
+;每日行会副本开启
+VAR Integer GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY>
+SortHumVar 功勋排名_<$STR(S9)> S$功勋数据 N$功勋排名 0 1 10
+
+#SAY
+<Img|ax=0|ay=1|x=31.0|y=21.0|width=705|height=482|move=1|bg=1|show=0|loadDelay=1|reset=1|esc=1|img=custom/hd/bg_hhzg.png>
+<Img|x=47.0|y=59.0|esc=0|img=custom/hd/bg_hhzg1.png>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=735.0|y=21.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Img|x=70.0|y=74.0|esc=0|img=custom/hd/hhdj0.png>
+<RText|x=71.0|y=166.0|size=18|color=103|text=行会等级：>
+<RText|x=162.0|y=165.3|size=18|color=250|text=<$GUILD(hhdj)> 级>
+<RText|x=70.0|y=215.0|size=18|color=103|text=行会功勋：>
+<RText|x=162.0|y=215.0|size=18|color=250|text=<$GUILD(hhgx)>>
+<RText|x=71.0|y=267.0|size=18|color=103|text=行会金币：>
+<RText|x=162.0|y=267.0|size=18|color=250|text=<$GUILD(hhjb)>>
+<Img|x=148.0|y=98.0|width=180|rotate=0|esc=0|img=public/bg_hhzy_01_1.png>
+<RText|x=162.0|y=106.0|size=18|color=103|text=<$STR(S9)>>
+<Img|ay=1|x=499.0|y=61.0|width=365|height=2|rotate=90|esc=0|img=custom/hd/bg_szjm_01.png>
+<Img|x=552.0|y=62.0|esc=0|img=custom/hd/hhgx.png>
+<Img|x=500.0|y=87.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=333.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=272.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=211.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=147.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<RText|x=508.0|y=94.0|size=16|color=103|text=1>
+<RText|x=540.0|y=94.0|size=16|color=103|text=<$STR(S$功勋数据1)>>
+<RText|ax=0|x=652|y=94.0|color=103|size=16|text=<$STR(N$功勋排名1)>>
+<RText|ax=0|ay=1|x=508|y=125.0|size=14|color=103|text=2>
+<RText|ax=0|x=540|y=125.0|color=103|size=16|text=<$STR(S$功勋数据2)>>
+<RText|ax=0|x=652.0|y=125.0|color=103|size=16|text=<$STR(N$功勋排名2)>>
+<RText|ax=0|ay=1|x=508|y=156.0|size=14|color=103|text=3>
+<RText|ax=0|x=540.0|y=155.0|color=103|size=16|text=<$STR(S$功勋数据3)>>
+<RText|x=652.0|y=155.0|size=16|color=103|text=<$STR(N$功勋排名3)>>
+<RText|ax=0|ay=1|x=508|y=187.0|size=14|color=103|text=4>
+<RText|x=540|y=187.0|size=16|color=103|text=<$STR(S$功勋数据4)>>
+<RText|x=652.0|y=187.0|size=16|color=103|text=<$STR(N$功勋排名4)>>
+<RText|ax=0|ay=1|x=508|y=219.0|size=14|color=103|text=5>
+<RText|ax=0|x=540.0|y=218.0|color=103|size=16|text=<$STR(S$功勋数据5)>>
+<RText|x=652.0|y=218.0|size=16|color=103|text=<$STR(N$功勋排名5)>>
+<RText|ax=0|x=508|y=249.0|color=103|size=14|text=6>
+<RText|ax=0|x=540|y=249.0|color=103|size=16|text=<$STR(S$功勋数据6)>>
+<RText|x=652.0|y=249.0|size=16|color=103|text=<$STR(N$功勋排名6)>>
+<RText|ay=1|x=508|y=280.0|color=103|size=14|text=7>
+<RText|ax=0|x=540.0|y=279.0|color=103|size=16|text=<$STR(S$功勋数据7)>>
+<RText|x=652.0|y=279.0|size=16|color=103|text=<$STR(N$功勋排名7)>>
+<RText|ax=0|ay=1|x=508|y=311.0|size=14|color=103|text=8>
+<RText|ax=0|x=540|y=311.0|color=103|size=16|text=<$STR(S$功勋数据8)>>
+<RText|x=652.0|y=311.0|size=16|color=103|text=<$STR(N$功勋排名8)>>
+<RText|ax=0|ay=1|x=508|y=342.0|size=14|color=103|text=9>
+<RText|x=540.0|y=341.0|size=16|color=103|text=<$STR(S$功勋数据9)>>
+<RText|x=652.0|y=340.0|size=16|color=103|text=<$STR(N$功勋排名9)>>
+<RText|ax=0|ay=1|x=508|y=373.0|size=14|color=103|text=10>
+<RText|ax=0|x=540|y=373.0|color=103|size=16|text=<$STR(S$功勋数据10)>>
+<RText|ax=0|x=652|y=373.0|color=103|size=16|text=<$STR(N$功勋排名10)>>
+<Button|x=521.0|y=399.0|pimg=custom/hd/bt_up1.png|color=255|size=18|nimg=custom/hd/bt_up.png>
+<Button|x=619.0|y=400.0|color=255|pimg=custom/hd/bt_down1.png|size=18|nimg=custom/hd/bt_down.png|link=@下一页功勋排行1>
+<Button|x=357.3|y=259.0|color=255|pimg=custom/hd/bt_hhfb1.png|size=18|nimg=custom/hd/bt_hhfb.png|link=@掌门开启行会副本>
+<Button|x=358.0|y=208.0|color=255|pimg=custom/hd/bt_hhshengji1.png|size=18|nimg=custom/hd/bt_hhshengji.png|link=@领地升级>
+<Img|x=70.0|y=312.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Img|x=68.0|y=374.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Button|x=358.0|y=386.0|color=255|pimg=custom/hd/bt_hhjinbi1.png|size=18|nimg=custom/hd/bt_hhjinbi.png|link=@@INPUTINTEGER46>
+<RText|x=70.0|y=327.0|size=14|color=103|text=提醒：当日累计捐献金币50万以上，获得100功勋\提醒：每日最多获取一次>
+<RText|x=60.0|y=447.0|size=16|color=255|text=<您今日捐献金币：/FCOLOR=103><<$STR(J11)>/FCOLOR=250>>
+<RText|x=302.0|y=447.0|size=16|color=255|text=<我的当前功勋值：/FCOLOR=103><<$STR(U6)>/FCOLOR=250>>
+<RText|x=521.0|y=447.0|size=16|color=255|text=<我的累计功勋值：/FCOLOR=103><<$STR(U5)>/FCOLOR=250>>
+
+
+
+#IF
+CHECKVAR GUILD hhldkg = 0
+#SAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld0.png|link=@进入领地开关>
+#ELSESAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld1.png|link=@进入领地开关>
+
+[@掌门开启行会副本]
+#IF
+NOT ISGUILDMASTER
+#ACT
+SENDMSG 9 <font color='#ff0000'>只有行会掌门人才能操作！</font>
+break
+
+#IF
+CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+#ACT
+SENDMSG 9 <font color='#ff0000'>今日副本已开启过，一天只能开启一次！</font>
+break
+
+#IF
+CHECKVAR GUILD hhdj = 0
+#ACT
+MessageBox 0级行会开启行会副本需要消耗500行会功勋值\是否确定开启？ @确定开启行会副本0 @取消开启行会副本
+break
+
+#IF
+CHECKVAR GUILD hhdj = 1
+#ACT
+MessageBox 1级行会开启行会副本需要消耗1000行会功勋值\是否确定开启？ @确定开启行会副本1 @取消开启行会副本
+break
+
+#IF
+CHECKVAR GUILD hhdj = 2
+#ACT
+MessageBox 2级行会开启行会副本需要消耗1500行会功勋值\是否确定开启？ @确定开启行会副本2 @取消开启行会副本
+break
+
+#IF
+CHECKVAR GUILD hhdj = 3
+#ACT
+MessageBox 3级行会开启行会副本需要消耗2000行会功勋值\是否确定开启？ @确定开启行会副本3 @取消开启行会副本
+break
+
+[@取消开启行会副本]
+#IF
+#ACT
+break
+
+[@行会副本刷怪0]
+#IF
+#ACT
+MONGENEX <$STR(S9)>行会副本 83 91 黑野猪 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 红野猪 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 白野猪 200 40 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 巨型蠕虫 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 蜈蚣 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 黑色恶蛆 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 邪恶钳虫 200 40 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 沃玛战将 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 火焰沃玛 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 沃玛战士 200 70 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 沃玛勇士 200 70 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 沃玛将军 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 野猪统领 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 触龙神 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 野猪先锋 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 毒蝎战士 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 毒蝎战士 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 变异楔蛾 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 精英沃玛战士 200 2 0 253
+
+
+MONGENEX <$STR(S9)>行会副本 83 91 沃玛领主 200 1 0 249
+
+[@行会副本刷怪1]
+#IF
+#ACT
+MONGENEX <$STR(S9)>行会副本 83 91 黑野猪 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 红野猪 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 白野猪 200 30 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛弓箭手 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛雕像 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛卫士 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛弓箭手1 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛雕像1 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛卫士2 200 30 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 骷髅长枪兵 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 骷髅刀斧手 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 骷髅弓箭手 200 50 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 骷髅锤兵 200 50 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 黄泉道骷髅 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 黄泉道刀客 200 30 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛食人魔 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 半兽血魔 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 裂骨血魔 200 1 0 249
+
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛狂战士 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 祖玛刀斧手 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 镇殿卫士 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 封魔守卫 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 食骸守卫 200 2 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 掘墓亡灵 200 2 0 253
+
+MONGENEX <$STR(S9)>行会副本 83 91 邪恶骨王 200 1 0 249
+[@行会副本刷怪2]
+#IF
+#ACT
+MONGENEX <$STR(S9)>行会副本 83 91 月魔蜘蛛 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 天狼蜘蛛 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 钢牙蜘蛛 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 花吻蜘蛛 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 暴牙蜘蛛 200 40 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 血巨人 200 2 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 血僵尸 200 2 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 邪恶巨人 200 2 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔斗士 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔法师 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔战士 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔侍卫 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔祭司 200 40 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 牛魔将军 200 40 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 远古牛卫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 远古蝎卫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 远古兽卫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 失落指虫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 失落拇虫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 罪恶魔蛛 200 30 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 变异沙虫 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 墓地冤魂 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 镇守小兵1 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 镇守小兵2 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 掘墓者1 200 30 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 掘墓者2 200 30 0 255
+
+
+MONGENEX <$STR(S9)>行会副本 83 91 银角勇士 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 金角力士 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 迦楼罗 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 峡谷屠夫 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 峡谷石怪 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 峡谷骑兵 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 虚空魔犬 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 火·蚩牛 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 毒·尸煞 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 镇墓兽 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 镇守先锋 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 墓地镇守统领 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 虚空掠食者 200 1 0 249
+
+MONGENEX <$STR(S9)>行会副本 83 91 不屈之魂 200 1 0 249
+[@行会副本刷怪3]
+#IF
+#ACT
+MONGENEX <$STR(S9)>行会副本 83 91 食尸犬 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 遗忘死侍 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 遗忘守卫 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 遗忘弓箭手 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 混沌核心 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 混沌魔蛙 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 混沌战士 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 遗忘士兵 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 混沌魔人 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 掘墓者2 200 20 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 神殿行刑者 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 神殿法师 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 神殿祭司 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 神殿战士 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 黑暗潜伏者 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 黑暗侍奉者 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 神殿恶蛆 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 神殿甲虫 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 大树守卫 200 20 0 255
+
+MONGENEX <$STR(S9)>行会副本 83 91 魔域骷髅 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 变异飞蛾 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 兽人守卫 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 绿魔战士 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 寒冰巨魔 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 寒冰甲虫 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 寒冰守卫1 200 20 0 255
+MONGENEX <$STR(S9)>行会副本 83 91 魔域骷髅 200 20 0 255
+
+
+MONGENEX <$STR(S9)>行会副本 83 91 黑暗主教 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 黑暗伯爵 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 护法白虎神 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 黑暗祷告者 200 1 0 253
+
+MONGENEX <$STR(S9)>行会副本 83 91 绿魔精英 200 1 0 253
+MONGENEX <$STR(S9)>行会副本 83 91 深渊屠夫 200 1 0 253
+
+MONGENEX <$STR(S9)>行会副本 83 91 遗忘统领 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 神殿大祭司 200 1 0 249
+MONGENEX <$STR(S9)>行会副本 83 91 神殿大祭司 200 1 0 249
+
+MONGENEX <$STR(S9)>行会副本 83 91 堕落骑士 200 1 0 249
+[@清除行会副本所有BOSS]
+#IF
+#ACT
+CLEARMAPMON <$STR(S9)>行会副本
+
+[@确定开启行会副本0]
+#IF
+CHECKVAR GUILD hhgx < 500
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前行会功勋不够，需要500功勋！</font>
+break
+
+#IF
+EQUAL <$HOUR> 23
+#ACT
+SENDMSG 9 <font color='#ff0000'>当日23点以后不允许开启行会副本！</font>
+break
+
+#IF
+CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 0
+#ACT
+MOV N$整点开启行会副本时间 <$HOUR>
+INC N$整点开启行会副本时间 1
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx - 500
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+SAVEGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY>
+REVGuildVAR <$STR(S9)> hhfbhour = <$STR(N$整点开启行会副本时间)>
+SAVEGuildVAR <$STR(S9)> hhfbhour
+REVGuildVAR <$STR(S9)> hhfbmin = 0
+SAVEGuildVAR <$STR(S9)> hhfbmin
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+
+#IF
+CheckMirrorMap <$STR(S9)>行会副本
+#ACT
+CLEARMAPMON <$STR(S9)>行会副本
+DELNPC 行会任务使者 <$STR(S9)>行会副本
+DELMIRRORMAP <$STR(S9)>行会副本
+
+#IF
+#ACT
+AddMirrorMap hhfb1 <$STR(S9)>行会副本 <$STR(S9)>行会副本 7200 3 101 330 330
+CreateNPC 行会任务使者 <$STR(S9)>行会副本 45 132 78 行会任务使者 1
+
+#IF
+#ACT
+goto @清除行会副本所有BOSS
+DELAYGOTO 8000 @行会副本刷怪0
+
+[@确定开启行会副本1]
+#IF
+CHECKVAR GUILD hhgx < 1000
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前行会功勋不够，需要1000功勋！</font>
+break
+
+#IF
+EQUAL <$HOUR> 23
+#ACT 
+SENDMSG 9 <font color='#ff0000'>当日23点以后不允许开启行会副本！</font>
+break
+
+#IF
+CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 0
+#ACT
+MOV N$整点开启行会副本时间 <$HOUR>
+INC N$整点开启行会副本时间 1
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx - 1000
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+SAVEGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY>
+REVGuildVAR <$STR(S9)> hhfbhour = <$STR(N$整点开启行会副本时间)>
+SAVEGuildVAR <$STR(S9)> hhfbhour
+REVGuildVAR <$STR(S9)> hhfbmin = 0
+SAVEGuildVAR <$STR(S9)> hhfbmin
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+
+#IF
+CheckMirrorMap <$STR(S9)>行会副本
+#ACT
+CLEARMAPMON <$STR(S9)>行会副本
+DELNPC 行会任务使者 <$STR(S9)>行会副本
+DELMIRRORMAP <$STR(S9)>行会副本
+
+#IF
+#ACT
+AddMirrorMap hhfb1 <$STR(S9)>行会副本 <$STR(S9)>行会副本 7200 3 101 330 330
+CreateNPC 行会任务使者 <$STR(S9)>行会副本 45 132 78 行会任务使者 1
+
+#IF
+#ACT
+goto @清除行会副本所有BOSS
+DELAYGOTO 8000 @行会副本刷怪1
+
+
+
+[@确定开启行会副本2]
+#IF
+CHECKVAR GUILD hhgx < 1500
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前行会功勋不够，需要1500功勋！</font>
+break
+
+#IF
+EQUAL <$HOUR> 23
+#ACT
+SENDMSG 9 <font color='#ff0000'>当日23点以后不允许开启行会副本！</font>
+break
+
+#IF
+CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 0
+#ACT
+MOV N$整点开启行会副本时间 <$HOUR>
+INC N$整点开启行会副本时间 1
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx - 1500
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+SAVEGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY>
+REVGuildVAR <$STR(S9)> hhfbhour = <$STR(N$整点开启行会副本时间)>
+SAVEGuildVAR <$STR(S9)> hhfbhour
+REVGuildVAR <$STR(S9)> hhfbmin = 0
+SAVEGuildVAR <$STR(S9)> hhfbmin
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+
+#IF
+CheckMirrorMap <$STR(S9)>行会副本
+#ACT
+CLEARMAPMON <$STR(S9)>行会副本
+DELNPC 行会任务使者 <$STR(S9)>行会副本
+DELMIRRORMAP <$STR(S9)>行会副本
+
+#IF
+#ACT
+AddMirrorMap hhfb1 <$STR(S9)>行会副本 <$STR(S9)>行会副本 7200 3 101 330 330
+CreateNPC 行会任务使者 <$STR(S9)>行会副本 45 132 78 行会任务使者 1
+
+#IF
+#ACT
+goto @清除行会副本所有BOSS
+DELAYGOTO 8000 @行会副本刷怪2
+
+
+[@确定开启行会副本3]
+#IF
+CHECKVAR GUILD hhgx < 2000
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前行会功勋不够，需要2000功勋！</font>
+break
+
+#IF
+EQUAL <$HOUR> 23
+#ACT
+SENDMSG 9 <font color='#ff0000'>当日23点以后不允许开启行会副本！</font>
+break
+
+#IF
+CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 0
+#ACT
+MOV N$整点开启行会副本时间 <$HOUR>
+INC N$整点开启行会副本时间 1
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhgx - 2000
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+SAVEGuildVAR <$STR(S9)> hhfb_<$YEAR>_<$MONTH>_<$DAY>
+REVGuildVAR <$STR(S9)> hhfbhour = <$STR(N$整点开启行会副本时间)>
+SAVEGuildVAR <$STR(S9)> hhfbhour
+REVGuildVAR <$STR(S9)> hhfbmin = 0
+SAVEGuildVAR <$STR(S9)> hhfbmin
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+SendCustomMsg 3 【行会副本】当前行会副本将在<$STR(N$整点开启行会副本时间)>点整开启，大家赶紧去参与吧！ 0 251 500 333
+
+#IF
+CheckMirrorMap <$STR(S9)>行会副本
+#ACT
+CLEARMAPMON <$STR(S9)>行会副本
+DELNPC 行会任务使者 <$STR(S9)>行会副本
+DELMIRRORMAP <$STR(S9)>行会副本
+
+#IF
+#ACT
+AddMirrorMap hhfb1 <$STR(S9)>行会副本 <$STR(S9)>行会副本 7200 3 101 330 330
+CreateNPC 行会任务使者 <$STR(S9)>行会副本 45 132 78 行会任务使者 1
+
+#IF
+#ACT
+goto @清除行会副本所有BOSS
+DELAYGOTO 8000 @行会副本刷怪3
+;---------------------------------------------------------------------------------------
+;[@INPUTINTEGER45]
+;#IF
+;#ACT
+;MOV N$元宝捐献数量 <$npcparams(1,N45)>
+
+;#IF
+;CHECKGAMEGOLD < <$STR(N$元宝捐献数量)>
+;#ACT
+;SENDMSG 9 <font color='#ff0000'>您的元宝不够，捐献失败！</font>
+;BREAK
+
+;#IF
+;#ACT
+;GAMEGOLD - <$STR(N$元宝捐献数量)>
+;REVGuildVAR <$STR(S9)> hhyb + <$STR(N$元宝捐献数量)>
+;SAVEGuildVAR <$STR(S9)> hhyb
+;INC J9 <$STR(N$元宝捐献数量)>
+
+;#IF
+;EQUAL <$STR(J10)> 0
+;LARGE <$STR(J9)> 99
+;#ACT
+;MOV J10 1
+;REVGuildVAR <$STR(S9)> hhgx + 100
+;SAVEGuildVAR <$STR(S9)> hhgx
+;INC U5 100
+;INC U6 100
+;SendMsg 7 您向行会捐献了<$STR(N$元宝捐献数量)>元宝
+;SendMsg 7 您今日累计向行会捐献:<$STR(J9)>元宝，获得功勋值100
+;goto @行会总管
+;#ELSEACT
+;SendMsg 7 您向行会捐献了<$STR(N$元宝捐献数量)>元宝
+;goto @行会总管
+
+[@INPUTINTEGER46]
+#IF
+#ACT
+MOV N$金币捐献数量 <$npcparams(1,N46)>
+
+#IF
+CHECKMONEY 金币 < <$STR(N$金币捐献数量)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的金币不够，捐献失败！</font>
+BREAK
+
+#IF
+#ACT
+MONEY 金币 - <$STR(N$金币捐献数量)>
+REVGuildVAR <$STR(S9)> hhjb + <$STR(N$金币捐献数量)>
+SAVEGuildVAR <$STR(S9)> hhjb
+INC J11 <$STR(N$金币捐献数量)>
+
+#IF
+EQUAL <$STR(J12)> 0
+LARGE <$STR(J11)> 499999
+#ACT
+MOV J12 1
+INC U5 100
+INC U6 100
+REVGuildVAR <$STR(S9)> hhgx + 100
+SAVEGuildVAR <$STR(S9)> hhgx
+SendMsg 7 您向行会捐献了<$STR(N$金币捐献数量)>金币
+SendMsg 7 您今日累计向行会捐献:<$STR(J11)>金币，获得50功勋值
+goto @行会总管
+#ELSEACT
+SendMsg 7 您向行会捐献了<$STR(N$金币捐献数量)>金币
+goto @行会总管
+
+[@进入领地开关]
+#IF
+NOT ISGUILDMASTER
+#ACT
+SENDMSG 9 <font color='#ff0000'>只有行会掌门人才能操作！</font>
+break
+
+#IF
+CHECKVAR GUILD hhldkg = 0
+#ACT
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhldkg = 1
+SAVEGuildVAR <$STR(S9)> hhldkg
+goto @行会总管
+#ELSEACT
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhldkg = 0
+SAVEGuildVAR <$STR(S9)> hhldkg
+goto @行会总管
+
+[@领地升级]
+#IF
+NOT ISGUILDMASTER
+#ACT
+SENDMSG 9 <font color='#ff0000'>只有行会掌门人才能操作！</font>
+break
+
+#IF
+CHECKVAR GUILD hhdj = 3
+#ACT
+SENDMSG 9 <font color='#ff0000'>行会最多只能升到3级，当前已经是最高级</font>
+break
+
+#IF
+CHECKVAR GUILD hhdj = 0
+#ACT
+MessageBox 0级行会升级1级行会需要1万功勋、2000万行会金币，是否确定升级？ @0级升1级行会 @取消
+break
+
+#IF
+CHECKVAR GUILD hhdj = 1
+#ACT
+MessageBox 1级行会升级2级行会需要5万功勋、1亿行会金币，是否确定升级？ @1级升2级行会 @取消
+break
+
+#IF
+CHECKVAR GUILD hhdj = 2
+#ACT
+MessageBox 2级行会升级3级行会需要10万功勋、2亿行会金币，是否确定升级？ @2级升3级行会 @取消
+break
+
+
+[@0级升1级行会]
+#IF
+CHECKVAR GUILD hhgx < 10000
+#ACT
+SENDMSG 9 <font color='#ff0000'>0级行会升级1级行会需要1万功勋，您的行会功勋不够！</font>
+break
+
+#IF
+CHECKVAR GUILD hhjb < 20000000
+#ACT
+SENDMSG 9 <font color='#ff0000'>0级行会升级1级行会需要行会金币2000万，您行会的金币不够！</font>
+break
+
+#IF
+#ACT
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhdj = 1
+SAVEGuildVAR <$STR(S9)> hhdj
+REVGuildVAR <$STR(S9)> hhgx - 10000
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb - 20000000
+SAVEGuildVAR <$STR(S9)> hhjb
+SendMsg 7 行会升级成功！
+GETGUILDINFO <$USERNAME> S9
+SendMsg 0 【行会信息】恭喜行会『<$STR(S9)>』升级为1级行会！
+goto @行会总管
+
+[@1级升2级行会]
+#IF
+CHECKVAR GUILD hhgx < 50000
+#ACT
+SENDMSG 9 <font color='#ff0000'>1级行会升级2级行会需要5万功勋，您的行会功勋不够！</font>
+break
+
+#IF
+CHECKVAR GUILD hhjb < 100000000
+#ACT
+SENDMSG 9 <font color='#ff0000'>1级行会升级2级行会需要行会金币1亿，您行会的金币不够！</font>
+break
+
+#IF
+#ACT
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhdj = 2
+SAVEGuildVAR <$STR(S9)> hhdj
+REVGuildVAR <$STR(S9)> hhgx - 50000
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb - 100000000
+SAVEGuildVAR <$STR(S9)> hhjb
+SendMsg 7 行会升级成功！
+GETGUILDINFO <$USERNAME> S9
+SendMsg 0 【行会信息】恭喜行会『<$STR(S9)>』升级为2级行会！
+goto @行会总管
+
+[@2级升3级行会]
+#IF
+CHECKVAR GUILD hhgx < 100000
+#ACT
+SENDMSG 9 <font color='#ff0000'>2级行会升级3级行会需要10万功勋，您的行会功勋不够！</font>
+break
+
+#IF
+CHECKVAR GUILD hhjb < 200000000
+#ACT
+SENDMSG 9 <font color='#ff0000'>2级行会升级3级行会需要行会金币2亿，您行会的金币不够！</font>
+break
+
+#IF
+#ACT
+GETGUILDINFO <$USERNAME> S9
+REVGuildVAR <$STR(S9)> hhdj = 3
+SAVEGuildVAR <$STR(S9)> hhdj
+REVGuildVAR <$STR(S9)> hhgx - 100000
+SAVEGuildVAR <$STR(S9)> hhgx
+REVGuildVAR <$STR(S9)> hhjb - 200000000
+SAVEGuildVAR <$STR(S9)> hhjb
+SendMsg 7 行会升级成功！
+GETGUILDINFO <$USERNAME> S9
+SendMsg 0 【行会信息】恭喜行会『<$STR(S9)>』升级为3级行会！
+goto @行会总管
+
+
+[@下一页功勋排行1]
+#IF
+#ACT
+GETGUILDINFO <$USERNAME> S9
+SortHumVar 功勋排名_<$STR(S9)> S$功勋数据 N$功勋排名 200 1 30
+
+#IF
+#SAY
+<Img|ax=0|ay=1|x=31.0|y=21.0|width=705|height=482|move=1|bg=1|show=0|loadDelay=1|reset=1|esc=1|img=custom/hd/bg_hhzg.png>
+<Img|x=47.0|y=59.0|esc=0|img=custom/hd/bg_hhzg1.png>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=735.0|y=21.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Img|x=70.0|y=74.0|esc=0|img=custom/hd/hhdj0.png>
+<RText|x=71.0|y=166.0|size=18|color=103|text=行会等级：>
+<RText|x=162.0|y=165.3|size=18|color=250|text=<$GUILD(hhdj)> 级>
+<RText|x=70.0|y=215.0|size=18|color=103|text=行会功勋：>
+<RText|x=162.0|y=215.0|size=18|color=250|text=<$GUILD(hhgx)>>
+<RText|x=71.0|y=267.0|size=18|color=103|text=行会金币：>
+<RText|x=162.0|y=267.0|size=18|color=250|text=<$GUILD(hhjb)>>
+<Img|x=148.0|y=98.0|width=180|rotate=0|esc=0|img=public/bg_hhzy_01_1.png>
+<RText|x=162.0|y=106.0|color=103|size=18|text=<$STR(S9)>>
+<Img|ay=1|x=499.0|y=61.0|width=365|height=2|rotate=90|img=custom/hd/bg_szjm_01.png|esc=0>
+<Img|x=552.0|y=62.0|img=custom/hd/hhgx.png|esc=0>
+<Img|x=500.0|y=87.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=333.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=272.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=211.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=147.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<RText|x=508.0|y=94.0|color=103|size=16|text=11>
+<RText|x=540.0|y=94.0|color=103|size=16|text=<$STR(S$功勋数据11)>>
+<RText|ax=0|x=652|y=94.0|color=103|size=16|text=<$STR(N$功勋排名11)>>
+<RText|ax=0|ay=1|x=508|y=125.0|color=103|size=14|text=12>
+<RText|ax=0|x=540|y=125.0|color=103|size=16|text=<$STR(S$功勋数据12)>>
+<RText|ax=0|x=652.0|y=125.0|color=103|size=16|text=<$STR(N$功勋排名12)>>
+<RText|ax=0|ay=1|x=508|y=156.0|color=103|size=14|text=13>
+<RText|ax=0|x=540.0|y=155.0|color=103|size=16|text=<$STR(S$功勋数据13)>>
+<RText|x=652.0|y=155.0|color=103|size=16|text=<$STR(N$功勋排名13)>>
+<RText|ax=0|ay=1|x=508|y=187.0|color=103|size=14|text=14>
+<RText|x=540|y=187.0|color=103|size=16|text=<$STR(S$功勋数据14)>>
+<RText|x=652.0|y=187.0|color=103|size=16|text=<$STR(N$功勋排名14)>>
+<RText|ax=0|ay=1|x=508|y=219.0|color=103|size=14|text=15>
+<RText|ax=0|x=540.0|y=218.0|color=103|size=16|text=<$STR(S$功勋数据15)>>
+<RText|x=652.0|y=218.0|color=103|size=16|text=<$STR(N$功勋排名15)>>
+<RText|ax=0|x=508|y=249.0|color=103|size=14|text=16>
+<RText|ax=0|x=540|y=249.0|color=103|size=16|text=<$STR(S$功勋数据16)>>
+<RText|x=652.0|y=249.0|color=103|size=16|text=<$STR(N$功勋排名16)>>
+<RText|ay=1|x=508|y=280.0|color=103|size=14|text=17>
+<RText|ax=0|x=540.0|y=279.0|color=103|size=16|text=<$STR(S$功勋数据17)>>
+<RText|x=652.0|y=279.0|color=103|size=16|text=<$STR(N$功勋排名17)>>
+<RText|ax=0|ay=1|x=508|y=311.0|color=103|size=14|text=18>
+<RText|ax=0|x=540|y=311.0|color=103|size=16|text=<$STR(S$功勋数据18)>>
+<RText|x=652.0|y=311.0|color=103|size=16|text=<$STR(N$功勋排名18)>>
+<RText|ax=0|ay=1|x=508|y=342.0|color=103|size=14|text=19>
+<RText|x=540.0|y=341.0|color=103|size=16|text=<$STR(S$功勋数据19)>>
+<RText|x=652.0|y=340.0|color=103|size=16|text=<$STR(N$功勋排名19)>>
+<RText|ax=0|ay=1|x=508|y=373.0|color=103|size=14|text=20>
+<RText|ax=0|x=540|y=373.0|color=103|size=16|text=<$STR(S$功勋数据20)>>
+<RText|ax=0|x=652|y=373.0|color=103|size=16|text=<$STR(N$功勋排名20)>>
+<Button|x=521.0|y=399.0|nimg=custom/hd/bt_up.png|color=255|size=18|pimg=custom/hd/bt_up1.png|link=@main>
+<Button|x=619.0|y=400.0|color=255|size=18|pimg=custom/hd/bt_down1.png|nimg=custom/hd/bt_down.png|link=@下一页功勋排行2>
+<Button|x=357.3|y=259.0|pimg=custom/hd/bt_hhfb1.png|size=18|nimg=custom/hd/bt_hhfb.png|color=255|link=@开启行会副本说明>
+<Button|x=358.0|y=208.0|pimg=custom/hd/bt_hhshengji1.png|size=18|nimg=custom/hd/bt_hhshengji.png|color=255|link=@领地升级>
+<Img|x=70.0|y=312.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Img|x=68.0|y=374.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Button|x=358.0|y=386.0|color=255|pimg=custom/hd/bt_hhjinbi1.png|size=18|nimg=custom/hd/bt_hhjinbi.png|link=@@INPUTINTEGER46>
+<RText|x=70.0|y=327.0|size=14|color=103|text=提醒：当日累计捐献金币50万以上，获得100功勋\提醒：每日最多获取一次>
+<RText|x=60.0|y=447.0|size=16|color=255|text=<您今日捐献金币：/FCOLOR=103><<$STR(J11)>/FCOLOR=250>>
+<RText|x=302.0|y=447.0|size=16|color=255|text=<我的当前功勋值：/FCOLOR=103><<$STR(U6)>/FCOLOR=250>>
+<RText|x=521.0|y=447.0|size=16|color=255|text=<我的累计功勋值：/FCOLOR=103><<$STR(U5)>/FCOLOR=250>>
+
+#IF
+CHECKVAR GUILD hhldkg = 0
+#SAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld0.png|link=@进入领地开关>
+#ELSESAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld1.png|link=@进入领地开关>
+
+
+
+[@下一页功勋排行2]
+#IF
+#ACT
+GETGUILDINFO <$USERNAME> S9
+SortHumVar 功勋排名_<$STR(S9)> S$功勋数据 N$功勋排名 200 1 30
+
+#IF
+#SAY
+<Img|ax=0|ay=1|x=31.0|y=21.0|width=705|height=482|move=1|bg=1|show=0|loadDelay=1|reset=1|esc=1|img=custom/hd/bg_hhzg.png>
+<Img|x=47.0|y=59.0|esc=0|img=custom/hd/bg_hhzg1.png>
+<Layout|x=703.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=735.0|y=21.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|x=0.0|y=4.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+<Img|x=70.0|y=74.0|esc=0|img=custom/hd/hhdj0.png>
+<RText|x=71.0|y=166.0|size=18|color=103|text=行会等级：>
+<RText|x=162.0|y=165.3|size=18|color=250|text=<$GUILD(hhdj)> 级>
+<RText|x=70.0|y=215.0|size=18|color=103|text=行会功勋：>
+<RText|x=162.0|y=215.0|size=18|color=250|text=<$GUILD(hhgx)>>
+<RText|x=71.0|y=267.0|size=18|color=103|text=行会金币：>
+<RText|x=162.0|y=267.0|size=18|color=250|text=<$GUILD(hhjb)>>
+<Img|x=148.0|y=98.0|width=180|rotate=0|esc=0|img=public/bg_hhzy_01_1.png>
+<RText|x=162.0|y=106.0|color=103|size=18|text=<$STR(S9)>>
+<Img|ay=1|x=499.0|y=61.0|width=365|height=2|rotate=90|img=custom/hd/bg_szjm_01.png|esc=0>
+<Img|x=552.0|y=62.0|img=custom/hd/hhgx.png|esc=0>
+<Img|x=500.0|y=87.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=333.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=272.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<Img|ax=0|x=500|y=211.0|width=220|esc=0|img=custom/hd/heidi.png>
+<Img|x=500.0|y=147.0|width=220|rotate=0|esc=0|img=custom/hd/heidi.png>
+<RText|x=508.0|y=94.0|color=103|size=16|text=21>
+<RText|x=540.0|y=94.0|color=103|size=16|text=<$STR(S$功勋数据21)>>
+<RText|ax=0|x=652|y=94.0|color=103|size=16|text=<$STR(N$功勋排名21)>>
+<RText|ax=0|ay=1|x=508|y=125.0|color=103|size=14|text=22>
+<RText|ax=0|x=540|y=125.0|color=103|size=16|text=<$STR(S$功勋数据22)>>
+<RText|ax=0|x=652.0|y=125.0|color=103|size=16|text=<$STR(N$功勋排名22)>>
+<RText|ax=0|ay=1|x=508|y=156.0|color=103|size=14|text=23>
+<RText|ax=0|x=540.0|y=155.0|color=103|size=16|text=<$STR(S$功勋数据23)>>
+<RText|x=652.0|y=155.0|color=103|size=16|text=<$STR(N$功勋排名23)>>
+<RText|ax=0|ay=1|x=508|y=187.0|color=103|size=14|text=24>
+<RText|x=540|y=187.0|color=103|size=16|text=<$STR(S$功勋数据24)>>
+<RText|x=652.0|y=187.0|color=103|size=16|text=<$STR(N$功勋排名24)>>
+<RText|ax=0|ay=1|x=508|y=219.0|color=103|size=14|text=25>
+<RText|ax=0|x=540.0|y=218.0|color=103|size=16|text=<$STR(S$功勋数据25)>>
+<RText|x=652.0|y=218.0|color=103|size=16|text=<$STR(N$功勋排名25)>>
+<RText|ax=0|x=508|y=249.0|color=103|size=14|text=26>
+<RText|ax=0|x=540|y=249.0|color=103|size=16|text=<$STR(S$功勋数据26)>>
+<RText|x=652.0|y=249.0|color=103|size=16|text=<$STR(N$功勋排名26)>>
+<RText|ay=1|x=508|y=280.0|color=103|size=14|text=27>
+<RText|ax=0|x=540.0|y=279.0|color=103|size=16|text=<$STR(S$功勋数据27)>>
+<RText|x=652.0|y=279.0|color=103|size=16|text=<$STR(N$功勋排名27)>>
+<RText|ax=0|ay=1|x=508|y=311.0|color=103|size=14|text=28>
+<RText|ax=0|x=540|y=311.0|color=103|size=16|text=<$STR(S$功勋数据28)>>
+<RText|x=652.0|y=311.0|color=103|size=16|text=<$STR(N$功勋排名28)>>
+<RText|ax=0|ay=1|x=508|y=342.0|color=103|size=14|text=29>
+<RText|x=540.0|y=341.0|color=103|size=16|text=<$STR(S$功勋数据29)>>
+<RText|x=652.0|y=340.0|color=103|size=16|text=<$STR(N$功勋排名29)>>
+<RText|ax=0|ay=1|x=508|y=373.0|color=103|size=14|text=30>
+<RText|ax=0|x=540|y=373.0|color=103|size=16|text=<$STR(S$功勋数据30)>>
+<RText|ax=0|x=652|y=373.0|color=103|size=16|text=<$STR(N$功勋排名30)>>
+<Button|x=521.0|y=399.0|nimg=custom/hd/bt_up.png|color=255|size=18|pimg=custom/hd/bt_up1.png|link=@下一页功勋排行1>
+<Button|x=619.0|y=400.0|color=255|size=18|pimg=custom/hd/bt_down1.png|nimg=custom/hd/bt_down.png>
+<Button|x=357.3|y=259.0|pimg=custom/hd/bt_hhfb1.png|size=18|nimg=custom/hd/bt_hhfb.png|color=255|link=@开启行会副本说明>
+<Button|x=358.0|y=208.0|pimg=custom/hd/bt_hhshengji1.png|size=18|nimg=custom/hd/bt_hhshengji.png|color=255|link=@领地升级>
+<Img|x=70.0|y=312.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Img|x=68.0|y=374.0|width=420|rotate=0|esc=0|img=public/1900000667_1.png>
+<Button|x=358.0|y=386.0|color=255|pimg=custom/hd/bt_hhjinbi1.png|size=18|nimg=custom/hd/bt_hhjinbi.png|link=@@INPUTINTEGER46>
+<RText|x=70.0|y=327.0|size=14|color=103|text=提醒：当日累计捐献金币50万以上，获得100功勋\提醒：每日最多获取一次>
+<RText|x=60.0|y=447.0|size=16|color=255|text=<您今日捐献金币：/FCOLOR=103><<$STR(J11)>/FCOLOR=250>>
+<RText|x=302.0|y=447.0|size=16|color=255|text=<我的当前功勋值：/FCOLOR=103><<$STR(U5)>/FCOLOR=250>>
+<RText|x=521.0|y=447.0|size=16|color=255|text=<我的累计功勋值：/FCOLOR=103><<$STR(U6)>/FCOLOR=250>>
+
+#IF
+CHECKVAR GUILD hhldkg = 0
+#SAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld0.png|link=@进入领地开关>
+#ELSESAY
+<Button|x=358.0|y=158.0|color=255|size=18|nimg=custom/hd/bt_hhld1.png|link=@进入领地开关>
+}

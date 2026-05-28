@@ -1,0 +1,243 @@
+[@基础按钮QF]
+{
+[@角色]
+    #IF
+    #ACT
+        OPENHYPERLINK 1
+
+[@背包]
+    #IF
+    #ACT
+        OPENHYPERLINK 7
+
+[@技能]
+    #IF
+    #ACT
+        OPENHYPERLINK 4
+
+[@组队]
+    #IF
+    #ACT
+        OPENHYPERLINK 17
+
+[@行会]
+    #IF
+    #ACT
+        OPENHYPERLINK 31
+
+[@拍卖行]
+    #IF
+    #ACT
+        OPENHYPERLINK 27
+
+[@设置]
+    #IF
+    #ACT
+        OPENHYPERLINK 300
+
+[@退出]
+    #IF
+    #ACT
+        OPENHYPERLINK 29
+
+[@商城]
+    #IF
+    #ACT
+        OPENHYPERLINK 9
+
+[@排行榜]
+    #IF
+    #ACT
+        OPENHYPERLINK 32
+
+[@交易]
+    #IF
+    #ACT
+        OPENHYPERLINK 33
+
+[@主界面发送表情]
+    #IF
+    #ACT
+        OPENHYPERLINK 114
+
+[@表情框关闭]
+    #IF
+    #ACT
+        OPENHYPERLINK 114
+
+[@主界面充值]
+    #IF
+    #ACT
+        OPENHYPERLINK 26 1
+
+[@电脑快捷组队]
+    #IF
+    #ACT
+        OPENHYPERLINK 17
+
+[@主界面成就]
+    #IF
+    #ACT
+        #CALL [\活动\成就.txt] @成就
+
+[@主界面万人敬仰]
+    #IF
+    #ACT
+        #CALL [\活动\万人敬仰.txt] @万人敬仰
+
+[@主界面武林盟主]
+    #IF
+    #ACT
+        #CALL [\活动\武林盟主.txt] @武林盟主
+
+[@主界面记忆传送]
+    #IF
+    #ACT
+        #CALL [\活动\记忆传送.txt] @记忆传送
+
+[@主界面BOSS刷新时间]
+    #IF
+    #ACT
+        #CALL [\活动\BOSS刷新时间.txt] @BOSS刷新时间
+
+[@主界面每日礼包]
+    #IF
+    #ACT
+        #CALL [\活动\每日礼包.txt] @每日礼包
+
+[@主界面攻略]
+    #IF
+    #ACT
+        #CALL [\活动\打开攻略.txt] @打开攻略
+
+[@主界面活动]
+    #IF
+    #ACT
+        #CALL [\活动\打开活动.txt] @打开活动
+
+[@主界面会员]
+    #IF
+    #ACT
+        #CALL [\活动\打开会员.txt] @打开会员
+
+;[@主界面奇遇]
+;    #IF
+;    #ACT
+;        #CALL [\活动\奇遇.txt] @奇遇
+
+[@主界面首充]
+    #IF
+    #ACT
+        #CALL [\活动\首充.txt] @首充
+
+[@主界面自动挂机]
+#IF
+#ACT
+    #CALL [\主界面基础按钮\自动挂机QF.txt] @开始挂机
+
+
+[@主界面自动拾取]
+#IF
+    EQUAL <$STR(U4)> 1
+#ACT
+    #CALL [\主界面基础按钮\自动拾取QF.txt] @开启自动拾取
+#ELSEACT
+    SENDMSG 9 <font color='#ff0000'>累计充值达到98元开启自动拾取功能！</font>
+
+[@背包打开材料]
+#IF
+#ACT
+    #CALL [\活动\材料.txt] @材料
+
+[@背包打开仓库]
+#IF
+    EQUAL <$STR(U2)> 1
+#ACT
+    OPENSTORAGE
+#ELSEACT
+;    MESSAGEBOX 累计充值达到38元开启随身仓库功能！
+    SENDMSG 9 <font color='#ff0000'>累计充值达到38元开启随身仓库功能！</font>
+
+[@背包打开回收]
+#IF
+    EQUAL <$STR(U3)> 1
+#ACT
+    #CALL [城市通用NPC\回收商人.TXT] @回收商人
+#ELSEACT
+;    MESSAGEBOX 累计充值达到58元开启在线回收和自动回收功能！
+    SENDMSG 9 <font color='#ff0000'>累计充值达到58元开启在线回收和自动回收功能！</font>
+
+[@背包整理背包]
+    #IF
+    #ACT
+        REFRESHBAG
+
+[@快捷键刷新包裹]
+    #IF
+    #ACT
+        REFRESHBAG
+
+[@主界面收回]
+    #IF
+    #ACT
+        DELBUTTON 102 1
+        DELBUTTON 102 2
+        DELBUTTON 102 3
+        DELBUTTON 102 4
+        DELBUTTON 102 5
+        DELBUTTON 102 6
+        DELBUTTON 102 7
+        DELBUTTON 102 8
+        DELBUTTON 102 9
+
+    #IF
+        EQUAL <$CLIENTFLAG> 1
+    #act
+        
+        MOV S$主界面右上展开1按钮 <Button|id=1|x=-225|y=28|width=23|height=48|color=255|pimg=custom/zdy/btn_tc.png|nimg=custom/zdy/btn_tc.png|size=18|link=@主界面弹出>
+        MOV S$主界面右上展开2按钮 <Layout|id=2|x=-235|y=40|width=80|height=50|rotate=0|color=|link=@主界面弹出>
+    #ELSEACT
+        MOV S$主界面右上展开1按钮 <Button|x=-225|y=40|width=23|height=48|color=255|pimg=custom/zdy/btn_tc.png|nimg=custom/zdy/btn_tc.png|size=18|link=@主界面弹出>
+        MOV S$主界面右上展开2按钮 <Layout|x=-235|y=40|width=80|height=50|rotate=0|color=|link=@主界面弹出>
+
+    #IF
+    #ACT
+        ADDBUTTON 102 1 <$STR(S$主界面右上展开1按钮)>
+        ADDBUTTON 102 2 <$STR(S$主界面右上展开1按钮)>
+
+[@主界面弹出]
+    #IF
+        EQUAL <$CLIENTFLAG> 1
+    #ACT
+        MOV S$主界面右上武林盟主按钮 <Button|id=9|x=-645|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_wulinmengzhu.png|nimg=custom/zdy/btn_wulinmengzhu1.png|size=18|link=@主界面武林盟主>
+        MOV S$主界面右上万人敬仰按钮 <Button|id=8|x=-585|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_kb.png|nimg=custom/zdy/btn_kb1.png|size=18|link=@主界面万人敬仰>
+        MOV S$主界面右上首充奖励按钮 <Button|id=7|x=-525|y=25|width=55|height=55|color=255|pimg=custom/hd1shouchong1.png|nimg=custom/hd1/shouchong.png|size=18|link=@主界面首充>
+        MOV S$主界面右上元宝充值按钮 <Button|id=6|x=-465|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_cz1.png|nimg=custom/zdy/btn_cz.png|size=18|link=@主界面充值>         
+        MOV S$主界面右上玩法攻略按钮 <Button|id=5|x=-405|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_gl1.png|nimg=custom/zdy/btn_gl.png|size=18|link=@主界面攻略>
+        MOV S$主界面右上常驻活动按钮 <Button|id=4|x=-345|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_hd1.png|nimg=custom/zdy/btn_hd.png|size=18|link=@主界面活动>
+        MOV S$主界面右上游戏会员按钮 <Button|id=3|x=-285|y=25|width=55|height=55|color=255|pimg=custom/zdy/btn_hy1.png|nimg=custom/zdy/btn_hy.png|size=18|link=@主界面会员>
+        MOV S$主界面右上隐藏2按钮 <Layout|id=2|x=-225|y=40|width=80|height=50|rotate=0|color=|link=@主界面收回>
+        MOV S$主界面右上隐藏1按钮 <Button|id=1|x=-225|y=28|width=23|height=48|color=255|pimg=custom/zdy/btn_th.png|nimg=custom/zdy/btn_th.png|size=18|link=@主界面收回>
+    #ELSEACT
+        MOV S$主界面右上武林盟主按钮 <Button|id=9|x=-725|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_wulinmengzhu.png|nimg=custom/zdy/btn_wulinmengzhu1.png|size=18|link=@主界面武林盟主> 
+        MOV S$主界面右上万人敬仰按钮 <Button|id=8|x=-655|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_kb.png|nimg=custom/zdy/btn_kb1.png|size=18|link=@主界面万人敬仰> 
+        MOV S$主界面右上首充奖励按钮 <Button|id=7|x=-585|y=35|width=55|height=55|color=255|pimg=custom/hd1shouchong1.png|nimg=custom/hd1/shouchong.png|size=18|link=@主界面首充>
+        MOV S$主界面右上元宝充值按钮 <Button|id=6|x=-515|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_cz1.png|nimg=custom/zdy/btn_cz.png|size=18|link=@主界面充值>         
+        MOV S$主界面右上玩法攻略按钮 <Button|id=5|x=-445|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_gl1.png|nimg=custom/zdy/btn_gl.png|size=18|link=@主界面攻略>
+        MOV S$主界面右上常驻活动按钮 <Button|id=4|x=-375|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_hd1.png|nimg=custom/zdy/btn_hd.png|size=18|link=@主界面活动>
+        MOV S$主界面右上游戏会员按钮 <Button|id=3|x=-305|y=35|width=55|height=55|color=255|pimg=custom/zdy/btn_hy1.png|nimg=custom/zdy/btn_hy.png|size=18|link=@主界面会员>
+        MOV S$主界面右上隐藏2按钮 <Layout|id=2|x=-235|y=40|width=80|height=50|rotate=0|color=|link=@主界面收回>
+        MOV S$主界面右上隐藏1按钮 <Button|id=1|x=-225|y=40|width=23|height=48|color=255|pimg=custom/zdy/btn_th.png|nimg=custom/zdy/btn_th.png|size=18|link=@主界面收回>
+
+    #IF
+    #ACT
+        ADDBUTTON 102 1 <$STR(S$主界面右上隐藏1按钮)>
+        ADDBUTTON 102 2 <$STR(S$主界面右上隐藏2按钮)>
+        ADDBUTTON 102 3 <$STR(S$主界面右上游戏会员按钮)>
+        ADDBUTTON 102 4 <$STR(S$主界面右上常驻活动按钮)>
+        ADDBUTTON 102 5 <$STR(S$主界面右上玩法攻略按钮)>
+        ADDBUTTON 102 6 <$STR(S$主界面右上元宝充值按钮)>
+        ADDBUTTON 102 7 <$STR(S$主界面右上首充奖励按钮)>
+        ADDBUTTON 102 8 <$STR(S$主界面右上万人敬仰按钮)>
+        ADDBUTTON 102 9 <$STR(S$主界面右上武林盟主按钮)>
+}

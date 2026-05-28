@@ -1,0 +1,308 @@
+[@打开活动]
+{
+
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -12.6
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+#ACT
+MOV S$活动选择X坐标 18
+MOV S$活动选择Y坐标 45
+MOV S$活动名称 战士冲级
+GOTO @选择活动
+
+[@活动]
+#IF
+#SAY
+<Img|children={容器}|ax=0|ay=1|x=0.0|y=0|percenty=<$str(S$背景Y坐标)>|loadDelay=0|bg=1|move=0|reset=1|show=4|esc=1|img=custom/hd1/bg_huodong.png>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9}|x=0.0|y=0|width=0|height=0|rotate=0|loadDelay=0>
+<Layout|id=2|ay=1|x=849.0|y=-28.0|width=100|height=100|link=@exit>
+<Button|id=3|x=893.0|y=1.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|id=4|x=-35.0|y=-22.0|esc=0|img=custom/hd/long2.png>
+<Button|id=5|x=19.0|y=44.0|width=181|height=57|rotate=0|color=251|nimg=custom/hd/bt_cj.png|size=18|link=@选择活动#活动选择Y坐标=45#活动名称=战士冲级>
+<Button|id=6|x=19.0|y=104.0|width=181|height=57|rotate=0|color=251|nimg=custom/zdy/btn_bosszj.png|size=18|link=@选择活动#活动选择Y坐标=105#活动名称=BOSS之家>
+<Button|id=7|x=19.0|y=164.0|width=181|height=57|rotate=0|color=251|nimg=custom/zdy/btn_mafa.png|size=18|link=@选择活动#活动选择Y坐标=165#活动名称=玛法争雄>
+<Layout|id=8|ay=1|x=-40|y=-27|width=0|height=0|rotate=0|loadDelay=0|children={10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63}>
+
+#IF
+#SAY
+<$STR(S$活动选择内容)>
+
+#IF
+#SAY
+<Img|id=9|x=<$STR(S$活动选择X坐标)>|y=<$STR(S$活动选择Y坐标)>|img=custom/hd/bt_xz5.png|esc=0>
+
+
+[@选择活动]
+#IF
+EQUAL <$STR(S$活动名称)> BOSS之家
+#ACT
+MOV S$活动选择内容 <Text|id=10|ax=0|x=274|y=78.3|size=18|color=253|text=活动名称：BOSS之家>
+INC S$活动选择内容 <Text|id=11|x=274|y=109.0|size=18|color=253|text=时间：每天13:00-14:00,20:00-21:00>
+INC S$活动选择内容 <Text|id=12|ax=0|x=274|y=138.3|size=18|color=253|text=条件：无条件>
+INC S$活动选择内容 <Text|id=13|x=274.0|y=168.5|size=18|color=253|text=内容：总共刷新三波怪物,每20分钟刷新一波>
+INC S$活动选择内容 <Button|id=14|x=492.5|y=408.0|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|color=100|size=18|text=参与活动|link=@boss之家活动>
+GOTO @活动
+BREAK
+
+#IF
+EQUAL <$STR(S$活动名称)> 玛法争雄
+#ACT
+MOV S$活动选择内容 <Text|id=10|ax=0|x=274|y=78.3|size=18|color=253|text=活动名称：玛法争雄>
+INC S$活动选择内容 <Text|id=11|x=274|y=109.0|size=18|color=253|text=时间：每天19:00-20:00>
+INC S$活动选择内容 <Text|id=12|ax=0|x=274|y=138.3|size=18|color=253|text=条件：无条件>
+INC S$活动选择内容 <Text|id=13|x=274.0|y=168.5|size=18|color=253|text=内容：参加活动后,随机进入红蓝阵营,击杀敌对阵营玩家可获得5活动积分>
+INC S$活动选择内容 <Button|id=14|x=492.5|y=408.0|pimg=custom/zdy/btn_tongyong1.png|nimg=custom/zdy/btn_tongyong.png|color=100|size=18|text=参与活动|link=@玛法争雄>
+
+GOTO @活动
+BREAK
+
+#IF
+EQUAL <$STR(S$活动名称)> 战士冲级
+#ACT
+MOV S$活动选择内容 <Img|id=10|x=247.0|y=123.0|width=665|rotate=0|img=custom/hd1/xian2.png|esc=0>
+INC S$活动选择内容 <Button|id=11|x=250.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_zhanshi1.png|nimg=custom/hd1/bt_top_zhanshi.png|link=@选择活动#活动选择Y坐标=45#活动名称=战士冲级>
+INC S$活动选择内容 <Button|id=12|x=471.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_fashi.png|nimg=custom/hd1/bt_top_fashi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=法师冲级>
+INC S$活动选择内容 <Button|id=13|x=693.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_daoshi.png|nimg=custom/hd1/bt_top_daoshi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=道士冲级>
+INC S$活动选择内容 <Img|id=14|x=270.0|y=134.0|img=custom/hd1/chongjijiangli38.png|esc=0>
+INC S$活动选择内容 <Img|id=15|x=270.0|y=291.0|img=custom/hd1/chongjijiangli46.png|esc=0>
+INC S$活动选择内容 <Img|id=16|x=269.0|y=447.0|img=custom/hd1/chongjijiangli50.png|esc=0>
+INC S$活动选择内容 <Img|id=17|x=290.0|y=173.0|img=custom/hd1/xiangzi1.png|esc=0>
+INC S$活动选择内容 <Img|id=18|x=290.0|y=326.0|img=custom/hd1/xiangzi2.png|esc=0>
+INC S$活动选择内容 <Img|id=19|x=293.0|y=471.0|img=custom/hd1/xiangzi3.png|esc=0>
+INC S$活动选择内容 <Img|id=20|x=254.0|y=277.0|width=650|rotate=0|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=21|ay=1|x=243.0|y=431|width=650|rotate=0|img=custom/hd1/xian.png|esc=0>
+INC S$活动选择内容 <Text|id=22|x=422.0|y=167.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=23|x=422.0|y=325.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=24|x=422.0|y=480.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=25|x=422.0|y=187.0|color=250|size=16|text=100万、80万、50万金币>
+INC S$活动选择内容 <Text|id=26|x=422.0|y=345.0|color=250|size=16|text=500万、300万、100万金币>
+INC S$活动选择内容 <Text|id=27|x=422.0|y=500.0|color=250|size=16|text=1000万、800万、500万金币>
+INC S$活动选择内容 <Text|id=28|x=422.0|y=207.0|color=250|size=16|text=随机三级宝石一个>
+INC S$活动选择内容 <Text|id=29|x=422.0|y=365.0|color=250|size=16|text=随机四级宝石一个>
+INC S$活动选择内容 <Text|id=30|x=422.0|y=520.0|color=250|size=16|text=随机五级宝石一个>
+INC S$活动选择内容 <Img|id=31|x=669.0|y=135.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=32|x=671.0|y=289.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=33|x=673.0|y=445.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=34|x=672.0|y=183.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=35|x=675.0|y=342.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=36|x=676.0|y=496.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=37|x=673.0|y=237.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=38|x=675.0|y=394.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=39|x=676.0|y=548.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=40|x=669.0|y=173.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=41|x=669.0|y=224.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=42|x=669.0|y=330.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=43|x=669.0|y=381.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=44|x=669.0|y=486.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=45|x=669.0|y=535.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Text|id=46|x=707.0|y=131.0|color=255|size=14|text=<$GLOBAL(冲级_战士_38_1_玩家)>>
+INC S$活动选择内容 <Text|id=47|x=707.0|y=150.0|color=250|size=14|text=<$GLOBAL(冲级_战士_38_1_时间)>>
+INC S$活动选择内容 <Text|id=48|x=707.0|y=181.0|color=255|size=14|text=<$GLOBAL(冲级_战士_38_2_玩家)>>
+INC S$活动选择内容 <Text|id=49|x=707.0|y=201.0|color=250|size=14|text=<$GLOBAL(冲级_战士_38_2_时间)>>
+INC S$活动选择内容 <Text|id=50|x=707.0|y=233.0|color=255|size=14|text=<$GLOBAL(冲级_战士_38_3_玩家)>>
+INC S$活动选择内容 <Text|id=51|x=707.0|y=254.0|color=250|size=14|text=<$GLOBAL(冲级_战士_38_3_时间)>>
+INC S$活动选择内容 <Text|id=52|x=707.0|y=285.0|color=255|size=14|text=<$GLOBAL(冲级_战士_46_1_玩家)>>
+INC S$活动选择内容 <Text|id=53|x=707.0|y=308.0|color=250|size=14|text=<$GLOBAL(冲级_战士_46_1_时间)>>
+INC S$活动选择内容 <Text|id=54|x=707.0|y=338.0|color=255|size=14|text=<$GLOBAL(冲级_战士_46_2_玩家)>>
+INC S$活动选择内容 <Text|id=55|x=707.0|y=359.0|color=250|size=14|text=<$GLOBAL(冲级_战士_46_2_时间)>>
+INC S$活动选择内容 <Text|id=56|x=707.0|y=388.0|color=255|size=14|text=<$GLOBAL(冲级_战士_46_3_玩家)>>
+INC S$活动选择内容 <Text|id=57|x=707.0|y=409.0|color=250|size=14|text=<$GLOBAL(冲级_战士_46_3_时间)>>
+INC S$活动选择内容 <Text|id=58|x=707.0|y=440.0|color=255|size=14|text=<$GLOBAL(冲级_战士_50_1_玩家)>>
+INC S$活动选择内容 <Text|id=59|x=707.0|y=463.0|color=250|size=14|text=<$GLOBAL(冲级_战士_50_1_时间)>>
+INC S$活动选择内容 <Text|id=60|x=707.0|y=492.0|color=255|size=14|text=<$GLOBAL(冲级_战士_50_2_玩家)>>
+INC S$活动选择内容 <Text|id=61|x=707.0|y=513.0|color=250|size=14|text=<$GLOBAL(冲级_战士_50_2_时间)>>
+INC S$活动选择内容 <Text|id=62|x=707.0|y=541.0|color=255|size=14|text=<$GLOBAL(冲级_战士_50_3_玩家)>>
+INC S$活动选择内容 <Text|id=63|x=707.0|y=562.0|color=250|size=14|text=<$GLOBAL(冲级_战士_50_3_时间)>>
+GOTO @活动
+BREAK
+
+#IF
+EQUAL <$STR(S$活动名称)> 法师冲级
+#ACT
+MOV S$活动选择内容 <Img|id=10|x=247.0|y=123.0|width=665|rotate=0|img=custom/hd1/xian2.png|esc=0>
+INC S$活动选择内容 <Button|id=11|x=250.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_zhanshi.png|nimg=custom/hd1/bt_top_zhanshi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=战士冲级>
+INC S$活动选择内容 <Button|id=12|x=471.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_fashi1.png|nimg=custom/hd1/bt_top_fashi.png|link=@选择活动#活动选择Y坐标=45#活动名称=法师冲级>
+INC S$活动选择内容 <Button|id=13|x=693.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_daoshi.png|nimg=custom/hd1/bt_top_daoshi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=道士冲级>
+INC S$活动选择内容 <Img|id=14|x=270.0|y=134.0|img=custom/hd1/chongjijiangli38.png|esc=0>
+INC S$活动选择内容 <Img|id=15|x=270.0|y=291.0|img=custom/hd1/chongjijiangli46.png|esc=0>
+INC S$活动选择内容 <Img|id=16|x=269.0|y=447.0|img=custom/hd1/chongjijiangli50.png|esc=0>
+INC S$活动选择内容 <Img|id=17|x=290.0|y=173.0|img=custom/hd1/xiangzi1.png|esc=0>
+INC S$活动选择内容 <Img|id=18|x=290.0|y=326.0|img=custom/hd1/xiangzi2.png|esc=0>
+INC S$活动选择内容 <Img|id=19|x=293.0|y=471.0|img=custom/hd1/xiangzi3.png|esc=0>
+INC S$活动选择内容 <Img|id=20|x=254.0|y=277.0|width=650|rotate=0|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=21|ay=1|x=243.0|y=431|width=650|rotate=0|img=custom/hd1/xian.png|esc=0>
+INC S$活动选择内容 <Text|id=22|x=422.0|y=167.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=23|x=422.0|y=325.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=24|x=422.0|y=480.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=25|x=422.0|y=187.0|color=250|size=16|text=100万、80万、50万金币>
+INC S$活动选择内容 <Text|id=26|x=422.0|y=345.0|color=250|size=16|text=500万、300万、100万金币>
+INC S$活动选择内容 <Text|id=27|x=422.0|y=500.0|color=250|size=16|text=1000万、800万、500万金币>
+INC S$活动选择内容 <Text|id=28|x=422.0|y=207.0|color=250|size=16|text=随机三级宝石一个>
+INC S$活动选择内容 <Text|id=29|x=422.0|y=365.0|color=250|size=16|text=随机四级宝石一个>
+INC S$活动选择内容 <Text|id=30|x=422.0|y=520.0|color=250|size=16|text=随机五级宝石一个>
+INC S$活动选择内容 <Img|id=31|x=669.0|y=135.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=32|x=671.0|y=289.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=33|x=673.0|y=445.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=34|x=672.0|y=183.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=35|x=675.0|y=342.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=36|x=676.0|y=496.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=37|x=673.0|y=237.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=38|x=675.0|y=394.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=39|x=676.0|y=548.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=40|x=669.0|y=173.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=41|x=669.0|y=224.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=42|x=669.0|y=330.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=43|x=669.0|y=381.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=44|x=669.0|y=486.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=45|x=669.0|y=535.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Text|id=46|x=707.0|y=131.0|color=255|size=14|text=<$GLOBAL(冲级_法师_38_1_玩家)>>
+INC S$活动选择内容 <Text|id=47|x=707.0|y=150.0|color=250|size=14|text=<$GLOBAL(冲级_法师_38_1_时间)>>
+INC S$活动选择内容 <Text|id=48|x=707.0|y=181.0|color=255|size=14|text=<$GLOBAL(冲级_法师_38_2_玩家)>>
+INC S$活动选择内容 <Text|id=49|x=707.0|y=201.0|color=250|size=14|text=<$GLOBAL(冲级_法师_38_2_时间)>>
+INC S$活动选择内容 <Text|id=50|x=707.0|y=233.0|color=255|size=14|text=<$GLOBAL(冲级_法师_38_3_玩家)>>
+INC S$活动选择内容 <Text|id=51|x=707.0|y=254.0|color=250|size=14|text=<$GLOBAL(冲级_法师_38_3_时间)>>
+INC S$活动选择内容 <Text|id=52|x=707.0|y=285.0|color=255|size=14|text=<$GLOBAL(冲级_法师_46_1_玩家)>>
+INC S$活动选择内容 <Text|id=53|x=707.0|y=308.0|color=250|size=14|text=<$GLOBAL(冲级_法师_46_1_时间)>>
+INC S$活动选择内容 <Text|id=54|x=707.0|y=338.0|color=255|size=14|text=<$GLOBAL(冲级_法师_46_2_玩家)>>
+INC S$活动选择内容 <Text|id=55|x=707.0|y=359.0|color=250|size=14|text=<$GLOBAL(冲级_法师_46_2_时间)>>
+INC S$活动选择内容 <Text|id=56|x=707.0|y=388.0|color=255|size=14|text=<$GLOBAL(冲级_法师_46_3_玩家)>>
+INC S$活动选择内容 <Text|id=57|x=707.0|y=409.0|color=250|size=14|text=<$GLOBAL(冲级_法师_46_3_时间)>>
+INC S$活动选择内容 <Text|id=58|x=707.0|y=440.0|color=255|size=14|text=<$GLOBAL(冲级_法师_50_1_玩家)>>
+INC S$活动选择内容 <Text|id=59|x=707.0|y=463.0|color=250|size=14|text=<$GLOBAL(冲级_法师_50_1_时间)>>
+INC S$活动选择内容 <Text|id=60|x=707.0|y=492.0|color=255|size=14|text=<$GLOBAL(冲级_法师_50_2_玩家)>>
+INC S$活动选择内容 <Text|id=61|x=707.0|y=513.0|color=250|size=14|text=<$GLOBAL(冲级_法师_50_2_时间)>>
+INC S$活动选择内容 <Text|id=62|x=707.0|y=541.0|color=255|size=14|text=<$GLOBAL(冲级_法师_50_3_玩家)>>
+INC S$活动选择内容 <Text|id=63|x=707.0|y=562.0|color=250|size=14|text=<$GLOBAL(冲级_法师_50_3_时间)>>
+GOTO @活动
+BREAK
+
+#IF
+EQUAL <$STR(S$活动名称)> 道士冲级
+#ACT
+MOV S$活动选择内容 <Img|id=10|x=247.0|y=123.0|width=665|rotate=0|img=custom/hd1/xian2.png|esc=0>
+INC S$活动选择内容 <Button|id=11|x=250.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_zhanshi.png|nimg=custom/hd1/bt_top_zhanshi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=战士冲级>
+INC S$活动选择内容 <Button|id=12|x=471.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_fashi.png|nimg=custom/hd1/bt_top_fashi1.png|link=@选择活动#活动选择Y坐标=45#活动名称=法师冲级>
+INC S$活动选择内容 <Button|id=13|x=693.0|y=72.0|color=255|size=18|pimg=custom/hd1/bt_top_daoshi1.png|nimg=custom/hd1/bt_top_daoshi.png|link=@选择活动#活动选择Y坐标=45#活动名称=道士冲级>
+INC S$活动选择内容 <Img|id=14|x=270.0|y=134.0|img=custom/hd1/chongjijiangli38.png|esc=0>
+INC S$活动选择内容 <Img|id=15|x=270.0|y=291.0|img=custom/hd1/chongjijiangli46.png|esc=0>
+INC S$活动选择内容 <Img|id=16|x=269.0|y=447.0|img=custom/hd1/chongjijiangli50.png|esc=0>
+INC S$活动选择内容 <Img|id=17|x=290.0|y=173.0|img=custom/hd1/xiangzi1.png|esc=0>
+INC S$活动选择内容 <Img|id=18|x=290.0|y=326.0|img=custom/hd1/xiangzi2.png|esc=0>
+INC S$活动选择内容 <Img|id=19|x=293.0|y=471.0|img=custom/hd1/xiangzi3.png|esc=0>
+INC S$活动选择内容 <Img|id=20|x=254.0|y=277.0|width=650|rotate=0|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=21|ay=1|x=243.0|y=431|width=650|rotate=0|img=custom/hd1/xian.png|esc=0>
+INC S$活动选择内容 <Text|id=22|x=422.0|y=167.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=23|x=422.0|y=325.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=24|x=422.0|y=480.0|color=103|size=16|text=前三名分别奖励：>
+INC S$活动选择内容 <Text|id=25|x=422.0|y=187.0|color=250|size=16|text=100万、80万、50万金币>
+INC S$活动选择内容 <Text|id=26|x=422.0|y=345.0|color=250|size=16|text=500万、300万、100万金币>
+INC S$活动选择内容 <Text|id=27|x=422.0|y=500.0|color=250|size=16|text=1000万、800万、500万金币>
+INC S$活动选择内容 <Text|id=28|x=422.0|y=207.0|color=250|size=16|text=随机三级宝石一个>
+INC S$活动选择内容 <Text|id=29|x=422.0|y=365.0|color=250|size=16|text=随机四级宝石一个>
+INC S$活动选择内容 <Text|id=30|x=422.0|y=520.0|color=250|size=16|text=随机五级宝石一个>
+INC S$活动选择内容 <Img|id=31|x=669.0|y=135.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=32|x=671.0|y=289.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=33|x=673.0|y=445.0|img=custom/hd1/mingci1.png|esc=0>
+INC S$活动选择内容 <Img|id=34|x=672.0|y=183.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=35|x=675.0|y=342.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=36|x=676.0|y=496.0|img=custom/hd1/mingci2.png|esc=0>
+INC S$活动选择内容 <Img|id=37|x=673.0|y=237.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=38|x=675.0|y=394.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=39|x=676.0|y=548.0|img=custom/hd1/mingci3.png|esc=0>
+INC S$活动选择内容 <Img|id=40|x=669.0|y=173.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=41|x=669.0|y=224.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=42|x=669.0|y=330.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=43|x=669.0|y=381.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=44|x=669.0|y=486.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Img|id=45|x=669.0|y=535.0|width=240|esc=0|img=custom/hd1/xian.png>
+INC S$活动选择内容 <Text|id=46|x=707.0|y=131.0|color=255|size=14|text=<$GLOBAL(冲级_道士_38_1_玩家)>>
+INC S$活动选择内容 <Text|id=47|x=707.0|y=150.0|color=250|size=14|text=<$GLOBAL(冲级_道士_38_1_时间)>>
+INC S$活动选择内容 <Text|id=48|x=707.0|y=181.0|color=255|size=14|text=<$GLOBAL(冲级_道士_38_2_玩家)>>
+INC S$活动选择内容 <Text|id=49|x=707.0|y=201.0|color=250|size=14|text=<$GLOBAL(冲级_道士_38_2_时间)>>
+INC S$活动选择内容 <Text|id=50|x=707.0|y=233.0|color=255|size=14|text=<$GLOBAL(冲级_道士_38_3_玩家)>>
+INC S$活动选择内容 <Text|id=51|x=707.0|y=254.0|color=250|size=14|text=<$GLOBAL(冲级_道士_38_3_时间)>>
+INC S$活动选择内容 <Text|id=52|x=707.0|y=285.0|color=255|size=14|text=<$GLOBAL(冲级_道士_46_1_玩家)>>
+INC S$活动选择内容 <Text|id=53|x=707.0|y=308.0|color=250|size=14|text=<$GLOBAL(冲级_道士_46_1_时间)>>
+INC S$活动选择内容 <Text|id=54|x=707.0|y=338.0|color=255|size=14|text=<$GLOBAL(冲级_道士_46_2_玩家)>>
+INC S$活动选择内容 <Text|id=55|x=707.0|y=359.0|color=250|size=14|text=<$GLOBAL(冲级_道士_46_2_时间)>>
+INC S$活动选择内容 <Text|id=56|x=707.0|y=388.0|color=255|size=14|text=<$GLOBAL(冲级_道士_46_3_玩家)>>
+INC S$活动选择内容 <Text|id=57|x=707.0|y=409.0|color=250|size=14|text=<$GLOBAL(冲级_道士_46_3_时间)>>
+INC S$活动选择内容 <Text|id=58|x=707.0|y=440.0|color=255|size=14|text=<$GLOBAL(冲级_道士_50_1_玩家)>>
+INC S$活动选择内容 <Text|id=59|x=707.0|y=463.0|color=250|size=14|text=<$GLOBAL(冲级_道士_50_1_时间)>>
+INC S$活动选择内容 <Text|id=60|x=707.0|y=492.0|color=255|size=14|text=<$GLOBAL(冲级_道士_50_2_玩家)>>
+INC S$活动选择内容 <Text|id=61|x=707.0|y=513.0|color=250|size=14|text=<$GLOBAL(冲级_道士_50_2_时间)>>
+INC S$活动选择内容 <Text|id=62|x=707.0|y=541.0|color=255|size=14|text=<$GLOBAL(冲级_道士_50_3_玩家)>>
+INC S$活动选择内容 <Text|id=63|x=707.0|y=562.0|color=250|size=14|text=<$GLOBAL(冲级_道士_50_3_时间)>>
+GOTO @活动
+BREAK
+
+[@boss之家活动]
+#IF
+EQUAL <$STR(G3)> 1
+#ACT
+MAPMOVE bosszj
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>活动未开始</font>
+
+
+
+[@玛法争雄]
+#IF
+NOT EQUAL G4 1
+#ACT
+SENDMSG 9 <font color='#ff0000'>活动未开始</font>
+BREAK
+
+#IF
+EQUAL <$MAP> jjc06
+#ACT
+SENDMSG 9 <font color='#ff0000'>您正在参与玛法争雄活动中</font>
+BREAK
+
+#IF
+#ACT
+MOVR N$玛法争雄随机数 <$STR(G7)>
+INC N$玛法争雄随机数 1
+
+#IF
+LARGE <$STR(N$玛法争雄随机数)> <$STR(G5)>
+#ACT
+JoinNational 1 7
+SENDMSG 7 当前阵营为浩气盟
+INC G5 1
+GOTO @宣战
+#ELSEACT
+JoinNational 2 7
+SENDMSG 7 当前阵营为恶人谷
+INC G6 1
+GOTO @宣战
+
+#IF
+#ACT
+INC G7 1
+MAPMOVE JJC06
+SetHumAttackMode 7 3600
+;        SENDMSG 5 所有人数:<$STR(G7)>,浩气盟:<$STR(G5)>,恶人谷:<$STR(G6)>
+;        SETONTIMER 104 3
+
+[@宣战]
+#IF
+ISNATIONSWAR
+#ACT
+BREAK
+
+#IF
+CheckNational 1
+#ACT
+NationsWar 恶人谷 2
+
+#IF
+CheckNational 2
+#ACT
+NationsWar 浩气盟 2
+}

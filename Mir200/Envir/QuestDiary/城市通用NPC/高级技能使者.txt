@@ -1,0 +1,135 @@
+[@高级技能使者]
+{
+    #IF
+        Equal <$CLIENTFLAG> 1
+    #ACT
+        MOV S$文字大小 15
+        MOV S$物品单价Y坐标1 68
+        MOV S$物品单价Y坐标2 88
+    #ELSEACT
+        MOV S$文字大小 14
+        MOV S$物品单价Y坐标1 66
+        MOV S$物品单价Y坐标2 86
+
+    #IF
+    #ACT
+        MOV N$无极真气价格1 100
+        MOV S$无极真气货币1 五彩石
+        MOV N$无极真气价格2 100
+        MOV S$无极真气货币2 金条
+
+        MOV N$裂神符价格1 100
+        MOV S$裂神符货币1 五彩石
+        MOV N$裂神符价格2 100
+        MOV S$裂神符货币2 金条
+
+        MOV N$开天斩价格1 100
+        MOV S$开天斩货币1 五彩石
+        MOV N$开天斩价格2 100
+        MOV S$开天斩货币2 金条
+
+        MOV N$擒龙手价格1 100
+        MOV S$擒龙手货币1 五彩石
+        MOV N$擒龙手价格2 100
+        MOV S$擒龙手货币2 金条
+
+        MOV N$流星火雨价格1 100
+        MOV S$流星火雨货币1 五彩石
+        MOV N$流星火雨价格2 100
+        MOV S$流星火雨货币2 金条
+
+        MOV N$灭天火价格1 100
+        MOV S$灭天火货币1 五彩石
+        MOV N$灭天火价格2 100
+        MOV S$灭天火货币2 金条
+
+    #IF
+    #SAY
+<Img|x=22.0|y=20.0|esc=1|show=0|bg=1|move=1|img=custom/hd/bg_tssr.png|loadDelay=1|reset=1>
+<Layout|x=693.0|y=1.0|width=80|height=80|link=@exit>
+<Button|x=722.0|y=20.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=-7.0|y=2.0|width=105|height=500|esc=0|img=custom/hd/long.png>
+
+<ListView|children={容器底}|x=40.0|y=60.0|width=660|height=410|rotate=0|direction=1|margin=0>
+<Layout|id=容器底|children={2,3,4,5,6,7,8,9}|ay=1|x=40.0|y=60.0|width=660|height=410>
+
+<Img|id=2|children={21,22,23,24,25,26,27}|x=3|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=无极真气>
+<Text|id=21|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=无极真气>
+<Img|id=22|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=24|x=8.0|y=35.0|width=70|height=70|itemid=10369|itemcount=1|showtips=1>
+<Text|id=25|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=26|x=77.0|y=<$STR(S$物品单价Y坐标1)>|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$无极真气价格1)><$STR(S$无极真气货币1)>>
+<Text|id=27|x=77.0|y=<$STR(S$物品单价Y坐标2)>|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$无极真气价格2)><$STR(S$无极真气货币2)>>
+
+<Img|id=3|children={31,32,33,34,35,36,37}|x=222|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=裂神符>
+<Text|id=31|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=裂神符>
+<Img|id=32|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=34|x=8.0|y=35.0|width=70|height=70|itemid=10372|itemcount=1|showtips=1>
+<Text|id=35|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=36|x=77.0|y=<$STR(S$物品单价Y坐标1)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$裂神符价格1)><$STR(S$裂神符货币1)>>
+<Text|id=37|x=77.0|y=<$STR(S$物品单价Y坐标2)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$裂神符价格2)><$STR(S$裂神符货币2)>>
+
+<Img|id=4|children={41,42,43,44,45,46,47}|x=441|y=3.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=开天斩>
+<Text|id=41|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=开天斩>
+<Img|id=42|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=44|x=8.0|y=35.0|width=70|height=70|itemid=10370|itemcount=1|showtips=1>
+<Text|id=45|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=46|x=77.0|y=<$STR(S$物品单价Y坐标1)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$开天斩价格1)><$STR(S$开天斩货币1)>>
+<Text|id=47|x=77.0|y=<$STR(S$物品单价Y坐标2)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$开天斩价格2)><$STR(S$开天斩货币2)>>
+
+<Img|id=5|children={51,52,53,54,55,56,57}|x=3|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=擒龙手>
+<Text|id=51|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=擒龙手>
+<Img|id=52|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=54|x=8.0|y=35.0|width=70|height=70|itemid=10367|itemcount=1|showtips=1>
+<Text|id=55|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=56|x=77.0|y=<$STR(S$物品单价Y坐标1)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$擒龙手价格1)><$STR(S$擒龙手货币1)>>
+<Text|id=57|x=77.0|y=<$STR(S$物品单价Y坐标2)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$擒龙手价格2)><$STR(S$擒龙手货币2)>>
+
+<Img|id=6|children={61,62,63,64,65,66,67}|x=222|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=流星火雨>
+<Text|id=61|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=流星火雨>
+<Img|id=62|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=64|x=8.0|y=35.0|width=70|height=70|itemid=10371|itemcount=1|showtips=1>
+<Text|id=65|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=66|x=77.0|y=<$STR(S$物品单价Y坐标1)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$流星火雨价格1)><$STR(S$流星火雨货币1)>>
+<Text|id=67|x=77.0|y=<$STR(S$物品单价Y坐标2)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$流星火雨价格2)><$STR(S$流星火雨货币2)>>
+
+<Img|id=7|children={71,72,73,74,75,76,77}|x=441|y=138.0|esc=0|img=custom/hd/bg_tssrmb.png|link=@购买技能书#技能名称=灭天火>
+<Text|id=71|x=77.0|y=12.0|color=251|size=<$STR(S$文字大小)>|text=灭天火>
+<Img|id=72|x=15.0|y=44.0|width=50|height=50|esc=0|img=custom/hd/kuang.png>
+<ItemShow|id=74|x=8.0|y=35.0|width=70|height=70|itemid=10368|itemcount=1|showtips=1>
+<Text|id=75|x=77.0|y=47.0|color=7|size=<$STR(S$文字大小)>|text=物品单价:>
+<Text|id=76|x=77.0|y=<$STR(S$物品单价Y坐标1)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$灭天火价格1)><$STR(S$灭天火货币1)>>
+<Text|id=77|x=77.0|y=<$STR(S$物品单价Y坐标2)>.0|color=250|size=<$STR(S$文字大小)>|text=<$STR(N$灭天火价格2)><$STR(S$灭天火货币2)>>
+
+[@购买技能书]
+    #IF
+        NOT CHECKBAGSIZE 1
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>背包空余格数不足</font>
+        BREAK
+
+    #IF
+    #ACT
+        MESSAGEBOX 您确定购买吗？ @去购买 @close
+
+
+[@去购买]
+    #IF
+        CHECKMONEY <$STR(S$<$STR(S$技能名称)>货币1)> < <$STR(N$<$STR(S$技能名称)>价格1)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'><$STR(S$<$STR(S$技能名称)>货币1)>不足</font>
+        BREAK
+
+    #IF
+        NOT CHECKITEM <$STR(S$<$STR(S$技能名称)>货币2)> <$STR(N$<$STR(S$技能名称)>价格2)>
+    #ACT
+        SENDMSG 9 <font color='#ff0000'><$STR(S$<$STR(S$技能名称)>货币2)>不足</font>
+        BREAK
+
+#IF
+#ACT
+    MONEY <$STR(S$<$STR(S$技能名称)>货币1)> - <$STR(N$<$STR(S$技能名称)>价格1)>
+    TAKE <$STR(S$<$STR(S$技能名称)>货币2)> <$STR(N$<$STR(S$技能名称)>价格2)>
+    GIVE <$STR(S$技能名称)> 1
+    SENDMSG 9 <font color='#ff0000'>购买成功</font>
+}

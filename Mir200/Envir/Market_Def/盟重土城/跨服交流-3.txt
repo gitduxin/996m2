@@ -1,0 +1,22 @@
+[@MAIN]
+#IF
+#SAY
+<Img|a=0|x=0|y=0.0|width=545|height=250|rotate=0|scale9t=100|img=public/bg_npc_11.jpg|bg=1|scale9l=10|scale9b=100|scale9r=220>
+<Button|a=0|x=543.0|y=2.0|size=18|color=255|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@EXIT>
+<Text|a=0|x=9.0|y=42.0|color=243|size=18|text=<$NPCNAME>>
+<Text|a=0|x=136.0|y=44.0|color=251|size=16|text=尊敬的玩家您好>
+<Text|a=0|x=250.0|y=44.0|color=242|size=16|text=【当年情传奇感谢一路有你】>
+<Button|a=0|x=184.0|y=183.0|width=175|rotate=0|size=18|color=251|nimg=public/1900000660.png|pimg=public/1900000661.png|text=进入跨服交流地图|link=@进入跨服交流地图aa>
+<Text|a=0|x=7.0|y=60.0|color=248|size=18|text=----------------------------------------------------------------------------------------->
+<Layout|a=0|x=540.0|y=0.0|width=80|height=80|link=@EXIT>
+<RText|x=17|y=84.0|size=16|color=253|text=1、当前跨服地图为一区和二区跨服交流地图\2、跨服地图死亡不会掉落装备，禁止交易，禁止丢弃物品\3、跨服地图PK不会增加红名值\4、在跨服地图使用回城石或者回城卷可以返回当前服务器>
+
+[@进入跨服交流地图aa]
+#IF
+EQUAL A114 开
+#ACT
+MapMove 15 647 193 5
+#ELSEACT
+MessageBox 当前跨服地图还没有开放！
+
+

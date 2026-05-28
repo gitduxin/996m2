@@ -1,0 +1,12 @@
+[@MAIN]
+#IF
+EQUAL <$CLIENTFLAG> 1
+#SAY
+这里可不是到下一层的入口，呵呵！\
+至于这扇门后面是什么地方……这个嘛……\ \
+<离开/@EXIT>
+
+#IF
+EQUAL <$CLIENTFLAG> 2
+#ACT
+#CALL [\MOBILE\幻境\HSENDER01-H001.TXT] @SETTINGS

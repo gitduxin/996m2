@@ -1,0 +1,442 @@
+[@日常任务]
+{
+[@随机抽取任务]
+    #IF
+    #ACT
+        GETVALIDSTRSUPER <$STR(Z13)> , N$任务ID分割字符串变量 N$任务ID分割字符串总数
+        MOVR N$任务ID变量随机序号 <$STR(N$任务ID分割字符串总数)>
+        INC N$任务ID变量随机序号 1
+        SENDMSG 5 Z13:<$STR(Z13)>
+        SENDMSG 5 任务ID分割字符串变量:<$str(N$任务ID变量随机序号)>
+        GOTO @接取任务
+
+[@接取任务]
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 1
+    #ACT
+        GOTO @日常任务1
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 2
+    #ACT
+        GOTO @日常任务2
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 3
+    #ACT
+        GOTO @日常任务3
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 4
+    #ACT
+        GOTO @日常任务4
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 5
+    #ACT
+        GOTO @日常任务5
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 6
+    #ACT
+        GOTO @日常任务6
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 7
+    #ACT
+        GOTO @日常任务7
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 8
+    #ACT
+        GOTO @日常任务8
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 9
+    #ACT
+        GOTO @日常任务9
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 10
+    #ACT
+        GOTO @日常任务10
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 11
+    #ACT
+        GOTO @日常任务11
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 12
+    #ACT
+        GOTO @日常任务12
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 13
+    #ACT
+        GOTO @日常任务13
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 14
+    #ACT
+        GOTO @日常任务14
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 15
+    #ACT
+        GOTO @日常任务15
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 16
+    #ACT
+        GOTO @日常任务16
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 17
+    #ACT
+        GOTO @日常任务17
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 18
+    #ACT
+        GOTO @日常任务18
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 19
+    #ACT
+        GOTO @日常任务19
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$任务ID分割字符串变量<$STR(N$任务ID变量随机序号)>)> 20
+    #ACT
+        GOTO @日常任务20
+        BREAK
+
+[@角色登录重新领取任务]
+    #IF
+    #ACT
+        DEC J13 1
+
+    #IF
+        EQUAL <$STR(J15)> 1
+    #ACT
+        GOTO @日常任务1
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 2
+    #ACT
+        GOTO @日常任务2
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 3
+    #ACT
+        GOTO @日常任务3
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 4
+    #ACT
+        GOTO @日常任务4
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 5
+    #ACT
+        GOTO @日常任务5
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 6
+    #ACT
+        GOTO @日常任务6
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 7
+    #ACT
+        GOTO @日常任务7
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 8
+    #ACT
+        GOTO @日常任务8
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 9
+    #ACT
+        GOTO @日常任务9
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 10
+    #ACT
+        GOTO @日常任务10
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 11
+    #ACT
+        GOTO @日常任务11
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 12
+    #ACT
+        GOTO @日常任务12
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 13
+    #ACT
+        GOTO @日常任务13
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 14
+    #ACT
+        GOTO @日常任务14
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 15
+    #ACT
+        GOTO @日常任务15
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 16
+    #ACT
+        GOTO @日常任务16
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 17
+    #ACT
+        GOTO @日常任务17
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 18
+    #ACT
+        GOTO @日常任务18
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 19
+    #ACT
+        GOTO @日常任务19
+        BREAK
+
+    #IF
+        EQUAL <$STR(J15)> 20
+    #ACT
+        GOTO @日常任务20
+        BREAK
+
+
+
+
+[@日常任务1]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 1
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=21|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交10个沃玛碎片/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=21|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务1>
+        GOTO @添加任务内容
+
+[@日常任务2]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 2
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=22|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交10个祖玛碎片/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=22|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务2>
+        GOTO @添加任务内容
+
+[@日常任务3]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 3
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=23|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交10个赤月碎片/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=23|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务3>
+        GOTO @添加任务内容
+
+[@日常任务4]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 4
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=24|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交10个雷霆碎片/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=24|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务4>
+        GOTO @添加任务内容
+
+[@日常任务5]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 5
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=24|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交5个传说碎片/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=25|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务5>
+        GOTO @添加任务内容
+
+[@日常任务6]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 6
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=24|itemcount=10|fontsize=16>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+    #ELSEACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交10个五彩石/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251>><CostItem|x=75.0|y=62.0|itemid=26|itemcount=10|fontsize=16|title='>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成任务6>
+        GOTO @添加任务内容
+
+[@日常任务7]
+    #IF
+    #ACT
+        INC J13 1
+        MOV J15 7
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+    #ACT
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251><<$STR(N$沃玛武器数量)>/1/FCOLOR=251>>
+        DELBUTTON 110 3
+        ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+        SENDMSG 9 <FONT COLOR='#7b2e2e'>任务状态已刷新</FONT>
+
+    #IF
+        EQUAL <$STR(N$刷新任务状态)> 1
+        EQUAL <$STR(N$沃玛武器数量)> 1
+    #ACT
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=完成|link=@完成>
+        DELBUTTON 110 5
+        ADDBUTTON 110 5 <$STR(S$日常任务按钮5)>
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$刷新任务状态 0
+        MOV S$日常任务按钮1 <RText|x=5.0|y=9.0|size=14|color=255|text=<任务环数：/FCOLOR=251><<$STR(J13)>/10/FCOLOR=250>>
+        MOV S$日常任务按钮2 <RText|x=5.0|y=39.0|size=14|color=255|text=<任务内容：/FCOLOR=251><提交三件沃玛武器/FCOLOR=250>>
+        MOV S$日常任务按钮3 <RText|x=5.0|y=74.0|size=14|color=255|text=<任务进度：/FCOLOR=251><<$STR(N$沃玛武器数量)>/1/FCOLOR=251>>
+        MOV S$日常任务按钮4 <RText|x=5.0|y=105.0|size=14|color=255|text=<任务奖励：/FCOLOR=251><10万金币,50万经验/FCOLOR=250>\<10万金币,50万经验/FCOLOR=250>>
+        MOV S$日常任务按钮5 <Button|x=71.0|y=153.0|size=16|nimg=custom/zdy/btn_task.png|color=251|pimg=custom/zdy/btn_task1.png|text=提交|link=@提交沃玛武器>
+        GOTO @添加任务内容
+
+[@添加任务内容]
+#IF
+#ACT
+    DELBUTTON 110 1
+    DELBUTTON 110 2
+    DELBUTTON 110 3
+    DELBUTTON 110 4
+    DELBUTTON 110 5
+    ADDBUTTON 110 1 <$STR(S$日常任务按钮1)>
+    ADDBUTTON 110 2 <$STR(S$日常任务按钮2)>
+    ADDBUTTON 110 3 <$STR(S$日常任务按钮3)>
+    ADDBUTTON 110 4 <$STR(S$日常任务按钮4)>
+    ADDBUTTON 110 5 <$STR(S$日常任务按钮5)>
+
+[@12点检测重置日常任务]
+}

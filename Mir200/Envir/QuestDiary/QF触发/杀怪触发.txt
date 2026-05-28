@@ -1,0 +1,961 @@
+[@杀怪触发]
+{
+[@OnKillMob]
+    #IF
+        EQUAL U19 1
+    #ACT
+        GOTO @怪物再爆一次检测
+
+    #OR
+        NOT EQUAL <$STR(J13)> 0
+        NOT EQUAL <$STR(J13)> 11
+    #ACT
+        GOTO @日常任务击杀判断
+
+    #IF
+        CHECKVAR HUMAN 主线任务进度 < 20
+    #ACT
+        GOTO @主线任务击杀判断
+
+;#IF
+;#ACT
+;    MOV N$<$USERNAME>_小队人数 <$GROUPMEMBERCOUNT>
+
+;;--------------------------------------------尸王---------------------------
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 尸王
+;        EQUAL <$KILLMONNAMEEX> 尸王1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_尸王 + 1
+;        SAVEVAR HUMAN 成就击杀_尸王
+;        GOTO @成就驱魔一族条件判断
+;        BREAK
+
+;;--------------------------------------------白野猪---------------------------
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 白野猪
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_白野猪 + 1
+;        SAVEVAR HUMAN 成就击杀_白野猪
+;        GOTO @成就午夜屠猪男条件判断
+;        BREAK
+
+;;--------------------------------------------邪恶钳虫---------------------------
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 邪恶钳虫
+;        EQUAL <$KILLMONNAMEEX> 邪恶钳虫1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_邪恶钳虫 + 1
+;        SAVEVAR HUMAN 成就击杀_邪恶钳虫
+;        GOTO @成就虫族天敌条件判断
+;        BREAK
+
+;;--------------------------------------------沃玛卫士---------------------------
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 沃玛卫士
+;        EQUAL <$KILLMONNAMEEX> 沃玛卫士1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_沃玛卫士 + 1
+;        SAVEVAR HUMAN 成就击杀_沃玛卫士
+;        GOTO @成就沃尼玛条件判断
+;        BREAK
+
+;;-------------------------极品祖玛卫士和黄泉道怪物---------------------------
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 祖玛弓箭手1
+;        EQUAL <$KILLMONNAMEEX> 祖玛雕像1
+;        EQUAL <$KILLMONNAMEEX> 祖玛卫士2
+;        EQUAL <$KILLMONNAMEEX> 黄泉道骷髅
+;        EQUAL <$KILLMONNAMEEX> 黄泉道刀客
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_极品祖玛卫士_黄泉道怪物 + 1
+;        SAVEVAR HUMAN 成就击杀_极品祖玛卫士_黄泉道怪物
+;        GOTO @成就猎魔高手条件判断
+
+;;-------------------------触龙神 野猪统领 沃玛将军 觉醒者---------------------------
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 触龙神
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_触龙神 + 1
+;        SAVEVAR HUMAN 成就击杀_触龙神
+;        GOTO @成就觉醒者条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 野猪统领
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_野猪统领 + 1
+;        SAVEVAR HUMAN 成就击杀_野猪统领
+;        GOTO @成就觉醒者条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 沃玛将军
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_沃玛将军 + 1
+;        SAVEVAR HUMAN 成就击杀_沃玛将军
+;        GOTO @成就觉醒者条件判断
+
+;;-------------------------祖玛食人魔 半兽血魔 沃玛将军 不朽者---------------------------
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 祖玛食人魔
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_祖玛食人魔 + 1
+;        SAVEVAR HUMAN 成就击杀_祖玛食人魔
+;        GOTO @成就不朽者条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 半兽血魔
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_半兽血魔 + 1
+;        SAVEVAR HUMAN 成就击杀_半兽血魔
+;        GOTO @成就不朽者条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 裂骨血魔
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_裂骨血魔 + 1
+;        SAVEVAR HUMAN 成就击杀_裂骨血魔
+;        GOTO @成就不朽者条件判断
+
+;;-------------------------迦楼罗 虚空掠食者 毒·尸煞 墓地镇守统领 龙血玄黄---------------------------
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 迦楼罗
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_迦楼罗 + 1
+;        SAVEVAR HUMAN 成就击杀_迦楼罗
+;        GOTO @成就龙血玄黄条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 虚空掠食者
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_虚空掠食者 + 1
+;        SAVEVAR HUMAN 成就击杀_虚空掠食者
+;        GOTO @成就龙血玄黄条件判断
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 毒·尸煞
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_毒尸煞 + 1
+;        SAVEVAR HUMAN 成就击杀_毒尸煞
+;        GOTO @成就龙血玄黄条件判断     
+
+;    #IF
+;        EQUAL <$KILLMONNAMEEX> 墓地镇守统领
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_墓地镇守统领 + 1
+;        SAVEVAR HUMAN 成就击杀_墓地镇守统领
+;        GOTO @成就龙血玄黄条件判断
+
+;;--------------------------------暴刀未老---------------------------
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 远古牛卫
+;        EQUAL <$KILLMONNAMEEX> 远古蝎卫
+;        EQUAL <$KILLMONNAMEEX> 远古兽卫
+;        EQUAL <$KILLMONNAMEEX> 失落指虫
+;        EQUAL <$KILLMONNAMEEX> 失落拇虫
+;        EQUAL <$KILLMONNAMEEX> 罪恶魔蛛
+;        EQUAL <$KILLMONNAMEEX> 变异沙虫
+;        EQUAL <$KILLMONNAMEEX> 墓地冤魂
+;        EQUAL <$KILLMONNAMEEX> 镇守小兵1
+;        EQUAL <$KILLMONNAMEEX> 镇守小兵2
+;        EQUAL <$KILLMONNAMEEX> 掘墓者1
+;        EQUAL <$KILLMONNAMEEX> 掘墓者2
+
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_中级地图击杀怪物 + 1
+;        SAVEVAR HUMAN 成就击杀_中级地图击杀怪物
+;        GOTO @成就暴刀未老条件判断
+;        BREAK
+
+;    #OR
+;        EQUAL <$KILLMONNAMEEX> 食尸犬
+;        EQUAL <$KILLMONNAMEEX> 遗忘死侍
+;        EQUAL <$KILLMONNAMEEX> 遗忘守卫
+;        EQUAL <$KILLMONNAMEEX> 遗忘弓箭手
+;        EQUAL <$KILLMONNAMEEX> 混沌核心
+;        EQUAL <$KILLMONNAMEEX> 混沌魔蛙
+;        EQUAL <$KILLMONNAMEEX> 混沌战士
+;        EQUAL <$KILLMONNAMEEX> 遗忘士兵
+;        EQUAL <$KILLMONNAMEEX> 混沌魔人
+;        EQUAL <$KILLMONNAMEEX> 神殿行刑者
+;        EQUAL <$KILLMONNAMEEX> 神殿法师
+;        EQUAL <$KILLMONNAMEEX> 神殿祭司
+;        EQUAL <$KILLMONNAMEEX> 神殿战士
+;        EQUAL <$KILLMONNAMEEX> 黑暗潜伏者
+;        EQUAL <$KILLMONNAMEEX> 黑暗侍奉者
+;        EQUAL <$KILLMONNAMEEX> 神殿恶蛆
+;        EQUAL <$KILLMONNAMEEX> 神殿甲虫
+;        EQUAL <$KILLMONNAMEEX> 大树守卫
+;        EQUAL <$KILLMONNAMEEX> 魔域骷髅
+;        EQUAL <$KILLMONNAMEEX> 变异飞蛾
+;        EQUAL <$KILLMONNAMEEX> 兽人守卫
+;        EQUAL <$KILLMONNAMEEX> 绿魔战士
+;        EQUAL <$KILLMONNAMEEX> 寒冰巨魔
+;        EQUAL <$KILLMONNAMEEX> 寒冰甲虫
+;        EQUAL <$KILLMONNAMEEX> 寒冰守卫1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_高级地图击杀怪物 + 1
+;        SAVEVAR HUMAN 成就击杀_高级地图击杀怪物
+;        GOTO @成就少妇杀手条件判断
+;        BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 万年尸王
+;#ACT
+;    GOTO @万年尸王是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 暗之触龙神
+;#ACT
+;    GOTO @暗之触龙神是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 沃玛领主
+;#ACT
+;    GOTO @沃玛领主是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 祖玛领主
+;#ACT
+;    GOTO @祖玛领主是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 镇殿统领
+;#ACT
+;    GOTO @镇殿统领是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 邪恶骨王
+;#ACT
+;    GOTO @邪恶骨王是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 火牛神
+;#ACT
+;    GOTO @火牛神是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 虚空领主
+;#ACT
+;    GOTO @虚空领主是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 不屈之魂
+;#ACT
+;    GOTO @不屈之魂是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 魔化饕餮
+;#ACT
+;    GOTO @魔化饕餮是否组队
+;    BREAK
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 混沌主宰
+;#ACT
+;    GOTO @混沌主宰是否组队
+;    BREAK   
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 镇殿魔龙
+;#ACT
+;    GOTO @镇殿魔龙是否组队
+;    BREAK   
+
+;#IF
+;    EQUAL <$KILLMONNAMEEX> 堕落骑士
+;#ACT
+;    GOTO @堕落骑士是否组队
+;    BREAK   
+
+;[@清除组队变量]
+;    #IF
+;    #ACT
+;        ClearGlobalCustVar 沃玛教主_<$USERNAME>|祖玛教主_<$USERNAME>|黄泉教主_<$USERNAME>|虹魔教主_<$USERNAME>|暗之沃玛教主_<$USERNAME>|暗之黄泉教主_<$USERNAME>|暗之虹魔教主_<$USERNAME>|狂暴赤月恶魔_<$USERNAME>|烈焰兽_<$USERNAME>|真秦始皇_<$USERNAME>|假秦始皇_<$USERNAME>|始皇后_<$USERNAME>|张无忌_<$USERNAME>|赵敏_<$USERNAME>|周芷若_<$USERNAME>|深渊蝙蝠_<$USERNAME>|冤魂剑士_<$USERNAME>|千针石兽_<$USERNAME>|黄金灰烬_<$USERNAME>|无头将军_<$USERNAME>|神庙斗士_<$USERNAME>|魔域火凤_<$USERNAME>|通天巨猿_<$USERNAME>
+
+;[@祖玛领主是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_祖玛领主 + 1
+;        SAVEVAR HUMAN 成就击杀_祖玛领主
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 祖玛领主_<$TEAM0>
+;        CALCVAR GLOBAL 祖玛领主_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 祖玛领主_<$TEAM0>
+;        GOTOLABEL 0 @祖玛领主击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@祖玛领主击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(祖玛领主_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_祖玛领主 + 1
+;        SAVEVAR HUMAN 成就击杀_祖玛领主
+;        GOTO @成就千古一帝条件判断
+
+;[@镇殿统领是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_镇殿统领 + 1
+;        SAVEVAR HUMAN 成就击杀_镇殿统领
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 镇殿统领_<$TEAM0>
+;        CALCVAR GLOBAL 镇殿统领_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 镇殿统领_<$TEAM0>
+;        GOTOLABEL 0 @镇殿统领击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@镇殿统领击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(镇殿统领_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_镇殿统领 + 1
+;        SAVEVAR HUMAN 成就击杀_镇殿统领
+;        GOTO @成就千古一帝条件判断
+
+;[@邪恶骨王是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_邪恶骨王 + 1
+;        SAVEVAR HUMAN 成就击杀_邪恶骨王
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 邪恶骨王_<$TEAM0>
+;        CALCVAR GLOBAL 邪恶骨王_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 邪恶骨王_<$TEAM0>
+;        GOTOLABEL 0 @邪恶骨王击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@邪恶骨王击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(邪恶骨王_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_邪恶骨王 + 1
+;        SAVEVAR HUMAN 成就击杀_邪恶骨王
+;        GOTO @成就千古一帝条件判断
+
+;[@火牛神是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_火牛神 + 1
+;        SAVEVAR HUMAN 成就击杀_火牛神
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 火牛神_<$TEAM0>
+;        CALCVAR GLOBAL 火牛神_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 火牛神_<$TEAM0>
+;        GOTOLABEL 0 @火牛神击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@火牛神击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(火牛神_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_火牛神 + 1
+;        SAVEVAR HUMAN 成就击杀_火牛神
+;        GOTO @成就千古一帝条件判断
+
+;[@虚空领主是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_虚空领主 + 1
+;        SAVEVAR HUMAN 成就击杀_虚空领主
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 虚空领主_<$TEAM0>
+;        CALCVAR GLOBAL 虚空领主_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 虚空领主_<$TEAM0>
+;        GOTOLABEL 0 @虚空领主击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@虚空领主击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(虚空领主_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_虚空领主 + 1
+;        SAVEVAR HUMAN 成就击杀_虚空领主
+;        GOTO @成就千古一帝条件判断
+
+;[@不屈之魂是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_不屈之魂 + 1
+;        SAVEVAR HUMAN 成就击杀_不屈之魂
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 不屈之魂_<$TEAM0>
+;        CALCVAR GLOBAL 不屈之魂_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 不屈之魂_<$TEAM0>
+;        GOTOLABEL 0 @不屈之魂击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@不屈之魂击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(不屈之魂_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_不屈之魂 + 1
+;        SAVEVAR HUMAN 成就击杀_不屈之魂
+;        GOTO @成就千古一帝条件判断
+
+;[@魔化饕餮是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_魔化饕餮 + 1
+;        SAVEVAR HUMAN 成就击杀_魔化饕餮
+;        GOTO @成就千古一帝条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 魔化饕餮_<$TEAM0>
+;        CALCVAR GLOBAL 魔化饕餮_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 魔化饕餮_<$TEAM0>
+;        GOTOLABEL 0 @魔化饕餮击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@魔化饕餮击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(魔化饕餮_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_魔化饕餮 + 1
+;        SAVEVAR HUMAN 成就击杀_魔化饕餮
+;        GOTO @成就千古一帝条件判断
+
+;[@暗之触龙神是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_暗之触龙神 + 1
+;        SAVEVAR HUMAN 成就击杀_暗之触龙神
+;        GOTO @成就此人不一般条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 暗之触龙神_<$TEAM0>
+;        CALCVAR GLOBAL 暗之触龙神_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 暗之触龙神_<$TEAM0>
+;        GOTOLABEL 0 @暗之触龙神击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@暗之触龙神击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(暗之触龙神_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_暗之触龙神 + 1
+;        SAVEVAR HUMAN 成就击杀_暗之触龙神
+;        GOTO @成就此人不一般条件判断
+
+;[@万年尸王是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_万年尸王 + 1
+;        SAVEVAR HUMAN 成就击杀_万年尸王
+;        GOTO @成就此人不一般条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 万年尸王_<$TEAM0>
+;        CALCVAR GLOBAL 万年尸王_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 万年尸王_<$TEAM0>
+;        GOTOLABEL 0 @万年尸王击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@万年尸王击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(万年尸王_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_万年尸王 + 1
+;        SAVEVAR HUMAN 成就击杀_万年尸王
+;        GOTO @成就此人不一般条件判断
+
+;[@沃玛领主是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_沃玛领主 + 1
+;        SAVEVAR HUMAN 成就击杀_沃玛领主
+;        GOTO @成就此人不一般条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 沃玛领主_<$TEAM0>
+;        CALCVAR GLOBAL 沃玛领主_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 沃玛领主_<$TEAM0>
+;        GOTOLABEL 0 @沃玛领主击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@沃玛领主击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(沃玛领主_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_沃玛领主 + 1
+;        SAVEVAR HUMAN 成就击杀_沃玛领主
+;        GOTO @成就此人不一般条件判断
+
+;[@混沌主宰是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_混沌主宰 + 1
+;        SAVEVAR HUMAN 成就击杀_混沌主宰
+;        GOTO @成就西域驸马条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 混沌主宰_<$TEAM0>
+;        CALCVAR GLOBAL 混沌主宰_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 混沌主宰_<$TEAM0>
+;        GOTOLABEL 0 @混沌主宰击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@混沌主宰击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(混沌主宰_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_混沌主宰 + 1
+;        SAVEVAR HUMAN 成就击杀_混沌主宰
+;        GOTO @成就西域驸马条件判断
+
+;[@镇殿魔龙是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_镇殿魔龙 + 1
+;        SAVEVAR HUMAN 成就击杀_镇殿魔龙
+;        GOTO @成就烈焰赤魂条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 镇殿魔龙_<$TEAM0>
+;        CALCVAR GLOBAL 镇殿魔龙_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 镇殿魔龙_<$TEAM0>
+;        GOTOLABEL 0 @镇殿魔龙击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@镇殿魔龙击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(镇殿魔龙_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_镇殿魔龙 + 1
+;        SAVEVAR HUMAN 成就击杀_镇殿魔龙
+;        GOTO @成就烈焰赤魂条件判断
+
+;[@堕落骑士是否组队]
+;    #OR
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 0
+;        EQUAL <$STR(N$<$USERNAME>_小队人数)> 1
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_堕落骑士 + 1
+;        SAVEVAR HUMAN 成就击杀_堕落骑士
+;        GOTO @成就武林盟主条件判断
+;    #ELSEACT
+;        VAR String GLOBAL 堕落骑士_<$TEAM0>
+;        CALCVAR GLOBAL 堕落骑士_<$TEAM0> = <$MAP>
+;        SAVEVAR GLOBAL 堕落骑士_<$TEAM0>
+;        GOTOLABEL 0 @堕落骑士击杀判断
+;        DELAYGOTO 3000 @清除组队变量
+
+;[@堕落骑士击杀判断]
+;    #IF
+;        EQUAL <$GLOBAL(堕落骑士_<$TEAM0>)> <$MAP>
+;    #ACT
+;        CALCVAR HUMAN 成就击杀_堕落骑士 + 1
+;        SAVEVAR HUMAN 成就击杀_堕落骑士
+;        GOTO @成就武林盟主条件判断
+
+;;----------------------------------------------------------------------------------成就称号条件----------------------------------------------------------------
+
+;[@成就驱魔一族条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_尸王 > 999
+;        CHECKVAR HUMAN 驱魔一族 = 0
+;    #ACT
+;        CALCVAR HUMAN 驱魔一族 = 1
+;        SAVEVAR HUMAN 驱魔一族
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 :恭喜玩家<$USERNAME>达成成就《驱魔一族》
+
+;[@成就午夜屠猪男条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_白野猪 > 999
+;        CHECKVAR HUMAN 午夜屠猪男 = 0
+;    #ACT
+;        CALCVAR HUMAN 午夜屠猪男 = 1
+;        SAVEVAR HUMAN 午夜屠猪男
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《午夜屠猪男》
+
+;[@成就虫族天敌条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_邪恶钳虫 > 999
+;        CHECKVAR HUMAN 虫族天敌 = 0
+;    #ACT
+;        CALCVAR HUMAN 虫族天敌 = 1
+;        SAVEVAR HUMAN 虫族天敌
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《虫族天敌》
+
+;[@成就沃尼玛条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_沃玛卫士 > 999
+;        CHECKVAR HUMAN 沃尼玛 = 0
+;    #ACT
+;        CALCVAR HUMAN 沃尼玛 = 1
+;        SAVEVAR HUMAN 沃尼玛
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《沃尼玛》
+
+;[@成就猎魔高手条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_极品祖玛卫士_黄泉道怪物 > 999
+;        CHECKVAR HUMAN 猎魔高手 = 0
+;    #ACT
+;        CALCVAR HUMAN 猎魔高手 = 1
+;        SAVEVAR HUMAN 猎魔高手
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《猎魔高手》
+
+;[@成就觉醒者条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_触龙神 > 0
+;        CHECKVAR HUMAN 成就击杀_野猪统领 > 0
+;        CHECKVAR HUMAN 成就击杀_沃玛将军 > 0
+;        CHECKVAR HUMAN 觉醒者 = 0
+;    #ACT
+;        CALCVAR HUMAN 觉醒者 = 1
+;        SAVEVAR HUMAN 觉醒者
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《觉醒者》
+
+;[@成就不朽者条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_祖玛食人魔 > 0
+;        CHECKVAR HUMAN 成就击杀_半兽血魔 > 0
+;        CHECKVAR HUMAN 成就击杀_裂骨血魔 > 0
+;        CHECKVAR HUMAN 不朽者 = 0
+;    #ACT
+;        CALCVAR HUMAN 不朽者 = 1
+;        SAVEVAR HUMAN 不朽者
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《不朽者》
+
+;[@成就龙血玄黄条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_迦楼罗 > 0
+;        CHECKVAR HUMAN 成就击杀_虚空掠食者 > 0
+;        CHECKVAR HUMAN 成就击杀_毒尸煞 > 0
+;        CHECKVAR HUMAN 成就击杀_墓地镇守统领 > 0
+;        CHECKVAR HUMAN 龙血玄黄 = 0
+;    #ACT
+;        CALCVAR HUMAN 龙血玄黄 = 1
+;        SAVEVAR HUMAN 龙血玄黄
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《龙血玄黄》
+
+;[@成就暴刀未老条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_中级地图击杀怪物 > 1999
+;        CHECKVAR HUMAN 暴刀未老 = 0
+;    #ACT
+;        CALCVAR HUMAN 暴刀未老 = 1
+;        SAVEVAR HUMAN 暴刀未老
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《暴刀未老》
+
+;[@成就少妇杀手条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_高级地图击杀怪物 > 1999
+;        CHECKVAR HUMAN 少妇杀手 = 0
+;    #ACT
+;        CALCVAR HUMAN 少妇杀手 = 1
+;        SAVEVAR HUMAN 少妇杀手
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《少妇杀手》 
+
+
+;[@成就千古一帝条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_祖玛领主 > 0
+;        CHECKVAR HUMAN 成就击杀_镇殿统领 > 0
+;        CHECKVAR HUMAN 成就击杀_邪恶骨王 > 0
+;        CHECKVAR HUMAN 成就击杀_火牛神 > 0
+;        CHECKVAR HUMAN 成就击杀_虚空领主 > 0
+;        CHECKVAR HUMAN 成就击杀_不屈之魂 > 0
+;        CHECKVAR HUMAN 成就击杀_魔化饕餮 > 0
+;        CHECKVAR HUMAN 千古一帝 = 0
+;    #ACT
+;        CALCVAR HUMAN 千古一帝 = 1
+;        SAVEVAR HUMAN 千古一帝
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《千古一帝》
+
+;[@成就此人不一般条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_万年尸王 > 0
+;        CHECKVAR HUMAN 成就击杀_沃玛领主 > 0
+;        CHECKVAR HUMAN 成就击杀_暗之触龙神 > 0
+;        CHECKVAR HUMAN 此人不一般 = 0
+;    #ACT
+;        CALCVAR HUMAN 此人不一般 = 1
+;        SAVEVAR HUMAN 此人不一般
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《此人不一般》
+
+;[@成就西域驸马条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_混沌主宰 > 0
+;        CHECKVAR HUMAN 西域驸马 = 0
+;    #ACT
+;        CALCVAR HUMAN 西域驸马 = 1
+;        SAVEVAR HUMAN 西域驸马
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《西域驸马》
+
+;[@成就烈焰赤魂条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_镇殿魔龙 > 0
+;        CHECKVAR HUMAN 烈焰赤魂 = 0
+;    #ACT
+;        CALCVAR HUMAN 烈焰赤魂 = 1
+;        SAVEVAR HUMAN 烈焰赤魂
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《烈焰赤魂》
+
+;[@成就武林盟主条件判断]
+;    #IF
+;        CHECKVAR HUMAN 成就击杀_堕落骑士 > 0
+;        CHECKVAR HUMAN 武林盟主 = 0
+;    #ACT
+;        CALCVAR HUMAN 武林盟主 = 1
+;        SAVEVAR HUMAN 武林盟主
+;        CALCVAR HUMAN 成就_已完成数 + 1
+;        SAVEVAR HUMAN 成就_已完成数
+;        SENDMSG 1 恭喜玩家<$USERNAME>达成成就《武林盟主》
+
+[@是否是活动地图]
+    #IF
+        NOT ISONMAP bosszj
+    #ACT
+        MOV N$是否是活动地图 0
+    #ELSEACT
+        MOV N$是否是活动地图 1
+
+    #IF
+        CheckContainsText <$MAP> 行会副本
+    #ACT
+        MOV N$是否是活动地图 1
+
+[@日常任务击杀判断]
+    #IF
+        EQUAL <$KILLMONNAME> 沃玛卫士
+        EQUAL <$STR(J14)> 110
+        SMALL <$STR(J25)> 1
+    #ACT
+        INC J25 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 月魔蜘蛛
+        EQUAL <$STR(J14)> 117
+        SMALL <$STR(J32)> 1
+    #ACT
+        INC J32 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 牛魔祭司
+        EQUAL <$STR(J14)> 121
+        SMALL <$STR(J36)> 1
+    #ACT
+        INC J36 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 黑野猪
+        EQUAL <$STR(J14)> 122
+        SMALL <$STR(J37)> 1
+    #ACT
+        INC J37 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 蜈蚣
+        EQUAL <$STR(J14)> 123
+        SMALL <$STR(J38)> 1
+    #ACT
+        INC J38 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 粪虫
+        EQUAL <$STR(J14)> 124
+        SMALL <$STR(J39)> 1
+    #ACT
+        INC J39 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 邪恶钳虫
+        EQUAL <$STR(J14)> 125
+        SMALL <$STR(J40)> 1
+    #ACT
+        INC J40 1
+        GOTO @日常任务状态
+        BREAK
+
+    #IF
+        EQUAL <$KILLMONNAME> 白野猪
+        EQUAL <$STR(J14)> 126
+        SMALL <$STR(J41)> 1
+    #ACT
+        INC J41 1
+        GOTO @日常任务状态
+        BREAK
+
+    ;没接
+    #OR
+        EQUAL <$STR(J14)> 115
+        EQUAL <$STR(J14)> 116
+    #ACT
+    #ELSEACT
+        BREAK
+
+    ;打过了
+    #IF
+        NOT EQUAL <$STR(J30)> 0
+        NOT EQUAL <$STR(J31)> 0
+    #ACT
+        BREAK
+
+    #OR
+        EQUAL <$KILLMONNAME> 野猪先锋
+        EQUAL <$KILLMONNAME> 毒蝎战士
+        EQUAL <$KILLMONNAME> 变异楔蛾
+        EQUAL <$KILLMONNAME> 精英沃玛战士
+        EQUAL <$KILLMONNAME> 祖玛狂战士
+        EQUAL <$KILLMONNAME> 祖玛刀斧手
+        EQUAL <$KILLMONNAME> 封魔守卫
+        EQUAL <$KILLMONNAME> 镇殿卫士
+        EQUAL <$KILLMONNAME> 食骸守卫
+        EQUAL <$KILLMONNAME> 掘墓亡灵
+        EQUAL <$KILLMONNAME> 银角勇士
+        EQUAL <$KILLMONNAME> 金角力士
+        EQUAL <$KILLMONNAME> 峡谷屠夫
+        EQUAL <$KILLMONNAME> 峡谷石怪
+        EQUAL <$KILLMONNAME> 峡谷骑兵
+        EQUAL <$KILLMONNAME> 虚空魔犬
+        EQUAL <$KILLMONNAME> 火·蚩牛
+        EQUAL <$KILLMONNAME> 风·妖魈
+        EQUAL <$KILLMONNAME> 雷·狰狞
+        EQUAL <$KILLMONNAME> 冰·玄魁
+        EQUAL <$KILLMONNAME> 镇墓兽
+        EQUAL <$KILLMONNAME> 镇守先锋
+        EQUAL <$KILLMONNAME> 冰霜邪魔
+        EQUAL <$KILLMONNAME> 烈焰巨魔
+        EQUAL <$KILLMONNAME> 黑暗主教
+        EQUAL <$KILLMONNAME> 黑暗伯爵
+        EQUAL <$KILLMONNAME> 护法白虎神
+        EQUAL <$KILLMONNAME> 黑暗祷告者
+        EQUAL <$KILLMONNAME> 绿魔精英
+        EQUAL <$KILLMONNAME> 深渊屠夫
+        EQUAL <$KILLMONNAME> 烈焰魔龙
+        EQUAL <$KILLMONNAME> 牛魔守卫
+        EQUAL <$KILLMONNAME> 禁地行刑者
+        EQUAL <$KILLMONNAME> 禁地裁决者
+        EQUAL <$KILLMONNAME> 混沌血魔
+        EQUAL <$KILLMONNAME> 遗忘祭司
+        EQUAL <$KILLMONNAME> 遗忘先锋
+        EQUAL <$KILLMONNAME> 混沌异兽
+        EQUAL <$KILLMONNAME> 触龙神
+        EQUAL <$KILLMONNAME> 野猪统领
+        EQUAL <$KILLMONNAME> 沃玛将军
+        EQUAL <$KILLMONNAME> 祖玛食人魔
+        EQUAL <$KILLMONNAME> 半兽血魔
+        EQUAL <$KILLMONNAME> 裂骨血魔
+        EQUAL <$KILLMONNAME> 迦楼罗
+        EQUAL <$KILLMONNAME> 虚空掠食者
+        EQUAL <$KILLMONNAME> 毒·尸煞
+        EQUAL <$KILLMONNAME> 墓地镇守统领
+        EQUAL <$KILLMONNAME> 魔龙教主
+        EQUAL <$KILLMONNAME> 神殿大祭司
+        EQUAL <$KILLMONNAME> 魔域统领
+        EQUAL <$KILLMONNAME> 尸魔步兵
+        EQUAL <$KILLMONNAME> 禁地统领
+        EQUAL <$KILLMONNAME> 遗忘统领
+        EQUAL <$KILLMONNAME> 恶魔统领
+    #ACT
+        MOV J30 1
+        GOTO @日常任务状态
+        BREAK
+    
+    #OR
+        EQUAL <$KILLMONNAME> 万年尸王
+        EQUAL <$KILLMONNAME> 暗之触龙神
+        EQUAL <$KILLMONNAME> 沃玛领主
+        EQUAL <$KILLMONNAME> 祖玛领主
+        EQUAL <$KILLMONNAME> 镇殿统领
+        EQUAL <$KILLMONNAME> 邪恶骨王
+        EQUAL <$KILLMONNAME> 火牛神
+        EQUAL <$KILLMONNAME> 虚空领主
+        EQUAL <$KILLMONNAME> 魔化饕餮
+        EQUAL <$KILLMONNAME> 不屈之魂
+        EQUAL <$KILLMONNAME> 混沌主宰
+        EQUAL <$KILLMONNAME> 镇殿魔龙
+        EQUAL <$KILLMONNAME> 堕落骑士
+        EQUAL <$KILLMONNAME> 矿洞监察使
+        EQUAL <$KILLMONNAME> 禁地圣兽
+        EQUAL <$KILLMONNAME> 域外邪魔
+    #ACT
+        MOV J31 1
+        GOTO @日常任务状态
+        BREAK
+
+[@主线任务击杀判断]
+    #IF
+        EQUAL <$KILLMONNAME> 僵尸
+        CHECKVAR HUMAN 主线任务进度 = 5
+        CHECKVAR HUMAN 主线任务进度_僵尸 <  20
+    #ACT
+        CALCVAR HUMAN 主线任务进度_僵尸 + 1
+        SAVEVAR HUMAN 主线任务进度_僵尸
+        GOTO @主线任务状态
+
+
+}

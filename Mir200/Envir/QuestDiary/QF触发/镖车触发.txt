@@ -1,0 +1,45 @@
+[@镖车触发]
+{
+    [@CarPathEnd]
+        #IF
+        #ACT
+            MOV N$镖局总管_任务可交 1
+            MessageBox 你的镖车达到了指定位置，请点击【镖局总管】提交任务！
+
+    ;====================劫镖成功触发===================
+    [@KillSlave]
+        #IF
+            CheckKillSlaveName 普通镖车
+        #ACT
+            SENDMSG 0 【谣言】强盗【<$USERNAME>】打劫了某镖师的【普通镖车】，获得100元宝，50万金币，100万经验！
+            SendMsg 7 恭喜您劫镖成功，50万金币，100万经验！
+            MONEY 金币 + 500000
+            CHANGEEXP + 1000000
+            break
+
+        #IF
+            CheckKillSlaveName 高级镖车
+        #ACT
+            SENDMSG 0 【谣言】强盗【<$USERNAME>】打劫了某镖师的【高级镖车】，获得100元宝，100万金币，300万经验！
+            SendMsg 7 恭喜您劫镖成功，100万金币，300万经验！
+            MONEY 金币 + 1000000
+            CHANGEEXP + 3000000
+            break
+
+        #IF
+            CheckKillSlaveName 超级镖车
+        #ACT
+            SENDMSG 0 【谣言】强盗【<$USERNAME>】打劫了某镖师的【超级镖车】，获得100元宝，200万金币，500万经验！
+            SendMsg 6 恭喜您劫镖成功，200万金币，500万经验！
+            MONEY 金币 + 2000000
+            CHANGEEXP + 5000000
+            break
+
+    [@SlaveDamage]
+        #OR
+            CHECKSLAVENAME 普通镖车
+            CHECKSLAVENAME 高级镖车
+            CHECKSLAVENAME 超级镖车
+        #ACT
+            SENDMSG 7 你的镖车被攻击了，镖车当前HP：<$DARTCARHP>，镖车最大血量：<$DARTCARMAXHP>
+}

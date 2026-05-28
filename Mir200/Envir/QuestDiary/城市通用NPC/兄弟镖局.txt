@@ -1,0 +1,260 @@
+[@兄弟镖局]
+{
+;#IF
+;#ACT
+;#CALL [\任务系统\任务管理.txt] @任务管理
+
+;    主线任务
+;#IF
+;CHECKVAR HUMAN 主线任务进度 = 10
+;CHECKVAR HUMAN 主线任务进度_押镖 < 1
+;#ACT
+;CALCVAR HUMAN 主线任务进度_押镖 = 1
+;SAVEVAR HUMAN 主线任务进度_押镖
+;GOTO @主线任务状态
+
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -20
+#ELSEACT
+MOV S$背景Y坐标 0
+
+#IF
+SMALL <$LEVEL> 42
+#ACT
+GOTO @移动端兴隆镖局A
+BREAK
+
+#IF
+LARGE <$LEVEL> 41
+SMALL <$LEVEL> 46
+#ACT
+GOTO @移动端兴隆镖局B
+BREAK
+
+#IF
+LARGE <$LEVEL> 45
+#ACT
+GOTO @移动端兴隆镖局C
+
+
+[@移动端兴隆镖局显示]
+#OR
+CHECKSLAVENAME 普通镖车
+CHECKSLAVENAME 高级镖车
+CHECKSLAVENAME 超级镖车
+#ACT
+MOV S$领取状态 放弃押镖
+MOV S$押镖状态 1
+#ELSEACT
+MOV S$领取状态 开始押镖
+MOV S$押镖状态 0
+
+#IF
+#ACT
+FORMULATION 2-<$STR(J2)> N$每日剩余押镖次数
+
+#IF
+#SAY
+<Img|children={容器}|ay=1|x=0.0|percenty=<$str(S$背景Y坐标)>|width=700|height=482|show=4|move=0|img=custom/hd/bg_yb.png|loadDelay=0|esc=1|reset=1|bg=1>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}|x=-150.0|y=-70.0|width=0|height=0|rotate=0>
+<Layout|id=2|x=809.0|y=43.0|width=100|height=100|link=@exit>
+<Button|id=3|x=850.0|y=71.0|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|id=4|x=117|y=55|width=105|height=500|img=custom/hd/long.png|esc=0>
+<Img|id=5|x=286.0|y=121.0|width=400|height=28|img=custom/hd/jiangli.png|esc=0>
+<Img|id=6|x=183.0|y=386.0|width=27|height=100|img=custom/hd/guize.png|esc=0>
+<Img|id=7|x=165.0|y=375.0|width=670|img=custom/hd/bg_szjm_01.png|esc=0>
+<Img|id=8|x=164.0|y=107.0|width=135|height=120|img=custom/hd/bz<$STR(N$押镖级别)>.png|esc=0>
+<Button|id=9|x=706.0|y=154.0|nimg=custom/hd/bt_pt<$STR(S$普通按钮)>.png|size=18|color=255|link=@移动端兴隆镖局A>
+<Button|id=10|ax=0|x=706.0|y=210.0|color=255|nimg=custom/hd/bt_gj<$STR(S$高级按钮)>.png|size=18|link=@移动端兴隆镖局B>
+<Button|id=11|x=706.0|y=266.0|nimg=custom/hd/bt_cj<$STR(S$超级按钮)>.png|size=18|color=255|link=@移动端兴隆镖局C>
+<Effect|id=12|x=<$STR(S$特效X)>|y=<$STR(S$特效Y)>|scale=0.9|speed=0.7|act=1|dir=6|effecttype=2|effectid=<$STR(S$动态ID)>>
+<RText|id=13|x=224.0|y=403.0|color=103|size=14|text=1：人物死亡、小退、超时护送、镖车被毁，视为护送失败!\2：摧毁他人护送的镖车可获得相应押镖奖励!\3：人物等级到达38级可押送普通镖车、42级可押送高级镖车、46级可押送超级镖车>
+<Text|id=14|x=185.0|y=496.0|color=251|size=14|text=今日剩余次数：>
+<Text|id=15|x=284.0|y=497.0|color=249|size=14|text=<$STR(N$每日剩余押镖次数)>次>
+<Button|id=16|x=650.0|y=487.0|nimg=custom/hd/bt_ybzt<$STR(S$押镖状态)>.png|color=255|size=18|pimg=custom/hd/bt_ybzt<$STR(S$押镖状态)>_1.png|link=@<$STR(S$领取状态)>>
+<RText|id=17|x=438.0|y=126.0|color=103|size=15|text=<$STR(S$押镖金币)>、<$STR(S$押镖经验)>>
+
+
+[@开始押镖]
+#OR
+CHECKSLAVENAME 普通镖车
+CHECKSLAVENAME 高级镖车
+CHECKSLAVENAME 超级镖车
+#ACT
+SENDMSG 9 <font color='#ff0000'>您当前还有镖车没有护送完成，请放弃任务再来领取任务</font>
+BREAK
+
+#IF
+INSAFEZONE
+#ACT
+SENDMSG 9 <font color='#ff0000'>安全区不允许接镖，请在安全区外接受任务</font>
+BREAK
+
+;---------------------随机镖车等级1-3---------------------
+#IF
+EQUAL <$STR(N$押镖级别)> 1
+#ACT
+goto @开始押镖1
+BREAK
+
+#IF
+EQUAL <$STR(N$押镖级别)> 2
+#ACT
+goto @开始押镖2
+BREAK
+
+#IF
+EQUAL <$STR(N$押镖级别)> 3
+#ACT
+goto @开始押镖3
+BREAK
+
+[@开始押镖1]
+
+#IF
+CHECKLEVELEX < 38
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前镖车押镖需要38级，您的等级不够</font>
+BREAK
+
+#IF
+SMALL <$STR(J2)> 2
+#ACT
+MOV N$押镖等级 1
+INC J2 1
+RECALLMOB 普通镖车 0 200 0
+DartTime 1800 0
+Dartmap 407 326 5
+SendCenterMsg 251 249 您成功接到了一个【普通镖车】的护送任务，请在%d秒内护送完成，否则任务失败！ 0 1800 @押镖超时结束
+SENDMSG 0 「小道消息」：镖师【%S】护送一辆【普通镖车】正从盟重省兄弟镖局悄悄出发，请绿林草莽埋伏好，准备打劫！
+setontimer 205 1
+CLOSE
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>您今日的押镖次数已用完</font>
+
+[@开始押镖2]
+#IF
+CHECKLEVELEX < 42
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前镖车押镖需要42级，您的等级不够</font>
+BREAK
+
+#IF
+SMALL <$STR(J2)> 2
+#ACT
+MOV N$押镖等级 2
+INC J2 1
+RECALLMOB 高级镖车 0 200 0
+DartTime 1800 0
+Dartmap 407 326 10
+SendCenterMsg 251 249 您成功接到了一个【高级镖车】的护送任务，请在%d秒内护送完成，否则任务失败！ 0 1800 @押镖超时结束
+SENDMSG 0 「小道消息」：镖师【%S】护送一辆【高级镖车】正从盟重兄弟镖局悄悄出发，请绿林草莽埋伏好，准备打劫！
+setontimer 205 1
+CLOSE
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>您今日的押镖次数已用完</font>
+
+[@开始押镖3]
+#IF
+CHECKLEVELEX < 46
+#ACT
+SENDMSG 9 <font color='#ff0000'>当前镖车押镖需要46级，您的等级不够</font>
+BREAK
+
+#IF
+SMALL <$STR(J2)> 2
+#ACT
+MOV N$押镖等级 3
+INC J2 1
+RECALLMOB 超级镖车 0 200 0
+DartTime 1800 0
+Dartmap 407 326 10
+SendCenterMsg 251 249 您成功接到了一个【超级镖车】的护送任务，请在%d秒内护送完成，否则任务失败！ 0 1800 @押镖超时结束
+SENDMSG 0 「小道消息」：镖师【%S】护送一辆【超级镖车】正从盟重兄弟镖局悄悄出发，请绿林草莽埋伏好，准备打劫！
+setontimer 205 1
+CLOSE
+#ELSEACT
+SENDMSG 9 <font color='#ff0000'>您今日的押镖次数已用完</font>
+
+[@押镖超时结束]
+#IF
+#ACT
+MOV N$押镖级别 0
+MOV N$镖局总管_任务可交 0
+
+KILLCALLMOB 普通镖车 1 1
+KILLCALLMOB 高级镖车 1 1
+KILLCALLMOB 超级镖车 1 1
+SENDMSG 5 【提示】押镖时间超时，任务结束！
+SENDMSG 5 【提示】押镖时间超时，任务结束！
+SENDMSG 5 【提示】押镖时间超时，任务结束！
+
+[@放弃押镖]
+#IF
+#ACT
+MOV N$押镖级别 0
+MOV N$镖局总管_任务可交 0
+MOV S$押镖状态 0
+MOV S$领取状态 开始押镖
+CLEARDELAYGOTO 1
+KILLCALLMOB 普通镖车 1 1
+KILLCALLMOB 高级镖车 1 1
+KILLCALLMOB 超级镖车 1 1
+SENDMSG 5 【提示】您已经放弃押镖！
+SENDMSG 5 【提示】您已经放弃押镖！
+SENDMSG 5 【提示】您已经放弃押镖！
+CLOSE
+
+[@移动端兴隆镖局A]
+#IF
+CHECKLEVELEX > 0
+#ACT
+MOV S$普通按钮 1
+MOV S$高级按钮 0
+MOV S$超级按钮 0
+MOV S$动态ID 290
+MOV S$特效大小 1
+MOV S$特效X 450
+MOV S$特效Y 300
+MOV N$押镖级别 1
+MOV S$押镖档次 普通镖车
+MOV S$押镖经验 100万经验
+MOV S$押镖金币 50万金币
+GOTO @移动端兴隆镖局显示
+
+[@移动端兴隆镖局B]
+#IF
+CHECKLEVELEX > 0
+#ACT
+MOV S$普通按钮 0
+MOV S$高级按钮 1
+MOV S$超级按钮 0
+MOV S$动态ID 291
+MOV S$特效大小 1
+MOV S$特效X 450
+MOV S$特效Y 300
+MOV N$押镖级别 2
+MOV S$押镖档次 高级镖车
+MOV S$押镖经验 300万经验
+MOV S$押镖金币 100万金币
+GOTO @移动端兴隆镖局显示
+
+[@移动端兴隆镖局C]
+#IF
+CHECKLEVELEX > 0
+#ACT
+MOV S$普通按钮 0
+MOV S$高级按钮 0
+MOV S$超级按钮 1
+MOV S$动态ID 292
+MOV S$特效大小 0.8
+MOV S$特效X 482
+MOV S$特效Y 286
+MOV N$押镖级别 3
+MOV S$押镖档次 超级镖车
+MOV S$押镖经验 500万经验
+MOV S$押镖金币 200万金币
+GOTO @移动端兴隆镖局显示
+}

@@ -1,0 +1,49 @@
+(@BUY @SELL )
+%100
++30
++3
++25
+[@MAIN]
+    #IF
+    #ACT
+        #CALL [通用NPC\沙巴克\主城杂货店.TXT] @主城杂货店
+
+[@物品列表]
+    #IF
+    #ACT
+        Mov N$当前页数 1
+Mov S$ItemList1 随机传送卷
+Mov S$ItemList2 回城卷
+Mov S$ItemList3 随机传送卷包
+Mov S$ItemList4 回城卷包
+        Mov S$ItemList5
+        Mov S$ItemList6
+        Mov S$ItemList7 
+        Mov S$ItemList8 
+        Mov S$ItemList9 
+        Mov S$ItemList10 
+        Mov S$ItemList11 
+        Mov S$ItemList12 
+        Mov S$ItemList13 
+        Mov S$ItemList14 
+        Mov S$ItemList15 
+        Mov S$ItemList16 
+        Mov S$ItemList17 
+        Mov S$ItemList18 
+        Mov S$ItemList19 
+        Mov S$ItemList20 
+        Mov S$ItemList21 
+        Mov S$ItemList22
+        Mov S$ItemList23
+        Mov S$ItemList24
+        Mov S$ItemList25
+        Mov S$ItemList26
+        Mov S$ItemList27
+        Mov S$ItemList28
+        Mov S$ItemList29
+        Mov S$ItemList30
+
+[@SELL]
+    #IF
+    #ACT
+        #CALL [通用NPC\沙巴克\主城杂货店.TXT] @MOBILE_SELL

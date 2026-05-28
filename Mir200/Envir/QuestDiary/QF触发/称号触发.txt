@@ -1,0 +1,20 @@
+[@称号触发]
+{
+[@TitleChangedEx]
+    #IF
+    #ACT
+        MOV N$当前佩戴称号ID <$param1>
+        CLEARDELAYGOTO @刷新称号显示
+        DELAYGOTO 100 @刷新称号显示
+
+[@UntitledEx]
+    #IF
+    #ACT
+        MOV N$当前佩戴称号ID 0
+        DELAYGOTO 100 @刷新称号显示
+
+[@刷新称号显示]
+    #IF
+    #ACT
+        #CALL [\功能脚本\称号穿戴.txt] @称号穿戴    
+}

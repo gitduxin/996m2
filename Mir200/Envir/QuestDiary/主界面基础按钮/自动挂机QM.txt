@@ -1,0 +1,18 @@
+[@自动挂机QM脚本]
+{
+#IF
+Equal <$CLIENTFLAG> 1
+#act
+MOV S$挂机 <Button|x=-57|y=-446|color=251|mimg=private\main\Skill\1900012708.png|size=16|nimg=private\main\Skill\1900012708.png|pimg=private\main\Skill\1900012708.png|link=@主界面自动挂机>
+ADDBUTTON 104 1 <$STR(S$挂机)>
+MOV S$组队 <Button|width=56|height=56|x=-55|y=-360|color=251|mimg=private\main\bottom\1900013014.png|size=16|nimg=private\main\bottom\1900013014.png|pimg=private\main\bottom\1900013014.png|link=@电脑快捷组队>
+ADDBUTTON 104 2 <$STR(S$组队)>
+BREAK
+
+#IF
+Equal <$CLIENTFLAG> 2
+#act
+MOV S$挂机 <Button|x=-127|y=-374|color=251|mimg=private\main\Skill\1900012708.png|size=16|nimg=private\main\Skill\1900012708.png|pimg=private\main\Skill\1900012708.png|link=@主界面自动挂机>
+ADDBUTTON 104 1 <$STR(S$挂机)>
+BREAK
+}

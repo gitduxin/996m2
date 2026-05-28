@@ -1,0 +1,38 @@
+[@MAIN]
+    #IF
+    #SAY
+<Img|x=0|y=0.0|height=220|rotate=0|loadDelay=1|show=0|move=0|img=public/bg_npc_01.png|bg=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=24.0|y=39.0|size=16|color=255|text=这个地方只有拥有10张书页和一根金条的人才能进去\想去藏宝阁吗？>
+<Img|ax=0|x=24.0|y=125.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=47.0|y=124.0|rotate=0|color=251|size=16|text=我有书页和金条，请让我通过|link=@htongguo>
+<Layout|x=18.0|y=118.0|width=280|height=30|rotate=0|link=@htongguo>
+<Img|ax=0|x=24.0|y=177.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=47.0|y=177.0|rotate=0|color=251|size=16|text=我什么都没有|link=@exit>
+<Layout|x=18.0|y=171.0|width=280|height=30|rotate=0|link=@exit>
+
+[@htongguo]
+    #IF
+        CHECKLEVELEX < 32
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该地图需要32级才能进入</FONT>
+        BREAK
+
+    #IF
+        CHECKMONEY 书页 < 10
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>需要10张书页</FONT>
+        BREAK
+
+    #IF
+        NOT checkitem 金条 1
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>需要1根金条</FONT>
+        BREAK
+
+    #IF
+    #ACT
+        MONEY 书页 - 10
+        take 金条 1
+        mapmove h202 8 52

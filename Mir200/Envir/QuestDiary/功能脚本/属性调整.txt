@@ -1,0 +1,90 @@
+[@属性调整]
+{
+    #IF
+    #ACT
+        MOV S$人物身上_属性称号显示 %S\
+
+    #IF
+        LARGE <$STR(U254)> 0
+    #ACT
+        INC S$人物身上_属性称号显示 斩杀「<$STR(U254)>」人
+
+    #IF
+        NOT CheckNational 0
+    #ACT
+        INC S$人物身上_属性称号显示 \<$NATIONNAME>【<$nationjob<$NATIONJOBID>>】
+
+    #IF
+        NOT EQUAL <$STR(S$人物身上_属性称号显示)> %S\
+    #ACT
+        SETRANKLEVELNAME <$STR(S$人物身上_属性称号显示)>
+
+    #IF
+        EQUAL <$STR(U20)> 1
+    #ACT
+        ;万人敬仰 攻魔道+5%  HP MP+5% 暴击+5%
+        ChangeHumNewValue 35 500 65535
+        ChangeHumNewValue 21 5 65535
+        ChangeHumNewValue 30 5 65535
+        ChangeHumNewValue 31 5 65535
+        #CALL [\功能脚本\称号穿戴.txt] @称号穿戴
+    #ELSEACT
+        ChangeHumNewValue 35 500 1
+        ChangeHumNewValue 21 5 1
+        ChangeHumNewValue 30 5 1
+        ChangeHumNewValue 31 5 1
+        #CALL [\功能脚本\称号穿戴.txt] @称号穿戴
+
+    #IF
+        NOT EQUAL <$STR(U100)> 0
+    #ACT
+        ChangeHumNewValue 1 <$STR(U100)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U101)> 0
+    #ACT
+        ChangeHumNewValue 75  <$STR(U101)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U102)> 0
+    #ACT
+        ChangeHumNewValue 65 <$STR(U102)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U103)> 0
+    #ACT
+        ChangeHumNewValue 32 <$STR(U103)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U104)> 0
+    #ACT
+        ChangeHumNewValue 76 <$STR(U104)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U105)> 0
+    #ACT
+        ChangeHumNewValue 3 <$STR(U105)> 65535
+        ChangeHumNewValue 4 <$STR(U105)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U106)> 0
+    #ACT
+        ChangeHumNewValue 5 <$STR(U106)> 65535
+        ChangeHumNewValue 6 <$STR(U106)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U107)> 0
+    #ACT
+        ChangeHumNewValue 7 <$STR(U107)> 65535
+        ChangeHumNewValue 8 <$STR(U107)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U108)> 0
+    #ACT
+        ChangeHumNewValue 36 <$STR(U108)> 65535
+
+    #IF
+        NOT EQUAL <$STR(U109)> 0
+    #ACT
+        ChangeHumNewValue 37 <$STR(U109)> 65535
+}   

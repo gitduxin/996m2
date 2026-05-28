@@ -1,0 +1,9 @@
+[@MAIN]
+<Img|move=0|img=public/bg_npc_01.png|loadDelay=1|bg=1|reset=1|show=0>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Text|x=30|y=20|color=1005|size=18|text=<$NPCNAME>>
+<Img|x=33.0|y=143.0|img=public/btn_npcfh_03.png|esc=0>
+<Text|ay=1|x=60.0|y=139.0|size=16|color=1001|text=离开|link=@exit>
+<Layout|ax=0|x=16.0|y=131.0|width=150|height=40|rotate=0|link=@exit>
+<RText|x=27.0|y=52.0|color=1001|size=16|text=来这么偏僻的地方？\叫什么名字？<$USERNAME>？怎么是这么个名字？\我现在有事很忙，你走吧>

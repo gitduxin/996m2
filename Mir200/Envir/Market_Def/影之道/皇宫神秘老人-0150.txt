@@ -1,0 +1,27 @@
+[@main]
+<Img|x=0|y=0.0|height=220|rotate=0|loadDelay=1|show=0|move=0|img=public/bg_npc_01.png|bg=1|reset=1>
+<Layout|x=545|y=0|width=80|height=80|link=@exit>
+<Button|x=546|y=0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=18.0|y=22.0|color=255|size=14|text=里面便是沙巴克的幻境秘道，\多年来只有沙巴克的成员可以独享里面的宝藏。\但现在我那个孪生兄弟也知道了进入的方法。\要注意里面的收费是与幻境相同而有别于其他地方的\进入秘道，我需要收取的10万金币作为费用\你只有同意以上收费标准,我才能送你进入沙巴克幻境秘道中。>
+<Img|ax=0|x=24.0|y=170.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=47.0|y=170.0|rotate=0|color=251|size=16|text=去沙影之道一层|link=@去沙影之道一层>
+<Layout|x=13.0|y=166.0|width=150|height=30|rotate=0|link=@去沙影之道一层>
+<Img|ax=0|x=225.0|y=170.0|esc=0|img=public/btn_npcfh_03.png>
+<RText|ax=0|x=248.0|y=170.0|rotate=0|color=251|size=16|text=离开|link=@exit>
+<Layout|x=209.0|y=166.0|width=150|height=30|rotate=0|link=@exit>
+
+
+[@去沙影之道一层]
+#IF
+CHECKMONEY 金币 < 100000
+#ACT
+MessageBox 传送需要10万金币，您的金币不够！
+break
+
+#IF
+ISCASTLEGUILD
+#ACT
+MONEY 金币 - 100000
+MapMove h201 120 190
+#ELSEACT
+MessageBox 你还不是沙巴克成员，不能传送！

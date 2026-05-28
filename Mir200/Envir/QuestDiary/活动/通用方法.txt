@@ -1,0 +1,784 @@
+[@通用方法]
+{
+[@行会人员战力显示]
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        DELBUTTON 3 11
+        MOV S$图标1 <Text|color=253|x=10|y=55|size=16|text=PK值：>
+        INC S$图标1 <Text|text=<$PKPOINT>|x=55|y=55|size=16|color=251>
+        addbutton 3 11 <$STR(S$图标1)>
+        DELBUTTON 3 12
+        MOV S$图标1 <Text|color=253|x=10|y=32|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$PLAYERPOWER>|x=72|y=32|size=16|color=251>
+        addbutton 3 12 <$STR(S$图标1)>
+    #ELSEACT
+        DELBUTTON 3 11
+        MOV S$图标1 <Text|color=253|x=3|y=45|size=16|text=PK值：>
+        INC S$图标1 <Text|text=<$PKPOINT>|x=59|y=45|size=16|color=251>
+        addbutton 3 11 <$STR(S$图标1)>
+        DELBUTTON 3 12
+        MOV S$图标1 <Text|color=253|x=3|y=25|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$PLAYERPOWER>|x=65|y=25|size=16|color=251>
+        addbutton 3 12 <$STR(S$图标1)>
+
+[@非行会人员战力显示]
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        DELBUTTON 3 11
+        MOV S$图标1 <Text|color=253|x=9|y=38|size=16|text=PK值：>
+        INC S$图标1 <Text|text=<$PKPOINT>|x=59|y=38|size=16|color=251>
+        addbutton 3 11 <$STR(S$图标1)>
+        DELBUTTON 3 12
+        MOV S$图标1 <Text|color=253|x=10|y=12|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$PLAYERPOWER>|x=79|y=12|size=16|color=251>
+        addbutton 3 12 <$STR(S$图标1)>
+    #ELSEACT
+        DELBUTTON 3 11
+        MOV S$图标1 <Text|color=253|x=3|y=22|size=16|text=PK值：>
+        INC S$图标1 <Text|text=<$PKPOINT>|x=50|y=22|size=16|color=251>
+        addbutton 3 11 <$STR(S$图标1)>
+        DELBUTTON 3 12
+        MOV S$图标1 <Text|color=253|x=3|y=5|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$PLAYERPOWER>|x=60|y=5|size=16|color=251>
+        addbutton 3 12 <$STR(S$图标1)>
+
+[@查看非行会人员装备显示]
+    #IF
+    #ACT
+        DELBUTTON 301 12
+        MOV S$图标1 <Text|color=253|x=10|y=5|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$STR(N$查看玩家战力值)>|x=72|y=5|size=16|color=251>
+        addbutton 301 12 <$STR(S$图标1)>
+
+[@查看行会人员装备显示]
+    #IF
+        Equal <$CLIENTFLAG> 2
+    #ACT
+        DELBUTTON 301 12
+        MOV S$图标1 <Text|color=253|x=10|y=35|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$STR(N$查看玩家战力值)>|x=72|y=35|size=16|color=251>
+        addbutton 301 12 <$STR(S$图标1)>
+    #ELSEACT
+        DELBUTTON 301 12
+        MOV S$图标1 <Text|color=253|x=5|y=25|size=16|text=战力值：>
+        INC S$图标1 <Text|text=<$STR(N$查看玩家战力值)>|x=72|y=25|size=16|color=251>
+        addbutton 301 12 <$STR(S$图标1)>
+
+
+;--------------------------------------退出行会领地--------------------------------------
+[@退出行会后传出领地]
+    #IF
+    #ACT
+        LeftStr <$MAP> 4 S$获取字符串_地图前四
+
+    #IF
+        EQUAL <$STR(S$获取字符串_地图前四)> hhld
+    #ACT
+        MapMove 3 330 330 5
+
+;--------------------------------------世界等级追赶--------------------------------------
+;[@追赶BUFF]
+;    #IF
+;        NOT ISADMIN
+;        LARGE <$KFDAY> 1
+;        LARGE <$STR(G2)> 0
+;    #ACT
+;        FORMULATION <$STR(G2)>-3 N$当前世界等级
+;    #ELSEACT
+;        BREAK
+
+;    #OR
+;        CHECKLEVELEX > <$STR(N$当前世界等级)>
+;        CHECKLEVELEX = <$STR(N$当前世界等级)>
+;    #ACT
+;        DELBUFF 10005
+;        BREAK
+;    #ELSEACT
+;        ADDBUFF 10005
+
+;--------------------------------------死亡复活--------------------------------------
+[@安全复活]
+    #IF
+        EQUAL <$CLIENTFLAG> 1
+    #SAY
+<Img|x=-18.0|y=-59.0|move=0|bg=1|reset=1|show=4|img=custom/zdy/bg_fuhuo.png|esc=1|loadDelay=1>
+<Text|x=121.0|y=-52.0|color=249|size=18|text=角色已死亡,是否复活在盟重土城？>
+<Button|x=181.0|y=-18.0|nimg=custom/zdy/btn_fuhuo.png|pimg=custom/zdy/btn_fuhuo1.png|size=18|color=255|link=@死亡回城>
+<Text|ay=1|x=268.0|y=1.0|color=103|size=18|text=(<$STR(N$安全复活时间)>)>
+    #ELSESAY
+<Img|x=393.0|y=244.0|bg=1|show=0|img=custom/zdy/bg_fuhuo.png|move=0|loadDelay=1|reset=1|esc=1>
+<Text|x=532.0|y=251.0|color=249|size=18|text=角色已死亡,是否复活在盟重土城？>
+<Button|x=592.0|y=285.0|size=18|color=255|nimg=custom/zdy/btn_fuhuo.png|pimg=custom/zdy/btn_fuhuo1.png|link=@死亡回城>
+<Text|ay=1|x=679.0|y=304.0|size=18|color=103|text=(<$STR(N$安全复活时间)>)>
+
+[@死亡回城]
+    #IF
+    #ACT
+        REALIVE
+        DETOXIFCATION
+        addhpper = 10 0
+        MOV N$人物当前是否死亡 0
+        MOV N$押镖级别 0
+        MAPMOVE 3 330 330 5
+        SETOFFTIMER 207
+
+    ;沙巴克成员 在开启沙巴克战争期间，在沙巴克范围死的 均复活在此点
+    #IF
+        ISCASTLEGUILD
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        MAPMOVE 3 645 289
+    #ELSEACT
+        MAPMOVE 3 330 330 5
+
+;--------------------------------------回收系统--------------------------------------
+;[@一键回收]
+;    #IF
+;    #ACT
+;        MESSAGEBOX 确定回收装备吗？ @执行一键回收 @close
+
+;[@执行一键回收]
+;    #IF
+;    #ACT
+;        SENDMSG 7 开始回收装备！
+;        DELRECYCLINGTYPE  -1
+;        ADDRECYCLINGTYPE 1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16
+;        RECYCLING
+
+;[@开启自动回收]
+;    #IF
+;    #ACT
+;        DELRECYCLINGTYPE  -1
+;        ADDRECYCLINGTYPE 1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16
+;        CALCVAR HUMAN 回收_是否自动回收 = 1
+;        SAVEVAR HUMAN 回收_是否自动回收
+;        SENDMSG 7 已开启自动回收,负重小于30或背包空格数小于10格自动回收
+
+;[@关闭自动回收]
+;    #IF
+;    #ACT
+;        DELRECYCLINGTYPE  -1
+;        CALCVAR HUMAN 回收_是否自动回收 = 0
+;        SAVEVAR HUMAN 回收_是否自动回收
+;        sendmsg 7 已关闭自动回收
+
+;[@RECYCLING]
+;    #IF
+;    #ACT
+;        MOV S$回收数据 <$RECYITEMS>
+;        sendmsg 6 回收成功！
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,1)> 8
+;    #ACT
+;        sendmsg 6 回收获得金币：<$GETSTRVALUE(S$回收数据,1)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,21)> 0
+;    #ACT
+;        sendmsg 6 回收获得沃玛碎片：<$GETSTRVALUE(S$回收数据,21)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,22)> 0
+;    #ACT
+;        sendmsg 6 回收获得祖玛碎片：<$GETSTRVALUE(S$回收数据,22)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,23)> 0
+;    #ACT
+;        sendmsg 6 回收获得赤月碎片：<$GETSTRVALUE(S$回收数据,23)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,24)> 0
+;    #ACT
+;        sendmsg 6 回收获得雷霆碎片：<$GETSTRVALUE(S$回收数据,24)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,25)> 0
+;    #ACT
+;        sendmsg 6 回收获得传说碎片：<$GETSTRVALUE(S$回收数据,25)>
+
+;    #IF
+;        LARGE <$GETSTRVALUE(S$回收数据,26)> 0
+;    #ACT
+;        sendmsg 6 回收获得五彩石：<$GETSTRVALUE(S$回收数据,26)>
+
+;[@刷随机沃玛怪物]
+;    #IF
+;    #ACT
+;        MOVR N$随机秘境怪物 6
+;        INC N$随机秘境怪物 1
+;        MOV S$当前怪物名称
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 1
+;    #ACT
+;        MOV S$当前怪物名称 野猪统领
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 2
+;    #ACT
+;        MOV S$当前怪物名称 野猪先锋
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 3
+;    #ACT
+;        MOV S$当前怪物名称 毒蝎战士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 4
+;    #ACT
+;        MOV S$当前怪物名称 变异楔蛾
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 5
+;    #ACT
+;        MOV S$当前怪物名称 精英沃玛战士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 6
+;    #ACT
+;        MOV S$当前怪物名称 沃玛将军
+
+
+;    #IF
+;    #ACT
+;        MOVR N$当前怪物真假 2
+;        INC N$当前怪物真假 1
+
+;    #IF
+;        EQUAL <$STR(N$当前怪物真假)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SendCenterMsg 251 249 您进入了<$STR(S$副本名称)>,当前为第<$STR(N$当前怪物波次)>波,限时%d秒, 0 600 @秘境超时结束
+
+;[@刷随机祖玛怪物]
+;    #IF
+;    #ACT
+;        MOVR N$随机秘境怪物 9
+;        INC N$随机秘境怪物 1
+;        MOV S$当前怪物名称
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 1
+;    #ACT
+;        MOV S$当前怪物名称 祖玛狂战士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 2
+;    #ACT
+;        MOV S$当前怪物名称 祖玛刀斧手
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 3
+;    #ACT
+;        MOV S$当前怪物名称 封魔守卫
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 4
+;    #ACT
+;        MOV S$当前怪物名称 镇殿卫士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 5
+;    #ACT
+;        MOV S$当前怪物名称 食骸守卫
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 6
+;    #ACT
+;        MOV S$当前怪物名称 掘墓亡灵
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 7
+;    #ACT
+;        MOV S$当前怪物名称 祖玛食人魔
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 8
+;    #ACT
+;        MOV S$当前怪物名称 半兽血魔
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 9
+;    #ACT
+;        MOV S$当前怪物名称 裂骨血魔
+
+;    #IF
+;    #ACT
+;        MOVR N$当前怪物真假 2
+;        INC N$当前怪物真假 1
+
+;    #IF
+;        EQUAL <$STR(N$当前怪物真假)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249 
+;        SendCenterMsg 251 249 您进入了<$STR(S$副本名称)>,当前为第<$STR(N$当前怪物波次)>波,限时%d秒, 0 600 @秘境超时结束
+
+;[@刷随机赤月怪物]
+;    #IF
+;    #ACT
+;        MOVR N$随机秘境怪物 17
+;        INC N$随机秘境怪物 1
+;        MOV S$当前怪物名称
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 1
+;    #ACT
+;        MOV S$当前怪物名称 银角勇士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 2
+;    #ACT
+;        MOV S$当前怪物名称 金角力士
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 3
+;    #ACT
+;        MOV S$当前怪物名称 峡谷屠夫
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 4
+;    #ACT
+;        MOV S$当前怪物名称 峡谷石怪
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 5
+;    #ACT
+;        MOV S$当前怪物名称 峡谷骑兵
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 6
+;    #ACT
+;        MOV S$当前怪物名称 虚空魔犬
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 7
+;    #ACT
+;        MOV S$当前怪物名称 火·蚩牛
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 8
+;    #ACT
+;        MOV S$当前怪物名称 风·妖魈
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 9
+;    #ACT
+;        MOV S$当前怪物名称 雷·狰狞
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 10
+;    #ACT
+;        MOV S$当前怪物名称 冰·玄魁
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 11
+;    #ACT
+;        MOV S$当前怪物名称 镇墓兽
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 12
+;    #ACT
+;        MOV S$当前怪物名称 雷·狰狞
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 13
+;    #ACT
+;        MOV S$当前怪物名称 镇守先锋
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 14
+;    #ACT
+;        MOV S$当前怪物名称 迦楼罗
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 15
+;    #ACT
+;        MOV S$当前怪物名称 虚空掠食者
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 16
+;    #ACT
+;        MOV S$当前怪物名称 毒·尸煞
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 17
+;    #ACT
+;        MOV S$当前怪物名称 墓地镇守统领 
+
+
+;    #IF
+;    #ACT
+;        MOVR N$当前怪物真假 2
+;        INC N$当前怪物真假 1
+
+;    #IF
+;        EQUAL <$STR(N$当前怪物真假)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SendCenterMsg 251 249 您进入了<$STR(S$副本名称)>,当前为第<$STR(N$当前怪物波次)>波,限时%d秒, 0 600 @秘境超时结束
+
+;[@刷随机雷霆怪物]
+;    #IF
+;    #ACT
+;        MOVR N$随机秘境怪物 22
+;        INC N$随机秘境怪物 1
+;        MOV S$当前怪物名称
+
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 1
+;    #ACT
+;        MOV S$当前怪物名称 混沌血魔
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 2
+;    #ACT
+;        MOV S$当前怪物名称 遗忘祭司
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 3
+;    #ACT
+;        MOV S$当前怪物名称 遗忘先锋
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 4
+;    #ACT
+;        MOV S$当前怪物名称 混沌异兽
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 5
+;    #ACT
+;        MOV S$当前怪物名称 黑暗主教
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 6
+;    #ACT
+;        MOV S$当前怪物名称 黑暗伯爵
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 7
+;    #ACT
+;        MOV S$当前怪物名称 护法白虎神
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 8
+;    #ACT
+;        MOV S$当前怪物名称 黑暗祷告者
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 9
+;    #ACT
+;        MOV S$当前怪物名称 绿魔精英
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 10
+;    #ACT
+;        MOV S$当前怪物名称 深渊屠夫
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 11
+;    #ACT
+;        MOV S$当前怪物名称 烈焰魔龙
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 12
+;    #ACT
+;        MOV S$当前怪物名称 牛魔守卫
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 13
+;    #ACT
+;        MOV S$当前怪物名称 冰霜邪魔
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 14
+;    #ACT
+;        MOV S$当前怪物名称 烈焰巨魔
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 15
+;    #ACT
+;        MOV S$当前怪物名称 禁地行刑者
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 16
+;    #ACT
+;        MOV S$当前怪物名称 禁地裁决者
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 17
+;    #ACT
+;        MOV S$当前怪物名称 魔龙教主 
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 18
+;    #ACT
+;        MOV S$当前怪物名称 神殿大祭司 
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 19
+;    #ACT
+;        MOV S$当前怪物名称 魔域统领 
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 20
+;    #ACT
+;        MOV S$当前怪物名称 尸魔步兵
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 21
+;    #ACT
+;        MOV S$当前怪物名称 禁地统领
+
+;    #IF
+;        EQUAL <$STR(N$随机秘境怪物)> 22
+;    #ACT
+;        MOV S$当前怪物名称 遗忘统领
+
+;    #IF
+;    #ACT
+;        MOVR N$当前怪物真假 2
+;        INC N$当前怪物真假 1
+
+;    #IF
+;        EQUAL <$STR(N$当前怪物真假)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SendCenterMsg 251 249 您进入了<$STR(S$副本名称)>,当前为第<$STR(N$当前怪物波次)>波,限时%d秒, 0 600 @秘境超时结束
+
+;[@刷随机沃玛秘境BOSS]
+;    #IF
+;        NOT CheckMirrorMap <$STR(S$副本名称)>_<$USERNAME>
+;    #ACT
+;        BREAK
+
+;    #IF
+;        EQUAL <$STR(N$关底BOSS已刷新)> 1
+;    #ACT
+;        BREAK
+
+;    #IF
+;    #ACT
+;        MOV N$关底BOSS已刷新 1
+
+;    #IF
+;    #ACT
+;        MOVR N$沃玛秘境BOSS_ID 3
+;        INC N$沃玛秘境BOSS_ID 1
+
+;    #IF
+;        EQUAL <$STR(N$沃玛秘境BOSS_ID)> 1
+;    #ACT
+;        MOV S$当前怪物名称 万年尸王
+
+;    #IF
+;        EQUAL <$STR(N$沃玛秘境BOSS_ID)> 2
+;    #ACT
+;        MOV S$当前怪物名称 沃玛领主
+
+;    #IF
+;        EQUAL <$STR(N$沃玛秘境BOSS_ID)> 3
+;    #ACT
+;        MOV S$当前怪物名称 暗之触龙神
+
+;    #IF
+;        EQUAL <$STR(S$BOSS真伪)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SENDMSG 5 沃玛秘境关底BOSS【<$STR(S$当前怪物名称)>】已出现。
+
+;[@刷随机祖玛秘境BOSS]
+;    #IF
+;        NOT CheckMirrorMap <$STR(S$副本名称)>_<$USERNAME>
+;    #ACT
+;        BREAK
+
+;    #IF
+;        EQUAL <$STR(N$关底BOSS已刷新)> 1
+;    #ACT
+;        BREAK
+
+;    #IF
+;    #ACT
+;        MOV N$关底BOSS已刷新 1
+
+
+;    #IF
+;    #ACT
+;        MOVR N$祖玛秘境BOSS_ID 3
+;        INC N$祖玛秘境BOSS_ID 1
+;        
+;    #IF
+;        EQUAL <$STR(N$祖玛秘境BOSS_ID)> 1
+;    #ACT
+;        MOV S$当前怪物名称 祖玛领主
+
+;    #IF
+;        EQUAL <$STR(N$祖玛秘境BOSS_ID)> 2
+;    #ACT
+;        MOV S$当前怪物名称 镇殿统领
+
+;    #IF
+;        EQUAL <$STR(N$祖玛秘境BOSS_ID)> 3
+;    #ACT
+;        MOV S$当前怪物名称 邪恶骨王
+
+;    #IF
+;        EQUAL <$STR(S$BOSS真伪)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SENDMSG 5 祖玛秘境关底BOSS【<$STR(S$当前怪物名称)>】已出现。
+;        
+
+;[@刷随机赤月秘境BOSS]
+;    #IF
+;        NOT CheckMirrorMap <$STR(S$副本名称)>_<$USERNAME>
+;    #ACT
+;        BREAK
+
+;    #IF
+;        EQUAL <$STR(N$关底BOSS已刷新)> 1
+;    #ACT
+;        BREAK
+;    
+;    #IF
+;    #ACT
+;        MOV N$关底BOSS已刷新 1
+
+;    #IF
+;    #ACT
+;        MOVR N$赤月秘境BOSS_ID 4
+;        INC N$赤月秘境BOSS_ID 1
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 1
+;    #ACT
+;        MOV S$当前怪物名称 火牛神
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 2
+;    #ACT
+;        MOV S$当前怪物名称 虚空领主
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 3
+;    #ACT
+;        MOV S$当前怪物名称 魔化饕餮
+
+;    #IF
+;        EQUAL <$STR(S$BOSS真伪)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SENDMSG 5 赤月秘境关底BOSS【<$STR(S$当前怪物名称)>】已出现。
+
+;[@刷随机雷霆秘境BOSS]
+;    #IF
+;        NOT CheckMirrorMap <$STR(S$副本名称)>_<$USERNAME>
+;    #ACT
+;        BREAK
+
+;    #IF
+;        EQUAL <$STR(N$关底BOSS已刷新)> 1
+;    #ACT
+;        BREAK
+;    
+;    #IF
+;    #ACT
+;        MOV N$关底BOSS已刷新 1
+
+;    #IF
+;    #ACT
+;        MOVR N$雷霆秘境BOSS_ID 6
+;        INC N$雷霆秘境BOSS_ID 1
+
+;    #IF
+;        EQUAL <$STR(N$雷霆秘境BOSS_ID)> 1
+;    #ACT
+;        MOV S$当前怪物名称 混沌主宰
+
+;    #IF
+;        EQUAL <$STR(N$雷霆秘境BOSS_ID)> 2
+;    #ACT
+;        MOV S$当前怪物名称 镇殿魔龙
+
+;    #IF
+;        EQUAL <$STR(N$雷霆秘境BOSS_ID)> 3
+;    #ACT
+;        MOV S$当前怪物名称 堕落骑士
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 4
+;    #ACT
+;        MOV S$当前怪物名称 远古监察使
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 5
+;    #ACT
+;        MOV S$当前怪物名称 禁地圣兽
+
+;    #IF
+;        EQUAL <$STR(N$赤月秘境BOSS_ID)> 6
+;    #ACT
+;        MOV S$当前怪物名称 域外邪魔
+
+;    #IF
+;        EQUAL <$STR(S$BOSS真伪)> 1
+;    #ACT
+;        INC S$当前怪物名称 (假)
+
+;    #IF
+;    #ACT
+;        CLEARDELAYGOTO 1
+;        MonGenEx <$STR(S$副本名称)>_<$USERNAME> 24 24 <$STR(S$当前怪物名称)> 1 1 0 249
+;        SENDMSG 5 赤月秘境关底BOSS【<$STR(S$当前怪物名称)>】已出现。
+
+;[@秘境超时结束]
+;    #IF
+;    #ACT
+;        MAPMOVE 3 330 330 5
+;        GOTO @清理秘境地图资源
+
+;[@清理秘境地图资源]
+;    #IF
+;    #ACT
+;        MOV N$关底BOSS已刷新 0
+;        CLEARMAPMON <$STR(S$副本名称)>_<$USERNAME>
+;        CLEARDELAYGOTO 1
+}

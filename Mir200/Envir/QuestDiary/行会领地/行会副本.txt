@@ -1,0 +1,134 @@
+[@行会副本]
+{
+    #IF
+    #SAY
+<Img|x=102.0|y=-10.0|width=800|height=500|rotate=0|show=0|loadDelay=1|reset=1|move=0|bg=1|img=custom/hd/bg_hhfb.png|esc=1>
+<Layout|x=823.0|y=60.0|width=80|height=80|link=@exit>
+<Button|x=850.0|y=75.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<RText|x=280.0|y=108.0|color=103|size=14|text=掌门人开启行会副本以后才能进入，每日只能开启一次>
+<RText|x=280.0|y=130.0|color=103|size=14|text=开启以后，副本限时1小时>
+<RText|x=280.0|y=152.0|color=103|size=14|text=该地图经验倍数为3倍经验>
+<RText|x=280.0|y=174.0|color=103|size=14|text=该地图内不允许使用随机>
+<RText|x=280.0|y=195.0|color=103|size=14|text=该地图小怪BOSS较多，请尽量多人完成>
+<Img|x=257.0|y=109.0|img=custom/hd/point.png|esc=0>
+<Img|x=257.0|y=131.0|img=custom/hd/point.png|esc=0>
+<Img|x=257.0|y=154.0|img=custom/hd/point.png|esc=0>
+<Img|x=257.0|y=175.0|img=custom/hd/point.png|esc=0>
+<Img|x=257.0|y=197.0|img=custom/hd/point.png|esc=0>
+<Button|x=430.0|y=385.0|color=255|size=18|pimg=custom/hd/bt_jrhhfb1.png|nimg=custom/hd/bt_jrhhfb.png|link=@进入行会副本>
+
+    #IF
+        CHECKVAR GUILD hhdj = 0
+    #SAY
+<RText|x=260.0|y=234.0|color=250|size=16|text=0级行会完成每日行会副本任务，可以获取如下奖励:>
+<RText|x=260.0|y=270.0|color=103|size=15|text=1、功勋值加30，经验值30万，金币20万>
+<RText|x=260.0|y=294.0|color=103|size=15|text=2、行会功勋增加30、行会金币增加20000>
+
+    #IF
+        CHECKVAR GUILD hhdj = 1
+    #SAY
+<RText|x=260.0|y=234.0|color=250|size=16|text=1级行会完成每日行会副本任务，可以获取如下奖励:>
+<RText|x=260.0|y=270.0|color=103|size=15|text=1、功勋值加50，经验值50万，金币25万>
+<RText|x=260.0|y=294.0|color=103|size=15|text=2、行会功勋增加50、行会金币增加30000>
+
+    #IF
+        CHECKVAR GUILD hhdj = 2
+    #SAY
+<RText|x=260.0|y=234.0|color=250|size=16|text=2级行会完成每日行会副本任务，可以获取如下奖励:>
+<RText|x=260.0|y=270.0|color=103|size=15|text=1、功勋值加70，经验值70万，金币30万>
+<RText|x=260.0|y=294.0|color=103|size=15|text=2、行会功勋增加70、行会金币增加40000>
+
+    #IF
+        CHECKVAR GUILD hhdj = 3
+    #SAY
+<RText|x=260.0|y=234.0|color=250|size=16|text=3级行会完成每日行会副本任务，可以获取如下奖励:>
+<RText|x=260.0|y=270.0|color=103|size=15|text=1、功勋值加100，经验值100万，金币35万>
+<RText|x=260.0|y=294.0|color=103|size=15|text=2、行会功勋增加100、行会金币增加50000>
+
+    #IF
+        EQUAL <$STR(J8)> 0
+    #SAY
+<Img|x=260.0|y=358.0|img=public/btn_npcfh_03.png|esc=0>
+<RText|x=279.0|y=357.0|color=251|size=16|text=领取行会任务|link=@领取每日行会副本任务>
+<Layout|x=248.0|y=350.0|width=180|height=35|rotate=0|link=@领取每日行会副本任务>
+
+    #IF
+        EQUAL <$STR(J8)> 1
+    #SAY
+<RText|x=262.0|y=359.0|color=251|size=14|text=任务情况：进入行会副本，找到行会任务使者NPC提交任务>
+
+    #IF
+        EQUAL <$STR(J8)> 2
+    #SAY
+<RText|x=262.0|y=359.0|color=251|size=14|text=任务情况：您今日任务已经完成，请明日再来>
+
+[@领取每日行会副本任务]
+    #IF
+        CHECKLEVELEX > 34
+    #ACT
+        MOV J8 1
+        NEWCHANGETASK 21
+        goto @行会副本
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>需要35级以上的侠士才能领取!</font>
+
+
+[@进入行会副本]
+    #IF
+        CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>当前行会副本没有开启!</font>
+        break
+
+    #IF
+        NOT HAVEGUILD
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>您当前没有行会，无法进入!</font>
+        break
+
+    #IF
+        CHECKVAR GUILD hhld = 0
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>当前行会领地没有开放，无法进入!</font>
+        break
+
+    #IF
+        CHECKVAR GUILD hhfb_<$YEAR>_<$MONTH>_<$DAY> = 1
+HOUR <$GUILD(hhfbhour)> <$GUILD(hhfbhour)>
+MIN  00 59
+    #ACT
+        MapMove <$STR(S9)>行会副本 132 49 3
+        MOV S$行会副本开启时间 <$YEAR>-<$MONTH>-<$DAY>-<$GUILD(hhfbhour)>-0-0
+        MOV S$行会副本现在时间 <$YEAR>-<$MONTH>-<$DAY>-<$HOUR>-<$MINUTE>-<$SECOND>
+        Taketime <$STR(S$行会副本开启时间)> <$STR(S$行会副本现在时间)>
+        MOV N$行会副本剩余时间 3600
+        DEC N$行会副本剩余时间 <$Timeresult>
+        SENDDELAYMSG 该地图将在%s后关闭 <$STR(N$行会副本剩余时间)> 253 1 @出行会副本
+    #ELSEACT
+        SENDMSG 9 <font color='#ff0000'>当前行会副本开启时间为<$GUILD(hhfbhour)>点整，暂时无法进入</font>
+
+[@出行会副本]
+    #IF
+    #ACT
+        MapMove 3 330 330 5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

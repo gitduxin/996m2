@@ -1,0 +1,132 @@
+[@初级副本]
+{
+    #IF
+    #ACT
+        MOV N$僵尸矿洞选中 1
+        MOV N$骷髅洞穴选中 0
+        MOV N$蜈蚣洞穴选中 0
+        MOV N$石墓洞穴选中 0
+        MOV N$沃玛寺庙选中 0
+        MOV S$当前展示图片 jiangshi
+        MOV S$当前传送地图名 僵尸洞
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、普通装备>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+        GOTO @显示页面
+
+[@显示页面]
+    #IF
+    #SAY
+        <Img|x=40|y=25|move=0|loadDelay=1|esc=1|bg=1|show=0|img=custom/zdy/img_move.png|reset=1>
+        <Layout|x=618|y=25|width=80|height=80|link=@exit>
+        <Button|x=649|y=27|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+        <Button|ay=1|x=60|y=125|nimg=custom/zdy/btn_xuanzhong<$STR(N$僵尸矿洞选中)>.png|size=18|color=103|text=僵尸矿洞|link=@选择地图#传送地图名=僵尸洞#展示图片=jiangshi>
+        <Button|x=60|y=180|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$骷髅洞穴选中)>.png|color=103|text=骷髅洞穴|link=@选择地图#传送地图名=骷髅洞#展示图片=kulou>
+        <Button|x=60|y=235|size=18|nimg=custom/zdy/btn_xuanzhong<$STR(N$蜈蚣洞穴选中)>.png|color=103|text=蜈蚣洞穴|link=@选择地图#传送地图名=蜈蚣洞#展示图片=wugong>
+        <Button|ay=1|x=60|y=290|nimg=custom/zdy/btn_xuanzhong<$STR(N$石墓洞穴选中)>.png|size=18|color=103|text=石墓洞穴|link=@选择地图#传送地图名=石墓洞#展示图片=shimu>
+        <Button|ay=1|x=60|y=345|nimg=custom/zdy/btn_xuanzhong<$STR(N$沃玛寺庙选中)>.png|size=18|color=103|text=沃玛寺庙|link=@选择地图#传送地图名=沃玛寺庙#展示图片=woma>
+        <Img|x=241|y=75|width=380|height=280|img=custom/zdy/<$STR(S$当前展示图片)>.png|esc=0>
+        <Button|x=478|y=518|color=103|nimg=custom/zdy/btn_move.png|size=18|link=@进入地图>
+        <Img|x=-2.0|y=5.3|img=custom/zdy/long.png|esc=0>
+        <$STR(S$进入条件)>
+        <$STR(S$地图产出)>
+
+[@进入地图]
+    #IF
+        CHECKUNDERWAR 沙巴克
+    #ACT
+        SENDMSG 9 <font color='#ff0000'>沙巴克期间不允许下图</font>
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 僵尸洞
+    #ACT
+        MAPMOVE D401 25 181
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 骷髅洞
+    #ACT
+        MAPMOVE D001 151 362
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 蜈蚣洞
+    #ACT
+        MAPMOVE D601 208 238
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 石墓洞
+    #ACT
+        MAPMOVE D711 205 198
+        BREAK
+
+    #IF
+        EQUAL <$STR(S$当前传送地图名)> 沃玛寺庙
+    #ACT
+        MAPMOVE D021 76 74
+        BREAK
+
+[@选择地图]
+    #IF
+        EQUAL <$STR(S$传送地图名)> 僵尸洞
+    #ACT
+        MOV N$僵尸矿洞选中 1
+        MOV N$骷髅洞穴选中 0
+        MOV N$蜈蚣洞穴选中 0
+        MOV N$石墓洞穴选中 0
+        MOV N$沃玛寺庙选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、普通装备>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 骷髅洞
+    #ACT
+        MOV N$僵尸矿洞选中 0
+        MOV N$骷髅洞穴选中 1
+        MOV N$蜈蚣洞穴选中 0
+        MOV N$石墓洞穴选中 0
+        MOV N$沃玛寺庙选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、普通装备>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 蜈蚣洞
+    #ACT
+        MOV N$僵尸矿洞选中 0
+        MOV N$骷髅洞穴选中 0
+        MOV N$蜈蚣洞穴选中 1
+        MOV N$石墓洞穴选中 0
+        MOV N$沃玛寺庙选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、沃玛装备(首饰)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 石墓洞
+    #ACT
+        MOV N$僵尸矿洞选中 0
+        MOV N$骷髅洞穴选中 0
+        MOV N$蜈蚣洞穴选中 0
+        MOV N$石墓洞穴选中 1
+        MOV N$沃玛寺庙选中 0
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、沃玛装备(腰带、鞋子、头盔)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+
+    #IF
+        EQUAL <$STR(S$传送地图名)> 沃玛寺庙
+    #ACT
+        MOV N$僵尸矿洞选中 0
+        MOV N$骷髅洞穴选中 0
+        MOV N$蜈蚣洞穴选中 0
+        MOV N$石墓洞穴选中 0
+        MOV N$沃玛寺庙选中 1
+        MOV S$地图产出 <Text|x=248.0|y=414.0|size=16|color=251|text=技能书、金币、沃玛装备(武器、衣服)>
+        MOV S$进入条件 <RText|x=248|y=479|color=255|size=16|text=<进入条件：/FCOLOR=250><免费/FCOLOR=249>>
+
+    #IF
+    #ACT
+        MOV S$当前展示图片 <$STR(S$展示图片)>
+        MOV S$当前传送地图名 <$STR(S$传送地图名)>
+        GOTO @显示页面
+}

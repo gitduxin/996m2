@@ -1,0 +1,83 @@
+[@一键回收]
+{
+[@一键回收装备]
+#IF
+#ACT
+    sendmsg 7 开始回收装备！
+    DELRECYCLINGTYPE  -1
+    ADDRECYCLINGTYPE 1;2
+    RECYCLING
+
+[@一键回收金币]
+#IF
+#ACT
+    sendmsg 7 开始回收金币！ 
+    DELRECYCLINGTYPE  -1
+    ADDRECYCLINGTYPE 1
+    RECYCLING
+
+[@一键回收碎片]
+#IF
+#ACT
+    sendmsg 7 开始回收碎片!
+    DELRECYCLINGTYPE  -1
+    ADDRECYCLINGTYPE 2
+    RECYCLING
+
+[@开启自动回收]
+    #IF
+    #ACT
+        DELRECYCLINGTYPE  -1
+        ADDRECYCLINGTYPE 1;2
+        CALCVAR HUMAN 回收_是否自动回收 = 1
+        SAVEVAR HUMAN 回收_是否自动回收
+        SENDMSG 7 已开启自动回收,负重小于30或背包空格数小于10格自动回收
+
+[@关闭自动回收]
+    #IF
+    #ACT
+        DELRECYCLINGTYPE  -1
+        CALCVAR HUMAN 回收_是否自动回收 = 0
+        SAVEVAR HUMAN 回收_是否自动回收
+        sendmsg 7 已关闭自动回收
+
+[@RECYCLING]
+#IF
+#ACT
+    MOV S$回收数据 <$RECYITEMS>
+    sendmsg 6 回收成功！
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,1)> 0
+#ACT
+    sendmsg 6 本次回收总共获得金币：<$GETSTRVALUE(S$回收数据,1)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,21)> 0
+#ACT
+    sendmsg 6 本次回收总共获得沃玛碎片：<$GETSTRVALUE(S$回收数据,21)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,22)> 0
+#ACT
+    sendmsg 6 本次回收总共获得祖玛碎片：<$GETSTRVALUE(S$回收数据,22)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,23)> 0
+#ACT
+    sendmsg 6 本次回收总共获得赤月碎片：<$GETSTRVALUE(S$回收数据,23)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,24)> 0
+#ACT
+    sendmsg 6 本次回收总共获得雷霆碎片：<$GETSTRVALUE(S$回收数据,24)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,25)> 0
+#ACT
+    sendmsg 6 本次回收总共获得传说碎片：<$GETSTRVALUE(S$回收数据,25)>
+
+#IF
+    LARGE <$GETSTRVALUE(S$回收数据,26)> 0
+#ACT
+    sendmsg 6 本次回收总共获得五彩石：<$GETSTRVALUE(S$回收数据,26)>
+}

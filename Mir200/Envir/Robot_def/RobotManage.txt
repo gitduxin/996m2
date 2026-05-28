@@ -1,0 +1,432 @@
+[@发送客服信息]
+    #IF
+    #ACT
+        SENDTOPCHATBOARDMSG 0 149 235 301 玖日传奇官网：www.9ricq.com 1
+
+[@开启沙巴克]
+    #IF
+    #ACT
+        AddToCastleWarListEx 沙巴克 *
+        GMEXECUTE ForcedWallConQuestwar
+        MOV G17 1
+
+[@关闭沙巴克]
+    #IF
+    #ACT
+        MOV G17 0
+        GMEXECUTE ForcedWallConQuestwar
+
+[@玛法争雄开始]
+#IF
+#ACT
+    MOV G4 1
+    MOV G5 0
+    MOV G6 0
+    MOV G7 0
+    SENDMSG 0 【系统提示】：玛法争雄活动已开始,点击活动按钮前往参与吧！
+    SENDMSG 0 【系统提示】：玛法争雄活动已开始,点击活动按钮前往参与吧！
+    SENDMSG 0 【系统提示】：玛法争雄活动已开始,点击活动按钮前往参与吧！
+
+[@玛法争雄结束]
+#IF
+#ACT
+    MOV G4 0
+    MOV G5 0
+    MOV G6 0
+    MOV G7 0
+    SENDMSG 0 【系统提示】：玛法争雄活动已结束
+    SENDMSG 0 【系统提示】：玛法争雄活动已结束
+    SENDMSG 0 【系统提示】：玛法争雄活动已结束
+    movemapplay jjc06 3 330 330 5
+
+
+[@BOSS之家]
+    #IF
+    #ACT
+        MOV G3 1
+        SENDMSG 0 【系统提示】BOSS之家活动已开启
+        SENDMSG 0 【系统提示】BOSS之家第一波怪物已刷新
+        CLEARMAPMON bosszj
+
+    #IF
+        SMALL <$KFDAY> 2
+    #ACT
+        MONGENEX bosszj 22 22 白野猪 20 20 0 255
+        MONGENEX bosszj 22 22 邪恶钳虫1 20 20 0 255
+        MONGENEX bosszj 22 22 沃玛卫士1 20 20 0 255
+        MONGENEX bosszj 22 22 火焰沃玛 20 20 0 255
+        MONGENEX bosszj 22 22 沃玛战士 20 20 0 255
+        MONGENEX bosszj 22 22 黑野猪 20 20 0 255
+        MONGENEX bosszj 22 22 红野猪 20 20 0 255
+
+        MONGENEX bosszj 22 22 沃玛将军 20 1 0 249
+        MONGENEX bosszj 22 22 野猪统领 20 1 0 249
+
+        MONGENEX bosszj 22 22 野猪先锋 20 1 0 253
+        MONGENEX bosszj 22 22 毒蝎战士 20 1 0 253
+        MONGENEX bosszj 22 22 变异楔蛾 20 1 0 253
+        MONGENEX bosszj 22 22 精英沃玛战士 20 1 0 253
+
+        MonGenEx bosszj 22 22 万年尸王 20 1 0 249
+        BREAK
+    
+    #IF
+        SMALL <$KFDAY> 5
+    #ACT
+        MONGENEX bosszj 22 22 祖玛弓箭手1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛雕像1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛卫士1 20 10 0 255
+        MONGENEX bosszj 22 22 祖玛卫士2 20 10 0 255
+        MONGENEX bosszj 22 22 骷髅长枪兵 20 20 0 255
+        MONGENEX bosszj 22 22 骷髅刀斧手 20 20 0 255
+        MONGENEX bosszj 22 22 黄泉道骷髅 20 10 0 255
+
+        MONGENEX bosszj 22 22 祖玛食人魔 20 1 0 249
+        MONGENEX bosszj 22 22 半兽血魔 20 1 0 249
+        MONGENEX bosszj 22 22 裂骨血魔 20 1 0 249
+
+        MONGENEX bosszj 22 22 祖玛狂战士 20 1 0 253
+        MONGENEX bosszj 22 22 祖玛刀斧手 20 1 0 253
+        MONGENEX bosszj 22 22 封魔守卫 20 1 0 253
+        MONGENEX bosszj 22 22 食骸守卫 20 1 0 253
+        MONGENEX bosszj 22 22 掘墓亡灵 20 1 0 253
+
+        MonGenEx bosszj 22 22 祖玛领主 20 1 0 249
+        BREAK
+    
+    #IF
+        LARGE <$KFDAY> 4
+    #ACT
+        MONGENEX bosszj 22 22 月魔蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 钢牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 天狼蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 花吻蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 暴牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 血巨人 20 5 0 255
+        MONGENEX bosszj 22 22 血僵尸 20 5 0 255
+        MONGENEX bosszj 22 22 邪恶巨人 20 5 0 255
+
+        MONGENEX bosszj 22 22 牛魔斗士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔法师 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔战士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔侍卫 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔祭司 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔将军 20 10 0 255
+
+        MONGENEX bosszj 22 22 远古牛卫 20 10 0 255
+        MONGENEX bosszj 22 22 失落指虫 20 10 0 255
+        MONGENEX bosszj 22 22 镇守小兵1 20 10 0 255
+        MONGENEX bosszj 22 22 掘墓者1 20 10 0 255
+
+        MONGENEX bosszj 22 22 迦楼罗 20 1 0 249
+        MONGENEX bosszj 22 22 毒·尸煞 20 1 0 249
+        MONGENEX bosszj 22 22 墓地镇守统领 20 1 0 249
+        MONGENEX bosszj 22 22 虚空掠食者 20 1 0 249
+
+        MONGENEX bosszj 22 22 银角勇士 20 1 0 253
+        MONGENEX bosszj 22 22 金角力士 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷屠夫 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷石怪 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷骑兵 20 1 0 253
+        MONGENEX bosszj 22 22 虚空魔犬 20 1 0 253
+        MONGENEX bosszj 22 22 火·蚩牛 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+        MONGENEX bosszj 22 22 镇守先锋 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+
+        MONGENEX bosszj 22 22 火牛神 20 1 0 249
+
+[@BOSS之家第二波怪物]
+    #IF
+    #ACT
+        CLEARMAPMON bosszj
+        SENDMSG 0 【系统提示】BOSS之家第二波怪物已刷新
+
+    #IF
+        SMALL <$KFDAY> 2
+    #ACT
+        MONGENEX bosszj 22 22 白野猪 20 20 0 255
+        MONGENEX bosszj 22 22 邪恶钳虫1 20 20 0 255
+        MONGENEX bosszj 22 22 沃玛卫士1 20 20 0 255
+        MONGENEX bosszj 22 22 火焰沃玛 20 20 0 255
+        MONGENEX bosszj 22 22 沃玛战士 20 20 0 255
+        MONGENEX bosszj 22 22 黑野猪 20 20 0 255
+        MONGENEX bosszj 22 22 红野猪 20 20 0 255
+
+        MONGENEX bosszj 22 22 沃玛将军 20 1 0 249
+        MONGENEX bosszj 22 22 野猪统领 20 1 0 249
+
+        MONGENEX bosszj 22 22 野猪先锋 20 1 0 253
+        MONGENEX bosszj 22 22 毒蝎战士 20 1 0 253
+        MONGENEX bosszj 22 22 变异楔蛾 20 1 0 253
+        MONGENEX bosszj 22 22 精英沃玛战士 20 1 0 253
+
+        MonGenEx bosszj 22 22 沃玛领主 20 1 0 249
+        MonGenEx bosszj 22 22 暗之触龙神 20 1 0 249
+        BREAK
+    
+    #IF
+        SMALL <$KFDAY> 5
+    #ACT
+        MONGENEX bosszj 22 22 祖玛弓箭手1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛雕像1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛卫士1 20 10 0 255
+        MONGENEX bosszj 22 22 祖玛卫士2 20 10 0 255
+        MONGENEX bosszj 22 22 骷髅长枪兵 20 20 0 255
+        MONGENEX bosszj 22 22 骷髅刀斧手 20 20 0 255
+        MONGENEX bosszj 22 22 黄泉道骷髅 20 10 0 255
+
+        MONGENEX bosszj 22 22 祖玛食人魔 20 1 0 249
+        MONGENEX bosszj 22 22 半兽血魔 20 1 0 249
+        MONGENEX bosszj 22 22 裂骨血魔 20 1 0 249
+
+        MONGENEX bosszj 22 22 祖玛狂战士 20 1 0 253
+        MONGENEX bosszj 22 22 祖玛刀斧手 20 1 0 253
+        MONGENEX bosszj 22 22 封魔守卫 20 1 0 253
+        MONGENEX bosszj 22 22 食骸守卫 20 1 0 253
+        MONGENEX bosszj 22 22 掘墓亡灵 20 1 0 253
+
+        MonGenEx bosszj 22 22 镇殿统领 20 1 0 249
+        MonGenEx bosszj 22 22 邪恶骨王 20 1 0 249
+        BREAK
+    
+    #IF
+        LARGE <$KFDAY> 4
+    #ACT
+        MONGENEX bosszj 22 22 月魔蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 钢牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 天狼蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 花吻蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 暴牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 血巨人 20 5 0 255
+        MONGENEX bosszj 22 22 血僵尸 20 5 0 255
+        MONGENEX bosszj 22 22 邪恶巨人 20 5 0 255
+
+        MONGENEX bosszj 22 22 牛魔斗士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔法师 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔战士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔侍卫 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔祭司 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔将军 20 10 0 255
+
+        MONGENEX bosszj 22 22 远古牛卫 20 10 0 255
+        MONGENEX bosszj 22 22 失落指虫 20 10 0 255
+        MONGENEX bosszj 22 22 镇守小兵1 20 10 0 255
+        MONGENEX bosszj 22 22 掘墓者1 20 10 0 255
+
+        MONGENEX bosszj 22 22 迦楼罗 20 1 0 249
+        MONGENEX bosszj 22 22 毒·尸煞 20 1 0 249
+        MONGENEX bosszj 22 22 墓地镇守统领 20 1 0 249
+        MONGENEX bosszj 22 22 虚空掠食者 20 1 0 249
+
+        MONGENEX bosszj 22 22 银角勇士 20 1 0 253
+        MONGENEX bosszj 22 22 金角力士 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷屠夫 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷石怪 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷骑兵 20 1 0 253
+        MONGENEX bosszj 22 22 虚空魔犬 20 1 0 253
+        MONGENEX bosszj 22 22 火·蚩牛 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+        MONGENEX bosszj 22 22 镇守先锋 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+
+        MONGENEX bosszj 22 22 虚空领主 20 1 0 249
+
+[@BOSS之家第三波怪物]
+    #IF
+    #ACT
+        CLEARMAPMON bosszj
+        SENDMSG 0 【系统提示】BOSS之家第三波怪物已刷新
+
+    #IF
+        SMALL <$KFDAY> 2
+    #ACT
+        MONGENEX bosszj 22 22 祖玛弓箭手1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛雕像1 20 20 0 255
+        MONGENEX bosszj 22 22 祖玛卫士1 20 10 0 255
+        MONGENEX bosszj 22 22 祖玛卫士2 20 10 0 255
+        MONGENEX bosszj 22 22 骷髅长枪兵 20 20 0 255
+        MONGENEX bosszj 22 22 骷髅刀斧手 20 20 0 255
+        MONGENEX bosszj 22 22 黄泉道骷髅 20 10 0 255
+
+        MONGENEX bosszj 22 22 祖玛食人魔 20 1 0 249
+        MONGENEX bosszj 22 22 半兽血魔 20 1 0 249
+        MONGENEX bosszj 22 22 裂骨血魔 20 1 0 249
+
+        MONGENEX bosszj 22 22 祖玛狂战士 20 1 0 253
+        MONGENEX bosszj 22 22 祖玛刀斧手 20 1 0 253
+        MONGENEX bosszj 22 22 封魔守卫 20 1 0 253
+        MONGENEX bosszj 22 22 食骸守卫 20 1 0 253
+        MONGENEX bosszj 22 22 掘墓亡灵 20 1 0 253
+
+        MonGenEx bosszj 22 22 祖玛领主 20 1 0 249
+        BREAK
+    
+    #IF
+        SMALL <$KFDAY> 5
+    #ACT
+        MONGENEX bosszj 22 22 月魔蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 钢牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 天狼蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 花吻蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 暴牙蜘蛛 20 10 0 255
+        MONGENEX bosszj 22 22 血巨人 20 5 0 255
+        MONGENEX bosszj 22 22 血僵尸 20 5 0 255
+        MONGENEX bosszj 22 22 邪恶巨人 20 5 0 255
+
+        MONGENEX bosszj 22 22 牛魔斗士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔法师 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔战士 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔侍卫 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔祭司 20 10 0 255
+        MONGENEX bosszj 22 22 牛魔将军 20 10 0 255
+
+        MONGENEX bosszj 22 22 远古牛卫 20 10 0 255
+        MONGENEX bosszj 22 22 失落指虫 20 10 0 255
+        MONGENEX bosszj 22 22 镇守小兵1 20 10 0 255
+        MONGENEX bosszj 22 22 掘墓者1 20 10 0 255
+
+        MONGENEX bosszj 22 22 迦楼罗 20 1 0 249
+        MONGENEX bosszj 22 22 毒·尸煞 20 1 0 249
+        MONGENEX bosszj 22 22 墓地镇守统领 20 1 0 249
+        MONGENEX bosszj 22 22 虚空掠食者 20 1 0 249
+
+        MONGENEX bosszj 22 22 银角勇士 20 1 0 253
+        MONGENEX bosszj 22 22 金角力士 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷屠夫 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷石怪 20 1 0 253
+        MONGENEX bosszj 22 22 峡谷骑兵 20 1 0 253
+        MONGENEX bosszj 22 22 虚空魔犬 20 1 0 253
+        MONGENEX bosszj 22 22 火·蚩牛 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+        MONGENEX bosszj 22 22 镇守先锋 20 1 0 253
+        MONGENEX bosszj 22 22 镇墓兽 20 1 0 253
+
+        MONGENEX bosszj 22 22 魔化饕餮 20 1 0 249
+        MONGENEX bosszj 22 22 不去之魂 20 1 0 249
+    
+    #IF
+        LARGE <$KFDAY> 4
+    #ACT
+        MONGENEX bosszj 22 22 食尸犬 20 10 0 255
+        MONGENEX bosszj 22 22 遗忘死侍 20 10 0 255
+        MONGENEX bosszj 22 22 遗忘守卫 20 10 0 255
+        MONGENEX bosszj 22 22 遗忘弓箭手 20 10 0 255
+        MONGENEX bosszj 22 22 混沌魔蛙 20 10 0 255
+        MONGENEX bosszj 22 22 神殿行刑者 20 5 0 255
+        MONGENEX bosszj 22 22 神殿祭司 20 5 0 255
+        MONGENEX bosszj 22 22 黑暗潜伏者 20 5 0 255
+        MONGENEX bosszj 22 22 兽人守卫 20 5 0 255
+        MONGENEX bosszj 22 22 寒冰巨魔 20 5 0 255
+
+        MONGENEX bosszj 22 22 变异飞蛾 20 10 0 255
+        MONGENEX bosszj 22 22 魔域骷髅 20 10 0 255
+        MONGENEX bosszj 22 22 寒冰守卫1 20 10 0 255
+        MONGENEX bosszj 22 22 寒冰甲虫 20 10 0 255
+
+
+        MONGENEX bosszj 22 22 遗忘统领 20 1 0 249
+        MONGENEX bosszj 22 22 神殿大祭司 20 1 0 249
+        MONGENEX bosszj 22 22 魔域统领 20 1 0 249
+
+        MONGENEX bosszj 22 22 黑暗主教 20 1 0 253
+        MONGENEX bosszj 22 22 黑暗伯爵 20 1 0 253
+        MONGENEX bosszj 22 22 护法白虎神 20 1 0 253
+        MONGENEX bosszj 22 22 黑暗祷告者 20 1 0 253
+        MONGENEX bosszj 22 22 绿魔精英 20 1 0 253
+        MONGENEX bosszj 22 22 深渊屠夫 20 1 0 253
+
+
+        MONGENEX bosszj 22 22 混沌主宰 20 1 0 249
+        MONGENEX bosszj 22 22 镇殿魔龙 20 1 0 249
+        MONGENEX bosszj 22 22 堕落骑士 20 1 0 249
+
+
+[@出BOSS之家]
+    #IF
+    #ACT
+        MOV G3 0
+        CLEARMAPMON bosszj
+        SENDMSG 0 【系统提示】BOSS之家活动已结束
+        SENDMSG 0 【系统提示】BOSS之家活动已结束
+        SENDMSG 0 【系统提示】BOSS之家活动已结束
+        movemapplay bosszj 3 330 330 5
+
+[@清除世界BOSS排行榜变量]
+    #IF
+    #ACT
+        ClearHumCustVar 世界BOSS排行榜 0
+
+[@世界BOSS刷新]
+    #IF
+    #ACT
+        MOVR P8 4
+        INC P8 1
+
+    #IF
+        EQUAL <$STR(P8)> 1
+    #ACT
+        MONGENEX 6	51	216 赤炎妖狐 0 1 0 249
+        SENDMOVEMSG 0 251 0 100 3 <【活动提醒】世界BOSS【赤炎妖狐】已刷新在魔龙城/FCOLOR=251>
+        BREAK
+
+    #IF
+        EQUAL <$STR(P8)> 2
+    #ACT
+        MONGENEX 6	368	131 火龙神 0 1 0 249
+        SENDMOVEMSG 0 251 0 100 3 <【活动提醒】世界BOSS【火龙神】已刷新在魔龙城/FCOLOR=251>
+        BREAK
+
+    #IF
+        EQUAL <$STR(P8)> 3
+    #ACT
+        MONGENEX 6	317	432 妖魔道士 0 1 0 249
+        SENDMOVEMSG 0 251 0 100 3 <【活动提醒】世界BOSS【妖魔道士】已刷新在魔龙城/FCOLOR=251>
+        BREAK
+
+    #IF
+        EQUAL <$STR(P8)> 4
+    #ACT
+        MONGENEX 6	194	286 莉莉丝 0 1 0 249
+        SENDMOVEMSG 0 251 0 100 3 <【活动提醒】世界BOSS【莉莉丝】已刷新在魔龙城/FCOLOR=251>
+        BREAK
+
+[@世界BOSS结束]
+    #IF
+    #ACT
+        MOV A2
+        RandomKillMon 6 火龙神 5 1
+        RandomKillMon 6 妖魔道士 5 1
+        RandomKillMon 6 赤炎狐妖 5 1
+        RandomKillMon 6 莉莉丝 5 1
+        SENDMSG 0 【活动提醒】世界BOSS已结束
+        SENDMSG 0 【活动提醒】世界BOSS已结束
+        SENDMSG 0 【活动提醒】世界BOSS已结束
+
+[@排行榜结算]
+    #IF
+        LARGE <$KFDAY> 3
+    #ACT
+        sendcustonmail #<$SORTRANK(1,0)> 1 等级榜奖励 恭喜您：在昨日的等级榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 1#3000000&双倍经验宝典#3
+        sendcustonmail #<$SORTRANK(1,1)> 1 等级榜奖励 恭喜您：在昨日的等级榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 1#2000000&双倍经验宝典#2
+        sendcustonmail #<$SORTRANK(1,2)> 1 等级榜奖励 恭喜您：在昨日的等级榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 1#1000000&双倍经验宝典#1
+
+        sendcustonmail #<$SORTRANK(5,0)> 1 击杀榜奖励 恭喜您：在昨日的击杀榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 攻击宝石◆1级#3
+        sendcustonmail #<$SORTRANK(5,1)> 1 击杀榜奖励 恭喜您：在昨日的击杀榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 攻击宝石◆1级#2
+        sendcustonmail #<$SORTRANK(5,2)> 1 击杀榜奖励 恭喜您：在昨日的击杀榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 攻击宝石◆1级#1
+
+        sendcustonmail #<$SORTRANK(9,0)> 1 战力榜奖励 恭喜您：在昨日的战力榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 暴击宝石◆1级#3
+        sendcustonmail #<$SORTRANK(9,1)> 1 战力榜奖励 恭喜您：在昨日的战力榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 暴击宝石◆1级#2
+        sendcustonmail #<$SORTRANK(9,2)> 1 战力榜奖励 恭喜您：在昨日的战力榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 暴击宝石◆1级#1
+
+        sendcustonmail #<$SORTRANK(18,0)> 1 战士伤害榜奖励 恭喜您：在昨日的战士伤害榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#3&
+        sendcustonmail #<$SORTRANK(18,1)> 1 战士伤害榜奖励 恭喜您：在昨日的战士伤害榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#2&
+        sendcustonmail #<$SORTRANK(18,2)> 1 战士伤害榜奖励 恭喜您：在昨日的战士伤害榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#1&
+
+        sendcustonmail #<$SORTRANK(19,0)> 1 法师伤害榜奖励 恭喜您：在昨日的法师伤害榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#3&
+        sendcustonmail #<$SORTRANK(19,1)> 1 法师伤害榜奖励 恭喜您：在昨日的法师伤害榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#2&
+        sendcustonmail #<$SORTRANK(19,2)> 1 法师伤害榜奖励 恭喜您：在昨日的法师伤害榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#1&
+
+        sendcustonmail #<$SORTRANK(20,0)> 1 道士伤害榜奖励 恭喜您：在昨日的道士伤害榜中您排名第一，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#3&
+        sendcustonmail #<$SORTRANK(20,1)> 1 道士伤害榜奖励 恭喜您：在昨日的道士伤害榜中您排名第二，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#2&
+        sendcustonmail #<$SORTRANK(20,2)> 1 道士伤害榜奖励 恭喜您：在昨日的道士伤害榜中您排名第三，请再接再厉。特此奉上奖励，请查收！ 魔防宝石◆1级#1&

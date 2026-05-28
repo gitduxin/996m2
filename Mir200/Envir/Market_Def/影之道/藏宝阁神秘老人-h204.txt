@@ -1,0 +1,16 @@
+[@main]
+#IF
+#SAY
+    <Img|x=-3.8|y=22.5|height=220|rotate=0|bg=1|img=public/bg_npc_01.png|loadDelay=1|move=0|reset=1|show=0>
+    <Layout|x=518.8|y=9.0|width=80|height=80|link=@exit>
+    <Button|x=544.3|y=24.5|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+    <RText|x=11.5|y=41.3|size=14|color=255|text=这里就是真正的沙巴克藏宝阁了！\沙巴克的宝藏到底有多少......这个就不用我废话了吧,\就连那“王者禁地”才有的“霸者之刃”\都已经在这里收藏了好多把了，你能想到的所有宝藏这里都有了，\每天看着“地藏魔王”拿着“霸者之刃”在我面前炫耀，\我就想动手抢一把来耍耍！还有那“重装使者”，唉......\最后告诉你，在这里下线会回到“盟重城”\>
+    <Img|ax=0|x=28.0|y=186.8|img=public/btn_npcfh_03.png|esc=0>
+    <RText|ax=0|x=51.0|y=185.0|rotate=0|size=16|color=251|text=离开|link=@离开藏宝阁>
+    <Layout|x=5.0|y=178.3|width=150|height=30|rotate=0|link=@离开藏宝阁>
+
+[@离开藏宝阁]
+    #IF
+        EQUAL <$map> h204
+    #ACT
+        MAPMOVE 3 330 330 5

@@ -1,0 +1,186 @@
+[@武林盟主]
+{
+
+#IF
+EQUAL <$CLIENTFLAG> 1
+#ACT
+MOV S$背景Y坐标 -20
+#ELSEACT
+MOV S$背景Y坐标 0
+
+
+#IF
+#ACT
+MOV S$盟主名称 狩猎盟主
+GOTO @打开武林盟主显示
+
+[@打开武林盟主显示]
+#IF
+#SAY
+<Img|children={容器}|ax=0|ay=1|percentx=-0|percenty=<$STR(S$背景Y坐标)>|height=532.0|img=custom/zdy/bg_wulingmengzhu.png|reload=0|bg=1|show=4|esc=1|loadDelay=0|move=0|reset=1>
+<Layout|id=容器|children={2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35}|x=0.0|y=0.0|width=0|height=0|rotate=0>
+<Layout|id=2|x=687.8|y=0.3|width=80|height=80|link=@exit>
+<Button|id=3|x=715.0|y=20.8|pimg=public/1900000511.png|nimg=public/1900000510.png|link=@exit>
+<Img|id=4|x=243.0|y=85.0|img=custom/zdy/img_wulinmengzhujieshao.png|esc=0>
+<Img|id=5|ay=1|x=46.0|y=125.0|esc=0|img=custom/zdy/img_wulinmengzhukuang.png|link=@选择盟主#盟主名称=狩猎盟主>
+<Img|id=6|x=207.0|y=125.0|esc=0|img=custom/zdy/img_wulinmengzhukuang.png|link=@选择盟主#盟主名称=战门盟主>
+<Img|id=7|ay=1|x=370.0|y=125.0|esc=0|img=custom/zdy/img_wulinmengzhukuang.png|link=@选择盟主#盟主名称=御术盟主>
+<Img|id=8|ay=1|x=531.0|y=125.0|esc=0|img=custom/zdy/img_wulinmengzhukuang.png|link=@选择盟主#盟主名称=暴力盟主>
+<Img|id=9|ay=1|x=79.0|y=320.0|img=custom/zdy/img_shouliemengzhu.png|esc=0>
+<Img|id=10|x=239.0|y=320.0|img=custom/zdy/img_zhanmenmengzhu.png|esc=0>
+<Img|id=11|ay=1|x=399.0|y=320.0|img=custom/zdy/img_yumenmengzhu.png|esc=0>
+<Img|id=12|ay=1|x=566.0|y=320.0|img=custom/zdy/img_baolimengzhu.png|esc=0>
+<Img|id=13|x=27.0|y=164.0|img=custom/zdy/img_wulin_shoulie.png|esc=0>
+<Img|id=14|x=221.0|y=139.0|img=custom/zdy/img_wulin_zhanmen.png|esc=0>
+<Img|id=15|x=372.0|y=148.0|img=custom/zdy/img_wulin_yumen.png|esc=0>
+<Img|id=16|x=544.0|y=112.0|img=custom/zdy/img_wulin_baoli.png|esc=0>
+<RText|id=17|ay=1|x=59.0|y=344.0|color=255|size=14|text=<对怪造成固定伤害/FCOLOR=255><+10/FCOLOR=250>>
+<RText|id=18|ay=1|x=244.0|y=344.0|color=255|size=14|text=<功魔道伤/FCOLOR=255><+5%/FCOLOR=250>>
+<RText|id=19|x=397.0|y=345.0|size=14|color=255|text=<最大生命值/FCOLOR=255><+10%/FCOLOR=250>>
+<RText|id=20|x=561.0|y=343.0|size=14|color=255|text=<暴击率提升/FCOLOR=255><+2%/FCOLOR=250>>
+<Button|id=21|x=288.0|y=466.0|pimg=custom/zdy/btn_wulinmengzhuanniu1.png|color=255|nimg=custom/zdy/btn_wulinmengzhuanniu.png|size=18|link=@顶盟>
+<RText|id=22|x=310.0|y=472.0|size=14|color=255|text=<争夺盟主/FCOLOR=103><(10元宝)/FCOLOR=250>|link=@顶盟>
+<RText|id=23|x=240.0|y=399.0|size=18|color=255|text=<获得盟主称谓BUFF持续24小时/FCOLOR=251>>
+
+
+#IF
+EQUAL <$STR(S$盟主名称)> 狩猎盟主
+#SAY
+<Img|id=24|x=44.0|y=123.5|width=163|height=255.5|img=custom/zdy/img_wulinmengzhukuang1.png|esc=0>
+
+
+#IF
+EQUAL <$STR(S$盟主名称)> 战门盟主
+#SAY
+<Img|id=25|ay=1|x=208.0|y=124.5|width=163|height=255.5|img=custom/zdy/img_wulinmengzhukuang1.png|esc=0>
+
+
+#IF
+EQUAL <$STR(S$盟主名称)> 御术盟主
+#SAY
+<Img|id=26|x=370.0|y=123.5|width=163|height=255.5|img=custom/zdy/img_wulinmengzhukuang1.png|esc=0>
+
+
+#IF
+EQUAL <$STR(S$盟主名称)> 暴力盟主
+#SAY
+<Img|id=27|ay=1|x=531.0|y=124.5|width=163|height=255.5|img=custom/zdy/img_wulinmengzhukuang1.png|esc=0>
+
+
+#IF
+NOT CHECKVAR GLOBAL 武林盟主1 = 0
+#SAY
+<Img|id=28|x=56.0|y=240.0|img=custom/zdy/img_wulinmengzhumingcheng.png|esc=0>
+<Text|id=29|x=98.0|y=245.0|color=251|size=14|text=<$GLOBAL(武林盟主1名称)>>
+
+
+#IF
+NOT CHECKVAR GLOBAL 武林盟主2 = 0
+#SAY
+<Img|id=30|x=223.0|y=240.0|img=custom/zdy/img_wulinmengzhumingcheng.png|esc=0>
+<Text|id=31|x=263.0|y=244.0|color=251|size=14|text=<$GLOBAL(武林盟主2名称)>>
+
+#IF
+NOT CHECKVAR GLOBAL 武林盟主3 = 0
+#SAY
+<Img|id=32|x=382.0|y=240.0|img=custom/zdy/img_wulinmengzhumingcheng.png|esc=0>
+<Text|id=33|ay=1|x=432.0|y=244.0|size=14|color=251|text=<$GLOBAL(武林盟主3名称)>>
+
+#IF
+NOT CHECKVAR GLOBAL 武林盟主4 = 0
+#SAY
+<Img|id=34|ay=1|x=541.0|y=240.0|img=custom/zdy/img_wulinmengzhumingcheng.png|esc=0>
+<Text|id=35|ay=1|x=583.0|y=244.0|color=251|size=14|text=<$GLOBAL(武林盟主4名称)>>
+
+
+
+[@选择盟主]
+#IF
+#ACT
+SENDMSG 9 <font color='#0dff00'>您选择了争夺<$STR(S$盟主名称)></font>
+GOTO @打开武林盟主显示
+
+[@顶盟]
+#IF
+EQUAL <$STR(S$盟主名称)>
+#ACT
+SENDMSG 9 <font color='#ff0000'>请选择需要争夺的盟主</font>
+#ELSEACT
+MESSAGEBOX 您确定争夺【<$STR(S$盟主名称)>】称谓吗？ @顶盟11 @CLOSE
+
+
+[@顶盟11]
+#IF
+CHECKMONEY 元宝 < 10
+#ACT
+SENDMSG 9 <font color='#ff0000'>您的元宝不足</font>
+BREAK
+
+#IF
+#ACT
+MONEY 元宝 - 10
+
+#IF
+EQUAL <$STR(S$盟主名称)> 狩猎盟主
+#ACT
+MOV U27 1
+CalcVar GLOBAL 武林盟主1 = <$USERID>
+SaveVar GLOBAL 武林盟主1
+CalcVar GLOBAL 武林盟主1名称 = <$USERNAME>
+SaveVar GLOBAL 武林盟主1名称
+DELBUFF 10007
+DELBUFF 10011
+ADDBUFF 10007
+SETONTIMER 104 5
+SENDMSG 0 玩家【<$USERNAME>】成功争夺了狩猎盟主称谓
+SENDMSG 9 <font color='#0dff00'>您成功争夺了狩猎盟主称谓></font>
+
+#IF
+EQUAL <$STR(S$盟主名称)> 战门盟主
+#ACT
+MOV U28 1
+CalcVar GLOBAL 武林盟主2 = <$USERID>
+SaveVar GLOBAL 武林盟主2
+CalcVar GLOBAL 武林盟主2名称 = <$USERNAME>
+SaveVar GLOBAL 武林盟主2名称
+DELBUFF 10008
+DELBUFF 10012
+ADDBUFF 10008
+SETONTIMER 104 5
+SENDMSG 0 玩家【<$USERNAME>】成功争夺了战门盟主称谓
+SENDMSG 9 <font color='#0dff00'>您成功争夺了战门盟主称谓></font>
+
+#IF
+EQUAL <$STR(S$盟主名称)> 御术盟主
+#ACT
+MOV U29 1
+CalcVar GLOBAL 武林盟主3 = <$USERID>
+SaveVar GLOBAL 武林盟主3
+CalcVar GLOBAL 武林盟主3名称 = <$USERNAME>
+SaveVar GLOBAL 武林盟主3名称
+DELBUFF 10009
+DELBUFF 10013
+ADDBUFF 10009
+SETONTIMER 104 5
+SENDMSG 0 玩家【<$USERNAME>】成功争夺了御术盟主称谓
+SENDMSG 9 <font color='#0dff00'>您成功争夺了御术盟主称谓></font>
+
+#IF
+EQUAL <$STR(S$盟主名称)> 暴力盟主
+#ACT
+MOV U30 1
+CalcVar GLOBAL 武林盟主4 = <$USERID>
+SaveVar GLOBAL 武林盟主4
+CalcVar GLOBAL 武林盟主4名称 = <$USERNAME>
+SaveVar GLOBAL 武林盟主4名称
+DELBUFF 10010
+DELBUFF 10014
+ADDBUFF 10010
+SETONTIMER 104 5
+SENDMSG 0 玩家【<$USERNAME>】成功争夺了暴力盟主称谓
+SENDMSG 9 <font color='#0dff00'>您成功争夺了暴力盟主称谓></font>
+
+#IF
+#ACT
+GOTO @打开武林盟主显示
+}

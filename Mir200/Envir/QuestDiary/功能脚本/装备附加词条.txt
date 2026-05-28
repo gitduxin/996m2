@@ -1,0 +1,50 @@
+[@装备附加词条]
+{
+[@沃玛装备附加词条]
+    #IF
+    #ACT
+        LINKPICKUPITEM
+        MOV N$词条CP文件序列号增值 0
+        MOV N$最大词条数量 1
+        GetDBIdxItemFieldValue <$CURRTEMINDEX> stdmode S$词条词条附加临时装备的STD值
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+
+[@祖玛装备附加词条]
+    #IF
+    #ACT
+        LINKPICKUPITEM
+        MOV N$词条CP文件序列号增值 0
+        MOV N$最大词条数量 1
+        GetDBIdxItemFieldValue <$CURRTEMINDEX> stdmode S$词条词条附加临时装备的STD值
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+
+    
+[@赤月装备附加词条]
+    #IF
+    #ACT
+        LINKPICKUPITEM
+        MOV N$词条CP文件序列号增值 1000
+        MOV N$最大词条数量 2
+        GetDBIdxItemFieldValue <$CURRTEMINDEX> stdmode S$词条词条附加临时装备的STD值
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+
+
+[@雷霆装备附加词条]
+    #IF
+    #ACT
+        LINKPICKUPITEM
+        MOV N$词条CP文件序列号增值 2000
+        MOV N$最大词条数量 3
+        GetDBIdxItemFieldValue <$CURRTEMINDEX> stdmode S$词条词条附加临时装备的STD值
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+
+[@玖日装备附加词条]
+    #IF
+    #ACT
+        LINKPICKUPITEM
+        MOV N$词条CP文件序列号增值 2000
+        MOV N$最大词条数量 4
+        GetDBIdxItemFieldValue <$CURRTEMINDEX> stdmode S$词条词条附加临时装备的STD值
+        #CALL [\功能脚本\掉落添加词条.txt] @添加词条逻辑
+
+}

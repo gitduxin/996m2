@@ -1,0 +1,120 @@
+[@BOSS刷新时间]
+{
+#IF
+#ACT
+    GOTO @BOSS刷新页面
+    
+[@BOSS刷新页面]
+#IF
+#SAY
+<Img|x=33.0|y=25.3|move=0|layerid=1000|esc=1|reset=1|img=custom/zdy/bg_zuobiao.png|show=0|bg=1|loadDelay=1>
+<Layout|x=704.0|y=10.5|width=80|height=80|link=@exit>
+<Button|x=728.3|y=25.5|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit>
+<Img|x=-4.5|y=1.8|img=custom/zdy/long.png|esc=0>
+<Text|ax=0|x=67|y=86.0|size=18|color=250|text=暗之触龙神>
+<Text|x=401.0|y=86.0|size=18|color=250|text=万年尸王>
+<Text|ay=1|x=67.8|y=142|color=250|size=18|text=沃玛领主>
+<Text|ay=1|x=401.0|y=141.0|color=250|size=18|text=祖玛领主>
+<Text|ax=0|x=67.8|y=194.0|size=18|color=250|text=镇殿统领>
+<Text|x=400.8|y=194.0|size=18|color=250|text=邪恶骨王>
+<Text|ax=0|ay=1|x=67.8|y=248|color=250|size=18|text=火牛神>
+<Text|ay=1|x=401.3|y=248.0|color=250|size=18|text=虚空领主>
+<Text|ax=0|ay=1|x=67|y=304|size=18|color=250|text=不屈之魂>
+<Text|ay=1|x=401.8|y=304.0|color=250|size=18|text=魔化饕餮>
+
+<Text|ax=0|x=67|y=361.3|color=250|size=18|text=混沌主宰>
+<Text|ax=0|x=403.0|y=361.0|size=18|color=250|text=镇殿魔龙>
+<Text|ax=0|x=67.0|y=416.0|size=18|color=250|text=堕落骑士>
+
+#IF
+EQUAL N$暗之触龙神刷新时间 0
+#SAY
+<Text|x=183|y=86.0|color=250|size=18|text=已刷新>
+#ELSESAY
+<Text|x=183|y=86.0|color=249|size=18|text=<$STR(S$暗之触龙神刷新时间_时分秒)>>
+
+
+#IF
+EQUAL N$万年尸王刷新时间 0
+#SAY
+<Text|x=502.0|y=86|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=502.0|y=86|size=18|color=249|text=<$STR(S$万年尸王刷新时间_时分秒)>>
+
+#IF
+EQUAL N$沃玛领主刷新时间 0
+#SAY
+<Text|x=183.0|y=142|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=183.0|y=142|size=18|color=249|text=<$STR(S$沃玛领主刷新时间_时分秒)>>
+
+#IF
+EQUAL N$祖玛领主刷新时间 0
+#SAY
+<Text|x=502.0|y=142|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=502.0|y=142|size=18|color=249|text=<$STR(S$祖玛领主刷新时间_时分秒)>>
+
+#IF
+EQUAL N$镇殿统领刷新时间 0
+#SAY
+<Text|x=183.0|y=194|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=183.0|y=194|size=18|color=249|text=<$STR(S$镇殿统领刷新时间_时分秒)>>
+
+#IF
+EQUAL N$邪恶骨王刷新时间 0
+#SAY
+<Text|x=502.0|y=194|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=502.0|y=194|size=18|color=249|text=<$STR(S$邪恶骨王刷新时间_时分秒)>>
+
+#IF
+EQUAL N$火牛神刷新时间 0
+#SAY
+<Text|x=183.0|y=247|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=183.0|y=247|size=18|color=249|text=<$STR(S$火牛神刷新时间_时分秒)>>
+
+#IF
+EQUAL N$虚空领主刷新时间 0
+#SAY
+<Text|x=502.0|y=247|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=502.0|y=247|size=18|color=249|text=<$STR(S$虚空领主刷新时间_时分秒)>>
+
+#IF
+EQUAL N$不屈之魂刷新时间 0
+#SAY
+<Text|x=183.0|y=304|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=183.0|y=304|size=18|color=249|text=<$STR(S$不屈之魂刷新时间_时分秒)>>
+
+#IF
+EQUAL N$魔化饕餮刷新时间 0
+#SAY
+<Text|x=502.0|y=304|size=18|color=250|text=已刷新>
+#ELSESAY
+<Text|x=502.0|y=304|size=18|color=249|text=<$STR(S$魔化饕餮刷新时间_时分秒)>>
+
+#IF
+EQUAL N$混沌主宰刷新时间 0
+#SAY
+<Text|x=183|y=361.0|color=250|size=18|text=已刷新>
+#ELSESAY
+<Text|x=183|y=361.0|color=249|size=18|text=<$STR(S$混沌主宰刷新时间_时分秒)>>
+
+#IF
+EQUAL N$镇殿魔龙刷新时间 0
+#SAY
+<Text|x=502|y=361.0|color=250|size=18|text=已刷新>
+#ELSESAY
+<Text|x=502|y=361.0|color=249|size=18|text=<$STR(S$镇殿魔龙刷新时间_时分秒)>>
+
+#IF
+EQUAL N$堕落骑士刷新时间 0
+#SAY
+<Text|x=183|y=416.0|color=250|size=18|text=已刷新>
+#ELSESAY
+<Text|x=183|y=416.0|color=249|size=18|text=<$STR(S$堕落骑士刷新时间_时分秒)>>
+}

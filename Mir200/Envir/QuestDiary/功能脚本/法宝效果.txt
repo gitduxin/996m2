@@ -1,0 +1,19 @@
+[@初始化法宝效果]
+{
+[@登录初始化法宝效果]
+    #IF
+    #ACT
+        GOTO @八卦盘效果
+
+[@八卦盘效果]
+    #OR
+        EQUAL <$USEITEMID[12]> 25008
+        EQUAL <$USEITEMID[12]> 25009
+        EQUAL <$USEITEMID[12]> 25010
+        EQUAL <$USEITEMID[12]> 25011
+    #ACT
+        MOV U17 1
+        SENDMSG 7 八卦盘特殊效果【造化】开启
+    #ELSEACT
+        MOV U17 0
+}

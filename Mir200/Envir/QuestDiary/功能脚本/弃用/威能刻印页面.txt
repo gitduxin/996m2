@@ -1,0 +1,318 @@
+[@威能刻印页面]
+{
+    #IF
+    #ACT
+        MOV N$威能刻印重复打开 0
+        MOV N$威能刻印费用_金条 0
+        MOV N$威能刻印费用_天师令 0
+        MOV N$威能刻印材料选择金条 1
+        MOV N$威能刻印材料选择天师令 0
+        MOV N$威能刻印重复打开 0
+        GOTO @威能刻印
+
+[@威能刻印]
+    #IF
+        EQUAL <$STR(N$威能刻印重复打开)> 0
+    #ACT
+    #SAY
+        <Img|ax=0|x=46.0|y=30.0|reset=1|show=0|bg=1|move=0|img=custom/hd1/bg_weinengshizhe.png|loadDelay=1|esc=1>
+        <Layout|x=851.0|y=13.0|width=80|height=80|link=@exit威能刻印>
+        <Button|x=878.0|y=31.0|nimg=public/1900000510.png|pimg=public/1900000511.png|link=@exit威能刻印>
+        <Button|x=68.0|y=78.0|nimg=custom/hd1/bt_top_weinengcuiqu1.png|color=255|size=18|pimg=custom/hd1/bt_top_weinengcuiqu1.png|link=@跳转威能萃取>
+        <Button|x=462.0|y=78.0|nimg=custom/hd1/bt_top_weinengkeyin.png|color=255|size=18|pimg=custom/hd1/bt_top_weinengkeyin1.png|link=@威能刻印>
+        <Img|x=125.0|y=177.0|img=custom/hd1/bg_weinengzhuangbeikuang.png|esc=0>
+        <ITEMBOX|x=231.0|y=277.0|width=70|height=70|boxindex=1|stdmode=10,11,5,6,30,15,19,20,21,24,26,22,23,54,64,52,62,16|img=custom/hd1/kuang233.png>
+        <ITEMBOX|x=630.0|y=277.0|width=70|height=70|boxindex=2|stdmode=28|img=custom/hd1/kuang.png>
+        <Img|x=473.0|y=298.0|img=custom/hd1/jiantou.png|esc=0>
+        <Button|x=361.0|y=522.0|pimg=custom/hd1/bt_bottom_keyinweineng1.png|color=255|size=18|nimg=custom/hd1/bt_bottom_keyinweineng.png|link=@威能插入装备提交>
+        <Img|x=222.0|y=428.0|width=476|rotate=0|img=custom/hd1/xian.png|esc=0>
+        <Img|x=226.0|y=503.0|width=476|img=custom/hd1/xian.png|esc=0>
+
+    #IF
+        LARGE <$STR(N$威能刻印费用_金条)> 0
+        LARGE <$STR(N$威能刻印费用_天师令)> 0
+    #ACT
+        GOTO @威能可硬材料颜色显示
+        
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用_金条)> 0
+    #ACT
+        GETBAGITEMCOUNT 金条 N$背包金条数目
+    #SAY
+        <Layout|x=373.8|y=423.5|width=160|height=40|rotate=0|link=@选择威能刻印的材料#材料=金条>
+        <ItemShow|x=409.8|y=410.8|width=70|height=70|itemid=10074|itemcount=1|bgtype=0|showtips=1>
+        <Text|x=465.0|y=433.0|color=<$STR(N$威能刻印费用_金条_颜色)>|size=18|text=<$STR(N$威能刻印费用_金条)>/<$STR(N$背包金条数目)>>
+        <CheckBox|x=388.8|y=428.3|checkboxid=1|pimg=public/1900000551.png|nimg=public/1900000550.png|default=<$STR(N$威能刻印材料选择金条)>|link=@选择威能刻印的材料#材料=金条>
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印费用_天师令)> 0
+    #ACT
+        GETBAGITEMCOUNT 天师令 N$背包天师令数目
+    #SAY
+        <Layout|x=373.0|y=467.0|width=160|height=40|rotate=0|link=@选择威能刻印的材料#材料=天师令>
+        <ItemShow|x=409.0|y=454.0|width=70|height=70|itemid=10376|itemcount=1|bgtype=0|showtips=1>
+        <Text|x=465.0|y=476.0|color=<$STR(N$威能刻印费用_天师令_颜色)>|size=18|text=<$STR(N$威能刻印费用_天师令)>/<$STR(N$背包天师令数目)>>
+        <CheckBox|x=388.0|y=471.0|checkboxid=1|default=<$STR(N$威能刻印材料选择天师令)>|nimg=public/1900000550.png|pimg=public/1900000551.png|link=@选择威能刻印的材料#材料=天师令>
+
+[@选择威能刻印的材料]
+    #IF
+        EQUAL <$STR(S$材料)> 金条
+    #ACT
+        MOV N$威能刻印材料选择金条 1
+        MOV N$威能刻印材料选择天师令 0
+
+    #IF
+        EQUAL <$STR(S$材料)> 天师令
+    #ACT
+        MOV N$威能刻印材料选择金条 0
+        MOV N$威能刻印材料选择天师令 1
+
+    #IF
+    #ACT
+        GOTO @威能刻印
+
+[@威能可硬材料颜色显示]
+    #IF
+        CHECKITEM 金条 <$STR(N$威能刻印费用_金条)>
+    #ACT
+        MOV N$威能刻印费用_金条_颜色 250
+    #ELSEACT
+        MOV N$威能刻印费用_金条_颜色 249
+
+    #IF
+        CHECKITEM 天师令 <$STR(N$威能刻印费用_天师令)>
+    #ACT
+        MOV N$威能刻印费用_天师令_颜色 250
+    #ELSEACT
+        MOV N$威能刻印费用_天师令_颜色 249
+
+[@跳转威能萃取]
+    #IF
+    #ACT
+        MOV N$威能刻印重复打开 1
+        ReturnBoxItem 0
+        ReturnBoxItem 1
+        CLOSE
+        #CALL [\功能脚本\威能萃取页面.txt] @威能萃取页面
+
+[@exit威能刻印]
+    #IF
+    #ACT
+        MOV N$威能刻印重复打开 1
+        CLOSE
+
+[@ItemOutBox1]
+    #IF
+    #ACT
+        MOV N$威能刻印费用_金条 0
+        MOV N$威能刻印费用_天师令 0
+        goto @威能刻印
+
+[@ItemIntoBox1]
+    #IF
+    #ACT
+        SetUpgradeItem 1
+    #OR
+        EQUAL <$BOXITEM[1].INDEX> 50000
+        EQUAL <$BOXITEM[1].INDEX> 50001
+        EQUAL <$BOXITEM[1].INDEX> 50002
+        EQUAL <$BOXITEM[1].INDEX> 50003
+        EQUAL <$BOXITEM[1].INDEX> 50004
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>暗金装备威能不能刻印威能</FONT>
+        ReturnBoxItem 0
+        BREAK
+
+[@ItemIntoBox2]
+    #IF
+    #ACT
+        SetUpgradeItem 2
+        MOV N$威能刻印的CP值 0
+        GETCUSTOMPROPERTYPOS -1 0 N$威能刻印的CP值 1
+
+     #IF
+        NOT EQUAL <$STR(N$威能刻印的CP值)> 0
+        SMALL <$STR(N$威能刻印的CP值)> 700
+    #ACT
+        MOV N$威能刻印_行号减数字 599
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印的CP值)> 0
+        LARGE <$STR(N$威能刻印的CP值)> 699
+    #ACT
+        MOV N$威能刻印_行号减数字 678
+
+    #IF
+        NOT EQUAL <$STR(N$威能刻印的CP值)> 0
+    #ACT
+        MOV N$威能刻印_XLS行数 0
+        FORMULATION <$STR(N$威能刻印的CP值)>-<$STR(N$威能刻印_行号减数字)> N$威能刻印_XLS行数
+        MOV N$威能刻印_威能级别 <$GLOBAL(wn_<$STR(N$威能刻印_XLS行数)>_13)>
+
+    #IF
+        EQUAL <$STR(N$威能刻印_威能级别)> 1
+    #ACT
+        MOV N$威能刻印费用_金条 5
+        MOV N$威能刻印费用_天师令 1000
+
+    #IF
+        EQUAL <$STR(N$威能刻印_威能级别)> 2
+    #ACT
+        MOV N$威能刻印费用_金条 10
+        MOV N$威能刻印费用_天师令 2000
+
+    #IF
+        EQUAL <$STR(N$威能刻印_威能级别)> 3
+    #ACT
+        MOV N$威能刻印费用_金条 15
+        MOV N$威能刻印费用_天师令 3000
+
+    #IF
+    #ACT
+        GOTO @威能刻印
+
+[@威能插入装备提交]
+    #IF
+        NOT CheckBoxItemCount 1 1
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>请放入要刻印的装备</FONT>
+        BREAK
+
+    #IF
+        CheckBoxItemCount 2 1
+    #ACT
+        SetUpgradeItem 2
+        MOV N$威能插入CP值 0
+        GETCUSTOMPROPERTYVALUE -1 0 N$威能插入AT值 1
+        GETCUSTOMPROPERTYPOS -1 0 N$威能插入CP值 1
+        GETHUMCUSTOMITEMVALUE -1 <$STR(N$威能插入AT值)> N$威能插入_真实值 N$威能插入_真实万分比值 0 1
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>请放入要刻印的威能石</FONT>
+        BREAK
+
+    #IF
+    #ACT
+        MOV N$威能插入XLS_行号 0
+    #IF
+        NOT EQUAL <$STR(N$威能插入CP值)> 0
+        SMALL <$STR(N$威能插入CP值)> 700
+    #ACT
+        MOV N$威能刻印_行号减数字 599
+        FORMULATION <$STR(N$威能插入CP值)>-<$STR(N$威能刻印_行号减数字)> N$威能插入XLS_行号
+
+    #IF
+        NOT EQUAL <$STR(N$威能插入CP值)> 0
+        LARGE <$STR(N$威能插入CP值)> 699
+    #ACT
+        MOV N$威能刻印_行号减数字 678
+        FORMULATION <$STR(N$威能插入CP值)>-<$STR(N$威能刻印_行号减数字)> N$威能插入XLS_行号
+
+    #IF
+        NOT EQUAL <$STR(N$威能插入CP值)> 0
+    #ACT
+        MOV N$威能插入_数值OR万分比 <$GLOBAL(wn_<$STR(N$威能插入XLS_行号)>_6)>
+        GOTO @威能插入逻辑
+    #ELSEACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您的该威能石没有威能，不能刻印威能</FONT>
+        BREAK
+
+
+[@威能插入逻辑]
+    #IF
+    #ACT
+        MOV N$威能刻印STD是否相等 0
+        MOV N$威能刻印装备STD值 <$BOXITEM[1].STDMODE>
+        MOV S$威能刻印威能石部位数组 <$GLOBAL(wn_<$STR(N$威能插入XLS_行号)>_9)>
+        GOTO @威能刻印判断装备类型
+
+    #IF
+        EQUAL <$STR(N$威能刻印STD是否相等)> 0
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>该威能石不能刻印在该部位的装备上</FONT>
+        BREAK
+
+
+    #IF
+        EQUAL <$STR(N$威能刻印材料选择金条)> 1
+        NOT CHECKITEM 金条 <$STR(N$威能刻印费用_金条)>
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您的金条不够！</FONT>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能刻印材料选择天师令)> 1
+        NOT CHECKITEM 天师令 <$STR(N$威能刻印费用_天师令)>
+    #ACT
+        SENDMSG 9 <FONT COLOR='#FF0000'>您的天师令不够！</FONT>
+        BREAK
+
+    #IF
+        EQUAL <$STR(N$威能刻印材料选择金条)> 1
+    #ACT
+        TAKE 金条 <$STR(N$威能刻印费用_金条)>
+        SENDMSG 9 <FONT COLOR='#FF0000'>您消耗量了金条x<$STR(N$威能刻印费用_金条)>成功刻印威能</FONT>
+ 
+    #IF
+        EQUAL <$STR(N$威能刻印材料选择天师令)> 1
+    #ACT
+        TAKE 天师令 <$STR(N$威能刻印费用_天师令)>
+        SENDMSG 9 <FONT COLOR='#FF0000'>您消耗量了天师x<$STR(N$威能刻印费用_天师令)>成功刻印威能</FONT>
+
+    #IF
+        EQUAL <$STR(N$威能插入_数值OR万分比)> 1
+    #ACT
+        MOV N$威能插入_是否百分比 0
+        MOV N$威能插入_威能值 <$STR(N$威能插入_真实值)>
+    #ELSEACT
+        MOV N$威能插入_是否百分比 1
+        MOV N$威能插入_威能值 <$STR(N$威能插入_真实万分比值)>
+
+    #IF
+    #ACT
+        DELBOXITEM 2
+        UpDateBoxItem 2
+        SetUpgradeItem 1
+        CHANGECUSTOMITEMTEXT -1 [刻印威能]: 1
+        CHANGECUSTOMITEMTEXTCOLOR -1 69 1
+        CHANGECUSTOMITEMABIL -1 0 0 70 1
+        CHANGECUSTOMITEMABIL -1 0 1 <$GLOBAL(wn_<$STR(N$威能插入XLS_行号)>_5)> 1
+        CHANGECUSTOMITEMABIL -1 0 2 <$STR(N$威能插入CP值)> 1
+        CHANGECUSTOMITEMABIL -1 0 3 <$STR(N$威能插入_是否百分比)> 1
+        CHANGECUSTOMITEMABIL -1 0 4 0 1
+        CHANGECUSTOMITEMVALUE -1 0 = <$STR(N$威能插入_威能值)> 1
+        UpDateBoxItem 1
+        SENDUPGRADEITEM
+        ReturnBoxItem 1
+        SENDMSG 6 装备刻印威能完成！
+        MOV N$威能刻印费用_金币消耗 0
+        GOTO @威能刻印
+
+[@威能刻印判断装备类型]
+    #IF
+        NOT EQUAL <$STR(S$威能刻印威能石部位数组)>
+        NOT EQUAL <$STR(S$威能刻印威能石部位数组)> *
+    #ACT
+        GETVALIDSTRSUPER <$STR(S$威能刻印威能石部位数组)> # S$威能刻印STD变量 N$威能刻印STD数量
+        MOV N$威能刻印STD序号 1
+        INC N$威能刻印STD数量 1
+        While N$威能刻印STD序号 < <$STR(N$威能刻印STD数量)>
+        MOV N$威能刻印临时STD切割值 <$STR(S$威能刻印STD变量<$STR(N$威能刻印STD序号)>)>
+        goto @威能刻印判断STD是否相等
+        INC N$威能刻印STD序号 1
+        EndWhile
+        break
+
+    #IF
+        EQUAL <$STR(S$威能刻印威能石部位数组)> *
+    #ACT
+        MOV N$威能刻印STD是否相等 1
+        break
+
+[@威能刻印判断STD是否相等]
+    #IF
+        EQUAL <$STR(N$威能刻印装备STD值)> <$STR(N$威能刻印临时STD切割值)>
+    #ACT
+        MOV N$威能刻印STD是否相等 1
+        break
+
+}
